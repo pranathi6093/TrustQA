@@ -4,8 +4,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 3 — Normalization, quality propagation and chunking: implemented, awaiting review** |
-| Last updated | 2026-11-03 |
+| Current phase | **Phase 3 — Normalization, quality propagation and chunking: implemented, verified on the target laptop (2026-11-04), awaiting review** |
+| Last updated | 2026-11-04 |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -15,7 +15,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | --- | --- | --- |
 | 1 | Foundation and shared schema | Implemented; delivered as `trustqa_phase1.zip` |
 | 2 | PDF ingestion and extraction | Implemented; delivered as `trustqa_phase2.zip` (real Docling conversion still unverified) |
-| 3 | Normalization, quality and chunking | Implemented; 379 passed, 1 skipped; awaiting review |
+| 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); awaiting review |
 | 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Not started |
 | 5 | Grounded answer generation | Not started (blocked on D-01) |
 | 6 | Independent verification engine | Not started |
@@ -194,7 +194,7 @@ Schema history: `1.0` (Phase 1), `1.1` (Phase 3). Phase 2 produces `DocumentReco
 | Bounding boxes | `[x0, y0, x1, y1]`, `x0 ≤ x1`, `y0 ≤ y1`, finite, ≥ 0 |
 | Units | PDF points (1/72 inch); never pixels |
 | Origin | Top-left of the page **as displayed** (after `/Rotate`), y grows downward; matches PyMuPDF's default page space |
-| Conversions (implemented Phase 2) | PyMuPDF text and image boxes are unrotated, so they are mapped with `× page.rotation_matrix`, **verified against rendered ink at 0/90/180/270°**. Docling bottom-left boxes: `y' = page_height − y`. Tesseract pixels: × `72 / render_dpi` + crop offset. Docling on rotated pages: unverified (needs models), guarded by a size check and a native-text alignment self-check. |
+| Conversions (implemented Phase 2) | PyMuPDF text and image boxes are unrotated, so they are mapped with `× page.rotation_matrix`, **verified against rendered ink at 0/90/180/270°**. Docling bottom-left boxes: `y' = page_height − y`. Tesseract pixels: × `72 / render_dpi` + crop offset. Docling on rotated pages: verified on the 90° demo page only (laptop, 2026-11-04, §7.1: every native word inside Docling's converted box); still guarded by a size check and a native-text alignment self-check. |
 | Missing data | `None` = not available or not applicable; never invented |
 | OCR confidence | Raw engine score rescaled to [0,1], **not calibrated**. Must be `None` for non-OCR methods (enforced). |
 | Table values | `rows` keep raw extracted strings; numeric parses go in `TableCell.parsed_value`; units only if present in the source |
@@ -204,7 +204,7 @@ Schema history: `1.0` (Phase 1), `1.1` (Phase 3). Phase 2 produces `DocumentReco
 
 | ID | Format | Example |
 | --- | --- | --- |
-| doc_id | `DOC_` + first 16 hex chars of the SHA-256 (D-03, provisional) | `DOC_9f2c…` |
+| doc_id | `DOC_` + first 16 hex chars of the SHA-256 (D-03, approved) | `DOC_9f2c…` |
 | display_label | `DOC_###`, cosmetic only, never a key | `DOC_001` |
 | page_id | `{doc_id}_P{page}` | `DOC_…_P12` |
 | element / table / chunk | `{doc_id}_P{first page}_{E/T/C}{n}` | `DOC_…_P12_C3` |
@@ -402,17 +402,17 @@ Status legend:
 | torch 2.15.0, pandas 3.1.0, onnxruntime 1.31.1, rapidocr 3.10.0 | transitive | Installed as Docling dependencies; not exercised. rapidocr is installed but deliberately never used (D-06). |
 | faiss-cpu, rank-bm25, sentence-transformers, sentencepiece, fastapi, uvicorn, streamlit, httpx | see requirements.txt | Resolved only |
 
-Install footprint: the Docling + torch install used about 6 GB of disk in the sandbox (PyPI torch on Linux includes CUDA libraries).
+Install footprint: the Docling + torch install used about 6 GB of disk in the sandbox (PyPI torch on Linux includes CUDA libraries). On the target laptop (Windows, CPU-only torch `2.15.0+cpu`) the `.venv` is **1.76 GB**.
 
-**System requirement:** Tesseract executable (sandbox: 5.3.4 with `eng` and `osd`; your laptop: not yet checked).
+**System requirement:** Tesseract executable (sandbox: 5.3.4 with `eng` and `osd`; target laptop: **5.4.0.20240606** with `eng` and `osd`, see §6.2).
 
 **Models:**
 
 | Purpose | Model | Status |
 | --- | --- | --- |
-| Layout | `docling-project/docling-layout-heron` (from Docling's `LayoutOptions` default) | Not downloadable in the sandbox |
-| Tables | Docling TableFormer, `ACCURATE` mode | Not downloadable in the sandbox |
-| Chunking tokenizer | `BAAI/bge-small-en-v1.5` tokenizer | **Unavailable in the sandbox**: `AutoTokenizer` failed after about 50 s of `huggingface_hub` retries, so chunks were sized with the labelled estimate `approx-wordpiece-v1` |
+| Layout | `docling-project/docling-layout-heron` (from Docling's `LayoutOptions` default) | Not downloadable in the sandbox. **Laptop: downloaded (164 MB) and exercised** by the real conversion test and the demo run (2026-11-04) |
+| Tables | Docling TableFormer, `ACCURATE` mode (`docling-project/docling-models`) | Not downloadable in the sandbox. **Laptop: downloaded (342 MB) and exercised** (2026-11-04) |
+| Chunking tokenizer | `BAAI/bge-small-en-v1.5` tokenizer | Unavailable in the sandbox (labelled estimate `approx-wordpiece-v1` used there). **Laptop: downloaded (0.9 MB, tokenizer files only) and used**: every demo chunk manifest has `tokenizer_exact: true` (2026-11-04) |
 | Embeddings / reranker / NLI | unchanged from Phase 1 | Not yet needed (Phase 4) |
 | Generator | primary LLM | Undecided (D-01) |
 
@@ -426,6 +426,21 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | docling-core 2.105.0 | `iterate_items()` omits the FURNITURE layer (page header and footer) by default | BODY and FURNITURE layers are passed explicitly |
 | pymupdf 2.1 | `Table.extract()` corrupted text (`"1,234.5"` became `"12345\n, ."`, spaces dropped); the table bbox stopped at the text, not the border; no span information | Cell text is re-read from words inside each cell rectangle; spans are never inferred (`POSSIBLE_MERGED_CELL` info) |
 | pymupdf 2.1 | `get_text()` and `get_image_info()` return unrotated coordinates on rotated pages; `Document.is_encrypted` is False for owner-only encryption | Rotation matrix applied everywhere; encryption detected from the trailer `/Encrypt` |
+| docling 2.145.0 (laptop, real models) | TableFormer flagged **no** column-header cells on the `table_heavy` demo table (PyMuPDF baseline finds the header row on the same PDF) | Header row stored as body data, `NO_TABLE_HEADER` + `MISSING_UNIT` raised, unit `USD m` lost; see §9 item 11 |
+| docling 2.145.0 (laptop) | Docling's Tesseract CLI orientation detection (OSD) prints `OSD failed … Too few characters` on short scanned pages, only to stderr | Conversion continues and OCR text is produced; not surfaced as a TrustQA warning; see §9 item 12 |
+| huggingface_hub (Windows) | Cache symlinks unsupported without Developer Mode (`UserWarning`) | Cache works in a degraded mode that may duplicate files; see §9 item 13 |
+
+### 6.2 Target laptop environment (verified 2026-11-04)
+
+| Item | Value |
+| --- | --- |
+| OS | Windows 11 Home Single Language 10.0.26200, AMD64 |
+| CPU / GPU | AMD Ryzen 7 7730U, 8 cores / 16 threads; AMD Radeon integrated graphics (no CUDA, so CPU-only) |
+| RAM / disk | 14.8 GB usable RAM; about 87 GB free on C: |
+| Python | 3.12.10, venv at `.venv` (3.11 lacks a wheel for the pinned `numpy==2.5.4`, which needs Python ≥ 3.12) |
+| Packages | `pip install -r requirements.txt` + `pip install -e ".[dev]"`; all 21 pins installed exactly; `pip check`: no broken requirements. Indirect packages differing from the Linux lock: `pyarrow` 26.0.1 (lock 26.0.0), `soupsieve` 4.0 (lock 3.0.4); CUDA/`triton` packages absent, `colorama`/`pywin32` added |
+| Tesseract | 5.4.0.20240606 (UB Mannheim build) at `C:\Program Files\Tesseract-OCR`, on the user PATH; languages `eng`, `osd` |
+| Model cache | `C:\Users\depka\.cache\huggingface\hub` (`paths.model_cache_dir: null`, library default); about 506 MB added by this verification |
 
 ## 7. Tests and actual results
 
@@ -490,19 +505,64 @@ Failures found and fixed during Phase 3:
 - The 3-page table gave 1 table parent of **990 tokens** (tables are never split at parent level, see Known issues) and 3 row-group children of at most **443** tokens.
 - All other documents gave 1–2 parents with one child each, at 41–185 tokens.
 
-**Still to run on the target laptop:** `pytest` (this will include the real Docling conversion test and download the models), `python scripts/check_environment.py --network`, and `python scripts/process_pdf.py --demo /tmp/trustqa_demo`.
+### 7.1 Target laptop verification (2026-11-04)
+
+Environment as in §6.2: Windows 11, CPython 3.12.10, Tesseract 5.4.0, CPU only, network access allowed, no HF offline variables set. All commands use `.venv\Scripts\python.exe` from the repository root.
+
+| Command | Result |
+| --- | --- |
+| `pytest -m "not integration"` with `HF_HUB_OFFLINE=1` (2026-11-03, before Tesseract was installed) | 338 passed, 7 skipped, 35 deselected (6 skips: Tesseract missing; 1: offline) |
+| same, after installing Tesseract (2026-11-03) | **344 passed, 1 skipped, 35 deselected** (skip: offline Docling test) |
+| `scripts/check_environment.py --network` | exit 0; config ok; Tesseract 5.4.0 with `eng`, `osd`; HF Hub reachable; all 21 packages at their pinned versions |
+| `pytest` (full suite, network) | **380 passed, 0 failed, 0 skipped** in 150.9 s; 5 warnings (Docling deprecations, HF symlink notices) |
+| `scripts/process_pdf.py --demo DIR` (default Docling parser, `TRUSTQA__PATHS__*` set to a temp folder outside the repo) | exit 0 in 82.8 s; 7 documents, all `parser_used = docling` |
+| `scripts/chunk_documents.py --json` (same paths) | exit 0 in 18.8 s (includes the one-off tokenizer download); 7 documents chunked |
+
+**`test_real_docling_conversion` passed** (63.4 s including the first model download). It is the first real Docling conversion in the project.
+
+Test-file change made before this run: `tests/unit/ingestion/test_docling_adapter.py` now skips the real-conversion test when Tesseract is missing or `HF_HUB_OFFLINE` is set (previously it ran and failed when the Hub was reachable but Tesseract was absent).
+
+**Demo run, per document** (real Docling, Tesseract pinned):
+
+| PDF | Status | Page types | OCR | Warnings |
+| --- | --- | --- | --- | --- |
+| digital | PROCESSED | p1, p2 DIGITAL | none | none |
+| scanned | PROCESSED | p1 SCANNED | `docling_ocr` (confidence `None`, D-11) | none |
+| mixed | PROCESSED | p1 MIXED | `docling` + `docling_ocr` | none |
+| table_heavy | PROCESSED_WITH_WARNINGS | p1 DIGITAL | none | table: `NO_TABLE_HEADER`, `MISSING_UNIT`, `IRREGULAR_ROW_LENGTH`, `OCR_SUSPECT_NUMBER` (the planted `1O5`, kept verbatim) |
+| multipage_table | PROCESSED | p1, p2 DIGITAL | none | `MULTIPAGE_TABLE_MERGED`, `REPEATED_HEADER_REMOVED`; table pages [1, 2], 28 × 2, headers `Item`, `Amount (EUR)`, units `[None, "EUR"]` |
+| rotated | PROCESSED | p1 DIGITAL, rotation 90 | none | none |
+| garbage_layer | PROCESSED_WITH_WARNINGS | p1 SCANNED | `tesseract_ocr` (mean confidence 0.9583) | `GARBAGE_TEXT_LAYER`: Docling output discarded, page OCR'd once (D-06) |
+
+- **No `PARSER_FALLBACK` and no `COORDINATE_SYSTEM_MISMATCH`** on any document. Every element has a bbox, and all bboxes lie within their page.
+- **Docling on a rotated page:** on the 90° demo page, independently checked against PyMuPDF native words mapped with `page.rotation_matrix`, every native word lies inside Docling's converted box (paragraph 23/23, heading 2/2). This is one synthetic case, not a general proof.
+- **table_heavy:** the same PDF through the PyMuPDF baseline gives headers `Region`, `Revenue (USD m)`, `Staff` and units `[None, "USD m", None]`. Docling detected the 4 × 3 grid but flagged no header cells, so the header row stayed as body data (§9 item 11).
+- **Docling parse time (CPU):** 39.4 s for the first document (includes model loading), then 2.4–12.0 s per document (1–2 pages each).
+
+**Chunking with the real tokenizer:** all 7 manifests have `tokenizer_exact: true` and `tokenizer_id = BAAI/bge-small-en-v1.5`. Each document gave 1–2 parents and 1–2 children. The **largest child is 186 tokens** (budget 448) and the largest parent is 186 tokens. No `CHUNK_EXCEEDS_MODEL_INPUT` or `FORCED_SPLIT` flags. The demo documents are small, so the 448 budget and row-group splitting were not stressed by real-tokenizer data in this run (they are covered by the test suite).
+
+**After the D-05 config change and the new table-header guard test (2026-11-04):**
+
+| Command | Result |
+| --- | --- |
+| `pytest -m "not integration"` with `HF_HUB_OFFLINE=1` | **344 passed, 2 skipped, 35 deselected** (both skips: the two real-Docling tests, offline) |
+| `pytest tests/unit/ingestion/test_docling_adapter.py -k real_docling` (network) | **2 passed**: `test_real_docling_conversion`, `test_real_docling_table_header_never_silently_lost` |
+
+The full suite was not re-run after these changes; the integration tests last passed in the 380-test run above. `tests/unit/test_config.py` now expects the new default `models.device == "cpu"`.
+
+**Downloads** (all to `C:\Users\depka\.cache\huggingface\hub`; total about 506 MB): `docling-project/docling-layout-heron` 164 MB, `docling-project/docling-models` 342 MB, `BAAI/bge-small-en-v1.5` 0.9 MB (tokenizer files only; the embedding weights are not downloaded yet).
 
 ## 8. Decision register
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| D-01 | Primary LLM provider and exact model ID | **OPEN**: required before Phase 5 |
-| D-02 | Coordinate convention | **Verified for PyMuPDF and Tesseract**, including rotation against rendered ink. Docling on rotated pages is unverified and guarded by a size check and an alignment self-check. |
-| D-03 | `doc_id` = `DOC_` + 16 hex chars of the SHA-256 | **Provisional**, awaiting approval (implemented and used throughout Phase 2) |
+| D-01 | Primary LLM provider and exact model ID | **OPEN**: still undecided (2026-11-04); required before Phase 5 |
+| D-02 | Coordinate convention | **Verified for PyMuPDF and Tesseract**, including rotation against rendered ink. **Docling on rotated pages: verified on the 90° demo page only** (laptop, 2026-11-04, §7.1); other rotations and real-world PDFs are untested, so the size check and alignment self-check stay in place. |
+| D-03 | `doc_id` = `DOC_` + 16 hex chars of the SHA-256 | **APPROVED (2026-11-04).** `doc_id` = `DOC_` + the first 16 hex characters of the file's SHA-256. `DOC_###` is a display label only, never a key. |
 | D-04 | NLI model `cross-encoder/nli-deberta-v3-large` | Candidate; unverified |
-| D-05 | Resource limits | **Provisional**: needs laptop specs |
+| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. Peak memory has not been measured yet. |
 | D-06 | Docling OCR vs Tesseract | **RESOLVED.** Docling OCRs with pinned Tesseract. An item or table is `docling_ocr` when it has no native-text support under its box and lies on a bitmap or a page with no text layer. TrustQA's Tesseract runs only on pages or regions that need OCR and got no Docling OCR output. Broken text layers are discarded together with Docling's output for that page, and the page is OCR'd once. Proven by a call-count test. |
-| D-07 | 512-token model limit vs 800-token chunks | **RESOLVED (proposed, awaiting your approval).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. |
+| D-07 | 512-token model limit vs 800-token chunks | **APPROVED (2026-11-04): parent chunks 300/800/80; child chunks capped at 448 (512 − 64).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. |
 | D-08 | Page classes, ablation groups, benchmark categories | Adopted |
 | D-09 | `rrf_k = 60` | Initial value |
 | D-10 | Docling failure handling | `ingestion.fallback_to_pymupdf: true` (default) gives an explicit `PARSER_FALLBACK` warning and `PROCESSED_WITH_WARNINGS`. With `false`, the error is raised and the document is marked `FAILED`. A page with native text but no Docling output falls back per page with `DOCLING_PAGE_EMPTY`. |
@@ -519,20 +579,24 @@ Failures found and fixed during Phase 3:
 
 ## 9. Known issues and risks
 
-1. **Token counts are estimates in the sandbox.** Every chunk produced so far has `tokenizer_id = approx-wordpiece-v1(...)`. Before building an index (Phase 4), chunks must be regenerated with the real `BAAI/bge-small-en-v1.5` tokenizer and the 448 budget re-checked; the manifest's `tokenizer_exact` flag makes this detectable.
+1. **Token counts were estimates in the sandbox.** Every chunk produced there has `tokenizer_id = approx-wordpiece-v1(...)`. On the laptop the real `BAAI/bge-small-en-v1.5` tokenizer is now cached and used (`tokenizer_exact: true`, §7.1). Any chunks produced with the estimate must still be regenerated before indexing (Phase 4); the manifest's `tokenizer_exact` flag makes this detectable.
 2. **The 512 limit is unverified.** `model_max_input_tokens: 512` and `reserved_query_tokens: 64` are configured from the model cards, not measured. Phase 4 must read `model_max_length` from each loaded tokenizer and fail loudly if any is smaller.
 3. **Table parents can exceed 800 tokens** (990 seen in the demo), because tables are never split at parent level (D-19). Generation (Phase 5) must budget parent context and may need to pass only the retrieved row-group child plus the header context for very large tables.
-4. **Real Docling output is still unverified (carried over from Phase 2).** Chunking has been tested on PyMuPDF and Tesseract output and on synthetic Docling-shaped records. Real Docling heading levels, list structure and table spans may produce different section paths.
+4. **Real Docling output is verified only on the 7 synthetic demo PDFs** (laptop, §7.1). Conversion, OCR attribution, multipage tables and rotated-page coordinates behaved as designed there. Real-world PDFs (heading levels, list structure, table spans) are still untested and may produce different section paths.
 5. **OCR'd pages lack headings.** Tesseract output has no heading roles, so text from scanned pages inherits section paths only from earlier digital headings or Docling.
 6. **Heading carry over tables.** The carried heading is joined to the text after the table, so the chunk text skips the table between them. Provenance spans make this explicit, and the table chunk keeps the same section path.
 7. **Boilerplate is heuristic.** Detection uses exact matches with digits masked, so near-duplicates (dates, names) are not caught. False positives are limited by the 120-character and 50%-of-pages thresholds and are listed in the manifest.
 8. **Chunk text is normalized.** Citations in Phase 6 must compare against normalized source text; `normalize_text` is the single shared definition.
 9. **Phase 2 thresholds are still untuned**, and the PyMuPDF baseline limitations listed in Phase 2 still apply.
-10. **Sandbox disk and persistence.** About 3 GB of disk is free and files are not kept between conversations, so commit after each phase.
+10. **Sandbox disk and persistence.** About 3 GB of disk is free and files are not kept between conversations, so commit after each phase. (The project now also runs on the target laptop, §6.2.)
+11. **Docling may miss table header rows.** On the `table_heavy` demo table, TableFormer flagged no column-header cells, so the header row became body data, the headers were empty and the unit `USD m` was lost. TrustQA raised `NO_TABLE_HEADER` and `MISSING_UNIT` rather than guessing (D-13), so nothing is silent, but table units and header context in chunks are degraded for such tables. The PyMuPDF baseline gets this table right. **Decision (2026-11-04): no ingestion change yet; revisit with real PDFs.** Guard test `test_real_docling_table_header_never_silently_lost` (real Docling, fallback disabled) requires either the correct headers and `USD m` unit or both `NO_TABLE_HEADER` and `MISSING_UNIT` warnings, so a missed header can never be silent. **Status: OPEN.**
+12. **Docling OSD failures are not surfaced.** Docling's Tesseract orientation detection fails on short scanned pages (`OSD failed … Too few characters`, stderr only; seen on the scanned and garbage-layer demos). OCR text is still produced, but a rotated *scan* might not be auto-corrected, and TrustQA records no warning for it.
+13. **Hugging Face cache on Windows.** Symlinks are unsupported without Developer Mode, so `huggingface_hub` uses a degraded cache that may store duplicate files. Functionally fine; affects disk use only.
+14. **Docling deprecation warnings.** Docling 2.145.0 emits `DeprecationWarning`s for `force_full_page_ocr` and `generate_table_images` from its own defaults (TrustQA sets neither). Re-check when Docling is upgraded.
 
 ## 10. Exact next steps (Phase 4, on approval)
 
-1. **Laptop verification (outstanding since Phase 2):** run `pytest`, `scripts/check_environment.py --network` and `scripts/process_pdf.py --demo DIR` followed by `scripts/chunk_documents.py`. Record the real Docling results and the real-tokenizer chunk statistics here.
+1. **DONE (2026-11-04, results in §6.2 and §7.1).** ~~Laptop verification (outstanding since Phase 2):~~ run `pytest`, `scripts/check_environment.py --network` and `scripts/process_pdf.py --demo DIR` followed by `scripts/chunk_documents.py`. Record the real Docling results and the real-tokenizer chunk statistics here.
 2. **Tokenizer gate:** before indexing, load `BAAI/bge-small-en-v1.5`. If any document's manifest has `tokenizer_exact: false` (or a different tokenizer or chunking config), re-chunk it. Verify `model_max_length ≥ model_max_input_tokens` for the embedder, reranker and NLI tokenizers.
 3. `retrieval/embeddings.py`: lazy BGE-small loading (configured device, CPU fallback, model revision recorded), batched, normalized embeddings of **child** chunks only. Decide whether to prefix section paths to the indexed text (from `relationships.section_path`, never stored in chunk text) and treat that as an ablation switch.
 4. `retrieval/faiss_index.py` (inner product over normalized vectors) and `retrieval/bm25_index.py` (deterministic tokenization), both keyed by `chunk_id`, persisted with an index manifest: `index_build_id`, embedding model and revision, the chunk manifests' input hashes, and the chunking config.

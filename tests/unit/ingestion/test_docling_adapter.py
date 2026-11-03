@@ -11,7 +11,7 @@ import os
 import pytest
 
 import docling_builders as DB
-from conftest import requires_tesseract
+from conftest import make_test_config, requires_tesseract
 from trustqa.config import load_config
 from trustqa.environment import check_hf_reachable
 from trustqa.ingestion.docling_parser import build_pipeline_options, map_docling_document
@@ -123,13 +123,25 @@ def test_unmappable_page_size_withholds_boxes():
     assert all(e.bbox is None for e in m.elements[1])
 
 
-@pytest.mark.requires_models
-@pytest.mark.slow
-@requires_tesseract  # Docling OCR is pinned to Tesseract (D-06) and checks for it at start-up
-@pytest.mark.skipif(HF_OFFLINE, reason="HF_HUB_OFFLINE is set: Docling layout/table models cannot be fetched")
-# not HF_OFFLINE first: offline runs make no network request
-@pytest.mark.skipif(not HF_OFFLINE and not check_hf_reachable(),
-                    reason="Docling layout/table models need the Hugging Face Hub")
+REAL_DOCLING_MARKS = [
+    pytest.mark.requires_models,
+    pytest.mark.slow,
+    requires_tesseract,  # Docling OCR is pinned to Tesseract (D-06) and checks for it at start-up
+    pytest.mark.skipif(HF_OFFLINE, reason="HF_HUB_OFFLINE is set: Docling layout/table models cannot be fetched"),
+    # not HF_OFFLINE first: offline runs make no network request
+    pytest.mark.skipif(not HF_OFFLINE and not check_hf_reachable(),
+                       reason="Docling layout/table models need the Hugging Face Hub"),
+]
+
+
+def real_docling(fn):
+    """Apply the shared skip conditions for tests that run the real Docling models."""
+    for mark in reversed(REAL_DOCLING_MARKS):
+        fn = mark(fn)
+    return fn
+
+
+@real_docling
 def test_real_docling_conversion(tmp_path):
     import pdf_factory as PF
     from trustqa.ingestion.docling_parser import DoclingParser
@@ -139,3 +151,21 @@ def test_real_docling_conversion(tmp_path):
     parse = parser.convert(PF.table_heavy(tmp_path / "t.pdf"))
     assert parse.status in ("success", "partial_success")
     assert parse.document.tables, "TableFormer should find the drawn table"
+
+
+@real_docling
+def test_real_docling_table_header_never_silently_lost(tmp_path):
+    """PROJECT_STATE §9 item 11: real TableFormer may flag no header cells on table_heavy.
+    Either the header row and its unit are recovered, or both losses are reported as warnings."""
+    import pdf_factory as PF
+    from trustqa.ingestion.pipeline import IngestionPipeline
+
+    # no fallback: a PyMuPDF fallback would recover the header and mask Docling's behaviour
+    cfg = make_test_config(tmp_path / "data", parser="docling", fallback_to_pymupdf=False)
+    r = IngestionPipeline(cfg).process_pdf(PF.table_heavy(tmp_path / "t.pdf"))
+    assert r.parser_used == "docling"
+    assert len(r.tables) == 1, "TableFormer should find the drawn table"
+    data = r.tables[0].content.structured_data
+    codes = {w.code for p in r.tables[0].provenance for w in p.extraction_warnings}
+    recovered = data.headers == ["Region", "Revenue (USD m)", "Staff"] and "USD m" in data.column_units
+    assert recovered or {"NO_TABLE_HEADER", "MISSING_UNIT"} <= codes, (data.headers, data.column_units, codes)
