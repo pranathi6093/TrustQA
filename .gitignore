@@ -1,0 +1,43 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# generated data (keep directory skeleton via .gitkeep)
+data/uploads/*
+data/extracted/*
+data/indexes/*
+data/logs/*
+data/eval/runs/*
+!data/**/.gitkeep
+*.faiss
+*.tmp
+
+# model caches
+.cache/
+hf-cache/
+
+# original phase deliveries and ZIP backups (kept locally, not versioned)
+/archive/
+/trustqa_phase*/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

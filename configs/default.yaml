@@ -1,0 +1,139 @@
+# TrustQA V1 central configuration.
+# Every value here is overridable by:
+#   1. a second YAML file passed to load_config(path=...) / TRUSTQA_CONFIG, then
+#   2. environment variables of the form TRUSTQA__<SECTION>__<KEY>=value
+#      (e.g. TRUSTQA__RETRIEVAL__RERANKER_TOP_K=10).
+# Secrets are NEVER stored here; only the NAME of the env var that holds them.
+
+project:
+  name: trustqa
+  seed: 42
+  deterministic: true
+
+# Relative paths are resolved against the repository root.
+paths:
+  uploads_dir: data/uploads
+  extracted_dir: data/extracted
+  indexes_dir: data/indexes
+  logs_dir: data/logs
+  eval_dir: data/eval
+  model_cache_dir: null        # null = library default (e.g. ~/.cache/huggingface)
+
+# PROVISIONAL resource limits (Part V §2). Chosen conservatively without knowing
+# the target laptop's RAM/CPU/GPU; revisit once hardware is recorded (D-05).
+# Exceeding a limit is an explicit error — documents are never silently truncated.
+limits:
+  max_upload_mb: 50
+  max_pages_per_pdf: 300
+  max_concurrent_jobs: 1       # sequential processing on a resource-constrained laptop
+  parse_timeout_s: 900         # per document (Docling)
+  ocr_page_timeout_s: 120      # per page (Tesseract)
+  model_load_timeout_s: 600
+  llm_timeout_s: 120
+  llm_max_retries: 2
+  max_loaded_models: 1         # lazy, sequential loading of large models
+  cleanup_temp_files: true
+
+ocr:
+  tesseract_cmd: null          # null = find `tesseract` on PATH
+  languages: eng               # Tesseract language codes, '+'-joined (e.g. eng+deu)
+  render_dpi: 300
+  psm: null                    # Tesseract page segmentation mode; null = Tesseract default
+  min_word_confidence: 60      # words below this (0-100) are flagged, never altered
+  low_page_confidence: 0.70    # mean word confidence (0-1) below which a page is flagged
+
+# Phase 2 ingestion. Initial thresholds are heuristics to be evaluated (Phase 8),
+# not tuned values.
+ingestion:
+  parser: docling              # docling (layout-aware, V1 default) | pymupdf (basic-extraction ablation baseline)
+  fallback_to_pymupdf: true    # on Docling failure: explicit PARSER_FALLBACK warning, never silent
+  copy_uploads: true           # keep a canonical copy at paths.uploads_dir/<doc_id>.pdf
+  docling:
+    do_ocr: true               # Docling OCRs scanned regions with Tesseract (engine pinned, never auto)
+    ocr_engine: tesseract_cli  # tesseract_cli | tesseract (tesserocr binding)
+    do_table_structure: true
+    num_threads: 4
+    artifacts_path: null       # directory of pre-downloaded Docling models for offline use
+  classification:
+    min_native_chars: 30
+    max_replacement_char_ratio: 0.02
+    max_garbage_token_ratio: 0.35
+    min_printable_ratio: 0.90
+    high_image_coverage: 0.60
+    low_image_coverage: 0.15
+    min_ocr_region_area_ratio: 0.02
+    max_native_words_in_ocr_region: 3
+    blank_ink_ratio: 0.002
+    reocr_embedded_text_layers: false
+  tables:
+    merge_multipage: true
+    continuation_edge_fraction: 0.25
+    number_locale: auto        # auto | en | de ; auto resolves only from unambiguous evidence in the column
+    numeric_column_min_fraction: 0.5
+  quality:
+    min_parser_text_overlap: 0.60
+
+# Initial experimental defaults (not proven optimal). Targets, not rigid limits:
+# semantic/structural boundaries take precedence. D-07: min/max/overlap are the
+# targets for PARENT chunks (generation context). CHILD chunks are the indexed
+# units and are capped at model_max_input_tokens - reserved_query_tokens so the
+# embedder, reranker and NLI model never truncate them silently.
+chunking:
+  min_chunk_tokens: 300
+  max_chunk_tokens: 800
+  overlap_tokens: 80
+  tokenizer_id: BAAI/bge-small-en-v1.5
+  tokenizer_revision: null
+  model_max_input_tokens: 512      # from the model cards; verified against tokenizer.model_max_length in Phase 4
+  reserved_query_tokens: 64        # query / claim + special tokens for cross-encoder inputs
+  allow_approximate_tokenizer: true  # if the real tokenizer is unavailable: labelled estimate, re-chunk in Phase 4
+  allow_tokenizer_download: true
+  exclude_furniture: true          # page headers/footers are not indexed (recorded, not silently dropped)
+  drop_repeated_boilerplate: true  # identical short lines repeated on many pages (PyMuPDF path has no furniture labels)
+  boilerplate_min_pages: 3
+  boilerplate_min_page_fraction: 0.5
+  boilerplate_max_chars: 120
+
+retrieval:
+  dense_top_k: 20
+  bm25_top_k: 20
+  rrf_top_k: 20
+  reranker_top_k: 5
+  rrf_k: 60                    # RRF constant from Cormack et al. (2009); initial value
+
+models:
+  device: auto                 # auto | cpu | cuda | mps  (auto never hard-requires CUDA)
+  embedding:
+    model_id: BAAI/bge-small-en-v1.5
+    revision: null             # record the exact commit hash once downloaded
+    batch_size: 32
+    normalize_embeddings: true
+  reranker:
+    model_id: BAAI/bge-reranker-base
+    revision: null
+    batch_size: 16
+  nli:
+    model_id: cross-encoder/nli-deberta-v3-large
+    revision: null
+    batch_size: 8
+
+# One fixed primary LLM for V1 (decision D-01 pending). Must be set before Phase 5.
+generation:
+  provider: null
+  model_id: null
+  api_key_env: TRUSTQA_LLM_API_KEY
+  temperature: 0.0
+  max_output_tokens: 1024
+  prompt_version: v1
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+ui:
+  api_base_url: http://127.0.0.1:8000
+
+logging:
+  level: INFO
+  json_format: false
+  to_file: true

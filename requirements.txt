@@ -1,0 +1,53 @@
+# TrustQA V1 — PROPOSED dependency pins (NOT yet tested as a full stack).
+#
+# Status legend (kept current in PROJECT_STATE.md):
+#   These exact versions were produced by `pip install --dry-run` resolution of the
+#   pyproject.toml requirements on Linux x86_64 / CPython 3.12.3 on 2026-11-03.
+#   Resolution succeeded (no conflicts).
+#   Installed AND exercised by passing tests in the sandbox (Phases 2-3, 2026-11-03):
+#     pydantic, pyyaml, python-dotenv, pytest, pymupdf, pytesseract, docling-core,
+#     numpy, pillow; docling (options + error path only: its models could not be
+#     downloaded, so real conversion is UNTESTED); Tesseract 5.3.4 executable;
+#     transformers + tokenizers (Phase 3 chunking: AutoTokenizer on a locally built
+#     WordPiece tokenizer, offline; the real BAAI/bge-small-en-v1.5 tokenizer could
+#     not be downloaded, so chunk token counts so far are labelled estimates).
+#   Installed but NOT exercised: torch (pulled in by docling).
+#   Not installed: faiss-cpu, rank-bm25, sentence-transformers, sentencepiece,
+#     fastapi, uvicorn, streamlit, httpx.
+#   Replace this header with "TESTED" only after the full suite passes on the
+#   target machine.
+#
+# Tesseract OCR is NOT installed by pip. pytesseract is only a wrapper; install the
+# executable separately (see README.md) and run scripts/check_environment.py.
+#
+# torch from PyPI on Linux pulls CUDA wheels (several GB). On a CPU-only laptop,
+# install the CPU build first:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   (availability of this exact version on the CPU index has NOT been verified)
+#
+# Full transitive resolution: requirements-lock.proposed.txt
+
+# --- runtime ---
+docling==2.145.0
+docling-core==2.105.0
+pymupdf==2.1
+pillow==13.0.0
+pytesseract==0.3.13
+faiss-cpu==1.15.1
+rank-bm25==0.2.2
+sentence-transformers==6.2.0
+transformers==5.22.1
+torch==2.15.0
+sentencepiece==0.2.2
+pydantic==2.14.2
+pyyaml==6.0.3
+python-dotenv==1.2.4
+pandas==3.1.0
+numpy==2.5.4
+fastapi==0.162.0
+uvicorn==0.54.0
+streamlit==1.66.1
+
+# --- development (also: pip install -e .[dev]) ---
+pytest==9.2.0
+httpx==0.28.1

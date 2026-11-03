@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustqa"
+version = "0.1.0"
+description = "TrustQA V1: multi-document RAG with source-verified answers for heterogeneous PDFs"
+readme = "README.md"
+requires-python = ">=3.11"
+# Loose floors only. Exact PROPOSED pins live in requirements.txt and become
+# "tested" pins only after the full stack is installed and the test suite passes
+# on the target machine (see PROJECT_STATE.md, Dependencies).
+dependencies = [
+  # document processing
+  "docling>=2.0",
+  "docling-core>=2.100",          # imported directly by ingestion.docling_parser
+  "pymupdf>=1.24",
+  "pillow>=10.0",                 # imported directly by ingestion.ocr (page renders for Tesseract)
+  "pytesseract>=0.3.10",          # wrapper only: the Tesseract EXECUTABLE is a separate OS install
+  # retrieval
+  "faiss-cpu>=1.8",
+  "rank-bm25>=0.2.2",
+  "sentence-transformers>=3.0",
+  "transformers>=4.40",
+  "torch>=2.2",
+  "sentencepiece>=0.2",           # DeBERTa-v3 tokenizer
+  # data contract / config / data
+  "pydantic>=2.6,<3",
+  "pyyaml>=6.0",
+  "python-dotenv>=1.0",
+  "pandas>=2.0",
+  "numpy>=1.26",
+  # API and UI
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "streamlit>=1.35",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "httpx>=0.27",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "src"]
+addopts = "-ra --strict-markers"
+markers = [
+  "integration: crosses module boundaries or touches the filesystem end-to-end",
+  "requires_models: needs Hugging Face model downloads (skipped when unavailable)",
+  "requires_tesseract: needs the Tesseract executable on PATH",
+  "slow: long-running",
+]
