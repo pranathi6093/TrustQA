@@ -20,7 +20,7 @@ def test_agreed_initial_defaults():
     assert c.models.embedding.model_id == "BAAI/bge-small-en-v1.5"
     assert c.models.reranker.model_id == "BAAI/bge-reranker-base"
     assert c.models.nli.model_id == "cross-encoder/nli-deberta-v3-large"
-    assert c.models.device == "auto"
+    assert c.models.device == "cpu"   # D-05: CPU-only target laptop
     assert c.limits.max_concurrent_jobs == 1
 
 

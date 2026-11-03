@@ -19,14 +19,14 @@ paths:
   eval_dir: data/eval
   model_cache_dir: null        # null = library default (e.g. ~/.cache/huggingface)
 
-# PROVISIONAL resource limits (Part V §2). Chosen conservatively without knowing
-# the target laptop's RAM/CPU/GPU; revisit once hardware is recorded (D-05).
+# Resource limits (Part V §2), approved for the target laptop (D-05): Windows 11,
+# CPU only (8 cores), 14.8 GB RAM. Model memory is re-checked in Phases 4 and 6.
 # Exceeding a limit is an explicit error — documents are never silently truncated.
 limits:
   max_upload_mb: 50
-  max_pages_per_pdf: 300
+  max_pages_per_pdf: 200       # ~2-6 s/page Docling on CPU (measured, synthetic pages)
   max_concurrent_jobs: 1       # sequential processing on a resource-constrained laptop
-  parse_timeout_s: 900         # per document (Docling)
+  parse_timeout_s: 1800        # per document (Docling)
   ocr_page_timeout_s: 120      # per page (Tesseract)
   model_load_timeout_s: 600
   llm_timeout_s: 120
@@ -52,7 +52,7 @@ ingestion:
     do_ocr: true               # Docling OCRs scanned regions with Tesseract (engine pinned, never auto)
     ocr_engine: tesseract_cli  # tesseract_cli | tesseract (tesserocr binding)
     do_table_structure: true
-    num_threads: 4
+    num_threads: 6
     artifacts_path: null       # directory of pre-downloaded Docling models for offline use
   classification:
     min_native_chars: 30
@@ -102,7 +102,7 @@ retrieval:
   rrf_k: 60                    # RRF constant from Cormack et al. (2009); initial value
 
 models:
-  device: auto                 # auto | cpu | cuda | mps  (auto never hard-requires CUDA)
+  device: cpu                  # auto | cpu | cuda | mps  (auto never hard-requires CUDA); cpu: no GPU on the target laptop (D-05)
   embedding:
     model_id: BAAI/bge-small-en-v1.5
     revision: null             # record the exact commit hash once downloaded
