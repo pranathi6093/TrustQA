@@ -125,5 +125,23 @@ class LLMOutputError(LLMError):
     code = "LLM_OUTPUT_ERROR"
 
 
+class GenerationError(TrustQAError):
+    """Invalid input to answer generation (empty question, evidence from mixed queries or builds)."""
+
+    code = "GENERATION_ERROR"
+
+
+class LLMTimeoutError(LLMError):
+    """The LLM call exceeded ``limits.llm_timeout_s`` on every attempt."""
+
+    code = "LLM_TIMEOUT"
+
+
+class LLMUnavailableError(LLMError):
+    """The LLM server could not be reached, or kept failing after all retries."""
+
+    code = "LLM_UNAVAILABLE"
+
+
 class VerificationError(TrustQAError):
     code = "VERIFICATION_ERROR"

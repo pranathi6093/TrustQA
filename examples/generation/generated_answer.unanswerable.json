@@ -1,0 +1,106 @@
+{
+ "answer_id": "ANS_exampleunanswerable",
+ "query_id": "Q_examplenone",
+ "question": "What was the institute's net profit in 2025?",
+ "answer_text": "The provided evidence does not answer the question about the institute's net profit in 2025.",
+ "status": "INSUFFICIENT_EVIDENCE",
+ "model_reported_status": "insufficient_evidence",
+ "status_mismatch": false,
+ "claims": [],
+ "conflicts": [],
+ "uncertainty_notes": [
+  "No evidence mentions net profit or financial profit in 2025. The only financial reference is to research spending, which is not equivalent to net profit. The evidence discusses laboratory expansion and audit methodology, but no numerical value for net profit is provided."
+ ],
+ "evidence_ids": [
+  "EV_examplenone_cc84105d0efe",
+  "EV_examplenone_8ba3b5400150",
+  "EV_examplenone_77dc453ce534",
+  "EV_examplenone_ab5956c95d1a",
+  "EV_examplenone_d698517e4cce"
+ ],
+ "evidence_aliases": {
+  "E1": "EV_examplenone_cc84105d0efe",
+  "E2": "EV_examplenone_8ba3b5400150",
+  "E3": "EV_examplenone_77dc453ce534",
+  "E4": "EV_examplenone_ab5956c95d1a",
+  "E5": "EV_examplenone_d698517e4cce"
+ },
+ "omitted_evidence_ids": [],
+ "evidence_quality": {
+  "EV_examplenone_d698517e4cce": [
+   {
+    "code": "GARBAGE_TEXT_LAYER",
+    "message": "text layer failed quality checks (garbage/replacement/non-printable characters); it is discarded and the page is OCR'd",
+    "severity": "warning",
+    "component": "classifier",
+    "page_num": 1,
+    "details": {
+     "garbage_token_ratio": 1.0,
+     "replacement_char_ratio": 0.0
+    }
+   },
+   {
+    "code": "GARBAGE_TEXT_LAYER",
+    "message": "Docling output for this page discarded with the broken text layer",
+    "severity": "warning",
+    "component": "pipeline",
+    "page_num": 1,
+    "details": {}
+   }
+  ]
+ },
+ "warnings": [],
+ "index_build_id": "IDX_b515ce1c2ddf46e6",
+ "generation": {
+  "provider": "ollama",
+  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "v2",
+  "temperature": 0.0,
+  "max_output_tokens": 2048,
+  "api_version": "ollama 0.40.14",
+  "extra_params": {
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "keep_alive": "5m",
+   "unload_after_generation": true,
+   "configured_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "ollama_version": "0.40.14",
+   "claim_decomposition": "inline",
+   "include_parent_context": false,
+   "llm_calls": 1,
+   "cache_hits": 0,
+   "calls": [
+    {
+     "purpose": "answer",
+     "cache_key": "734066e91dca1754e35feac7c9f79fd4eb3bccd49fe439dc379476a6bc69aafc",
+     "cache_hit": false,
+     "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+     "server_version": "0.40.14",
+     "prompt_tokens": 1148,
+     "prompt_cached_tokens": 0,
+     "output_tokens": 112,
+     "estimated_prompt_tokens": 2322,
+     "done_reason": "stop",
+     "durations_s": {
+      "load": 7.478,
+      "prompt_eval": 25.808,
+      "eval": 13.953,
+      "total": 47.279
+     },
+     "latency_s": 47.282,
+     "attempts": 1,
+     "warnings": []
+    }
+   ]
+  },
+  "input_tokens": 1148,
+  "output_tokens": 112,
+  "generated_at": "2026-11-04T04:17:15.556957Z"
+ },
+ "timings_s": {
+  "llm_answer": 47.291,
+  "generation_total": 47.314
+ }
+}

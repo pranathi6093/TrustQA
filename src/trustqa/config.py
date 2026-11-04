@@ -16,7 +16,7 @@ import copy
 import os
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Literal, Optional
+from typing import Any, Literal, Optional, Union
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt, ValidationError, model_validator
@@ -46,6 +46,7 @@ class PathsConfig(_Section):
     logs_dir: Path
     eval_dir: Path
     model_cache_dir: Optional[Path] = None
+    llm_cache_dir: Optional[Path] = None   # Phase 5 LLM response cache; None = caching disabled
 
     def resolved(self, root: Path) -> "PathsConfig":
         data = {k: (None if v is None else (v if Path(v).is_absolute() else root / v))
@@ -221,16 +222,37 @@ class ModelsConfig(_Section):
 
 
 class GenerationConfig(_Section):
-    provider: Optional[str] = None
+    """One fixed primary LLM (D-01): a local model served by Ollama. Single provider only."""
+
+    provider: Optional[Literal["ollama"]] = None
     model_id: Optional[str] = None
-    api_key_env: str = "TRUSTQA_LLM_API_KEY"
+    model_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    base_url: str = "http://localhost:11434"
+    # Optional NAME of an env var whose value is sent as a Bearer token (proxy setups).
+    # Never required: a local Ollama needs no key, and .env is never needed for generation.
+    api_key_env: Optional[str] = None
     temperature: float = Field(default=0.0, ge=0.0)
-    max_output_tokens: PositiveInt = 1024
-    prompt_version: str = "v1"
+    seed: int = 42
+    num_ctx: PositiveInt = 8192
+    max_output_tokens: PositiveInt = 2048          # Ollama num_predict
+    prompt_version: str = "v2"
+    keep_alive: Union[str, int] = "5m"             # Ollama keep_alive between the calls of one question
+    unload_after_generation: bool = True           # D-05: free the RAM before Phase 6 loads the NLI model
+    model_ram_gb: Optional[float] = Field(default=None, gt=0)   # measured footprint; low-RAM warning threshold
+    claim_decomposition: Literal["inline", "llm"] = "inline"
+    include_parent_context: bool = False
+    truncation_margin_tokens: int = Field(default=64, ge=0)
+    use_cache: bool = True
 
     @property
     def is_configured(self) -> bool:
         return bool(self.provider and self.model_id)
+
+    @model_validator(mode="after")
+    def _check(self) -> "GenerationConfig":
+        if self.max_output_tokens >= self.num_ctx:
+            raise ValueError("generation.max_output_tokens must be smaller than generation.num_ctx")
+        return self
 
 
 class APIConfig(_Section):
