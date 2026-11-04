@@ -55,7 +55,7 @@ from trustqa.schemas.schema import (
     TableRecord,
 )
 
-CHUNKER_VERSION = "trustqa-chunker-1"
+CHUNKER_VERSION = "trustqa-chunker-2"  # 2: child budget = max over all consuming-model tokenizers (D-22)
 SEP = "\n\n"
 CHUNK_EXCEEDS_MODEL_INPUT = "CHUNK_EXCEEDS_MODEL_INPUT"
 FORCED_SPLIT = "FORCED_SPLIT"
@@ -274,16 +274,17 @@ def _layout(pieces: list[Piece], counter: TokenCounter, budget: int, overlap: in
     return out
 
 
-def _text_drafts(path: tuple[str, ...], units: list[Unit], counter: TokenCounter, cfg: ChunkingConfig) -> list[Draft]:
+def _text_drafts(path: tuple[str, ...], units: list[Unit], counter: TokenCounter, cfg: ChunkingConfig,
+                 child_counter: TokenCounter) -> list[Draft]:
     pieces = [Piece(u, 0, len(u.text)) for u in units if u.text]
     drafts = []
     for group in _layout(pieces, counter, cfg.max_chunk_tokens, cfg.overlap_tokens):
         parent = Draft(ChunkLevel.PARENT, path, pieces=group)
-        if counter.count(parent.text) <= cfg.child_max_tokens:
+        if child_counter.count(parent.text) <= cfg.child_max_tokens:
             parent.children = [Draft(ChunkLevel.CHILD, path, pieces=list(group))]
         else:
             parent.children = [Draft(ChunkLevel.CHILD, path, pieces=g)
-                               for g in _layout(group, counter, cfg.child_max_tokens, cfg.overlap_tokens)]
+                               for g in _layout(group, child_counter, cfg.child_max_tokens, cfg.overlap_tokens)]
         drafts.append(parent)
     return drafts
 
@@ -376,13 +377,16 @@ def _exceeds(page: int, n: int, budget: int) -> ExtractionWarning:
 # ---------------------------------------------------------------------------
 # Records
 # ---------------------------------------------------------------------------
-def build_drafts(units: list[Unit], counter: TokenCounter, cfg: ChunkingConfig) -> list[Draft]:
+def build_drafts(units: list[Unit], counter: TokenCounter, cfg: ChunkingConfig,
+                 child_counter: Optional[TokenCounter] = None) -> list[Draft]:
+    """``counter`` sizes parents; ``child_counter`` (default: ``counter``) sizes children (D-22)."""
+    child_counter = child_counter or counter
     drafts: list[Draft] = []
     for kind, path, us in _group(units):
         if kind == "table":
-            drafts.extend(_table_drafts(us[0], counter, cfg))
+            drafts.extend(_table_drafts(us[0], child_counter, cfg))   # every table budget is a child budget
         else:
-            drafts.extend(_text_drafts(path, us, counter, cfg))
+            drafts.extend(_text_drafts(path, us, counter, cfg, child_counter))
     return drafts
 
 
@@ -429,8 +433,10 @@ def _content_type(d: Draft) -> ContentType:
 
 
 def drafts_to_records(drafts: list[Draft], meta: DocumentMeta, counter: TokenCounter,
-                      cfg: ChunkingConfig) -> list[ChunkRecord]:
-    """Assign stable IDs (document order: parent, then its children) and build records."""
+                      cfg: ChunkingConfig, child_counter: Optional[TokenCounter] = None) -> list[ChunkRecord]:
+    """Assign stable IDs (document order: parent, then its children) and build records.
+    Parents carry ``counter``'s count and id, children ``child_counter``'s (default: ``counter``)."""
+    child_counter = child_counter or counter
     flat: list[tuple[Draft, Optional[Draft]]] = []
     for parent in drafts:
         flat.append((parent, None))
@@ -439,7 +445,7 @@ def drafts_to_records(drafts: list[Draft], meta: DocumentMeta, counter: TokenCou
     prepared = []
     for ordinal, (d, parent) in enumerate(flat):
         prov = _table_provenance(d) if d.table_unit is not None else _text_provenance(d)
-        n = counter.count(d.text)
+        n = (child_counter if d.level is ChunkLevel.CHILD else counter).count(d.text)
         extra = list(d.extra_warnings)
         if d.level is ChunkLevel.CHILD and d.table_unit is None and n > cfg.child_max_tokens:
             extra.append(_exceeds(prov[0].page_num, n, cfg.child_max_tokens))
@@ -471,6 +477,7 @@ def drafts_to_records(drafts: list[Draft], meta: DocumentMeta, counter: TokenCou
             rel.child_chunk_ids = [ids[id(c)] for c in d.children]
         records.append(ChunkRecord(
             chunk_id=cid, document=meta, chunk_level=d.level, provenance=prov, content=content,
-            relationships=rel, token_count=n, tokenizer_id=counter.tokenizer_id,
+            relationships=rel, token_count=n,
+            tokenizer_id=(child_counter if d.level is ChunkLevel.CHILD else counter).tokenizer_id,
         ))
     return records

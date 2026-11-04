@@ -4,7 +4,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 3 — Normalization, quality propagation and chunking: implemented, verified on the target laptop (2026-11-04), awaiting review** |
+| Current phase | **Phase 4 — Embeddings, hybrid retrieval and index lifecycle: APPROVED and committed (2026-11-04)** |
 | Last updated | 2026-11-04 |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
@@ -16,13 +16,13 @@ The repository, not chat history, is the source of truth. Update this file at th
 | 1 | Foundation and shared schema | Implemented; delivered as `trustqa_phase1.zip` |
 | 2 | PDF ingestion and extraction | Implemented; delivered as `trustqa_phase2.zip` (real Docling conversion still unverified) |
 | 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); awaiting review |
-| 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Not started |
+| 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Implemented; review decisions D-05, D-21, D-22 applied; laptop 2026-11-04: **full suite 433 passed, 0 failed, 0 skipped**; real-model tests 5 passed (§7.3); **approved 2026-11-04** |
 | 5 | Grounded answer generation | Not started (blocked on D-01) |
 | 6 | Independent verification engine | Not started |
 | 7 | FastAPI and Streamlit interface | Not started |
 | 8 | Evaluation and final integration | Not started |
 
-## 2. Repository tree (after Phase 3)
+## 2. Repository tree (after Phase 3; Phase 4 additions listed at the end)
 
 ```
 .env.example                 .gitignore              README.md            PROJECT_STATE.md
@@ -67,6 +67,37 @@ tests/
   unit/chunking/test_{normalize,tokenization,segmentation,chunker}.py
   integration/test_{contract_chain,ingestion_pipeline,process_pdf_script,chunking_pipeline}.py
 ```
+
+Phase 4 additions:
+
+```
+configs/default.yaml         adds retrieval.{use_dense,use_bm25,use_reranker,bm25_k1,bm25_b,index_section_path,
+                             check_stale_on_query,keep_previous_builds}, models.allow_download,
+                             models.embedding.query_prompt, chunking.child_budget_tokenizers (D-22);
+                             limits.max_loaded_models 1 -> 2 (D-05)
+scripts/
+  build_index.py             build [DOC_ID..] [--rebuild] | status | delete | rebuild-doc | query (--json)
+  measure_model_memory.py    peak RAM of embedder / reranker / both, each in a fresh subprocess (D-05)
+src/trustqa/retrieval/                              PHASE 4
+  __init__.py                lazy exports: build_index, retrieve, IndexManager, Retriever
+  text.py                    bm25_tokenize (deterministic), index_text (optional section-path prefix)
+  models.py                  SentenceTransformerEmbedder, CrossEncoderReranker (lazy, revision recorded), ModelPool
+  gate.py                    tokenizer gate: chunk_status, ensure_chunks_current, verify_model_limits
+  dense_index.py             FAISS IndexIDMap2(IndexFlatIP) keyed by chunk_id
+  bm25_index.py              BM25 (rank_bm25 + positive idf, D-21) keyed by chunk_id
+  fusion.py                  rank_scored, rrf_fuse
+  store.py                   IndexBuild: FAISS + BM25 + chunk snapshot + manifest; save/load with file hashes
+  lifecycle.py               IndexManager: refresh / add / delete / rebuild_document / rebuild / status
+  retriever.py               Retriever.search -> RetrievalResult; retrieve(); assert_evidence_current
+tests/
+  retrieval_builders.py      FakeEmbedder, FakeReranker, offline exact tokenizer, multi-document extraction writer
+  unit/retrieval/test_retrieval_{components,store}.py
+  unit/chunking/test_child_budget.py   D-22: max-over-tokenizers child budget (Phase 3 package)
+  integration/test_retrieval_{lifecycle,models}.py
+```
+
+Index layout on disk: `indexes_dir/CURRENT` (active `index_build_id`) and
+`indexes_dir/builds/<index_build_id>/{manifest.json, dense.faiss, dense_ids.json, bm25.json, chunks.jsonl}`.
 
 ## 3. Implemented functionality
 
@@ -172,6 +203,55 @@ tests/
   - every non-excluded element and every table is covered by a parent;
   - any child over budget is flagged.
 - **Sample script** (`scripts/chunk_documents.py`).
+
+### Phase 4 — Embeddings, hybrid retrieval and index lifecycle
+
+The schema is unchanged (evidence uses the existing `EvidenceRecord` / `RetrievalScores`). Phases 1–2 code is unchanged.
+
+**Approved Phase 3 amendment (D-22, amends D-07):**
+
+- **Child budget.** Child chunks must fit every model that consumes them. A new `tokenization.MaxTokenCounter` gives the max count over `chunking.tokenizer_id` and `chunking.child_budget_tokenizers` (default: the XLM-R reranker tokenizer).
+- **Chunker and pipeline.** The chunker takes an optional `child_counter`: parents are sized with the primary counter, while children and every table row-group budget use the child counter. `create_chunks` and `chunk_document` take `child_counter`. An injected `counter` alone still governs both levels, so existing chunker tests are unchanged.
+- **Manifest.** It records `child_tokenizer_id` and `tokenizers` (id, exact, role). `tokenizer_exact` is true only if every tokenizer is exact.
+- **Version.** `CHUNKER_VERSION` is now `trustqa-chunker-2`.
+
+- **Tokenizer gate** (`gate.py`), run for every document before it is indexed. `chunk_status` compares `chunks_manifest.json` with the current state and returns reasons: `CHUNKS_MISSING`, `TOKENIZER_APPROXIMATE` (`tokenizer_exact: false` or an `approx-` id), `TOKENIZER_CHANGED`, `CHUNKING_CONFIG_CHANGED`, `CHUNKER_VERSION_CHANGED`, `SCHEMA_VERSION_CHANGED`, `EXTRACTION_CHANGED` (an input JSONL's SHA-256 differs). Any reason triggers a re-chunk with the **real** tokenizers (parent and child counters); an approximate counter is refused with `ModelLoadError`. `TOKENIZER_CHANGED` also fires when the manifest's `child_tokenizer_id` differs from the configured max-over-tokenizers id; manifests written before D-22 have none and are re-chunked. After re-chunking the status must be clean. When loading chunks, every record's `tokenizer_id` is checked too.
+- **Model input limits:**
+  - `verify_model_limits` reads `model_max_length` from the embedder's and the reranker's own tokenizers and raises if either is below `chunking.model_max_input_tokens` (512). Measured: both are 512 (D-07 now verified for these two models; NLI still pending, Phase 6).
+  - `check_budget_coverage` raises `ConfigError` if the embedder or the reranker (when enabled) is not among the child-budget tokenizers.
+  - **Safety net:** at index time every child's content tokens (special tokens excluded, as the budget defines them) are re-measured with each model's own tokenizer against the 448 budget, and the embedder's total against its `max_seq_length`. Violations are recorded in the index manifest (`over_length`) and logged. At query time, any query + chunk pair over the reranker's `max_seq_length` gives a `RERANK_INPUT_TRUNCATED` warning. Since D-22, no violations occur on the demo set or in the tests.
+- **Embeddings** (`models.py`): `BAAI/bge-small-en-v1.5` via `SentenceTransformer`. The model is loaded lazily on first use (its tokenizer is loaded separately, so length checks don't need the model). Loading tries the local cache first and downloads only if `models.allow_download`. Device comes from `models.device` (`cpu`). Encoding is batched (`batch_size` 32) with `normalize_embeddings=True` and checked: unit norm within 1e-3 and finite, otherwise `IndexConsistencyError`. Only **child** chunks are embedded. The resolved commit hash (`5c38ec7c…`) goes into the index manifest. Queries get `models.embedding.query_prompt` (the BGE v1.5 model-card instruction); documents get no prompt.
+- **ModelPool** enforces `limits.max_loaded_models`: loading a model past the limit unloads the least recently used one first.
+- **FAISS** (`dense_index.py`): `IndexIDMap2(IndexFlatIP(384))`, i.e. exact cosine similarity over unit vectors. Each chunk gets an int64 id that is never reused within an index lineage, and the int → `chunk_id` map is persisted. Per-document delete uses `remove_ids`. Results are sorted by (−score, chunk_id), and FAISS's `-1` padding is dropped.
+- **BM25** (`bm25_index.py`, `text.py`): `rank_bm25.BM25Okapi` with a positive Lucene idf (D-21). Tokenization is deterministic: `normalize_text` → `casefold` → regex. A token is a CJK character, a number with separators (`1,234.5`), or a letter/digit run (`q3`, `1o5` — OCR-suspect tokens stay whole). There are no stop words and no stemming. A chunk is returned only if it shares a query token. Persisted as JSON token lists, never pickle.
+- **Fusion and reranking:**
+  - **RRF** (`fusion.py`): `Σ 1/(k + rank)` with `rrf_k = 60`. Ties are broken by best single-stage rank, then by `chunk_id`.
+  - **Reranking:** `BAAI/bge-reranker-base` (`CrossEncoder`, revision `2cfc18c9…`, activation `Sigmoid`, so scores lie in (0, 1)) scores all `rrf_top_k` candidates; the top `reranker_top_k` are kept.
+  - **Defaults:** 20 / 20 / 20 / 5, all configurable. Ablation switches: `use_dense`, `use_bm25`, `use_reranker`, `index_section_path`.
+- **`retrieve(query) -> list[EvidenceRecord]`** (`retriever.py`):
+  - `evidence_id = make_evidence_id(query_id, chunk_id)`.
+  - `document`, `provenance`, `content` and `relationships` are deep copies of the **indexed** child chunk, taken from the build's snapshot.
+  - `RetrievalScores` carries the 1-based rank and raw score of every stage; a field is `None` when that stage did not return the chunk. `final_rank` runs 1..n.
+  - `index_build_id` is set on every record.
+  - `Retriever.search` additionally returns per-stage candidate lists, warnings (`INDEX_EMPTY`, `NO_CANDIDATES`, `QUERY_NO_BM25_TOKENS`, `QUERY_TRUNCATED`, `RERANK_INPUT_TRUNCATED`), timings and model revisions.
+- **Index lifecycle** (`lifecycle.py`, `store.py`):
+  - **Builds are immutable.** Each mutation derives a new build with a new `index_build_id` and a `parent_build_id`. Only added or changed documents are embedded; the rest keep their vectors.
+  - **Verify, save, switch.** Each new build is checked for consistency (FAISS ids = BM25 ids = snapshot children = manifest child ids), saved through a temporary directory, and then made active by atomically replacing `CURRENT`. A crash leaves the previous build active.
+  - **Load checks.** Loading verifies the SHA-256 of every index file and the same consistency rules.
+  - **Operations:**
+    - `refresh()` syncs the index with all processed documents (add, replace changed, remove vanished);
+    - `add_documents`;
+    - `delete_documents`;
+    - `rebuild_document(doc_id, rechunk=False)`;
+    - `rebuild()` (full).
+  - **Failures stay visible.** A document that fails the gate is reported in `BuildReport.failed`, and any old version of it is removed from the index rather than kept stale.
+  - **Pruning.** Old builds beyond `keep_previous_builds` are deleted.
+- **Stale detection:**
+  - `status()` reports settings that differ from the configuration: embedding model or revision, BM25 k1/b, tokenizer version, idf variant, index-text options. Any of these forces a full rebuild on `refresh`.
+  - It also reports per document: `CHUNKS_CHANGED` (the `chunks.jsonl` hash), `DOCUMENT_REMOVED`, the gate reasons (for example `EXTRACTION_CHANGED`), and documents that are processed but not indexed.
+  - With `check_stale_on_query` (default on), `retrieve` raises `IndexConsistencyError` when the settings or any indexed `chunks.jsonl` changed.
+  - `assert_evidence_current(evidence)` raises `StaleEvidenceError` with a reason for each record: `OTHER_INDEX_BUILD`, `CHUNK_NOT_INDEXED` or `CHUNK_CHANGED`.
+- **Scripts:** `scripts/build_index.py` (the lifecycle CLI) and `scripts/measure_model_memory.py` (D-05).
 
 ## 4. Data contract (schema `1.1`)
 
@@ -355,19 +435,24 @@ Phase 3 public API:
 
 ```python
 # trustqa.chunking.pipeline
-create_chunks(document, pages, elements, tables, config=None, counter=None) -> ChunkingResult   # spec §10, no I/O;
-                                                                                                # raises TraceabilityError
-chunk_document(doc_id, config=None, counter=None, write=True) -> ChunkingResult  # reads extracted JSONL, writes
+create_chunks(document, pages, elements, tables, config=None, counter=None,
+              child_counter=None) -> ChunkingResult       # spec §10, no I/O; raises TraceabilityError
+                                                          # D-22: child_counter sizes children (max over tokenizers)
+chunk_document(doc_id, config=None, counter=None, write=True,
+               child_counter=None) -> ChunkingResult      # reads extracted JSONL, writes
                                                                                   # chunks.jsonl + chunks_manifest.json
 chunk_all(config=None, counter=None) -> list[ChunkingResult | Exception]
 load_chunks(doc_id, config=None) -> list[ChunkRecord]
-ChunkingResult: doc_id, chunks, exclusions, tokenizer_id, tokenizer_exact, warnings, output_dir, manifest;
-                .parents, .children
+ChunkingResult: doc_id, chunks, exclusions, tokenizer_id, tokenizer_exact, warnings, output_dir, manifest,
+                child_tokenizer_id, child_tokenizer_exact, tokenizers;  .parents, .children
 
 # trustqa.chunking.tokenization
 get_token_counter(cfg: ChunkingConfig, cache_dir=None) -> TokenCounter   # memoised; raises ModelLoadError if the
                                                                           # tokenizer is unavailable and approx disabled
-TokenCounter protocol: .tokenizer_id, .is_exact, .count(text) -> int ;  HFTokenCounter, ApproxTokenCounter
+TokenCounter protocol: .tokenizer_id, .is_exact, .count(text) -> int ;  HFTokenCounter, ApproxTokenCounter,
+    MaxTokenCounter(members)                                              # D-22
+get_child_token_counter(cfg, cache_dir=None) -> TokenCounter ; child_tokenizer_id_for(cfg) -> str
+ChunkingConfig.child_tokenizer_ids -> list[str]                           # tokenizer_id + child_budget_tokenizers
 
 # trustqa.chunking.normalize / segmentation / chunker / traceability
 normalize_text(text) -> str ; find_exclusions(elements, page_count, cfg) -> list[Exclusion]
@@ -379,7 +464,43 @@ verify_chunks(chunks, document, pages, elements, tables, excluded_ids, child_bud
 
 Per-document outputs: `extracted_dir/<doc_id>/chunks.jsonl` and `chunks_manifest.json`.
 
-Remaining spec §10 functions (`build_index`, `retrieve`, `generate_answer`, `verify_answer`, `ask_trustqa`) are not implemented yet. They will consume and produce the records above.
+Phase 4 public API:
+
+```python
+# trustqa.retrieval (spec §10)
+build_index(config=None, doc_ids=None, rebuild=False) -> BuildReport
+retrieve(query, config=None, query_id=None) -> list[EvidenceRecord]   # raises RetrievalError, IndexError_,
+                                                                      # IndexConsistencyError (stale index)
+# trustqa.retrieval.lifecycle
+IndexManager(config=None, embedder=None, reranker=None, counter=None):
+    refresh() / add_documents(doc_ids) / delete_documents(doc_ids) / rebuild_document(doc_id, rechunk=False)
+    / rebuild(rechunk=False) -> BuildReport
+    status() -> StalenessReport ; load_current() -> IndexBuild ; current_build_id() -> str | None
+BuildReport: index_build_id, parent_build_id, changed, full_rebuild, added, replaced, removed, unchanged,
+             rechunked{doc: reasons}, failed{doc: error}, over_length, counts, model_limits, timings_s
+StalenessReport: index_build_id, settings_changed, stale_documents{doc: reasons}, not_indexed, .is_stale
+
+# trustqa.retrieval.retriever
+Retriever(config=None, embedder=None, reranker=None, manager=None):
+    search(query, query_id=None) -> RetrievalResult   # .evidence .dense .bm25 .fused .reranked .warnings
+                                                      # .timings_s .models
+    retrieve(query, query_id=None) -> list[EvidenceRecord]
+    assert_evidence_current(evidence) -> None         # raises StaleEvidenceError
+
+# trustqa.retrieval.gate
+chunk_status(cfg, doc_id) -> ChunkStatus ; ensure_chunks_current(cfg, doc_ids=None, counter=None, force=False)
+    -> list[GateResult] ; verify_model_limits(cfg, embedder, reranker=None) -> dict   # raises ModelLoadError
+exact_counters(cfg, counter=None, child_counter=None) -> (parent, child)            # raises ModelLoadError
+check_budget_coverage(cfg) -> None                                                  # raises ConfigError (D-22)
+
+# components
+bm25_tokenize(text) -> list[str] ; index_text(chunk, with_section_path=False) -> str
+rrf_fuse(rankings: {stage: [RankedHit]}, k, top_k) -> list[FusedHit] ; rank_scored(pairs, top_k)
+DenseIndex(dim) ; BM25Index(k1, b) ; IndexBuild ; get_embedder(cfg) ; get_reranker(cfg)
+Embedder / Reranker protocols (models.py): tests inject deterministic fakes
+```
+
+Remaining spec §10 functions (`generate_answer`, `verify_answer`, `ask_trustqa`) are not implemented yet.
 
 ## 6. Dependencies and models
 
@@ -400,7 +521,9 @@ Status legend:
 | docling (+ docling-slim 2.145.0, docling-parse 7.24.2, docling-ibm-models 4.0.4) | 2.145.0 | Installed. Options and the failure path are tested; **real conversion is untested** (models unavailable). |
 | transformers 5.22.1 (+ tokenizers 0.23.3) | 5.22.1 | Installed; tested in Phase 3 (`AutoTokenizer.from_pretrained` on a locally built WordPiece tokenizer, offline path; the real BGE tokenizer could not be downloaded) |
 | torch 2.15.0, pandas 3.1.0, onnxruntime 1.31.1, rapidocr 3.10.0 | transitive | Installed as Docling dependencies; not exercised. rapidocr is installed but deliberately never used (D-06). |
-| faiss-cpu, rank-bm25, sentence-transformers, sentencepiece, fastapi, uvicorn, streamlit, httpx | see requirements.txt | Resolved only |
+| faiss-cpu 1.15.1, rank-bm25 0.2.2, sentence-transformers 6.2.0 | as listed | **Laptop: installed, tested (Phase 4, 2026-11-04)**; transformers 5.22.1 and torch 2.15.0+cpu now exercised by the real embedder and reranker |
+| psutil 7.2.2 | not declared | Installed transitively; used only by `scripts/measure_model_memory.py` |
+| sentencepiece, fastapi, uvicorn, streamlit, httpx | see requirements.txt | Laptop: installed (all 21 pins), not exercised yet |
 
 Install footprint: the Docling + torch install used about 6 GB of disk in the sandbox (PyPI torch on Linux includes CUDA libraries). On the target laptop (Windows, CPU-only torch `2.15.0+cpu`) the `.venv` is **1.76 GB**.
 
@@ -413,7 +536,9 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | Layout | `docling-project/docling-layout-heron` (from Docling's `LayoutOptions` default) | Not downloadable in the sandbox. **Laptop: downloaded (164 MB) and exercised** by the real conversion test and the demo run (2026-11-04) |
 | Tables | Docling TableFormer, `ACCURATE` mode (`docling-project/docling-models`) | Not downloadable in the sandbox. **Laptop: downloaded (342 MB) and exercised** (2026-11-04) |
 | Chunking tokenizer | `BAAI/bge-small-en-v1.5` tokenizer | Unavailable in the sandbox (labelled estimate `approx-wordpiece-v1` used there). **Laptop: downloaded (0.9 MB, tokenizer files only) and used**: every demo chunk manifest has `tokenizer_exact: true` (2026-11-04) |
-| Embeddings / reranker / NLI | unchanged from Phase 1 | Not yet needed (Phase 4) |
+| Embeddings | `BAAI/bge-small-en-v1.5`, revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` | **Laptop: downloaded (cache folder now 129 MB incl. the tokenizer) and used** (2026-11-04). dim 384, `max_seq_length` 512, tokenizer `model_max_length` 512, ST prompts empty |
+| Reranker | `BAAI/bge-reranker-base`, revision `2cfc18c9415c912f9d8155881c133215df768a70` | **Laptop: downloaded (1.1 GB) and used** (2026-11-04). XLM-RoBERTa tokenizer, `model_max_length` 512, `max_seq_length` 512, `num_labels` 1, activation `Sigmoid` |
+| NLI | `cross-encoder/nli-deberta-v3-large` | Not downloaded (Phase 6) |
 | Generator | primary LLM | Undecided (D-01) |
 
 ### 6.1 Installed-API findings (introspected, not assumed)
@@ -429,6 +554,11 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | docling 2.145.0 (laptop, real models) | TableFormer flagged **no** column-header cells on the `table_heavy` demo table (PyMuPDF baseline finds the header row on the same PDF) | Header row stored as body data, `NO_TABLE_HEADER` + `MISSING_UNIT` raised, unit `USD m` lost; see §9 item 11 |
 | docling 2.145.0 (laptop) | Docling's Tesseract CLI orientation detection (OSD) prints `OSD failed … Too few characters` on short scanned pages, only to stderr | Conversion continues and OCR text is produced; not surfaced as a TrustQA warning; see §9 item 12 |
 | huggingface_hub (Windows) | Cache symlinks unsupported without Developer Mode (`UserWarning`) | Cache works in a degraded mode that may duplicate files; see §9 item 13 |
+| sentence-transformers 6.2.0 | `SentenceTransformer(name, *, device, cache_folder, revision, local_files_only, …)`; `encode(..., prompt=, batch_size=, normalize_embeddings=, convert_to_numpy=, show_progress_bar=)`; `get_sentence_embedding_dimension` is **deprecated** (FutureWarning) → `get_embedding_dimension`; `CrossEncoder.max_length` is **deprecated** → `max_seq_length`; `CrossEncoder.predict(pairs, batch_size=, convert_to_numpy=)`; default `activation_fn` for 1 label is `Sigmoid` | New names used; scores recorded with their activation |
+| bge-small-en-v1.5 (ST config) | `prompts = {"query": "", "document": ""}`; modules Transformer → Pooling → Normalize | Query instruction is configured explicitly (`models.embedding.query_prompt`) |
+| faiss-cpu 1.15.1 | `IndexIDMap2` supports `add_with_ids`, `remove_ids`, `reconstruct`; `search` pads with id `-1` when k > ntotal; `serialize_index` / `deserialize_index` round-trip `IndexIDMap2` | `-1` dropped; Python writes the bytes (no FAISS path handling) |
+| rank-bm25 0.2.2 | `BM25Okapi` idf = `log((N−n+0.5)/(n+0.5))`: **0** for a term in exactly half the corpus (e.g. 1 of 2 chunks), negative above (floored to ε·mean idf) — verified: scores `[0.0, 0.0]` for a matching term in a 2-document corpus | Positive Lucene idf (D-21) |
+| huggingface_hub 1.33.0 | `snapshot_download(repo, local_files_only=True)` returns the cached snapshot dir named by commit hash; `try_to_load_from_cache` | Used to record revisions and to skip model tests when not cached |
 
 ### 6.2 Target laptop environment (verified 2026-11-04)
 
@@ -440,7 +570,7 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | Python | 3.12.10, venv at `.venv` (3.11 lacks a wheel for the pinned `numpy==2.5.4`, which needs Python ≥ 3.12) |
 | Packages | `pip install -r requirements.txt` + `pip install -e ".[dev]"`; all 21 pins installed exactly; `pip check`: no broken requirements. Indirect packages differing from the Linux lock: `pyarrow` 26.0.1 (lock 26.0.0), `soupsieve` 4.0 (lock 3.0.4); CUDA/`triton` packages absent, `colorama`/`pywin32` added |
 | Tesseract | 5.4.0.20240606 (UB Mannheim build) at `C:\Program Files\Tesseract-OCR`, on the user PATH; languages `eng`, `osd` |
-| Model cache | `C:\Users\depka\.cache\huggingface\hub` (`paths.model_cache_dir: null`, library default); about 506 MB added by this verification |
+| Model cache | `C:\Users\depka\.cache\huggingface\hub` (`paths.model_cache_dir: null`, library default); about 506 MB added by the Phase 3 verification, about 1.23 GB more in Phase 4 (embedder 128 MB + reranker 1.1 GB) |
 
 ## 7. Tests and actual results
 
@@ -552,6 +682,120 @@ The full suite was not re-run after these changes; the integration tests last pa
 
 **Downloads** (all to `C:\Users\depka\.cache\huggingface\hub`; total about 506 MB): `docling-project/docling-layout-heron` 164 MB, `docling-project/docling-models` 342 MB, `BAAI/bge-small-en-v1.5` 0.9 MB (tokenizer files only; the embedding weights are not downloaded yet).
 
+### 7.2 Phase 4 results (target laptop, 2026-11-04)
+
+Environment as in §6.2: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, CPU only. Models: `BAAI/bge-small-en-v1.5` @ `5c38ec7c…`, `BAAI/bge-reranker-base` @ `2cfc18c9…` (downloaded this session, about 1.23 GB; the NLI model was not downloaded).
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `pytest -m "not integration"` | **367 passed, 2 skipped, 58 deselected** in 34.3 s (skips: the two real-Docling tests, offline) |
+| `HF_HUB_OFFLINE=1` + `pytest tests/unit/retrieval` | 23 passed |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_retrieval_lifecycle.py` | 18 passed (fake models, real files, no network) |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_retrieval_models.py` | **5 passed** in 116.7 s (real embedder and reranker from the local cache; offline proves no download) |
+| `pytest -p no:cacheprovider` (full suite, network allowed, no HF offline variable) | **425 passed, 2 failed, 0 skipped** in 220.6 s; 4 warnings (Docling deprecations) |
+
+**The 2 failures are pre-existing, not caused by Phase 4.** `tests/integration/test_chunking_pipeline.py::test_manifest_records_config_tokenizer_and_inputs` and `::test_chunk_script` assert `tokenizer_exact is False`. That assumes the BGE tokenizer is *not* available, which was true in the sandbox. Since the 2026-11-04 laptop verification, the tokenizer is cached here, so chunking is exact and the assertion fails. Check: with the Phase 4 changes to tracked files stashed (`git stash`), `pytest tests/integration/test_chunking_pipeline.py` gives the same 2 failed, 10 passed. The last full run (380 passed) happened before the tokenizer was cached. The fix (make both tests independent of the tokenizer cache) changes Phase 3 tests, so it **awaits approval**.
+
+New tests (46):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| unit/retrieval/test_retrieval_components.py | 15 | **BM25 tokenizer** rules and determinism (`1,234.5`, `q3`, `1o5` whole, ligature, casefold, CJK, `x²`); index-text section prefix; **RRF maths** (exact `1/(k+rank)` sums, k, top_k, tie-breaks, stage-order independence, duplicate rejection); **BM25** determinism under 5 shuffled insertion orders (exact float equality), hand-computed Lucene-idf score, rank-bm25's zero idf vs TrustQA, non-matching chunks excluded, persistence and removal; **FAISS** cosine = dot product, no `-1` leakage, removal, persistence, ids never reused, id-map mismatch rejected, non-normalized, NaN, wrong-shape and duplicate vectors rejected |
+| unit/retrieval/test_retrieval_store.py | 8 | **FAISS/BM25/snapshot chunk-id consistency** after add, remove and re-add; tampering detected; duplicate and mismatched entries rejected; save/load round trip; derive never mutates its source; builds immutable; **corrupted file detected by hash**; settings diff; model `model_max_length` 512 pass and 256/128 fail; approximate counter refused |
+| integration/test_retrieval_lifecycle.py | 18 | Gate: approximate, missing, extraction-changed and config-changed chunks re-chunked; refusal without the real tokenizer. **Build** from approximate chunks (manifest contents). **No-op refresh** embeds nothing. **Add** embeds only the new document. **Delete** removes the document everywhere. **rebuild_document and full rebuild give the same results as incremental builds**. **Stale detection**: extraction changed, chunks changed (retrieval refused), document removed; refresh repairs. A settings or model-revision change marks the whole index stale. A failed document is reported in place. Pruning. **Evidence provenance, content, document and relationships equal the indexed and on-disk chunk**, plus deep copy, per-stage ranks and scores, final ranks, JSONL round trip. Determinism and reload. **StaleEvidenceError** (`CHUNK_CHANGED`, `OTHER_INDEX_BUILD`). Ablation switches. Errors and over-length warnings. Empty index. **Real PDFs → evidence**: text spans occur literally on the PDF page |
+| integration/test_retrieval_models.py | 5 (`requires_models`) | Real models: the gate re-chunks approximate chunks with the BGE tokenizer; `model_max_length` 512 for both models; **embedder token count = chunk `token_count` + 2 for every child**; revisions are 40-hex commit hashes; stored vectors are unit length; table, text and multipage queries rank the right document first; rerank scores lie in (0, 1); 3-page-table row groups retrievable; reranker truncation surfaced (Known issue 15); deterministic; `max_loaded_models` respected |
+
+Failures found and fixed during Phase 4:
+
+1. **Code (tokenizer):** `1O5` split into `1` + `o5` because the number alternative matched first. Fixed so a number needs a separator and must not run into a letter.
+2. **Test expectations (4):** `x²` and `½` are Unicode word characters, so `x²` stays one token; a byte-flip, not a zero tail, is needed to corrupt the FAISS file; the 28-row table fits one child with the tiny offline tokenizer, so `table_row_range` is correctly `None`; `table_heavy.pdf` also contains `PARA2`, so a query unique to `digital.pdf` was needed.
+3. **Finding (not fixed, needs a decision):** reranker-tokenizer overflow of table row groups (Known issue 15).
+
+**End-to-end script run.** All paths were redirected with `TRUSTQA__PATHS__*` to a scratch folder outside the repo.
+
+- `scripts/process_pdf.py --demo DIR` (Docling): exit 0 in 69 s.
+- `scripts/build_index.py build --json`: exit 0 in 169 s.
+  - All 7 documents were gated (`CHUNKS_MISSING`, then re-chunked with the exact tokenizer) and added: 22 chunks, 11 children, `over_length` empty, both model limits 512.
+  - Stage timings: gate 149.6 s, embed+index 0.65 s, save 0.09 s.
+  - **Why the gate took 149.6 s is not explained.** The log shows the 7 re-chunks themselves took < 1 s. A profiled rerun of the gate (`force=True`, same data) took 14.9 s, mostly importing `transformers`/`torch`, and loading the tokenizer took 0.1 s both online and offline. The likely cause is a cold first import (disk cache or antivirus), but this is not confirmed.
+- `build_index.py status --json`: exit 0, not stale.
+- `build_index.py query "What was the revenue by region?"`: the `table_heavy` table child ranked #1 (dense 1, BM25 1, rerank 0.48; the next result scored 0.004).
+- **Per-query latency** (3 queries, CPU, 11 children):
+
+  | `max_loaded_models` | First query (cold load) | Warm queries | Warm breakdown |
+  | --- | --- | --- | --- |
+  | 1 | 37.1 s | 10.6 s / 10.7 s | dense 1.3 s (embedder reloaded each time) + rerank 9.3 s (reranker reloaded each time) |
+  | 2 | 41.4 s | 3.4 s / 3.3 s | dense 0.05 s + rerank 3.2 s |
+
+- **Observation:** "Which line items are in the expenditure schedule?" ranked the multipage document's *heading* child (`Expenditure Schedule`, separate from its table) first, above the table child. This is Phase 3 chunk structure (a trailing heading before a table), not a retrieval error; see Known issue 16.
+
+**Memory (D-05).** Command: `scripts/measure_model_memory.py --json`. Each scenario runs in a fresh process; the peak is Windows `peak_wset`. Texts are 437 BGE tokens, close to the 448 child budget.
+
+| Scenario | Peak working set | RSS at end | Load | Work |
+| --- | --- | --- | --- | --- |
+| baseline (import torch + sentence-transformers) | 442 MB | 442 MB | import 25.1 s (cold) | — |
+| embedder | **934 MB** | 851 MB | 0.77 s | 64 texts: 10.3 s (~0.16 s/text); 1 query: 0.04 s |
+| reranker | **2,189 MB** | 1,854 MB | 6.3 s | 20 pairs: 11.7 s |
+| both resident (`max_loaded_models: 2`) | **2,350 MB** | 2,031 MB | 0.78 s + 8.5 s | as above |
+
+An earlier run with 350-token texts gave peaks of 873 / 2,144 / 2,305 MB.
+
+### 7.3 Phase 4 review decisions applied (target laptop, 2026-11-04)
+
+Same environment as §7.2. Changes:
+
+- **D-22 / D-07 amendment:** max-over-tokenizers child budget (Phase 3 chunking, gate, lifecycle).
+- **D-05:** `max_loaded_models` set to 2.
+- **D-21:** approved; reason recorded.
+- **Phase 3 test fixes:** the two tests now force the estimate (Known issue 17).
+- **Stray files:** removed with `git rm`.
+- **`index_section_path` evaluation:** done; not enabled (D-25).
+
+Final runs, all after the last code change:
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `pytest -m "not integration" -p no:cacheprovider` | **372 passed, 2 skipped, 59 deselected** in 32.5 s (skips: the two real-Docling tests, offline) |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_retrieval_models.py -p no:cacheprovider` | **5 passed** in 80.7 s (real embedder + reranker from the local cache) |
+| `pytest -p no:cacheprovider` (full suite, network allowed) | **433 passed, 0 failed, 0 skipped** in 165.8 s; 4 warnings (Docling deprecations) |
+
+Test changes: +6 tests (now 52 Phase 4 tests in total).
+
+- **New `unit/chunking/test_child_budget.py` (4 tests):**
+  - `MaxTokenCounter` maths;
+  - children fit every tokenizer while parents use the primary (parent texts identical to the old rule, more children);
+  - an injected counter alone governs both levels;
+  - the config-driven child counter and its id.
+- **`unit/retrieval/test_retrieval_store.py` (+1):** budget coverage (`ConfigError` when the reranker is not covered).
+- **`integration/test_retrieval_lifecycle.py` (+1):** documents chunked under the pre-D-22 rule (and a legacy manifest without `child_tokenizer_id`) are re-chunked; afterwards no child exceeds either real local tokenizer's budget; the manifest lists both tokenizers; an uncovered reranker is refused.
+- **Changed assertions:**
+  - **`test_retrieval_models.py`:** instead of pinning the overflow, it now asserts that **no child exceeds 448 in either the BGE or the XLM-R count**, that child `token_count` equals the max of both, that `over_length` is empty and that no reranker input is truncated.
+  - **Phase 3 `test_chunking_pipeline.py`:** the two tests force the estimate, and the expected chunker version is now `trustqa-chunker-2`.
+  - **Two lifecycle tests:** compare against `index_text(...)` instead of raw chunk text.
+
+**Demo set after D-22.** The 7 Docling-processed demo documents were chunked under the old rule.
+
+- `build_index.py status` flagged all 7 as `TOKENIZER_CHANGED`, `CHUNKING_CONFIG_CHANGED` and `CHUNKER_VERSION_CHANGED`.
+- `build_index.py build` re-chunked and replaced all 7 (gate 12.8 s, total 28.0 s): 22 chunks, 11 children, `over_length` empty.
+
+**`retrieval.index_section_path` evaluation (item 5).** Two separate index directories were built over the same demo chunks, one `false` and one `true`, with otherwise identical settings. Top-3 results are given as chunk:type:rerank score.
+
+| Query | `false` (default) | `true` |
+| --- | --- | --- |
+| Which line items are in the expenditure schedule? | **heading** 0.749, table 0.019, table 0.001 | **table 0.995**, heading 0.464, mixed 0.000 |
+| Expenditure Schedule | heading 1.000, table 0.003, table 0.003 | heading 1.000, **table 0.992**, table 0.001 |
+| What was the revenue by region? | table 0.480 (same top-5, same order) | table 0.378 |
+| Who reviewed the methodology? | mixed 0.835 (same top-5, same order) | mixed 0.812 |
+| How much did research spending rise? | mixed 0.487 (same top-5 set, order differs) | mixed 0.342 |
+| What is the amount in EUR for Line 25? | table 0.063 (same top-5 set, order differs) | table 0.002 |
+
+- **Top-1 by full chunk id:** unchanged for 5 of 6 queries; the expenditure question now ranks the table first.
+- **Bare query:** for "Expenditure Schedule" alone, the heading child still ranks first.
+- **Rerank scores:** generally lower with the prefix.
+- **Suite with the flipped default:** with `index_section_path: true` set temporarily in `configs/default.yaml` (restored afterwards; diff verified), the full suite gave **431 passed, 2 failed**. The failures were `test_add_document_embeds_only_the_new_document` and `test_rebuild_document_and_full_rebuild_match_incremental`, both asserting that the embedded text equals the raw chunk text, which is false by design with the prefix. After changing them to compare against `index_text(c, setting)`, `test_retrieval_lifecycle.py` passes 19/19 under both settings. No other result changed.
+
+Not enabled by default. D-25 (2026-11-04): default stays `false`; deferred to Phase 8 as an ablation on real PDFs and the benchmark.
+
 ## 8. Decision register
 
 | ID | Decision | Status |
@@ -560,9 +804,9 @@ The full suite was not re-run after these changes; the integration tests last pa
 | D-02 | Coordinate convention | **Verified for PyMuPDF and Tesseract**, including rotation against rendered ink. **Docling on rotated pages: verified on the 90° demo page only** (laptop, 2026-11-04, §7.1); other rotations and real-world PDFs are untested, so the size check and alignment self-check stay in place. |
 | D-03 | `doc_id` = `DOC_` + 16 hex chars of the SHA-256 | **APPROVED (2026-11-04).** `doc_id` = `DOC_` + the first 16 hex characters of the file's SHA-256. `DOC_###` is a display label only, never a key. |
 | D-04 | NLI model `cross-encoder/nli-deberta-v3-large` | Candidate; unverified |
-| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. Peak memory has not been measured yet. |
+| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. **Phase 4 measurement (2026-11-04, §7.2):** peak working set embedder 934 MB, reranker 2,189 MB, both resident 2,350 MB (14.8 GB machine). With `max_loaded_models: 1`, warm queries take 10.6 s because both models are reloaded per query; with 2 they take 3.3 s. **APPROVED and applied (2026-11-04): `limits.max_loaded_models` 1 → 2** (embedder + reranker resident, 2.35 GB peak). Re-check when the NLI model (DeBERTa-v3-large, likely the largest) is measured in Phase 6. |
 | D-06 | Docling OCR vs Tesseract | **RESOLVED.** Docling OCRs with pinned Tesseract. An item or table is `docling_ocr` when it has no native-text support under its box and lies on a bitmap or a page with no text layer. TrustQA's Tesseract runs only on pages or regions that need OCR and got no Docling OCR output. Broken text layers are discarded together with Docling's output for that page, and the page is OCR'd once. Proven by a call-count test. |
-| D-07 | 512-token model limit vs 800-token chunks | **APPROVED (2026-11-04): parent chunks 300/800/80; child chunks capped at 448 (512 − 64).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. |
+| D-07 | 512-token model limit vs 800-token chunks | **APPROVED (2026-11-04): parent chunks 300/800/80; child chunks capped at 448 (512 − 64).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. **Phase 4: verified 512 for the embedder and reranker tokenizers and `max_seq_length` 512 for both loaded models (NLI pending, Phase 6).** **AMENDMENT (2026-11-04, D-22 approved):** a child chunk must fit EVERY model that consumes it. The 448 child budget is applied to the **maximum** token count over `chunking.tokenizer_id` and `chunking.child_budget_tokenizers` (default `[BAAI/bge-reranker-base]`; Phase 6 appends the NLI tokenizer). Parents (300/800/80) are still counted with `tokenizer_id` only. Child records carry `tokenizer_id = "max(<ids>)"` and `token_count` = that maximum; `chunks_manifest.json` records `child_tokenizer_id` and every tokenizer with its role and exactness. `CHUNKER_VERSION` is now `trustqa-chunker-2`, and the gate re-chunks documents chunked under the old rule. |
 | D-08 | Page classes, ablation groups, benchmark categories | Adopted |
 | D-09 | `rrf_k = 60` | Initial value |
 | D-10 | Docling failure handling | `ingestion.fallback_to_pymupdf: true` (default) gives an explicit `PARSER_FALLBACK` warning and `PROCESSED_WITH_WARNINGS`. With `false`, the error is raised and the document is marked `FAILED`. A page with native text but no Docling output falls back per page with `DOCLING_PAGE_EMPTY`. |
@@ -576,11 +820,16 @@ The full suite was not re-run after these changes; the integration tests last pa
 | D-18 | Overlap policy | `overlap_tokens` applies only where a unit must be cut (sentence windows). Cuts at paragraph or section boundaries carry no overlap. |
 | D-19 | Tables | Each table is its own parent (whole, unsplit, even above 800 tokens) with children as row groups that repeat caption and headers, respect row spans, and record `table_row_range`. A table also ends the current text chunk. |
 | D-20 | Short sections and headings | Section boundaries are never crossed to reach the 300-token minimum. Heading-only sections are carried into the next same-or-descendant text, so headings are never lone chunks in front of content. |
+| D-21 | BM25 idf | **APPROVED (2026-11-04).** **Reason:** rank-bm25 0.2.2's `BM25Okapi` uses the ATIRE idf `log((N−n+0.5)/(n+0.5))`. That is exactly 0 for a term in half the corpus and negative above that (then floored to ε·mean idf), so in small corpora a query term found in a chunk can add nothing to that chunk's score. Measured: a matching term in a 2-document corpus scored `[0.0, 0.0]`. A per-collection index (tens of chunks) hits this often. TrustQA subclasses `BM25Okapi` with the always-positive Lucene idf `log(1 + (N−n+0.5)/(n+0.5))` and returns only chunks sharing a query token. Pinned to rank-bm25 0.2.2 (it overrides `_calc_idf`); a hand-computed-score test guards against library drift. |
+| D-22 | Reranker token budget for child chunks | **APPROVED option (a) and implemented (2026-11-04)** as the D-07 amendment above. Before: children were capped at 448 *BGE* tokens, but the XLM-R reranker needed 536 and 548 tokens for two 3-page-table row groups, so it truncated them. After: with the real tokenizers, no child exceeds 448 in either count (`test_retrieval_models.py`), `over_length` is empty on the demo set, and no reranker input is truncated. The gate also refuses (`ConfigError`) a configuration whose embedder or reranker is not among the child-budget tokenizers (`check_budget_coverage`). The index-time per-model length check and the query-time `RERANK_INPUT_TRUNCATED` warning stay as a safety net. |
+| D-23 | Index builds | Immutable builds with a new `index_build_id` per mutation and an atomic `CURRENT` pointer. Incremental add/delete reuses vectors. Any settings change (model, revision, BM25 params, tokenizer/text versions) forces a full rebuild. Evidence from any non-current build is stale (`StaleEvidenceError`, strict). `delete_documents` removes from the index only; a later `refresh()` re-adds a document whose extraction outputs still exist. |
+| D-24 | Query instruction and indexed text | Queries use the BGE v1.5 model-card instruction (`models.embedding.query_prompt`); documents get none. The indexed, embedded and reranked text is the child chunk text; `retrieval.index_section_path` (default false) prefixes the section path as an ablation. |
+| D-25 | `retrieval.index_section_path` default | **DECIDED (2026-11-04): keep `false` as the default; deferred to Phase 8: evaluate as an ablation on real PDFs and the benchmark.** Setting it to `true` prefixes `relationships.section_path` (joined with " > ") to the text that is embedded, BM25-indexed and reranked. It never touches stored chunk text or evidence content. Evaluated on 2026-11-04 (§7.3): it fixes the "Expenditure Schedule" case (table ranked first), and top-1 is unchanged for the other 5 queries. Rerank scores drop somewhat on other queries; the evidence is 6 queries on 7 synthetic documents. Side effect: a chunk that starts with its own heading gets the heading twice in the indexed text. With the default flipped, the full suite gave 431 passed, 2 failed. Both failures were test assumptions (embedded text == raw chunk text), now fixed to use `index_text`; the lifecycle file then passes 19/19 under both settings. It remains available as an ablation switch. |
 
 ## 9. Known issues and risks
 
-1. **Token counts were estimates in the sandbox.** Every chunk produced there has `tokenizer_id = approx-wordpiece-v1(...)`. On the laptop the real `BAAI/bge-small-en-v1.5` tokenizer is now cached and used (`tokenizer_exact: true`, §7.1). Any chunks produced with the estimate must still be regenerated before indexing (Phase 4); the manifest's `tokenizer_exact` flag makes this detectable.
-2. **The 512 limit is unverified.** `model_max_input_tokens: 512` and `reserved_query_tokens: 64` are configured from the model cards, not measured. Phase 4 must read `model_max_length` from each loaded tokenizer and fail loudly if any is smaller.
+1. **Token counts were estimates in the sandbox.** **RESOLVED by the Phase 4 tokenizer gate:** approximate or stale chunks are re-chunked with the real tokenizer before indexing, and indexing approximate counts is refused (tested with real and offline tokenizers).
+2. **The 512 limit.** **Verified (Phase 4)** for the embedder and reranker (`model_max_length` 512, `max_seq_length` 512), checked on every build. The NLI model is still unverified (Phase 6). See item 15 for the cross-tokenizer gap.
 3. **Table parents can exceed 800 tokens** (990 seen in the demo), because tables are never split at parent level (D-19). Generation (Phase 5) must budget parent context and may need to pass only the retrieved row-group child plus the header context for very large tables.
 4. **Real Docling output is verified only on the 7 synthetic demo PDFs** (laptop, §7.1). Conversion, OCR attribution, multipage tables and rotated-page coordinates behaved as designed there. Real-world PDFs (heading levels, list structure, table spans) are still untested and may produce different section paths.
 5. **OCR'd pages lack headings.** Tesseract output has no heading roles, so text from scanned pages inherits section paths only from earlier digital headings or Docling.
@@ -593,13 +842,24 @@ The full suite was not re-run after these changes; the integration tests last pa
 12. **Docling OSD failures are not surfaced.** Docling's Tesseract orientation detection fails on short scanned pages (`OSD failed … Too few characters`, stderr only; seen on the scanned and garbage-layer demos). OCR text is still produced, but a rotated *scan* might not be auto-corrected, and TrustQA records no warning for it.
 13. **Hugging Face cache on Windows.** Symlinks are unsupported without Developer Mode, so `huggingface_hub` uses a degraded cache that may store duplicate files. Functionally fine; affects disk use only.
 14. **Docling deprecation warnings.** Docling 2.145.0 emits `DeprecationWarning`s for `force_full_page_ocr` and `generate_table_images` from its own defaults (TrustQA sets neither). Re-check when Docling is upgraded.
+15. **Reranker truncated some table row-group children.** **RESOLVED (2026-11-04)** by the D-07 amendment (D-22): the child budget is now the max over the embedder and reranker tokenizers. Phase 6 must add the NLI tokenizer to `chunking.child_budget_tokenizers`; `check_budget_coverage` should then cover the NLI model as well.
+16. **Heading-only child before a table.** A heading directly before a table with no following text (multipage demo: "Expenditure Schedule") becomes its own child chunk and can outrank the table for queries that repeat the heading. Phase 3 chunk text is deliberately unchanged. **Evaluated mitigation (§7.3):** `retrieval.index_section_path=true` ranks the table first for "Which line items are in the expenditure schedule?". For the bare query "Expenditure Schedule" the heading child stays first and the table comes a close second. D-25: default stays `false`; deferred to Phase 8 as an ablation on real PDFs and the benchmark.
+17. **Two Phase 3 tests depended on the tokenizer cache.** **RESOLVED (2026-11-04):** `test_manifest_records_config_tokenizer_and_inputs` now injects `ApproxTokenCounter`, and `test_chunk_script` points `TRUSTQA__CHUNKING__TOKENIZER_ID` at a non-existent path with `TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS=[]`. Both force the labelled estimate and are deterministic on any machine. Their expected chunker version is now `trustqa-chunker-2` (D-22).
+18. **Unexplained 150 s first tokenizer-gate run.** In the first end-to-end build (2026-11-04, §7.2) the gate stage took 149.6 s for 7 small documents. The log shows the re-chunking itself took < 1 s. Later runs on the same machine and data took 14.9 s (profiled, mostly importing `transformers`/`torch`) and 12.8 s (the post-D-22 re-chunk of all 7 documents). Loading the tokenizer takes 0.1 s online and offline. The likely cause is a cold first import (disk cache or antivirus scanning the torch DLLs), but it is **not confirmed**. Watch first-run timings on a fresh boot.
+19. **`limits.model_load_timeout_s` (600) is not enforced.** Embedder, reranker and tokenizer loads run in-process with no timeout; a hung download or load would block. Measured loads: embedder 0.8 s, reranker 6–8.5 s from the local cache. Enforcing it would need a worker thread or process.
+20. **Other Phase 4 limits:**
+    - There is no cross-process index lock; run one writer at a time (`max_concurrent_jobs: 1`).
+    - `check_stale_on_query` hashes each indexed `chunks.jsonl` per query, which is cheap at the current scale; revisit for large corpora.
+    - `child_budget_tokenizers` entries are loaded at their default revision; only `tokenizer_id` has a configurable revision.
+21. **Stray tracked files.** **RESOLVED (2026-11-04):** `tatus` (a captured colour `git diff` of `test_docling_adapter.py`, phase-3 copy vs repository) and `tqa_phase1 trustqa_phase2 trustqa_phase3` (the `less` pager help screen, 327 lines) were removed with `git rm` (staged, not committed).
 
-## 10. Exact next steps (Phase 4, on approval)
+## 10. Exact next steps (after Phase 4 review round 2)
 
-1. **DONE (2026-11-04, results in §6.2 and §7.1).** ~~Laptop verification (outstanding since Phase 2):~~ run `pytest`, `scripts/check_environment.py --network` and `scripts/process_pdf.py --demo DIR` followed by `scripts/chunk_documents.py`. Record the real Docling results and the real-tokenizer chunk statistics here.
-2. **Tokenizer gate:** before indexing, load `BAAI/bge-small-en-v1.5`. If any document's manifest has `tokenizer_exact: false` (or a different tokenizer or chunking config), re-chunk it. Verify `model_max_length ≥ model_max_input_tokens` for the embedder, reranker and NLI tokenizers.
-3. `retrieval/embeddings.py`: lazy BGE-small loading (configured device, CPU fallback, model revision recorded), batched, normalized embeddings of **child** chunks only. Decide whether to prefix section paths to the indexed text (from `relationships.section_path`, never stored in chunk text) and treat that as an ablation switch.
-4. `retrieval/faiss_index.py` (inner product over normalized vectors) and `retrieval/bm25_index.py` (deterministic tokenization), both keyed by `chunk_id`, persisted with an index manifest: `index_build_id`, embedding model and revision, the chunk manifests' input hashes, and the chunking config.
-5. `retrieval/fusion.py` (RRF, `rrf_k = 60`) and `retrieval/reranker.py` (`BAAI/bge-reranker-base`, query plus child text within 512 tokens); `retrieve(query) -> list[EvidenceRecord]` with per-stage ranks and scores, `index_build_id`, evidence IDs from `make_evidence_id`, and provenance copied from the child chunk.
-6. Index lifecycle: add, delete and rebuild per document; stale-index detection by comparing the chunk-manifest hashes; `StaleEvidenceError` for evidence from an older build.
-7. Tests: deterministic BM25; RRF maths; FAISS/BM25 consistency (same chunk IDs); add, delete and rebuild; stale detection; evidence provenance equal to the chunk's; model-dependent tests marked `requires_models`.
+Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 2`), D-21 (approved, reason recorded), the Phase 3 test fixes and the stray-file removal (staged with `git rm`). Committed after approval on 2026-11-04.
+
+1. **Done:** Phase 4 approved and committed (2026-11-04).
+2. **D-25 (decided):** `index_section_path` stays `false`. Phase 8 evaluates it as an ablation on real PDFs and the benchmark.
+3. **Phase 5** (grounded generation) is still blocked on **D-01** (LLM provider and model). Phase 5 consumes `retrieve()` evidence, and parent context via `relationships.parent_chunk_id` from the build snapshot (`IndexBuild.chunks` holds parents too). It must call `assert_evidence_current` before answering.
+4. **Phase 6:**
+   - add the NLI tokenizer to `chunking.child_budget_tokenizers` and extend `check_budget_coverage` to the NLI model (Known issue 15);
+   - measure NLI memory and re-check D-05.
