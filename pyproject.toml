@@ -35,12 +35,12 @@ dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.29",
   "streamlit>=1.35",
+  "httpx>=0.27",                  # Ollama HTTP client (generation.llm_client), runtime since Phase 5
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
-  "httpx>=0.27",
 ]
 
 [tool.setuptools.packages.find]
@@ -54,5 +54,6 @@ markers = [
   "integration: crosses module boundaries or touches the filesystem end-to-end",
   "requires_models: needs Hugging Face model downloads (skipped when unavailable)",
   "requires_tesseract: needs the Tesseract executable on PATH",
+  "requires_ollama: needs a running Ollama server with the configured model; runs only with TRUSTQA_RUN_OLLAMA_TESTS=1",
   "slow: long-running",
 ]

@@ -24,8 +24,10 @@ def test_agreed_initial_defaults():
     assert c.limits.max_concurrent_jobs == 1
 
 
-def test_llm_not_configured_by_default():
-    assert cfg().generation.is_configured is False
+def test_llm_configured_by_d01_and_needs_no_key():
+    # D-01 (2026-11-04): local Ollama model; no API key and no .env needed for generation
+    g = cfg().generation
+    assert g.is_configured is True and g.provider == "ollama" and g.api_key_env is None
 
 
 def test_paths_resolved_against_repo_root():

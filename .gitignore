@@ -24,6 +24,7 @@ data/extracted/*
 data/indexes/*
 data/logs/*
 data/eval/runs/*
+data/llm_cache/*
 !data/**/.gitkeep
 *.faiss
 *.tmp

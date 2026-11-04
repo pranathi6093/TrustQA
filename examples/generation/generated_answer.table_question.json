@@ -1,0 +1,253 @@
+{
+ "answer_id": "ANS_exampletable",
+ "query_id": "Q_exampletable",
+ "question": "What was the revenue of the North and South regions?",
+ "answer_text": "The revenue for the North region was 1,234.5 USD million, and for the South region it was (65) USD million, as reported in the table under 'Regional Results'.",
+ "status": "ANSWERED",
+ "model_reported_status": "answered",
+ "status_mismatch": false,
+ "claims": [
+  {
+   "schema_version": "1.1",
+   "record_type": "claim",
+   "claim_id": "ANS_exampletable_CL0",
+   "answer_id": "ANS_exampletable",
+   "claim_index": 0,
+   "text": "The revenue for the North region was 1,234.5 USD million.",
+   "cited_evidence_ids": [
+    "EV_exampletable_ac1bd50965ec"
+   ],
+   "is_numerical": true,
+   "is_material": true,
+   "answer_char_start": null,
+   "answer_char_end": null
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "claim",
+   "claim_id": "ANS_exampletable_CL1",
+   "answer_id": "ANS_exampletable",
+   "claim_index": 1,
+   "text": "The revenue for the South region was (65) USD million.",
+   "cited_evidence_ids": [
+    "EV_exampletable_ac1bd50965ec"
+   ],
+   "is_numerical": true,
+   "is_material": true,
+   "answer_char_start": null,
+   "answer_char_end": null
+  }
+ ],
+ "conflicts": [],
+ "uncertainty_notes": [
+  "MISSING_UNIT (page 1): numeric column 2 ('') has no explicit unit in E1; OCR_SUSPECT_NUMBER (page 1): cell (2,2) raw='1O5' in E1, which may be a typo for '105' but is not confirmed.",
+  "The value (65) in E1 is presented in parentheses and may indicate a negative or outlier value, but no context is provided to confirm its meaning or unit."
+ ],
+ "evidence_ids": [
+  "EV_exampletable_ac1bd50965ec",
+  "EV_exampletable_2b790ace9f6b",
+  "EV_exampletable_77dc453ce534",
+  "EV_exampletable_8ba3b5400150",
+  "EV_exampletable_cc84105d0efe"
+ ],
+ "evidence_aliases": {
+  "E1": "EV_exampletable_ac1bd50965ec",
+  "E2": "EV_exampletable_2b790ace9f6b",
+  "E3": "EV_exampletable_77dc453ce534",
+  "E4": "EV_exampletable_8ba3b5400150",
+  "E5": "EV_exampletable_cc84105d0efe"
+ },
+ "omitted_evidence_ids": [],
+ "evidence_quality": {
+  "EV_exampletable_ac1bd50965ec": [
+   {
+    "code": "IRREGULAR_ROW_LENGTH",
+    "message": "1 grid position(s) have no cell",
+    "severity": "info",
+    "component": "tables",
+    "page_num": 1,
+    "details": {
+     "positions": [
+      [
+       3,
+       2
+      ]
+     ]
+    }
+   },
+   {
+    "code": "NO_TABLE_HEADER",
+    "message": "no header row identified",
+    "severity": "info",
+    "component": "tables",
+    "page_num": 1,
+    "details": {}
+   },
+   {
+    "code": "MISSING_UNIT",
+    "message": "numeric column 2 ('') has no explicit unit",
+    "severity": "info",
+    "component": "tables",
+    "page_num": 1,
+    "details": {
+     "column": 2
+    }
+   },
+   {
+    "code": "OCR_SUSPECT_NUMBER",
+    "message": "cell (2,2) raw='1O5'",
+    "severity": "warning",
+    "component": "tables",
+    "page_num": 1,
+    "details": {
+     "candidates": null
+    }
+   }
+  ]
+ },
+ "warnings": [
+  {
+   "code": "LOW_AVAILABLE_RAM",
+   "message": "available system RAM 0.88 GB is below the measured footprint of qwen3:4b-instruct-2507-q4_K_M (3.89 GB); expect paging and slow generation. Close other applications.",
+   "severity": "warning",
+   "component": "llm",
+   "page_num": null,
+   "details": {
+    "available_gb": 0.88,
+    "required_gb": 3.89
+   }
+  },
+  {
+   "code": "UNIT_NOT_VERBATIM",
+   "message": "claim ANS_exampletable_CL0: unit 'USD million' does not occur verbatim in its cited evidence",
+   "severity": "warning",
+   "component": "generation",
+   "page_num": null,
+   "details": {
+    "location": "claim",
+    "claim_id": "ANS_exampletable_CL0",
+    "unit": "USD million",
+    "cited": [
+     "EV_exampletable_ac1bd50965ec"
+    ]
+   }
+  },
+  {
+   "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+   "message": "claim ANS_exampletable_CL0 cites evidence with extraction warnings: IRREGULAR_ROW_LENGTH, MISSING_UNIT, NO_TABLE_HEADER, OCR_SUSPECT_NUMBER",
+   "severity": "info",
+   "component": "generation",
+   "page_num": null,
+   "details": {
+    "claim_id": "ANS_exampletable_CL0",
+    "codes": [
+     "IRREGULAR_ROW_LENGTH",
+     "MISSING_UNIT",
+     "NO_TABLE_HEADER",
+     "OCR_SUSPECT_NUMBER"
+    ]
+   }
+  },
+  {
+   "code": "UNIT_NOT_VERBATIM",
+   "message": "claim ANS_exampletable_CL1: unit 'USD million' does not occur verbatim in its cited evidence",
+   "severity": "warning",
+   "component": "generation",
+   "page_num": null,
+   "details": {
+    "location": "claim",
+    "claim_id": "ANS_exampletable_CL1",
+    "unit": "USD million",
+    "cited": [
+     "EV_exampletable_ac1bd50965ec"
+    ]
+   }
+  },
+  {
+   "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+   "message": "claim ANS_exampletable_CL1 cites evidence with extraction warnings: IRREGULAR_ROW_LENGTH, MISSING_UNIT, NO_TABLE_HEADER, OCR_SUSPECT_NUMBER",
+   "severity": "info",
+   "component": "generation",
+   "page_num": null,
+   "details": {
+    "claim_id": "ANS_exampletable_CL1",
+    "codes": [
+     "IRREGULAR_ROW_LENGTH",
+     "MISSING_UNIT",
+     "NO_TABLE_HEADER",
+     "OCR_SUSPECT_NUMBER"
+    ]
+   }
+  },
+  {
+   "code": "UNIT_NOT_VERBATIM",
+   "message": "answer text: unit 'USD million' does not occur verbatim in the evidence cited by the claims",
+   "severity": "warning",
+   "component": "generation",
+   "page_num": null,
+   "details": {
+    "location": "answer",
+    "claim_id": null,
+    "unit": "USD million",
+    "cited": [
+     "EV_exampletable_ac1bd50965ec"
+    ]
+   }
+  }
+ ],
+ "index_build_id": "IDX_b515ce1c2ddf46e6",
+ "generation": {
+  "provider": "ollama",
+  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "v2",
+  "temperature": 0.0,
+  "max_output_tokens": 2048,
+  "api_version": "ollama 0.40.14",
+  "extra_params": {
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "keep_alive": "5m",
+   "unload_after_generation": true,
+   "configured_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "ollama_version": "0.40.14",
+   "claim_decomposition": "inline",
+   "include_parent_context": false,
+   "llm_calls": 1,
+   "cache_hits": 0,
+   "calls": [
+    {
+     "purpose": "answer",
+     "cache_key": "83db0d175c5bb56a946bb4d138f9a81737946894ee52f3fa5f6706dfe117b678",
+     "cache_hit": false,
+     "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+     "server_version": "0.40.14",
+     "prompt_tokens": 1106,
+     "prompt_cached_tokens": 0,
+     "output_tokens": 260,
+     "estimated_prompt_tokens": 2168,
+     "done_reason": "stop",
+     "durations_s": {
+      "load": 12.877,
+      "prompt_eval": 24.893,
+      "eval": 33.54,
+      "total": 71.435
+     },
+     "latency_s": 71.44,
+     "attempts": 1,
+     "warnings": [
+      "LOW_AVAILABLE_RAM"
+     ]
+    }
+   ]
+  },
+  "input_tokens": 1106,
+  "output_tokens": 260,
+  "generated_at": "2026-11-04T04:15:31.671418Z"
+ },
+ "timings_s": {
+  "llm_answer": 73.651,
+  "generation_total": 73.674
+ }
+}

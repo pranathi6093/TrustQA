@@ -18,6 +18,7 @@ paths:
   logs_dir: data/logs
   eval_dir: data/eval
   model_cache_dir: null        # null = library default (e.g. ~/.cache/huggingface)
+  llm_cache_dir: data/llm_cache  # Phase 5: on-disk LLM response cache (raw responses preserved)
 
 # Resource limits (Part V §2), approved for the target laptop (D-05): Windows 11,
 # CPU only (8 cores), 14.8 GB RAM. Model memory is re-checked in Phases 4 and 6.
@@ -29,7 +30,7 @@ limits:
   parse_timeout_s: 1800        # per document (Docling)
   ocr_page_timeout_s: 120      # per page (Tesseract)
   model_load_timeout_s: 600
-  llm_timeout_s: 120
+  llm_timeout_s: 420           # D-01 (2026-11-04): measured worst case ~360 s for qwen3 4B on CPU (6k prompt + 2048 output)
   llm_max_retries: 2
   max_loaded_models: 2         # D-05 (2026-11-04): embedder + reranker resident (2.35 GB peak); warm query 3.3 s vs 10.6 s with 1
   cleanup_temp_files: true
@@ -133,14 +134,27 @@ models:
     revision: null
     batch_size: 8
 
-# One fixed primary LLM for V1 (decision D-01 pending). Must be set before Phase 5.
+# One fixed primary LLM for V1 (D-01 DECIDED 2026-11-04): a local model served by Ollama.
+# Single provider only; there is no multi-provider orchestration.
 generation:
-  provider: null
-  model_id: null
-  api_key_env: TRUSTQA_LLM_API_KEY
+  provider: ollama
+  model_id: qwen3:4b-instruct-2507-q4_K_M
+  model_digest: 0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0  # checked against /api/tags; null = not checked
+  base_url: http://localhost:11434
+  api_key_env: null            # optional env var NAME; if set and present, its value is sent as a Bearer token
+                               # (e.g. Ollama behind an authenticating proxy). Never required for the local model.
   temperature: 0.0
-  max_output_tokens: 1024
-  prompt_version: v1
+  seed: 42
+  num_ctx: 8192                # explicit context window (Ollama's documented default is only 2048)
+  max_output_tokens: 2048      # Ollama num_predict
+  prompt_version: v2           # must equal generation.prompts.PROMPT_VERSION (v1 cache entries are kept, never reused)
+  keep_alive: 5m               # how long Ollama keeps the model loaded between the calls of one question
+  unload_after_generation: true  # D-05: unload when the answer is done so the Phase 6 NLI model never shares RAM with it
+  model_ram_gb: 3.89           # measured /api/ps footprint at num_ctx 8192 (2026-11-04); low-RAM warning threshold
+  claim_decomposition: inline  # inline: claims come from the answer call (1 call/question); llm: a second decomposition call
+  include_parent_context: false  # add the parent chunk as non-citable context when it fits the budget
+  truncation_margin_tokens: 64   # PROMPT_POSSIBLY_TRUNCATED when prompt tokens come within this margin of num_ctx - max_output_tokens
+  use_cache: true
 
 api:
   host: 127.0.0.1

@@ -1,0 +1,124 @@
+{
+ "answer_id": "ANS_exampletext",
+ "query_id": "Q_exampletext",
+ "question": "How many stations did the field survey record?",
+ "answer_text": "The field survey recorded forty two stations in total.",
+ "status": "ANSWERED",
+ "model_reported_status": "answered",
+ "status_mismatch": false,
+ "claims": [
+  {
+   "schema_version": "1.1",
+   "record_type": "claim",
+   "claim_id": "ANS_exampletext_CL0",
+   "answer_id": "ANS_exampletext",
+   "claim_index": 0,
+   "text": "the field survey recorded forty two stations in total.",
+   "cited_evidence_ids": [
+    "EV_exampletext_cc84105d0efe"
+   ],
+   "is_numerical": true,
+   "is_material": true,
+   "answer_char_start": null,
+   "answer_char_end": null
+  }
+ ],
+ "conflicts": [],
+ "uncertainty_notes": [],
+ "evidence_ids": [
+  "EV_exampletext_cc84105d0efe",
+  "EV_exampletext_1cef5ded09c6",
+  "EV_exampletext_77dc453ce534",
+  "EV_exampletext_8ba3b5400150",
+  "EV_exampletext_8204b5b971c8"
+ ],
+ "evidence_aliases": {
+  "E1": "EV_exampletext_cc84105d0efe",
+  "E2": "EV_exampletext_1cef5ded09c6",
+  "E3": "EV_exampletext_77dc453ce534",
+  "E4": "EV_exampletext_8ba3b5400150",
+  "E5": "EV_exampletext_8204b5b971c8"
+ },
+ "omitted_evidence_ids": [],
+ "evidence_quality": {
+  "EV_exampletext_8204b5b971c8": [
+   {
+    "code": "MULTIPAGE_TABLE_MERGED",
+    "message": "continued on page 2 (repeated header)",
+    "severity": "info",
+    "component": "tables",
+    "page_num": 2,
+    "details": {
+     "pages": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "code": "REPEATED_HEADER_REMOVED",
+    "message": "repeated header row(s) on page 2 not duplicated as data",
+    "severity": "info",
+    "component": "tables",
+    "page_num": 2,
+    "details": {
+     "rows": 1
+    }
+   }
+  ]
+ },
+ "warnings": [],
+ "index_build_id": "IDX_b515ce1c2ddf46e6",
+ "generation": {
+  "provider": "ollama",
+  "model_id": "qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "v2",
+  "temperature": 0.0,
+  "max_output_tokens": 2048,
+  "api_version": "ollama 0.40.14",
+  "extra_params": {
+   "seed": 42,
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "keep_alive": "5m",
+   "unload_after_generation": true,
+   "configured_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "ollama_version": "0.40.14",
+   "claim_decomposition": "inline",
+   "include_parent_context": false,
+   "llm_calls": 1,
+   "cache_hits": 0,
+   "calls": [
+    {
+     "purpose": "answer",
+     "cache_key": "48b71869e42398868c08a3873ae65f3598a6d2724f97b59138c36f93aeaae1c3",
+     "cache_hit": false,
+     "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+     "server_version": "0.40.14",
+     "prompt_tokens": 1334,
+     "prompt_cached_tokens": 0,
+     "output_tokens": 79,
+     "estimated_prompt_tokens": 2270,
+     "done_reason": "stop",
+     "durations_s": {
+      "load": 8.744,
+      "prompt_eval": 29.772,
+      "eval": 10.903,
+      "total": 49.458
+     },
+     "latency_s": 49.461,
+     "attempts": 1,
+     "warnings": []
+    }
+   ]
+  },
+  "input_tokens": 1334,
+  "output_tokens": 79,
+  "generated_at": "2026-11-04T04:16:24.633753Z"
+ },
+ "timings_s": {
+  "llm_answer": 49.47,
+  "generation_total": 49.492
+ }
+}

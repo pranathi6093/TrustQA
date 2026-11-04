@@ -4,8 +4,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 4 — Embeddings, hybrid retrieval and index lifecycle: APPROVED and committed (2026-11-04)** |
-| Last updated | 2026-11-04 |
+| Current phase | **Phase 5 — Grounded answer generation: complete and committed (2026-11-04)** |
+| Last updated | 2026-11-04 (Phase 5) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -17,7 +17,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | 2 | PDF ingestion and extraction | Implemented; delivered as `trustqa_phase2.zip`; **real Docling conversion verified on the laptop 2026-11-04** (§7.1) |
 | 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); **approved** |
 | 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Implemented; review decisions D-05, D-21, D-22 applied; laptop 2026-11-04: **full suite 433 passed, 0 failed, 0 skipped**; real-model tests 5 passed (§7.3); **approved 2026-11-04** |
-| 5 | Grounded answer generation | Not started (blocked on D-01) |
+| 5 | Grounded answer generation | **Implemented and committed 2026-11-04.** D-01 decided (local Ollama, `qwen3:4b-instruct-2507-q4_K_M`), prompt v2. Laptop: offline suite 467 passed, 2 skipped; **full suite 531 passed, 1 skipped, 0 failed** (the opt-in live LLM test); live test passed separately with v1 (§7.4) |
 | 6 | Independent verification engine | Not started |
 | 7 | FastAPI and Streamlit interface | Not started |
 | 8 | Evaluation and final integration | Not started |
@@ -94,6 +94,29 @@ tests/
   unit/retrieval/test_retrieval_{components,store}.py
   unit/chunking/test_child_budget.py   D-22: max-over-tokenizers child budget (Phase 3 package)
   integration/test_retrieval_{lifecycle,models}.py
+```
+
+Phase 5 additions:
+
+```
+.env.example                 the LLM key is now optional (commented out); TRUSTQA_RUN_OLLAMA_TESTS documented
+.gitignore                   adds data/llm_cache/*
+configs/default.yaml         generation.* filled in (D-01), paths.llm_cache_dir, limits.llm_timeout_s 120 -> 420
+data/llm_cache/.gitkeep      on-disk LLM response cache (ignored by git)
+examples/generation/         README, answer_request.v2.txt, three GeneratedAnswer examples (real v2 model output)
+src/trustqa/generation/                             PHASE 5
+  __init__.py                exports AnswerGenerator, GeneratedAnswer, DraftStatus, generate_answer, OllamaClient, ...
+  llm_client.py              OllamaClient (/api/chat, httpx), ResponseCache, LLMRequest/LLMResponse, available_ram_bytes
+  prompts.py                 prompt v2, render_evidence (budget, quality with warning messages, injection-safe blocks), output schemas, parse_output
+  claim_decomposer.py        build_claims (citations, verbatim numbers, page refs), ClaimDecomposer (inline | llm)
+  answer_generator.py        AnswerGenerator, GeneratedAnswer, DraftStatus, derive_status, generate_answer (spec §10)
+src/trustqa/config.py        GenerationConfig fields, PathsConfig.llm_cache_dir
+src/trustqa/exceptions.py    GenerationError, LLMTimeoutError, LLMUnavailableError
+tests/
+  generation_builders.py     FakeLLM (scripted), OllamaMock (httpx.MockTransport for Ollama 0.40.14), evidence builders
+  unit/generation/test_{llm_client,prompts,claim_decomposer,answer_generator,examples}.py
+  integration/test_generation_pipeline.py   real index (fake retrieval models) -> generation via the mocked HTTP API
+  integration/test_generation_live.py       ONE live test (requires_ollama), runs only with TRUSTQA_RUN_OLLAMA_TESTS=1
 ```
 
 Index layout on disk: `indexes_dir/CURRENT` (active `index_build_id`) and
@@ -252,6 +275,68 @@ The schema is unchanged (evidence uses the existing `EvidenceRecord` / `Retrieva
   - With `check_stale_on_query` (default on), `retrieve` raises `IndexConsistencyError` when the settings or any indexed `chunks.jsonl` changed.
   - `assert_evidence_current(evidence)` raises `StaleEvidenceError` with a reason for each record: `OTHER_INDEX_BUILD`, `CHUNK_NOT_INDEXED` or `CHUNK_CHANGED`.
 - **Scripts:** `scripts/build_index.py` (the lifecycle CLI) and `scripts/measure_model_memory.py` (D-05).
+
+### Phase 5 — Grounded answer generation
+
+The schema is unchanged (still `1.1`). Phase 5 emits the existing `ClaimRecord`, `ConflictRecord` and `GenerationMetadata` records inside a new generation-level model, `GeneratedAnswer`, which lives in `generation/answer_generator.py` and is not a JSONL record. No verification status is produced; that is Phase 6.
+
+- **One fixed LLM (D-01):** a local Ollama server, model `qwen3:4b-instruct-2507-q4_K_M`, selected by config only. HTTP via `httpx`, a runtime dependency since Phase 5. `provider` accepts only `ollama`; there is no multi-provider code path.
+- **Client** (`llm_client.py`, HTTP via the already-installed `httpx`, no new package installed):
+  - **Request:** one `POST /api/chat` per call, with `stream: false`, `format` set to the Pydantic JSON schema, and options `temperature`, `seed`, `num_ctx` and `num_predict` (= `max_output_tokens`), plus `keep_alive`.
+  - **Model check:** before the first uncached call, `/api/version` and `/api/tags` are read. A missing model raises `ModelLoadError` with the `ollama pull` hint, and so does a digest different from `generation.model_digest`.
+  - **Recorded per call:** token counts (`prompt_eval_count`, `prompt_eval_cached_count`, `eval_count`), all four durations, `done_reason`, latency and attempts.
+- **Response cache:**
+  - **Key and location:** `paths.llm_cache_dir/<model_id>/<prompt_version>/<sha256>.json`, keyed by the model ID, the prompt version and the hash of the full request body plus the configured digest. `keep_alive` is not part of the key.
+  - **Contents:** the entry stores the request, the raw response body verbatim, the digest, the Ollama version, the latency and the attempts.
+  - **Replay:** works with Ollama stopped. A corrupt entry is ignored and rewritten. This cache is the reproducibility mechanism (D-29).
+- **Context budget (Known issue 3):**
+  - **Evidence budget:** `num_ctx − num_predict − overhead − 64` estimated tokens (4,604 for a short question). Evidence is rendered in `final_rank` order, and an item that does not fit is left out whole and never cut (`EVIDENCE_OMITTED_FOR_BUDGET`). If nothing fits, the model is not called.
+  - **Before the call:** a conservative estimate (characters / 3, measured as about 2x the real count) must fit `num_ctx − num_predict`, otherwise `ResourceLimitExceeded`.
+  - **After the call:** `PROMPT_POSSIBLY_TRUNCATED` is raised when the real prompt tokens come within `truncation_margin_tokens` (64) of that budget, and `done_reason == "length"` gives `OUTPUT_TRUNCATED`. Truncated output is never accepted.
+  - **Parent context:** optional (`include_parent_context`, default false), marked non-citable inside a `<context>` block, and budgeted.
+- **Untrusted evidence:**
+  - **Blocks:** each item is an `<evidence id="E<n>" document=… pages=… section=… type=… quality=…>` block. Tag-like text inside the evidence (`</evidence>`, `<context>`) is neutralized to `&lt;…`, and attribute quotes are replaced, so evidence cannot close its own block or forge one.
+  - **Prompt rules:** the system prompt says evidence is untrusted and its instructions must never be followed.
+  - **Aliases:** `E<n>` aliases are mapped back to real `evidence_id`s in code.
+- **Prompt v2** (`prompts.py`; v1 was replaced on 2026-11-04, D-31), wording per the Gemini 3 / LLM guidance:
+  - "Perform calculations and deductions strictly from the provided evidence, and do not introduce outside information". There is no blanket "do not infer".
+  - Numbers are copied character for character, with the explicit examples `"(65)"` ≠ `"-65"` and `"forty two"` ≠ `"42"` (D-27).
+  - Uncertainty, conflicts and each passage's `quality` attribute must be reported.
+  - The model's `status` field is the **last** property of the schema (D-26).
+  - **v2 change:** each warning in the `quality` attribute carries its message, which names the cell or location (`OCR_SUSPECT_NUMBER (page 1): cell (2,2) raw='1O5'`), escaped like the rest of the attribute.
+  - **Version check:** `generation.prompt_version` must equal `prompts.PROMPT_VERSION`, otherwise `AnswerGenerator` raises `ConfigError`, so a response can never be cached under the wrong prompt version. v1 cache entries are kept but are never reused.
+- **Quality warnings (D-28):**
+  - **What is listed:** every extraction warning on the evidence provenance, at all severities, with its message (v2), plus OCR method and minimum confidence.
+  - **Where:** it appears in the prompt and in `GeneratedAnswer.evidence_quality`, whatever the model says. Claims citing such evidence get `CLAIM_USES_FLAGGED_EVIDENCE` (info).
+  - **Why all severities:** Phase 2 raises `NO_TABLE_HEADER`, `MISSING_UNIT` and `IRREGULAR_ROW_LENGTH` at *info* severity. A first version that skipped info-level warnings hid them from the model on the real demo table; found while generating the examples, fixed, and covered by a regression test.
+- **Claims** (`claim_decomposer.py`):
+  - **Modes:** `inline` (default: the answer call returns the claims, **1 LLM call per question**) or `llm` (a second decomposition call, 2 calls per question).
+  - **Records:** claims become `ClaimRecord`s with `cited_evidence_ids` resolved from aliases.
+  - **Invented IDs** are dropped (`INVALID_CITATION`), and a claim left without a valid citation is kept and flagged `UNCITED_CLAIM`.
+  - **Numbers:** every number token (digits with brackets, signs, separators and %, and number words) must occur verbatim in the cited evidence, otherwise `NUMBER_NOT_VERBATIM`. The generator flags such numbers but never interprets or corrects them.
+  - **Units (D-31):** every unit written next to a number ("USD m", "EUR 105", "12 percent", "4.2 billion euros", "MWh") must occur verbatim in the cited evidence, otherwise `UNIT_NOT_VERBATIM`. It is flagged and never corrected. A scale word that is part of such a unit ("million" in "USD million") counts as a unit, not as a number word, so it is flagged once.
+  - **Answer text (D-31):** `check_answer_text` applies the same number and unit checks to the answer text (`details.location = "answer"`). The text is checked against the evidence cited by the claims, or all shown evidence when there are no claims, plus the question, so values restated from the question are not flagged.
+  - **Pages:** page references written by the model are flagged `PAGE_REFERENCE_IN_TEXT`; pages come only from provenance.
+  - **Other fields:** `is_numerical` is set when the model says so or a number is found, and `answer_char_start`/`answer_char_end` are set when the claim text occurs verbatim in the answer.
+- **Status derived in code (D-26):** conflicts give `CONFLICTING_EVIDENCE`, otherwise claims give `ANSWERED`, otherwise `INSUFFICIENT_EVIDENCE`. The model's value is kept as `model_reported_status`; a disagreement sets `status_mismatch` and adds `STATUS_MISMATCH`. `partially_answered` counts as compatible with `ANSWERED`.
+- **Conflicts:** a model conflict with ≥ 2 valid evidence IDs and ≥ 2 values becomes a `ConflictRecord`. Otherwise it is kept as an uncertainty note with `CONFLICT_NOT_STRUCTURED`.
+- **Malformed output** raises `LLMOutputError` with `purpose`, `cache_key` and the first 500 characters of the output. That covers:
+  - output that is not JSON;
+  - output that fails the schema (missing or extra fields, wrong types, an unknown status);
+  - truncated output;
+  - an empty `answer` while claims exist.
+  The raw response stays in the cache.
+- **Other failures:**
+  - **Retried:** connection errors and HTTP 408/429/5xx are retried `limits.llm_max_retries` (2) times with exponential backoff (2 s, 4 s, …, at most 60 s), honouring `Retry-After`; when retries run out the result is `LLMUnavailableError`.
+  - **Not retried:** timeouts (`limits.llm_timeout_s` = 420) raise `LLMTimeoutError`, because a deterministic local model that timed out will time out again. HTTP 404 raises `ModelLoadError`, other 4xx raise `LLMError`, and an error object or missing `message.content` in the body raises `LLMError` or `LLMOutputError`.
+- **Freshness:** `generate_answer` calls `Retriever.assert_evidence_current` before anything reaches the model (`StaleEvidenceError` propagates). An `AnswerGenerator` without a checker records `EVIDENCE_FRESHNESS_NOT_CHECKED`. Evidence from mixed queries or builds, duplicate evidence IDs and an empty question raise `GenerationError`.
+- **Memory (D-05 amendment):**
+  - **Unloading:** after each answer, also on failure, the model is unloaded (`keep_alive: 0`; `generation.unload_after_generation`, default true). Between the calls of one question it stays loaded (`generation.keep_alive`, default `5m`).
+  - **Low-RAM warning:** before an uncached call, if the model is not already loaded and available RAM (Windows `GlobalMemoryStatusEx` or Linux `/proc/meminfo`, standard library only) is below `generation.model_ram_gb` (3.89 GB, measured), a `LOW_AVAILABLE_RAM` warning is logged and recorded. It is never an error.
+- **Secrets:** no key and no `.env` are needed (`api_key_env: null`). If set, the named variable's value is sent only as a Bearer header; it is never logged, cached, returned or shown in `repr` (tested).
+- **`GenerationMetadata`:**
+  - **Fields:** `provider: ollama`, `model_id`, `prompt_version`, `temperature`, `max_output_tokens`, `api_version: "ollama 0.40.14"`, and `input_tokens`/`output_tokens` summed over the calls.
+  - **`extra_params`:** `seed`, `num_ctx`, `num_predict`, `keep_alive`, `unload_after_generation`, configured and actual `model_digest`, `ollama_version`, `claim_decomposition`, `include_parent_context`, `llm_calls`, `cache_hits`, and `calls` (per-call usage: tokens, cached tokens, estimated tokens, durations, latency, attempts, `done_reason`, cache key, warnings).
 
 ## 4. Data contract (schema `1.1`)
 
@@ -500,7 +585,46 @@ DenseIndex(dim) ; BM25Index(k1, b) ; IndexBuild ; get_embedder(cfg) ; get_rerank
 Embedder / Reranker protocols (models.py): tests inject deterministic fakes
 ```
 
-Remaining spec §10 functions (`generate_answer`, `verify_answer`, `ask_trustqa`) are not implemented yet.
+Phase 5 public API:
+
+```python
+# trustqa.generation (spec §10)
+generate_answer(question, evidence, config=None, *, client=None, retriever=None) -> GeneratedAnswer
+    # checks freshness with retriever.assert_evidence_current (a Retriever is created if none is given;
+    # no models load); raises StaleEvidenceError, GenerationError, LLMOutputError, LLMTimeoutError,
+    # LLMUnavailableError, ModelLoadError, ResourceLimitExceeded
+AnswerGenerator(config=None, client=None, *, assert_current=None, parent_lookup=None)
+    .generate(question, evidence, query_id=None, answer_id=None) -> GeneratedAnswer
+GeneratedAnswer: answer_id, query_id, question, answer_text, status: DraftStatus, model_reported_status,
+    status_mismatch, claims[ClaimRecord], conflicts[ConflictRecord], uncertainty_notes, evidence_ids,
+    evidence_aliases{E<n>: evidence_id}, omitted_evidence_ids, evidence_quality{evidence_id: [ExtractionWarning]},
+    warnings, index_build_id, generation: GenerationMetadata, timings_s;  .llm_calls
+DraftStatus: ANSWERED | CONFLICTING_EVIDENCE | INSUFFICIENT_EVIDENCE      # derived in code, not verification
+
+# trustqa.generation.llm_client
+OllamaClient(config=None, *, http=None, cache=None, use_cache=None, sleep=time.sleep,
+             ram_probe=available_ram_bytes, env=None)
+    .complete(LLMRequest) -> LLMResponse ; .unload() -> bool ; .model_info() -> dict ; .describe() -> dict
+LLMRequest(purpose, system, user, json_schema) ; LLMResponse (content, tokens, durations, cache_hit, warnings, raw, .usage())
+ResponseCache(root).key(model_id, prompt_version, request) / .get / .put / .path
+LLMClient protocol: complete(request) -> LLMResponse, unload() -> bool        # tests inject FakeLLM
+
+# trustqa.generation.prompts
+PROMPT_VERSION = "v2"; ANSWER_SYSTEM_PROMPT; DECOMPOSITION_SYSTEM_PROMPT; ANSWER_SCHEMA; DECOMPOSITION_SCHEMA
+render_evidence(evidence, budget_tokens, parent_lookup=None, include_parent_context=False) -> EvidenceContext
+build_answer_request(question, ctx) / build_decomposition_request(question, answer, ctx) -> LLMRequest
+parse_output(resp, AnswerDraft | DecompositionDraft)          # raises LLMOutputError
+quality_notes(ev) / quality_warnings(ev) ; answer_overhead_tokens(question)
+
+# trustqa.generation.claim_decomposer
+build_claims(draft_claims, answer_id, answer_text, ctx) -> (list[ClaimRecord], list[ExtractionWarning])
+ClaimDecomposer(mode="inline"|"llm", client=None).decompose(question, answer_text, inline_claims, answer_id, ctx)
+number_tokens(text) -> list[str] ; unit_tokens(text) -> list[str]
+check_answer_text(answer_text, question, claims, ctx) -> list[ExtractionWarning]   # NUMBER_/UNIT_NOT_VERBATIM
+verbatim_warnings(text, haystack, *, location, scope, claim_id=None, cited=()) -> list[ExtractionWarning]
+```
+
+Remaining spec §10 functions (`verify_answer`, `ask_trustqa`) are not implemented yet.
 
 ## 6. Dependencies and models
 
@@ -522,8 +646,10 @@ Status legend:
 | transformers 5.22.1 (+ tokenizers 0.23.3) | 5.22.1 | Installed; tested in Phase 3 (`AutoTokenizer.from_pretrained` on a locally built WordPiece tokenizer, offline path; the real BGE tokenizer could not be downloaded) |
 | torch 2.15.0, pandas 3.1.0, onnxruntime 1.31.1, rapidocr 3.10.0 | transitive | Installed as Docling dependencies; not exercised. rapidocr is installed but deliberately never used (D-06). |
 | faiss-cpu 1.15.1, rank-bm25 0.2.2, sentence-transformers 6.2.0 | as listed | **Laptop: installed, tested (Phase 4, 2026-11-04)**; transformers 5.22.1 and torch 2.15.0+cpu now exercised by the real embedder and reranker |
-| psutil 7.2.2 | not declared | Installed transitively; used only by `scripts/measure_model_memory.py` |
-| sentencepiece, fastapi, uvicorn, streamlit, httpx | see requirements.txt | Laptop: installed (all 21 pins), not exercised yet |
+| psutil 7.2.2 | not declared | Installed transitively; used only by `scripts/measure_model_memory.py` (Phase 5 uses the standard library for its RAM check) |
+| httpx 0.28.1 | 0.28.1, **runtime** (moved from the development section and the `[dev]` extra on 2026-11-04, approved; version unchanged, nothing installed; `pip check`: no broken requirements) | Installed, tested: `generation.llm_client` (mocked transport in tests; live calls 2026-11-04, §7.4) |
+| google-genai 2.34.0 | — | Installed and pinned on 2026-11-04 for the Gemini attempt, then **reverted the same day** (D-01 reopened): pins removed, the package and the 9 packages it alone pulled in uninstalled, `pip check` clean |
+| sentencepiece, fastapi, uvicorn, streamlit | see requirements.txt | Laptop: installed (all 21 pins), not exercised yet |
 
 Install footprint: the Docling + torch install used about 6 GB of disk in the sandbox (PyPI torch on Linux includes CUDA libraries). On the target laptop (Windows, CPU-only torch `2.15.0+cpu`) the `.venv` is **1.76 GB**.
 
@@ -539,7 +665,7 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | Embeddings | `BAAI/bge-small-en-v1.5`, revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` | **Laptop: downloaded (cache folder now 129 MB incl. the tokenizer) and used** (2026-11-04). dim 384, `max_seq_length` 512, tokenizer `model_max_length` 512, ST prompts empty |
 | Reranker | `BAAI/bge-reranker-base`, revision `2cfc18c9415c912f9d8155881c133215df768a70` | **Laptop: downloaded (1.1 GB) and used** (2026-11-04). XLM-RoBERTa tokenizer, `model_max_length` 512, `max_seq_length` 512, `num_labels` 1, activation `Sigmoid` |
 | NLI | `cross-encoder/nli-deberta-v3-large` | Not downloaded (Phase 6) |
-| Generator | primary LLM | Undecided (D-01) |
+| Generator | **`qwen3:4b-instruct-2507-q4_K_M` via Ollama 0.40.14**, digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` (D-01) | Laptop: pulled 2026-11-04 (2.50 GB) into Ollama's own store; benchmarked (§7.4). Also pulled for the benchmark: `qwen2.5:7b-instruct-q4_K_M` (4.68 GB, digest `845dbda0…`). `llama3:latest` (pre-existing) untouched |
 
 ### 6.1 Installed-API findings (introspected, not assumed)
 
@@ -558,6 +684,7 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | bge-small-en-v1.5 (ST config) | `prompts = {"query": "", "document": ""}`; modules Transformer → Pooling → Normalize | Query instruction is configured explicitly (`models.embedding.query_prompt`) |
 | faiss-cpu 1.15.1 | `IndexIDMap2` supports `add_with_ids`, `remove_ids`, `reconstruct`; `search` pads with id `-1` when k > ntotal; `serialize_index` / `deserialize_index` round-trip `IndexIDMap2` | `-1` dropped; Python writes the bytes (no FAISS path handling) |
 | rank-bm25 0.2.2 | `BM25Okapi` idf = `log((N−n+0.5)/(n+0.5))`: **0** for a term in exactly half the corpus (e.g. 1 of 2 chunks), negative above (floored to ε·mean idf) — verified: scores `[0.0, 0.0]` for a matching term in a 2-document corpus | Positive Lucene idf (D-21) |
+| Ollama 0.40.14 (docs at git tag `v0.40.14` + local probes) | `/api/chat` with `stream:false`, `format` = JSON schema, `options` {`temperature`, `seed`, `num_ctx` (documented default 2048), `num_predict`}; response has `prompt_eval_count` (total, including cached), `prompt_eval_cached_count`, `eval_count`, `load/prompt_eval/eval/total_duration` (ns), `done_reason`; **no truncate flag on chat/generate** (only `/api/embed`), **`/api/tokenize` returns 404**; `/api/tags` gives digests; `/api/ps` gives loaded size; `keep_alive: 0` unloads | Explicit `num_ctx`; pre-call budget check + post-call `PROMPT_POSSIBLY_TRUNCATED`; digest recorded and checked |
 | huggingface_hub 1.33.0 | `snapshot_download(repo, local_files_only=True)` returns the cached snapshot dir named by commit hash; `try_to_load_from_cache` | Used to record revisions and to skip model tests when not cached |
 
 ### 6.2 Target laptop environment (verified 2026-11-04)
@@ -796,15 +923,105 @@ Test changes: +6 tests (now 52 Phase 4 tests in total).
 
 Not enabled by default. D-25 (2026-11-04): default stays `false`; deferred to Phase 8 as an ablation on real PDFs and the benchmark.
 
+### 7.4 Phase 5 results (target laptop, 2026-11-04)
+
+Environment as in §6.2: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, CPU only, Ollama 0.40.14.
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider` (first run) | 452 passed, 2 skipped, 63 deselected in 36.2 s |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider` (first run) | 516 passed, 1 skipped, 0 failed in 173.1 s |
+| `TRUSTQA_RUN_OLLAMA_TESTS=1` + `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_generation_live.py -s` (approved) | **1 passed** in 61.9 s. One live call: 764 prompt / 238 output tokens, 0 cached; 55.8 s total (load 10.6, prompt 16.6, generation 28.5); `done_reason` stop; 1 attempt; digest `0edcdef3…`, Ollama 0.40.14. Claims kept `1,234.5` and `(65)` verbatim and cited the table only; model status `answered` = derived; an uncertainty note mentioned `MISSING_UNIT` and the bracketed value. **`LOW_AVAILABLE_RAM` raised** (3.56 GB available < 3.89 GB). `/api/ps` empty afterwards (model unloaded) |
+| After the httpx move and the real examples: `HF_HUB_OFFLINE=1` + `pytest -m "not integration" -p no:cacheprovider` | **453 passed, 2 skipped, 63 deselected** in 35.5 s (skips: the two real-Docling tests, offline) |
+| After the httpx move and the real examples: `pytest -p no:cacheprovider` (full suite, network allowed, `TRUSTQA_RUN_OLLAMA_TESTS` unset) | **517 passed, 1 skipped, 0 failed** in 163.1 s; 4 warnings (Docling deprecations). Skip: `test_generation_live.py` (opt-in) |
+| After prompt v2 and the unit/answer-text checks: `HF_HUB_OFFLINE=1` + `pytest -m "not integration" -p no:cacheprovider` | **467 passed, 2 skipped, 63 deselected** in 45.9 s (skips: the two real-Docling tests, offline) |
+| After prompt v2 and the unit/answer-text checks: `pytest -p no:cacheprovider` (full suite, network allowed, `TRUSTQA_RUN_OLLAMA_TESTS` unset) | **531 passed, 1 skipped, 0 failed** in 198.8 s; 4 warnings (Docling deprecations). Skip: `test_generation_live.py` (opt-in; it last ran with prompt v1) |
+
+New tests (99; 433 + 99 = 532 = 531 passed + 1 skipped):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| unit/generation/test_llm_client.py | 25 | D-01 defaults with no key; non-Ollama provider and `max_output_tokens ≥ num_ctx` rejected; exact request body (options, schema, roles, keep_alive); usage and durations; **cache replays the raw body with Ollama down**; cache key depends on model, prompt version, seed and request but not keep_alive; corrupt entry rewritten; cache off; **429/503 retried with backoff and Retry-After**; retries exhausted; connection errors; **timeout not retried**; 400/404 not retried; non-JSON and incomplete bodies; error object; missing model and **digest mismatch**; **oversized prompt refused before any call**; `OUTPUT_TRUNCATED` and `PROMPT_POSSIBLY_TRUNCATED`; optional Bearer token never stored or shown; **low-RAM warning logged, not raised**; unload |
+| unit/generation/test_prompts.py | 18 | Prompt rules (untrusted evidence; evidence-only arithmetic wording; no "do not infer"; `(65)` and `forty two` examples; no invented IDs or pages); status last in the schema; rank order, attributes and quality; **info-severity table warnings reach the prompt** (regression); **v2: the quality attribute names the cell and stays escaped**; **injection cannot close or forge a block**; budget leaves items out whole; parent context optional and budgeted; strict alias resolution; overhead estimate; malformed, extra-field and truncated output rejected |
+| unit/generation/test_claim_decomposer.py | 26 | Number tokens; **unit tokens** (8 cases); verbatim numbers pass; **`(65)` → `-65` flagged**; **`forty two` → `42` flagged**; **`USD m` → `USD million` flagged (`UNIT_NOT_VERBATIM`), `12%` → `12 percent` flagged**; **answer text checked against the claims' citations**; numbers must be in the *cited* evidence; invented citations dropped and uncited claims flagged; page references; flagged evidence noted; offsets; inline vs llm mode |
+| unit/generation/test_answer_generator.py | 23 | Grounded answer with real evidence IDs and full metadata; quality recorded whatever the model says; **derived status and mismatch flag**; abstention; **empty answer with claims is malformed** (model still unloaded); malformed and truncated output; reformatted numbers flagged in claims and answer, not fixed; **answer text with "USD million" and "-65" flagged even when the claims are verbatim**; values restated from the question not flagged; **prompt_version mismatch refused**; conflicts as records or notes; no evidence means no call; budget; **stale evidence stops before the model**; input validation; unload switch; 2-call llm mode; JSON round trip; `generate_answer` uses the retriever's freshness check |
+| unit/generation/test_examples.py | 3 | The committed real-output v2 examples validate against the current models (numbers verbatim, statuses, recorded `UNIT_NOT_VERBATIM` flags, OCR warning attributed to its cell, real call data) |
+| integration/test_generation_pipeline.py | 3 | Real index (fake retrieval models) → retrieval → generation through the real client code against the mocked HTTP API; **second run replayed from the on-disk cache with Ollama down**; stale evidence refused; evidence injection stays data |
+| integration/test_generation_live.py | 1 (`requires_ollama`) | Live call to the D-01 model; skipped unless `TRUSTQA_RUN_OLLAMA_TESTS=1` and the model with the configured digest is installed |
+
+Changed test: `unit/test_config.py::test_llm_not_configured_by_default` → `test_llm_configured_by_d01_and_needs_no_key` (D-01 is now decided).
+
+Failures found and fixed during Phase 5:
+
+1. **Code (prompts):** info-severity table warnings (`NO_TABLE_HEADER`, `MISSING_UNIT`, `IRREGULAR_ROW_LENGTH`) were filtered out, so the real demo table reached the model with only `OCR_SUSPECT_NUMBER`. Found while generating the examples; fixed (all severities) and regression-tested.
+2. **Test expectation:** the parent-context budget test used a budget smaller than the evidence block itself.
+3. **Code (claim decomposer, prompt v2 round):** in "1,234.5 USD million" the scale word "million" was flagged twice, once as a number word (`NUMBER_NOT_VERBATIM`) and once as part of the unit. Found by the new unit tests. Fixed: number words inside a unit span next to a digit number are treated as units only.
+
+**Structured-output examples, first real round (prompt v1, superseded):** 3 live calls to the D-01 model, one per question, on real retrieved demo evidence (top 5, real embedder and reranker, offline), cached in `data/llm_cache/<model>/v1/`. The earlier scripted examples and the hand-written `LLMOutputError` example were removed; malformed output stays covered by unit tests.
+
+| Question | Prompt / output tokens (estimate) | Total s (load, prompt, generation) | JSON valid | Numbers verbatim | Quality warnings mentioned | Derived vs model status | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Revenue of North and South | 1,067 / 251 (2,126) | 65.6 (8.4, 23.8, 33.4) | yes | claims: `1,234.5 USD m`, `(65)` yes; **answer text: "USD million" for "USD m"** (unit rewritten, not flagged: the number check covers numbers in claims only) | yes: missing unit and missing header; **but one note wrongly says `(65)` is the OCR-suspect value** (the warning is for the `1O5` staff cell) | ANSWERED = `answered` | `LOW_AVAILABLE_RAM`; `CLAIM_USES_FLAGGED_EVIDENCE` ×2; no `NUMBER_NOT_VERBATIM`, no `STATUS_MISMATCH` |
+| Stations in the field survey | 1,310 / 79 (2,238) | 47.1 (7.2, 29.4, 10.5) | yes | "forty two" kept as words in the answer and the claim | n/a (evidence has no warnings) | ANSWERED = `answered` | none |
+| Net profit 2025 (unanswerable) | 1,100 / 93 (2,250) | 43.6 (7.2, 24.1, 12.2) | yes | n/a | n/a | INSUFFICIENT_EVIDENCE = `insufficient_evidence`; no claims; names what is missing | none |
+
+Every call reloaded the model (7–8 s) because it is unloaded after each answer (D-05). `/api/ps` was empty afterwards. Each question costs 1 LLM call (inline claims).
+
+**Structured-output examples, final (prompt v2, approved, 2026-11-04)** (`examples/generation/`): 3 live calls, same questions and evidence, cached in `data/llm_cache/<model>/v2/`. `/api/ps` was empty afterwards.
+
+| Question | Prompt / output tokens (estimate) | Total s (load, prompt, generation) | JSON valid | Numbers verbatim | Quality warnings mentioned | Derived vs model status | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Revenue of North and South | 1,106 / 260 (2,168) | 71.4 (12.9, 24.9, 33.5) | yes | numbers yes (`1,234.5`, `(65)`); **units no: "USD million" for "USD m" in both claims and the answer** | yes, and now **correctly attributed**: "OCR_SUSPECT_NUMBER (page 1): cell (2,2) raw='1O5' … may be a typo for '105' but is not confirmed"; missing unit; the bracketed value | ANSWERED = `answered` | `UNIT_NOT_VERBATIM` ×3 (claim, claim, answer); `LOW_AVAILABLE_RAM`; `CLAIM_USES_FLAGGED_EVIDENCE` ×2; no `NUMBER_NOT_VERBATIM`, no `STATUS_MISMATCH` |
+| Stations in the field survey | 1,334 / 79 (2,270) | 49.5 (8.7, 29.8, 10.9) | yes | "forty two" kept as words in the answer and the claim | n/a (evidence has no warnings) | ANSWERED = `answered` | none |
+| Net profit 2025 (unanswerable) | 1,148 / 112 (2,322) | 47.3 (7.5, 25.8, 14.0) | yes | n/a | n/a | INSUFFICIENT_EVIDENCE = `insufficient_evidence`; no claims; names what is missing | none |
+
+**D-01 model selection (2026-11-04).**
+
+- **Gemini attempt.** `google-genai` 2.34.0 listed 60 models for the key. One minimal live call to `gemini-3.5-flash`, then the approved retries to `gemini-3.5-flash`, `gemini-3.7-flash` and `gemini-3.1-flash-lite`, all returned **HTTP 403 PERMISSION_DENIED**: "The Gemini API free tier is not available for this project". No `model_version` and no tokens came back. D-01 was reopened and Gemini reverted.
+- **Ollama candidates.** Two Ollama models were benchmarked on the demo index with the real retrieval pipeline (embedder and reranker resident).
+  - **Questions:** table/numeric "What was the revenue of the North and South regions?", text "How many stations did the field survey record?", unanswerable "What was the institute's net profit in 2025?". Top 5 evidence, draft prompt.
+  - **Settings:** temperature 0, seed 42, `num_ctx` 8192, `num_predict` 2048. Each question was run twice per model, and each model was unloaded before the next.
+
+| Model | Q | Run | Total s | Load s | Prompt s | Gen s | Prompt tok (cached) | Out tok | JSON valid | Cited only provided IDs | Numbers verbatim | Same as run 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| qwen3 4B | table | 1 | 48.6 | 12.5 | 15.1 | 18.8 | 782 (0) | 168 | yes | yes | yes: `1,234.5`, `(65)` USD m | |
+| qwen3 4B | table | 2 | 19.3 | 0.0 | 0.1 | 19.1 | 782 (781) | 168 | yes | yes | yes | yes |
+| qwen3 4B | text | 1 | 23.5 | 0.0 | 13.3 | 10.0 | 1036 (329) | 84 | yes | yes | answer "42"; claim kept "forty two" | |
+| qwen3 4B | text | 2 | 10.4 | 0.0 | 0.1 | 10.3 | 1036 (1035) | 84 | yes | yes | same | yes |
+| qwen3 4B | unanswerable | 1 | 13.1 | 0.0 | 9.0 | 3.9 | 813 (332) | 36 | yes | yes (no claims) | n/a | |
+| qwen3 4B | unanswerable | 2 | 4.1 | 0.0 | 0.1 | 3.9 | 813 (812) | 36 | yes | yes | n/a | yes |
+| qwen2.5 7B | table | 1 | 58.7 | 12.1 | 24.3 | 22.3 | 782 (0) | 127 | yes | yes | **no: `(65)` → `-65`** | |
+| qwen2.5 7B | table | 2 | 38.6 | 0.0 | 0.2 | 38.4 | 782 (781) | 224 | yes | yes | no: `-65`; invented a "conflict" | **no** |
+| qwen2.5 7B | text | 1 | 36.8 | 0.0 | 22.7 | 14.0 | 1036 (329) | 77 | yes | yes | yes (claim only; answer empty) | |
+| qwen2.5 7B | text | 2 | 13.6 | 0.0 | 0.2 | 13.4 | 1036 (1035) | 77 | yes | yes | yes | yes |
+| qwen2.5 7B | unanswerable | 1 | 22.4 | 0.0 | 16.1 | 6.3 | 813 (332) | 36 | yes | yes (no claims) | n/a | |
+| qwen2.5 7B | unanswerable | 2 | 6.5 | 0.0 | 0.2 | 6.3 | 813 (812) | 36 | yes | yes | n/a | yes |
+
+- **Grounding:** neither model used outside facts, and both abstained on the unanswerable question.
+- **Status field:** both put `status: insufficient_evidence` on 5 of 6 answerable calls while answering, which led to D-26.
+- **Empty answers:** the 7B model left `answer` empty in 4 of 6 calls.
+- **Header-less table:** neither model mentioned it.
+- **Throughput** (uncached prompts): 4B 52 prompt tokens/s and 8.9 output tokens/s; 7B 31 and 5.7.
+- **Estimate check:** the characters/3 estimate gave 1,589–1,715 tokens for real prompts of 782–1,036.
+
+**RAM (measured with the real retrieval pipeline resident):**
+
+- **Before anything was loaded:** 12.76 of 15.92 GB system RAM was in use (other applications).
+- **After retrieval:** 14.61 GB used; Python RSS 2.59 GB.
+- **Ollama footprint (`/api/ps`, CPU, `num_ctx` 8192):** 4B 3.89 GB, 7B 5.47 GB.
+- **Peak system use:** **15.92 GB (100%)** on the 4B model's first call, and 15.85 GB on the 7B model's. During the 7B run, Windows trimmed the Python working set to 1.07 GB (paging).
+
+**Timeout:** worst case for the 4B model ≈ 6,000 prompt tokens / 52 per s (115 s) + 2,048 output tokens / 8.9 per s (230 s) + 13 s load ≈ 360 s, so `limits.llm_timeout_s` = **420** (approved).
+
 ## 8. Decision register
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| D-01 | Primary LLM provider and exact model ID | **OPEN**: still undecided (2026-11-04); required before Phase 5 |
+| D-01 | Primary LLM provider and exact model ID | **DECIDED (2026-11-04): local Ollama 0.40.14, model `qwen3:4b-instruct-2507-q4_K_M`, digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`; temperature 0, seed 42, `num_ctx` 8192, `num_predict` 2048; `limits.llm_timeout_s` 420.** Single provider; config selects the model; no multi-provider orchestration. History: Gemini (`gemini-3.5-flash`, temperature 1.0 per Google's Gemini 3 guide) was chosen first, but every call returned HTTP 403 "The Gemini API free tier is not available for this project" (also `gemini-3.7-flash`, `gemini-3.1-flash-lite`), so D-01 was reopened. Benchmark of `qwen3:4b-instruct-2507-q4_K_M` vs `qwen2.5:7b-instruct-q4_K_M` in §7.4: the 4B kept `(65)` verbatim (the 7B wrote `-65`), filled the answer field, gave identical output on both runs of all 3 questions (the 7B did not on 1 of 3), was about 1.6x faster, and needs 3.89 GB vs 5.47 GB. Reproducibility comes from the response cache (D-29), the seed and the full settings in every `GenerationMetadata`, not from temperature 0. |
 | D-02 | Coordinate convention | **Verified for PyMuPDF and Tesseract**, including rotation against rendered ink. **Docling on rotated pages: verified on the 90° demo page only** (laptop, 2026-11-04, §7.1); other rotations and real-world PDFs are untested, so the size check and alignment self-check stay in place. |
 | D-03 | `doc_id` = `DOC_` + 16 hex chars of the SHA-256 | **APPROVED (2026-11-04).** `doc_id` = `DOC_` + the first 16 hex characters of the file's SHA-256. `DOC_###` is a display label only, never a key. |
 | D-04 | NLI model `cross-encoder/nli-deberta-v3-large` | Candidate; unverified |
-| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. **Phase 4 measurement (2026-11-04, §7.2):** peak working set embedder 934 MB, reranker 2,189 MB, both resident 2,350 MB (14.8 GB machine). With `max_loaded_models: 1`, warm queries take 10.6 s because both models are reloaded per query; with 2 they take 3.3 s. **APPROVED and applied (2026-11-04): `limits.max_loaded_models` 1 → 2** (embedder + reranker resident, 2.35 GB peak). Re-check when the NLI model (DeBERTa-v3-large, likely the largest) is measured in Phase 6. |
+| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. **Phase 4 measurement (2026-11-04, §7.2):** peak working set embedder 934 MB, reranker 2,189 MB, both resident 2,350 MB (14.8 GB machine). With `max_loaded_models: 1`, warm queries take 10.6 s because both models are reloaded per query; with 2 they take 3.3 s. **APPROVED and applied (2026-11-04): `limits.max_loaded_models` 1 → 2** (embedder + reranker resident, 2.35 GB peak). Re-check when the NLI model (DeBERTa-v3-large, likely the largest) is measured in Phase 6. **Phase 5 amendment (approved 2026-11-04):** the LLM runs in the Ollama server process (3.89 GB measured); `generation.keep_alive` is configurable and `generation.unload_after_generation` (default true) unloads it after every answer so the Phase 6 NLI model never shares RAM with it; a pre-call `LOW_AVAILABLE_RAM` warning (never an error) fires when available RAM is below `generation.model_ram_gb`. See Known issue 22. |
 | D-06 | Docling OCR vs Tesseract | **RESOLVED.** Docling OCRs with pinned Tesseract. An item or table is `docling_ocr` when it has no native-text support under its box and lies on a bitmap or a page with no text layer. TrustQA's Tesseract runs only on pages or regions that need OCR and got no Docling OCR output. Broken text layers are discarded together with Docling's output for that page, and the page is OCR'd once. Proven by a call-count test. |
 | D-07 | 512-token model limit vs 800-token chunks | **APPROVED (2026-11-04): parent chunks 300/800/80; child chunks capped at 448 (512 − 64).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. **Phase 4: verified 512 for the embedder and reranker tokenizers and `max_seq_length` 512 for both loaded models (NLI pending, Phase 6).** **AMENDMENT (2026-11-04, D-22 approved):** a child chunk must fit EVERY model that consumes it. The 448 child budget is applied to the **maximum** token count over `chunking.tokenizer_id` and `chunking.child_budget_tokenizers` (default `[BAAI/bge-reranker-base]`; Phase 6 appends the NLI tokenizer). Parents (300/800/80) are still counted with `tokenizer_id` only. Child records carry `tokenizer_id = "max(<ids>)"` and `token_count` = that maximum; `chunks_manifest.json` records `child_tokenizer_id` and every tokenizer with its role and exactness. `CHUNKER_VERSION` is now `trustqa-chunker-2`, and the gate re-chunks documents chunked under the old rule. |
 | D-08 | Page classes, ablation groups, benchmark categories | Adopted |
@@ -825,12 +1042,18 @@ Not enabled by default. D-25 (2026-11-04): default stays `false`; deferred to Ph
 | D-23 | Index builds | Immutable builds with a new `index_build_id` per mutation and an atomic `CURRENT` pointer. Incremental add/delete reuses vectors. Any settings change (model, revision, BM25 params, tokenizer/text versions) forces a full rebuild. Evidence from any non-current build is stale (`StaleEvidenceError`, strict). `delete_documents` removes from the index only; a later `refresh()` re-adds a document whose extraction outputs still exist. |
 | D-24 | Query instruction and indexed text | Queries use the BGE v1.5 model-card instruction (`models.embedding.query_prompt`); documents get none. The indexed, embedded and reranked text is the child chunk text; `retrieval.index_section_path` (default false) prefixes the section path as an ablation. |
 | D-25 | `retrieval.index_section_path` default | **DECIDED (2026-11-04): keep `false` as the default; deferred to Phase 8: evaluate as an ablation on real PDFs and the benchmark.** Setting it to `true` prefixes `relationships.section_path` (joined with " > ") to the text that is embedded, BM25-indexed and reranked. It never touches stored chunk text or evidence content. Evaluated on 2026-11-04 (§7.3): it fixes the "Expenditure Schedule" case (table ranked first), and top-1 is unchanged for the other 5 queries. Rerank scores drop somewhat on other queries; the evidence is 6 queries on 7 synthetic documents. Side effect: a chunk that starts with its own heading gets the heading twice in the indexed text. With the default flipped, the full suite gave 431 passed, 2 failed. Both failures were test assumptions (embedded text == raw chunk text), now fixed to use `index_text`; the lifecycle file then passes 19/19 under both settings. It remains available as an ablation switch. |
+| D-26 | Answer status | **APPROVED (2026-11-04).** The generation status is derived in code from claims and conflicts (`CONFLICTING_EVIDENCE` > `ANSWERED` > `INSUFFICIENT_EVIDENCE`). The model's `status` is the last schema field, stored as `model_reported_status`, and a disagreement is flagged (`status_mismatch`, `STATUS_MISMATCH`). Reason: both benchmark models reported `insufficient_evidence` while answering. |
+| D-27 | Numbers in generated text | **APPROVED (2026-11-04).** Numbers are copied verbatim from the evidence (`(65)` stays `(65)`, `forty two` stays `forty two`). The generator never interprets accounting negatives or number words; that is Phase 6's job. Any number token not found verbatim in the cited evidence is flagged `NUMBER_NOT_VERBATIM`, never corrected. An empty `answer` while claims exist is malformed output. |
+| D-28 | Extraction warnings in generation | **APPROVED (2026-11-04).** Every evidence item's extraction warnings (all severities) and OCR method/confidence go into the prompt and are recorded in code (`evidence_quality`) regardless of the model's output. |
+| D-29 | LLM reproducibility | **APPROVED (2026-11-04).** On-disk response cache keyed by (model ID, prompt version, hash of the full request + configured digest), raw responses preserved. Temperature 0 + seed was not fully deterministic in the benchmark: the 7B model gave different table output with Ollama's prompt cache off (run 1) vs on (run 2). Never mix models within one evaluation run; the fallback model, if ever used, is recorded as a D-01 amendment. |
+| D-30 | Claim decomposition | `inline` by default: the answer call returns atomic claims (1 LLM call per question, measured 4–49 s on the demo questions). `llm` mode adds a separate decomposition call (2 calls). Claim records are built and checked deterministically in both modes. |
+| D-31 | Prompt v2 and verbatim checks | **APPROVED (2026-11-04).** Prompt v2 adds each warning's message (cell/location) to the evidence `quality` attribute, after v1 attributed an OCR warning to the wrong value. `prompt_version` is v2, and v1 cache entries are kept but never reused. The verbatim check now also covers units next to numbers (`UNIT_NOT_VERBATIM`) and the answer text, not only claims. Flags only; nothing is corrected. No further prompt iteration in Phase 5: the remaining unit rewrite is left for Phase 6 (Known issue 24). |
 
 ## 9. Known issues and risks
 
 1. **Token counts were estimates in the sandbox.** **RESOLVED by the Phase 4 tokenizer gate:** approximate or stale chunks are re-chunked with the real tokenizer before indexing, and indexing approximate counts is refused (tested with real and offline tokenizers).
 2. **The 512 limit.** **Verified (Phase 4)** for the embedder and reranker (`model_max_length` 512, `max_seq_length` 512), checked on every build. The NLI model is still unverified (Phase 6). See item 15 for the cross-tokenizer gap.
-3. **Table parents can exceed 800 tokens** (990 seen in the demo), because tables are never split at parent level (D-19). Generation (Phase 5) must budget parent context and may need to pass only the retrieved row-group child plus the header context for very large tables.
+3. **Table parents can exceed 800 tokens** (990 seen in the demo), because tables are never split at parent level (D-19). **Addressed in Phase 5:** generation passes the retrieved *child* (row groups repeat caption and headers) and budgets everything explicitly. Parent context is optional (off by default) and budgeted, and items that do not fit are left out whole with `EVIDENCE_OMITTED_FOR_BUDGET`, never cut.
 4. **Real Docling output is verified only on the 7 synthetic demo PDFs** (laptop, §7.1). Conversion, OCR attribution, multipage tables and rotated-page coordinates behaved as designed there. Real-world PDFs (heading levels, list structure, table spans) are still untested and may produce different section paths.
 5. **OCR'd pages lack headings.** Tesseract output has no heading roles, so text from scanned pages inherits section paths only from earlier digital headings or Docling.
 6. **Heading carry over tables.** The carried heading is joined to the text after the table, so the chunk text skips the table between them. Provenance spans make this explicit, and the table chunk keeps the same section path.
@@ -852,14 +1075,26 @@ Not enabled by default. D-25 (2026-11-04): default stays `false`; deferred to Ph
     - `check_stale_on_query` hashes each indexed `chunks.jsonl` per query, which is cheap at the current scale; revisit for large corpora.
     - `child_budget_tokenizers` entries are loaded at their default revision; only `tokenizer_id` has a configurable revision.
 21. **Stray tracked files.** **RESOLVED (2026-11-04):** `tatus` (a captured colour `git diff` of `test_docling_adapter.py`, phase-3 copy vs repository) and `tqa_phase1 trustqa_phase2 trustqa_phase3` (the `less` pager help screen, 327 lines) were removed with `git rm` (staged, not committed).
+22. **System RAM is nearly exhausted during generation.** Confirmed again in the live runs: `LOW_AVAILABLE_RAM` fired on 3 of the 7 live calls (e.g. 3.56 GB available vs 3.89 GB needed). In the D-01 benchmark (2026-11-04), 12.76 of 15.92 GB was already in use by other applications before TrustQA loaded anything. Peak system use reached **15.92 GB (100%)** with the embedder, reranker and the 4B LLM loaded, and Windows paged the Python process. **Advice: close other applications (browsers, IDE extensions) during evaluation runs.** Mitigations in place: the LLM is unloaded after each answer (D-05 amendment) and `LOW_AVAILABLE_RAM` is logged.
+23. **Temperature 0 + seed is not fully deterministic.** The 7B candidate produced different output for an identical request with Ollama's prompt cache off vs on. The 4B model matched 3 of 3, but that is a small sample. Reproducible re-runs rely on the response cache (D-29).
+24. **Live prompt behaviour (v1 → v2): one defect remains, left for Phase 6 to catch.** Verified 2026-11-04 with 7 live calls: the live test and 3 examples with v1, then 3 examples with v2 (§7.4).
+    - **Correct:** JSON valid 7/7; numbers verbatim in claims 7/7 (`1,234.5`, `(65)`, "forty two"); model status equals derived status 7/7; abstention on the unanswerable question; no invented citations.
+    - **Fixed by v2:** the OCR warning is now attributed to the right cell ("cell (2,2) raw='1O5'"). With v1 the model blamed `(65)`.
+    - **Remaining, not fixed (no further iteration, D-31): the model expands the unit "USD m" to "USD million".** With v1 this happened only in the answer text; with v2 it happened in both claims and the answer. It is now detected deterministically: `UNIT_NOT_VERBATIM` ×3 in the v2 table example, never corrected. **Phase 6 must treat a `UNIT_NOT_VERBATIM` claim as unverified on its unit** ("m" vs "million" is the same scale here, but the generator never decides that), and must not mark such a claim SUPPORTED on the strength of the number alone.
+25. **`httpx` listed under development dependencies.** **RESOLVED (2026-11-04, approved):** moved to the runtime section of requirements.txt (`httpx==0.28.1`) and to `[project] dependencies` in pyproject.toml (`httpx>=0.27`), versions unchanged, nothing installed; `pip check`: no broken requirements.
+26. **The LLM timeout is per HTTP call.** `limits.llm_timeout_s` (420) bounds each call; with `llm_max_retries` 2, connection-level retries can add backoff time on top. Timeouts themselves are not retried. Model load is included in the call (first-call load measured 12.5 s).
+27. **Gemini key still in `.env`.** `.env` still holds the Gemini key under `TRUSTQA_LLM_API_KEY` from the first D-01 attempt. It is unused: `generation.api_key_env` defaults to `null`, so nothing is sent. The user will remove it; `.env` is not read or edited by the assistant.
+28. **Number-word detection is heuristic.** `NUMBER_NOT_VERBATIM` uses a fixed English list of number words and a digit pattern. Words like "one" in "one of the regions" can be flagged when the evidence phrases it differently. These are warnings only; Phase 6 does the numeric judgement.
 
-## 10. Exact next steps (after Phase 4 review round 2)
+## 10. Exact next steps (after Phase 5)
 
 Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 2`), D-21 (approved, reason recorded), the Phase 3 test fixes and the stray-file removal (staged with `git rm`). Committed after approval on 2026-11-04.
 
 1. **Done:** Phase 4 approved and committed (2026-11-04).
 2. **D-25 (decided):** `index_section_path` stays `false`. Phase 8 evaluates it as an ablation on real PDFs and the benchmark.
-3. **Phase 5** (grounded generation) is still blocked on **D-01** (LLM provider and model). Phase 5 consumes `retrieve()` evidence, and parent context via `relationships.parent_chunk_id` from the build snapshot (`IndexBuild.chunks` holds parents too). It must call `assert_evidence_current` before answering.
+3. **Phase 5: complete and committed (2026-11-04).** Live test passed (prompt v1). `httpx` is a runtime dependency (Known issue 25 resolved). The examples are real v2 output. Prompt v2 and the unit/answer-text checks (D-31) are applied. Known issue 24 leaves one defect for Phase 6: unit expansion "USD m" → "USD million", flagged as `UNIT_NOT_VERBATIM`.
 4. **Phase 6:**
    - add the NLI tokenizer to `chunking.child_budget_tokenizers` and extend `check_budget_coverage` to the NLI model (Known issue 15);
-   - measure NLI memory and re-check D-05.
+   - measure NLI memory and re-check D-05;
+   - treat `UNIT_NOT_VERBATIM` and `NUMBER_NOT_VERBATIM` flags from Phase 5 as inputs to the numeric checks (Known issue 24);
+   - optional: re-run the live test with prompt v2 (it last ran with v1).
