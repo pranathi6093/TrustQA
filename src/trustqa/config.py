@@ -144,6 +144,8 @@ class ChunkingConfig(_Section):
     # embedder / reranker / NLI model together with the query or claim (D-07).
     model_max_input_tokens: PositiveInt = 512
     reserved_query_tokens: int = Field(default=64, ge=0)
+    # D-07 amendment (D-22): further tokenizers the CHILD budget must satisfy (max count is used).
+    child_budget_tokenizers: list[str] = Field(default_factory=list)
     allow_approximate_tokenizer: bool = True   # estimate is labelled in tokenizer_id; Phase 4 re-checks
     allow_tokenizer_download: bool = True
     exclude_furniture: bool = True             # page_header / page_footer elements
@@ -155,6 +157,11 @@ class ChunkingConfig(_Section):
     @property
     def child_max_tokens(self) -> int:
         return self.model_max_input_tokens - self.reserved_query_tokens
+
+    @property
+    def child_tokenizer_ids(self) -> list[str]:
+        """Tokenizers whose MAX count is applied to the child budget (primary first, no duplicates)."""
+        return list(dict.fromkeys([self.tokenizer_id, *self.child_budget_tokenizers]))
 
     @model_validator(mode="after")
     def _check(self) -> "ChunkingConfig":
@@ -173,9 +180,20 @@ class RetrievalConfig(_Section):
     rrf_top_k: PositiveInt
     reranker_top_k: PositiveInt
     rrf_k: PositiveInt = 60
+    # Phase 4 switches (ablations). reranker_top_k is the final evidence count either way.
+    use_dense: bool = True
+    use_bm25: bool = True
+    use_reranker: bool = True
+    bm25_k1: float = Field(default=1.5, gt=0)
+    bm25_b: float = Field(default=0.75, ge=0, le=1)
+    index_section_path: bool = False      # prefix relationships.section_path to the indexed text
+    check_stale_on_query: bool = True     # refuse to answer from an index whose chunks changed on disk
+    keep_previous_builds: int = Field(default=1, ge=0)
 
     @model_validator(mode="after")
     def _check(self) -> "RetrievalConfig":
+        if not (self.use_dense or self.use_bm25):
+            raise ValueError("at least one of use_dense / use_bm25 must be true")
         if self.reranker_top_k > self.rrf_top_k:
             raise ValueError("reranker_top_k must be <= rrf_top_k")
         if self.rrf_top_k > self.dense_top_k + self.bm25_top_k:
@@ -191,10 +209,12 @@ class ModelSpec(_Section):
 
 class EmbeddingModelSpec(ModelSpec):
     normalize_embeddings: bool = True
+    query_prompt: Optional[str] = None   # instruction prepended to queries only (never to documents)
 
 
 class ModelsConfig(_Section):
     device: Literal["auto", "cpu", "cuda", "mps"] = "auto"
+    allow_download: bool = True          # embedder / reranker: local cache first, then one download attempt
     embedding: EmbeddingModelSpec
     reranker: ModelSpec
     nli: ModelSpec

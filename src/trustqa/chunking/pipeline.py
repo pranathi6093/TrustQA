@@ -30,7 +30,7 @@ from trustqa.chunking.chunker import (
     order_items,
 )
 from trustqa.chunking.normalize import Exclusion, find_exclusions
-from trustqa.chunking.tokenization import TokenCounter, get_token_counter
+from trustqa.chunking.tokenization import TokenCounter, get_child_token_counter, get_token_counter
 from trustqa.chunking.traceability import assert_traceable, verify_chunks
 from trustqa.config import TrustQAConfig, load_config
 from trustqa.exceptions import JSONLError
@@ -67,6 +67,9 @@ class ChunkingResult:
     warnings: list[ExtractionWarning] = field(default_factory=list)
     output_dir: Optional[Path] = None
     manifest: Optional[dict] = None
+    child_tokenizer_id: Optional[str] = None      # D-22: id of the child-budget (max) counter
+    child_tokenizer_exact: Optional[bool] = None
+    tokenizers: list[dict] = field(default_factory=list)   # every tokenizer used: id, exact, role
 
     @property
     def parents(self) -> list[ChunkRecord]:
@@ -84,16 +87,24 @@ def create_chunks(
     tables: list[TableRecord],
     config: Optional[TrustQAConfig] = None,
     counter: Optional[TokenCounter] = None,
+    child_counter: Optional[TokenCounter] = None,
 ) -> ChunkingResult:
-    """Spec §10: page/element/table records -> verified chunk records (no I/O)."""
+    """Spec §10: page/element/table records -> verified chunk records (no I/O).
+
+    ``counter`` sizes parents, ``child_counter`` the child budget (D-22: max over every
+    consuming model's tokenizer). An injected ``counter`` without ``child_counter`` governs
+    both levels; with neither, both come from the configuration."""
     cfg = (config or load_config()).chunking
-    counter = counter or get_token_counter(cfg)
+    if counter is None:
+        counter = get_token_counter(cfg)
+        child_counter = child_counter or get_child_token_counter(cfg)
+    child_counter = child_counter or counter
     exclusions = find_exclusions(elements, len(pages), cfg)
     excluded = {x.element_id for x in exclusions}
     quality = QualityContext({p.page_num: p.warnings for p in pages}, document.warnings)
     units = build_units(order_items(elements, tables), excluded, quality)
-    drafts = build_drafts(units, counter, cfg)
-    chunks = drafts_to_records(drafts, document.document, counter, cfg)
+    drafts = build_drafts(units, counter, cfg, child_counter)
+    chunks = drafts_to_records(drafts, document.document, counter, cfg, child_counter)
 
     assert_traceable(verify_chunks(chunks, document, pages, elements, tables, excluded, cfg.child_max_tokens))
 
@@ -102,13 +113,29 @@ def create_chunks(
         warnings.append(W.make_warning(NO_CHUNKABLE_CONTENT, "document produced no chunkable content "
                                        f"({len(elements)} elements, {len(tables)} tables, {len(exclusions)} excluded)",
                                        Severity.WARNING, component="chunker"))
-    if not counter.is_exact:
+    if not (counter.is_exact and child_counter.is_exact):
+        approx = [c.tokenizer_id for c in _members(counter, child_counter) if not c.is_exact]
         warnings.append(W.make_warning(
             APPROXIMATE_TOKEN_COUNTS,
-            f"token counts are estimates ({counter.tokenizer_id}); the configured tokenizer was unavailable. "
-            "Re-chunk with the real tokenizer before indexing.", Severity.WARNING, component="chunker"))
-    return ChunkingResult(document.document.doc_id, chunks, exclusions, counter.tokenizer_id, counter.is_exact,
-                          warnings)
+            f"token counts are estimates ({', '.join(approx)}); a configured tokenizer was unavailable. "
+            "Re-chunk with the real tokenizers before indexing.", Severity.WARNING, component="chunker"))
+    roles = {}
+    for c in getattr(child_counter, "members", [child_counter]):
+        roles[c.tokenizer_id] = (c.is_exact, "child")
+    exact_p = counter.is_exact
+    roles[counter.tokenizer_id] = (exact_p, "parent+child" if counter.tokenizer_id in roles else "parent")
+    return ChunkingResult(document.document.doc_id, chunks, exclusions, counter.tokenizer_id,
+                          counter.is_exact and child_counter.is_exact, warnings,
+                          child_tokenizer_id=child_counter.tokenizer_id, child_tokenizer_exact=child_counter.is_exact,
+                          tokenizers=[{"tokenizer_id": k, "exact": e, "role": r} for k, (e, r) in roles.items()])
+
+
+def _members(*counters: TokenCounter) -> list[TokenCounter]:
+    out: dict[str, TokenCounter] = {}
+    for c in counters:
+        for m in getattr(c, "members", [c]):
+            out.setdefault(m.tokenizer_id, m)
+    return list(out.values())
 
 
 def _load(extracted: Path, doc_id: str):
@@ -142,12 +169,13 @@ def chunk_document(
     config: Optional[TrustQAConfig] = None,
     counter: Optional[TokenCounter] = None,
     write: bool = True,
+    child_counter: Optional[TokenCounter] = None,
 ) -> ChunkingResult:
     cfg = config or load_config()
     d, document, pages, elements, tables = _load(cfg.paths.extracted_dir, doc_id)
     if document.document.doc_id != doc_id:
         raise JSONLError(f"document.jsonl in {d} belongs to {document.document.doc_id}, not {doc_id}")
-    result = create_chunks(document, pages, elements, tables, cfg, counter)  # type: ignore[arg-type]
+    result = create_chunks(document, pages, elements, tables, cfg, counter, child_counter)  # type: ignore[arg-type]
     result.output_dir = d
     result.manifest = {
         "chunker_version": CHUNKER_VERSION,
@@ -155,7 +183,9 @@ def chunk_document(
         "doc_id": doc_id,
         "file_hash": document.document.file_hash,
         "tokenizer_id": result.tokenizer_id,
-        "tokenizer_exact": result.tokenizer_exact,
+        "tokenizer_exact": result.tokenizer_exact,          # true only if EVERY tokenizer below is exact
+        "child_tokenizer_id": result.child_tokenizer_id,    # D-22: child budget = max over these tokenizers
+        "tokenizers": result.tokenizers,
         "chunking_config": cfg.chunking.model_dump(),
         "child_max_tokens": cfg.chunking.child_max_tokens,
         "input_sha256": {f: sha256_file(d / f) for f in INPUT_FILES},

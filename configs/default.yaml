@@ -31,7 +31,7 @@ limits:
   model_load_timeout_s: 600
   llm_timeout_s: 120
   llm_max_retries: 2
-  max_loaded_models: 1         # lazy, sequential loading of large models
+  max_loaded_models: 2         # D-05 (2026-11-04): embedder + reranker resident (2.35 GB peak); warm query 3.3 s vs 10.6 s with 1
   cleanup_temp_files: true
 
 ocr:
@@ -86,6 +86,10 @@ chunking:
   tokenizer_revision: null
   model_max_input_tokens: 512      # from the model cards; verified against tokenizer.model_max_length in Phase 4
   reserved_query_tokens: 64        # query / claim + special tokens for cross-encoder inputs
+  # D-07 amendment (D-22): CHILD chunks must fit every model that consumes them. The child budget
+  # is applied to the MAX count over tokenizer_id and these tokenizers (Phase 6 adds the NLI model).
+  # Parent chunks (min/max/overlap) are still counted with tokenizer_id only.
+  child_budget_tokenizers: [BAAI/bge-reranker-base]
   allow_approximate_tokenizer: true  # if the real tokenizer is unavailable: labelled estimate, re-chunk in Phase 4
   allow_tokenizer_download: true
   exclude_furniture: true          # page headers/footers are not indexed (recorded, not silently dropped)
@@ -100,14 +104,26 @@ retrieval:
   rrf_top_k: 20
   reranker_top_k: 5
   rrf_k: 60                    # RRF constant from Cormack et al. (2009); initial value
+  # Phase 4 (ablation switches; reranker_top_k is the final evidence count either way)
+  use_dense: true
+  use_bm25: true
+  use_reranker: true
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  index_section_path: false    # true = prefix the chunk's section path to the indexed text
+  check_stale_on_query: true   # refuse to retrieve from an index whose chunks changed on disk
+  keep_previous_builds: 1      # older index builds kept on disk (evidence from them is still stale)
 
 models:
   device: cpu                  # auto | cpu | cuda | mps  (auto never hard-requires CUDA); cpu: no GPU on the target laptop (D-05)
+  allow_download: true         # embedder / reranker: local HF cache first, then one download attempt
   embedding:
     model_id: BAAI/bge-small-en-v1.5
-    revision: null             # record the exact commit hash once downloaded
+    revision: null             # null = cached 'main'; the resolved commit hash is recorded in the index manifest
     batch_size: 32
-    normalize_embeddings: true
+    normalize_embeddings: true # required: the FAISS index is inner product over unit vectors
+    # BGE v1.5 model card: instruction for short queries -> passages (documents get none)
+    query_prompt: "Represent this sentence for searching relevant passages: "
   reranker:
     model_id: BAAI/bge-reranker-base
     revision: null

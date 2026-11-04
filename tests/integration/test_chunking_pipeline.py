@@ -17,6 +17,7 @@ from conftest import make_test_config, requires_tesseract
 from trustqa.chunking.chunker import order_items
 from trustqa.chunking.normalize import normalize_text
 from trustqa.chunking.pipeline import CHUNKS_FILE, MANIFEST_FILE, chunk_all, chunk_document, load_chunks
+from trustqa.chunking.tokenization import ApproxTokenCounter
 from trustqa.chunking.traceability import verify_chunks
 from trustqa.exceptions import JSONLError
 from trustqa.ids import sha256_file
@@ -62,13 +63,19 @@ def test_digital_pdf_chunks_trace_to_pdf_text(tmp_path):
 
 
 def test_manifest_records_config_tokenizer_and_inputs(tmp_path):
-    cfg, _, ing, res = ingest_and_chunk(tmp_path, PF.digital)
+    # The labelled estimate is FORCED by injecting the counter, so the expectations below hold on any
+    # machine, whether or not the real tokenizer is cached.
+    cfg = make_test_config(tmp_path / "data")
+    ing = IngestionPipeline(cfg).process_pdf(PF.digital(tmp_path / "doc.pdf"))
+    res = chunk_document(ing.document.document.doc_id, cfg, ApproxTokenCounter(cfg.chunking.tokenizer_id))
     d = cfg.paths.extracted_dir / res.doc_id
     m = json.loads((d / MANIFEST_FILE).read_text())
-    assert m["schema_version"] == "1.1" and m["chunker_version"] == "trustqa-chunker-1"
+    assert m["schema_version"] == "1.1" and m["chunker_version"] == "trustqa-chunker-2"
     assert m["chunking_config"]["min_chunk_tokens"] == 300 and m["chunking_config"]["max_chunk_tokens"] == 800
     assert m["chunking_config"]["overlap_tokens"] == 80 and m["child_max_tokens"] == 448
     assert m["tokenizer_exact"] is False and m["tokenizer_id"].startswith("approx-")
+    assert m["child_tokenizer_id"] == m["tokenizer_id"]          # one injected counter governs both levels
+    assert m["tokenizers"] == [{"tokenizer_id": m["tokenizer_id"], "exact": False, "role": "parent+child"}]
     assert "APPROXIMATE_TOKEN_COUNTS" in [w["code"] for w in m["warnings"]]
     assert m["input_sha256"]["elements.jsonl"] == sha256_file(d / "elements.jsonl")
     assert m["file_hash"] == ing.document.document.file_hash
@@ -181,6 +188,10 @@ def test_chunk_script(tmp_path):
     for k in ("uploads_dir", "extracted_dir", "indexes_dir", "logs_dir", "eval_dir"):
         env[f"TRUSTQA__PATHS__{k.upper()}"] = str(tmp_path / "data" / k)
     env["TRUSTQA__CHUNKING__ALLOW_TOKENIZER_DOWNLOAD"] = "false"
+    # FORCE the labelled estimate on any machine: point the tokenizer at a path that does not exist and
+    # budget children with it alone (a cached real tokenizer must not change this test's outcome)
+    env["TRUSTQA__CHUNKING__TOKENIZER_ID"] = str(tmp_path / "no-tokenizer-here")
+    env["TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS"] = "[]"
     script = Path(__file__).resolve().parents[2] / "scripts" / "chunk_documents.py"
     proc = subprocess.run([sys.executable, str(script), "--json"], capture_output=True, text=True, env=env, timeout=300)
     assert proc.returncode == 0, proc.stderr
