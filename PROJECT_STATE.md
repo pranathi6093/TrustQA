@@ -14,8 +14,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 | # | Phase | Status |
 | --- | --- | --- |
 | 1 | Foundation and shared schema | Implemented; delivered as `trustqa_phase1.zip` |
-| 2 | PDF ingestion and extraction | Implemented; delivered as `trustqa_phase2.zip` (real Docling conversion still unverified) |
-| 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); awaiting review |
+| 2 | PDF ingestion and extraction | Implemented; delivered as `trustqa_phase2.zip`; **real Docling conversion verified on the laptop 2026-11-04** (§7.1) |
+| 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); **approved** |
 | 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Implemented; review decisions D-05, D-21, D-22 applied; laptop 2026-11-04: **full suite 433 passed, 0 failed, 0 skipped**; real-model tests 5 passed (§7.3); **approved 2026-11-04** |
 | 5 | Grounded answer generation | Not started (blocked on D-01) |
 | 6 | Independent verification engine | Not started |
