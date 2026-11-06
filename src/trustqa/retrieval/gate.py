@@ -135,11 +135,13 @@ def exact_counters(cfg: TrustQAConfig, counter: Optional[TokenCounter] = None,
 
 
 def check_budget_coverage(cfg: TrustQAConfig) -> None:
-    """D-22: every model that consumes child chunks must be one of the child-budget tokenizers."""
+    """D-22: every model that consumes child chunks must be one of the child-budget tokenizers:
+    the embedder, the reranker (when enabled) and, since Phase 6, the NLI model (evidence premises)."""
     ids = cfg.chunking.child_tokenizer_ids
     consumers = {"embedder": cfg.models.embedding.model_id}
     if cfg.retrieval.use_reranker:
         consumers["reranker"] = cfg.models.reranker.model_id
+    consumers["nli"] = cfg.models.nli.model_id
     missing = {role: mid for role, mid in consumers.items() if mid not in ids}
     if missing:
         raise ConfigError(f"child chunks are budgeted with {ids}, which does not cover {missing}; add them to "

@@ -157,7 +157,8 @@ def retrieval_config(base: Path, tokenizer_dir: Optional[Path] = None, extra_tok
         extras = [str(t) for t in extra_tokenizers]
         chunking.update(tokenizer_id=str(tokenizer_dir), child_budget_tokenizers=extras)
         models.update(embedding={"model_id": str(tokenizer_dir)},
-                      reranker={"model_id": extras[0] if extras else str(tokenizer_dir)})
+                      reranker={"model_id": extras[0] if extras else str(tokenizer_dir)},
+                      nli={"model_id": extras[0] if extras else str(tokenizer_dir)})
     return load_config(env={}, overrides={"paths": paths, "ingestion": {"parser": "pymupdf"}, "chunking": chunking,
                                           "retrieval": retrieval, "models": models})
 

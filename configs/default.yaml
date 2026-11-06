@@ -88,9 +88,9 @@ chunking:
   model_max_input_tokens: 512      # from the model cards; verified against tokenizer.model_max_length in Phase 4
   reserved_query_tokens: 64        # query / claim + special tokens for cross-encoder inputs
   # D-07 amendment (D-22): CHILD chunks must fit every model that consumes them. The child budget
-  # is applied to the MAX count over tokenizer_id and these tokenizers (Phase 6 adds the NLI model).
+  # is applied to the MAX count over tokenizer_id and these tokenizers (Phase 6: + the NLI model, Known issue 15).
   # Parent chunks (min/max/overlap) are still counted with tokenizer_id only.
-  child_budget_tokenizers: [BAAI/bge-reranker-base]
+  child_budget_tokenizers: [BAAI/bge-reranker-base, cross-encoder/nli-deberta-v3-large]
   allow_approximate_tokenizer: true  # if the real tokenizer is unavailable: labelled estimate, re-chunk in Phase 4
   allow_tokenizer_download: true
   exclude_furniture: true          # page headers/footers are not indexed (recorded, not silently dropped)
@@ -155,6 +155,24 @@ generation:
   include_parent_context: false  # add the parent chunk as non-citable context when it fits the budget
   truncation_margin_tokens: 64   # PROMPT_POSSIBLY_TRUNCATED when prompt tokens come within this margin of num_ctx - max_output_tokens
   use_cache: true
+
+# Phase 6 independent verification (no LLM is ever called here). ALL thresholds and scores are
+# INITIAL and UNCALIBRATED: they are not probabilities; Phase 8 calibrates them on the benchmark.
+verification:
+  quality_aware: true              # Part V §4: false = extraction quality recorded only (Phase 8 compares both)
+  entailment_threshold: 0.70       # NLI P(entailment) needed for support (uncalibrated)
+  contradiction_threshold: 0.70    # NLI P(contradiction) needed for contradiction (uncalibrated)
+  concatenate_premises: true       # multi-premise: cited evidence jointly, only if the pair fits the NLI limit
+  max_concatenated_premises: 3
+  check_uncited_evidence: true     # cross-document contradiction: check every retrieved evidence item
+  numeric_rel_tolerance: 0.0       # beyond half a unit of the stated figure's last decimal
+  numeric_abs_tolerance: 0.0
+  min_ocr_confidence: 0.70         # quality_aware only: OCR text below this cannot alone support a number (uncalibrated)
+  min_claim_score: 0.50            # a SUPPORTED claim needs this uncalibrated score, else INSUFFICIENT_EVIDENCE
+  abstain_below_score: 0.50        # answer-level abstention threshold (uncalibrated)
+  unload_retrieval_models: true    # D-05 proposal: embedder + reranker are freed before the NLI model loads
+  unload_nli_after: false
+  score_method: uncalibrated-heuristic-v1
 
 api:
   host: 127.0.0.1
