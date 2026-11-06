@@ -1,0 +1,662 @@
+"""Deterministic numerical verification (Phase 6). No model and no LLM are involved.
+
+Interpretation (all deterministic, all recorded in ``NumericalCheck.notes``):
+
+* digits via ``ingestion.numbers.parse_number`` (the Phase 2 parser): accounting negatives
+  ``"(65)"`` = -65, thousands separators, decimals, ``%``; OCR-suspect (``1O5``) and
+  locale-ambiguous (``1,234``) values are never interpreted;
+* number words: ``"forty two"`` = 42, ``"one hundred and five"`` = 105, ``"two million"``;
+* units: currency codes, symbols and words (``USD``, ``$``, ``euros``), scales
+  (``k``/``thousand``, ``m``/``mn``/``million``, ``bn``/``billion``), percent, and a few
+  measure families (energy, power, mass). ``"USD m"`` and ``"USD million"`` are the same unit
+  (currency USD, scale 1e6). A bare ``m`` without a currency is ambiguous (million or metre)
+  and is never used to prove equivalence;
+* years 1900–2100 written without a unit are reporting periods, not quantities.
+
+Evidence operands come from STRUCTURED table data wherever available: ``TableCell.parsed_value``,
+the column unit (``column_units``, ``cell.unit``, or the unit in the column label), the row label
+and the column label. When Docling missed the header row (``NO_TABLE_HEADER``, Known issue 11)
+and the first body row is all text, that row is used as the column labels; the note says so.
+Text evidence is parsed sentence by sentence.
+
+A claim quantity is checked only against operands it is BOUND to: for a table cell the claim
+must contain the row label and (when there is one) a content word of the column label; for
+text, half of the claim's content words must occur in the operand's sentence. Values are
+compared in base units (value × scale) within half a unit of the claim's last stated decimal
+(plus the configured tolerances). Arithmetic claims (total, difference, change, percentage
+change, ratio) are recomputed from the bound operands.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field
+from typing import Optional
+
+from trustqa.chunking.segmentation import sentence_spans
+from trustqa.config import VerificationConfig
+from trustqa.ingestion.numbers import parse_number
+from trustqa.schemas.schema import ClaimRecord, ContentType, EvidenceRecord, NumericalCheck, NumericOperand
+
+# --------------------------------------------------------------------------- units
+CURRENCY_CODES = {"USD", "EUR", "GBP", "CHF", "JPY", "CNY", "INR", "CAD", "AUD", "SEK", "NOK", "DKK", "PLN", "CZK"}
+CURRENCY_SYMBOLS = {"$": "USD", "€": "EUR", "£": "GBP", "¥": "JPY", "₹": "INR"}
+CURRENCY_WORDS = {"dollar": "USD", "dollars": "USD", "euro": "EUR", "euros": "EUR", "pound": "GBP",
+                  "pounds": "GBP", "yen": "JPY", "rupee": "INR", "rupees": "INR", "franc": "CHF", "francs": "CHF"}
+SCALES = {"k": 1e3, "thousand": 1e3, "thousands": 1e3, "m": 1e6, "mn": 1e6, "mio": 1e6, "million": 1e6,
+          "millions": 1e6, "bn": 1e9, "billion": 1e9, "billions": 1e9, "mrd": 1e9, "tn": 1e12, "trillion": 1e12,
+          "trillions": 1e12}
+MEASURES = {  # token -> (family, factor to the family's base unit)
+    "%": ("percent", 1.0), "percent": ("percent", 1.0), "pct": ("percent", 1.0),
+    "pp": ("percentage_point", 1.0), "bp": ("basis_point", 1.0), "bps": ("basis_point", 1.0),
+    "kwh": ("energy", 1.0), "mwh": ("energy", 1e3), "gwh": ("energy", 1e6), "twh": ("energy", 1e9),
+    "kw": ("power", 1.0), "mw": ("power", 1e3), "gw": ("power", 1e6),
+    "kg": ("mass", 1.0), "t": ("mass", 1e3), "tonne": ("mass", 1e3), "tonnes": ("mass", 1e3),
+    "ton": ("mass", 1e3), "tons": ("mass", 1e3),
+}
+PHRASES = {"per cent": "percent", "percentage point": "pp", "percentage points": "pp",
+           "basis point": "bp", "basis points": "bp"}
+
+
+@dataclass(frozen=True)
+class Unit:
+    raw: str = ""
+    currency: Optional[str] = None
+    scale: float = 1.0
+    family: Optional[str] = None      # percent, energy, power, mass, ...
+    factor: float = 1.0               # to the family's base unit
+    ambiguous: bool = False           # bare "m": million or metre
+
+    @property
+    def is_empty(self) -> bool:
+        return not (self.currency or self.family or self.scale != 1.0 or self.ambiguous)
+
+    def describe(self) -> str:
+        parts = []
+        if self.currency:
+            parts.append(f"currency {self.currency}")
+        if self.scale != 1.0:
+            parts.append(f"scale {self.scale:g}")
+        if self.family:
+            parts.append(f"{self.family}" + (f" x{self.factor:g}" if self.factor != 1.0 else ""))
+        if self.ambiguous:
+            parts.append("ambiguous 'm'")
+        return ", ".join(parts) or "no unit"
+
+
+NO_UNIT = Unit()
+
+
+def _unit_tokens(s: str) -> list[str]:
+    s = s.strip().strip("()[]").strip()
+    for phrase, tok in PHRASES.items():
+        s = re.sub(rf"\b{phrase}\b", tok, s, flags=re.IGNORECASE)
+    out: list[str] = []
+    for t in re.split(r"[\s/]+", s):
+        if not t:
+            continue
+        if t[0] in CURRENCY_SYMBOLS and len(t) > 1:          # "€m", "$bn"
+            out.extend([t[0], t[1:]])
+        else:
+            out.append(t)
+    return out
+
+
+def _is_unit_token(t: str) -> bool:
+    tl = t.lower()
+    return (t in CURRENCY_CODES or t in CURRENCY_SYMBOLS or tl in CURRENCY_WORDS or tl in SCALES
+            or tl in MEASURES or t == "%")
+
+
+def parse_unit(s: Optional[str]) -> Optional[Unit]:
+    """Parse a unit string ("USD m", "€m", "billion euros", "%", "MWh"). None if any token is not a unit."""
+    if not s or not s.strip():
+        return None
+    toks = _unit_tokens(s)
+    if not toks or not all(_is_unit_token(t) for t in toks):
+        return None
+    currency = None
+    scale = 1.0
+    family = None
+    factor = 1.0
+    for t in toks:
+        tl = t.lower()
+        if t in CURRENCY_CODES:
+            currency = t
+        elif t in CURRENCY_SYMBOLS:
+            currency = CURRENCY_SYMBOLS[t]
+        elif tl in CURRENCY_WORDS:
+            currency = CURRENCY_WORDS[tl]
+        elif tl in SCALES:
+            scale *= SCALES[tl]
+        elif tl in MEASURES or t == "%":
+            family, factor = MEASURES["%" if t == "%" else tl]
+    ambiguous = currency is None and family is None and [t.lower() for t in toks] == ["m"]
+    if ambiguous:
+        scale = 1.0
+    return Unit(raw=" ".join(s.split()), currency=currency, scale=scale, family=family, factor=factor,
+                ambiguous=ambiguous)
+
+
+def units_compatible(a: Unit, b: Unit) -> Optional[bool]:
+    """True/False when both are stated; None when either is missing or ambiguous (unverifiable)."""
+    if a.is_empty or b.is_empty or a.ambiguous or b.ambiguous:
+        return None
+    if a.currency != b.currency:
+        return False
+    return a.family == b.family
+
+
+def unit_label_from_text(label: str) -> Optional[Unit]:
+    """The unit stated in a column label: "Revenue (USD m)" -> USD m; "Share %" -> %."""
+    for inner in re.findall(r"\(([^()]{1,20})\)", label or ""):
+        u = parse_unit(inner)
+        if u is not None:
+            return u
+    m = re.search(r"(%|\b[A-Z]{3}\b(?:\s+(?:m|mn|bn|k|million|billion|thousand))?)\s*$", (label or "").strip())
+    return parse_unit(m.group(1)) if m else None
+
+
+# --------------------------------------------------------------------------- numbers
+_SMALL = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                     "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if i > 1}
+_BIG = {"hundred": 100, "thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12}
+_WORD = "|".join(list(_SMALL) + list(_TENS) + list(_BIG))
+_NUM_WORDS = re.compile(rf"\b(?:{_WORD})(?:(?:\s+|-)(?:and\s+)?(?:{_WORD}))*\b", re.IGNORECASE)
+_DIGITS = re.compile(r"(?<![\w.])[-+−]?[$€£¥₹]?\(?\d+(?:[.,]\d+|[  ]\d{3}(?!\d))*\)?%?(?![\w])")
+_PERIOD = re.compile(r"\b(?:FY\s?)?(?:Q[1-4]\s?)?(19\d{2}|20\d{2}|21\d{2})(?:\s?/\s?(\d{2}))?\b", re.IGNORECASE)
+
+
+def words_to_number(text: str) -> Optional[float]:
+    total, current = 0.0, 0.0
+    seen = False
+    for tok in re.split(r"[\s-]+", text.lower()):
+        if tok == "and" or not tok:
+            continue
+        if tok in _SMALL:
+            current += _SMALL[tok]
+        elif tok in _TENS:
+            current += _TENS[tok]
+        elif tok == "hundred":
+            current = (current or 1) * 100
+        elif tok in _BIG:
+            total += (current or 1) * _BIG[tok]
+            current = 0
+        else:
+            return None
+        seen = True
+    return total + current if seen else None
+
+
+def periods_in(text: str) -> set[str]:
+    """Normalised reporting periods mentioned in a text ("FY2025" -> "2025", "Q3 2025" -> "Q3 2025")."""
+    out = set()
+    for m in _PERIOD.finditer(text or ""):
+        q = re.search(r"Q[1-4]", m.group(0), re.IGNORECASE)
+        out.add(f"{q.group(0).upper()} {m.group(1)}" if q else m.group(1))
+    return out
+
+
+def _period_compatible(claim_periods: set[str], op_period: Optional[str]) -> bool:
+    if not claim_periods or not op_period:
+        return True
+    years = {p.split()[-1] for p in claim_periods}
+    return op_period in claim_periods or op_period.split()[-1] in years and " " not in op_period
+
+
+@dataclass
+class Quantity:
+    raw: str                      # number text exactly as written
+    value: float                  # as written (accounting negatives and words interpreted), unscaled
+    unit: Unit
+    start: int
+    end: int
+    decimals: int = 0
+    notes: list[str] = field(default_factory=list)   # interpretation steps (proofs)
+
+    @property
+    def base(self) -> float:
+        return self.value * self.unit.scale * self.unit.factor
+
+    @property
+    def text(self) -> str:
+        return f"{self.raw} {self.unit.raw}".strip() if self.unit.raw and self.unit.raw not in self.raw else self.raw
+
+
+def _unit_after(text: str, pos: int) -> tuple[Optional[Unit], int]:
+    m = re.match(r"\s*((?:[A-Za-z%€$£]+\.?)(?:\s+[A-Za-z%]+)?)", text[pos:])
+    if not m:
+        return None, pos
+    words = m.group(1).split()
+    for n in (2, 1):                                 # longest unit phrase first
+        if len(words) >= n:
+            cand = " ".join(words[:n]).rstrip(".")
+            u = parse_unit(cand)
+            if u is not None:
+                end = pos + m.start(1) + len(" ".join(words[:n]))
+                return u, end
+    return None, pos
+
+
+def _unit_before(text: str, start: int) -> Optional[Unit]:
+    m = re.search(r"(?<![\w])([A-Z]{3})\s*$", text[:start])
+    if m and m.group(1) in CURRENCY_CODES:
+        return parse_unit(m.group(1))
+    return None
+
+
+def extract_quantities(text: str, locale: Optional[str] = "en") -> list[Quantity]:
+    """Quantities in running text, in order; years without units are periods and are skipped."""
+    out: list[Quantity] = []
+    taken: list[tuple[int, int]] = []
+    for m in _DIGITS.finditer(text):
+        raw = m.group(0)
+        p = parse_number(raw, locale)
+        notes: list[str] = []
+        if p.kind != "number" or p.value is None:
+            continue
+        value = float(p.value)
+        if "ACCOUNTING_NEGATIVE" in p.codes:
+            notes.append(f"'{raw}' is an accounting negative: {value:g}")
+        unit, end = _unit_after(text, m.end())
+        sym = raw.lstrip("-+−(")[:1]
+        if sym in CURRENCY_SYMBOLS:
+            unit = parse_unit(sym + (" " + unit.raw if unit else ""))
+        before = _unit_before(text, m.start())
+        if before is not None:
+            unit = parse_unit(before.raw + (" " + unit.raw if unit else ""))
+        if raw.endswith("%"):
+            unit = parse_unit("%")
+        unit = unit or NO_UNIT
+        digits = raw.strip("()%$€£¥₹+-− ")
+        if unit.is_empty and re.fullmatch(r"(19|20|21)\d{2}", digits):
+            continue                                   # a year: reporting period, not a quantity
+        dec = len(digits.split(".")[1]) if "." in digits else 0
+        out.append(Quantity(raw, value, unit, m.start(), max(end, m.end()), dec, notes))
+        taken.append((m.start(), max(end, m.end())))
+    for m in _NUM_WORDS.finditer(text):
+        if any(s <= m.start() < e for s, e in taken):
+            continue                                   # "million" belonging to "1,234.5 USD million"
+        value = words_to_number(m.group(0))
+        if value is None:
+            continue
+        unit, end = _unit_after(text, m.end())
+        out.append(Quantity(m.group(0), value, unit or NO_UNIT, m.start(), max(end, m.end()), 0,
+                            [f"number words '{m.group(0)}' = {value:g}"]))
+    return sorted(out, key=lambda q: q.start)
+
+
+# --------------------------------------------------------------------------- evidence operands
+STOP = set("""a an and are as at be been by for from had has have in is it its of on or that the their this to was
+were which with than then there these those also into per over under between both each other such about after
+before during more most less least very total sum combined value values""".split())
+
+
+def content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z][a-z\-]{2,}", (text or "").lower())
+            if w not in STOP and w not in SCALES and w not in CURRENCY_WORDS and w not in MEASURES
+            and w not in _SMALL and w not in _TENS and w not in _BIG}
+
+
+@dataclass
+class Operand:
+    operand: NumericOperand
+    base: float
+    unit: Unit
+    evidence: EvidenceRecord
+    row_label: Optional[str] = None
+    col_label: Optional[str] = None
+    context: str = ""                  # sentence (text) or "row | column" (table)
+    notes: list[str] = field(default_factory=list)
+    suspect: bool = False              # OCR-suspect / uncertain cell: never used for support
+    low_ocr: bool = False              # OCR evidence below min confidence: cannot support a number
+
+    @property
+    def doc_id(self) -> str:
+        return self.evidence.document.doc_id
+
+
+_BLOCKING_CELL_CODES = {"OCR_SUSPECT_NUMBER", "OCR_UNCERTAIN_NUMBER", "AMBIGUOUS_NUMBER_FORMAT"}
+
+
+def _is_text_cell(s: Optional[str]) -> bool:
+    if s is None or not s.strip():
+        return False
+    p = parse_number(s)
+    return p.kind in ("text",) and not re.search(r"\d", s)
+
+
+def table_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
+    data = ev.content.structured_data
+    if data is None:
+        return []
+    n_head = len(data.header_rows)
+    grid = [list(r) for r in data.header_rows] + [list(r) for r in data.rows]
+    headers = list(data.headers) + [""] * max(0, data.n_cols - len(data.headers))
+    label_row_used: Optional[int] = None
+    if not any(h.strip() for h in headers) and data.rows:
+        first = data.rows[0]
+        cells = [c for c in first if c is not None and c.strip()]
+        if len(cells) >= 2 and all(_is_text_cell(c) for c in cells):
+            headers = [c or "" for c in first] + [""] * max(0, data.n_cols - len(first))
+            label_row_used = n_head
+    units = list(data.column_units) + [None] * max(0, data.n_cols - len(data.column_units))
+    page = ev.page_nums[0]
+    low_ocr = _low_ocr(ev, min_ocr_conf)
+    out: list[Operand] = []
+    for cell in data.cells:
+        if cell.is_header or cell.row == label_row_used or cell.parsed_value is None:
+            continue
+        row = grid[cell.row] if cell.row < len(grid) else []
+        row_label = next((c for c in row if _is_text_cell(c)), None)
+        col_label = headers[cell.col] if cell.col < len(headers) else ""
+        notes: list[str] = []
+        is_pct = cell.raw_text.strip().endswith("%")
+        unit = parse_unit("%") if is_pct else (parse_unit(cell.unit) if cell.unit else None)
+        if unit is None and units[cell.col]:
+            unit = parse_unit(units[cell.col])
+        if unit is None and col_label:
+            unit = unit_label_from_text(col_label)
+            if unit is not None:
+                src = "the first body row (NO_TABLE_HEADER)" if label_row_used is not None else "the column header"
+                notes.append(f"unit '{unit.raw}' taken from the column label '{col_label}' in {src}")
+        p = parse_number(cell.raw_text)
+        if "ACCOUNTING_NEGATIVE" in p.codes:
+            notes.append(f"'{cell.raw_text}' is an accounting negative: {cell.parsed_value:g}")
+        unit = unit or NO_UNIT
+        period = next(iter(sorted(periods_in(col_label) or periods_in(row_label or ""))), None)
+        suspect = any(w.code in _BLOCKING_CELL_CODES for w in cell.warnings)
+        body_row = cell.row - n_head
+        start = ev.relationships.table_row_range[0] if ev.relationships.table_row_range else 0
+        op = NumericOperand(value=float(cell.parsed_value), raw_text=cell.raw_text, unit=unit.raw or None,
+                            evidence_id=ev.evidence_id, page_num=cell.page_num or page, table_id=data.table_id,
+                            row=n_head + body_row + start if body_row >= 0 else cell.row, col=cell.col,
+                            period=period)
+        out.append(Operand(op, float(cell.parsed_value) * unit.scale * unit.factor, unit, ev, row_label,
+                           col_label or None, f"{row_label or ''} | {col_label or ''}", notes, suspect, low_ocr))
+    return out
+
+
+def _low_ocr(ev: EvidenceRecord, min_conf: float) -> bool:
+    confs = [p.ocr_confidence for p in ev.provenance if p.extraction_method.is_ocr and p.ocr_confidence is not None]
+    return bool(confs) and min(confs) < min_conf
+
+
+def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
+    text = ev.content.text_representation
+    out: list[Operand] = []
+    low = _low_ocr(ev, min_ocr_conf)
+    for s, e in sentence_spans(text) or [(0, len(text))]:
+        sent = text[s:e]
+        periods = periods_in(sent)
+        for q in extract_quantities(sent, locale=None):
+            op = NumericOperand(value=q.value, raw_text=q.raw, unit=q.unit.raw or None, evidence_id=ev.evidence_id,
+                                page_num=ev.page_nums[0], period=next(iter(sorted(periods)), None))
+            out.append(Operand(op, q.base, q.unit, ev, None, None, sent, list(q.notes), False, low))
+    return out
+
+
+def evidence_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
+    if ev.content.type == ContentType.TABLE and ev.content.structured_data is not None:
+        return table_operands(ev, min_ocr_conf)
+    return text_operands(ev, min_ocr_conf)
+
+
+# --------------------------------------------------------------------------- claim checking
+def _contains_phrase(text: str, phrase: str) -> bool:
+    return bool(phrase) and re.search(r"(?<!\w)" + re.escape(phrase.strip().lower()) + r"(?!\w)",
+                                      text.lower()) is not None
+
+
+def bound(claim_text: str, op: Operand) -> bool:
+    if op.row_label is not None or op.col_label is not None:     # table cell
+        if not op.row_label or not _contains_phrase(claim_text, op.row_label):
+            return False
+        col_words = content_words(op.col_label or "")
+        return not col_words or bool(col_words & content_words(claim_text))
+    cw = content_words(claim_text)
+    if not cw:
+        return False
+    return len(cw & content_words(op.context)) / len(cw) >= 0.5
+
+
+def _tolerance(q: Quantity, ref: float, cfg: VerificationConfig) -> float:
+    rounding = 0.5 * 10 ** (-q.decimals) * q.unit.scale * q.unit.factor
+    return max(rounding, cfg.numeric_abs_tolerance, cfg.numeric_rel_tolerance * abs(ref))
+
+
+ARITH_CUES = [
+    ("percent_change", re.compile(r"\b(rose|increased|grew|fell|decreased|declined|dropped|changed)\b.*(%|percent)",
+                                  re.IGNORECASE)),
+    ("sum", re.compile(r"\b(total|sum|combined|together|altogether|aggregate)\b", re.IGNORECASE)),
+    ("change", re.compile(r"\b(rose|increased|grew|fell|decreased|declined|dropped)\s+by\b", re.IGNORECASE)),
+    ("difference", re.compile(r"\b(difference|gap|more than|less than|higher than|lower than)\b", re.IGNORECASE)),
+    ("ratio", re.compile(r"\b(times|ratio)\b", re.IGNORECASE)),
+]
+
+
+@dataclass
+class QuantityOutcome:
+    quantity: Quantity
+    status: str      # matched | mismatch | period_mismatch | unit_mismatch | arithmetic_error | unbound | unverified_arithmetic
+    check: Optional[NumericalCheck] = None
+    operands: list[Operand] = field(default_factory=list)
+    proof: list[str] = field(default_factory=list)
+    # extraction-quality flags of the matched operands: recorded here, applied by the verifier's quality
+    # policy (verification.quality_aware), never part of the semantic match itself
+    quality_flags: list[str] = field(default_factory=list)
+
+
+@dataclass
+class ClaimNumericResult:
+    claim_id: str
+    quantities: list[Quantity] = field(default_factory=list)
+    outcomes: list[QuantityOutcome] = field(default_factory=list)
+    checks: list[NumericalCheck] = field(default_factory=list)
+    trace: list[str] = field(default_factory=list)
+
+    @property
+    def is_numerical(self) -> bool:
+        return bool(self.quantities)
+
+    @property
+    def all_matched(self) -> bool:
+        return bool(self.outcomes) and all(o.status == "matched" for o in self.outcomes)
+
+    @property
+    def failed(self) -> bool:
+        return any(c.matches is False for c in self.checks)
+
+    def evidence_ids(self, status: str) -> list[str]:
+        return list(dict.fromkeys(op.operand.evidence_id for o in self.outcomes if o.status == status
+                                  for op in o.operands))
+
+
+def _identity_check(q: Quantity, op: Operand, matches: bool, cfg: VerificationConfig, notes: list[str]
+                    ) -> NumericalCheck:
+    uc = units_compatible(q.unit, op.unit)
+    return NumericalCheck(
+        operands=[op.operand], formula="identity: claimed value = evidence value (base units)",
+        computed_value=op.base, computed_unit=op.unit.raw or None, claimed_value=q.base,
+        claimed_unit=q.unit.raw or None, abs_tolerance=_tolerance(q, op.base, cfg),
+        rel_tolerance=cfg.numeric_rel_tolerance, units_consistent=uc, matches=matches, notes=notes)
+
+
+def _proof_notes(q: Quantity, op: Operand) -> list[str]:
+    notes = list(q.notes) + list(op.notes)
+    if q.raw != op.operand.raw_text:
+        notes.append(f"claimed '{q.raw}' = {q.value:g}; evidence '{op.operand.raw_text}' = {op.operand.value:g}")
+    if q.unit.raw and op.unit.raw and q.unit.raw != op.unit.raw:
+        notes.append(f"unit equivalence: claimed '{q.unit.raw}' ({q.unit.describe()}) vs evidence "
+                     f"'{op.unit.raw}' ({op.unit.describe()})")
+    if q.unit.raw and op.unit.is_empty:
+        notes.append(f"evidence states no unit for this value; claimed unit '{q.unit.raw}' is unverified")
+    return notes
+
+
+def _compute(kind: str, a: float, b: float) -> Optional[float]:
+    if kind == "sum":
+        return a + b
+    if kind == "difference":
+        return abs(b - a)
+    if kind == "change":
+        return b - a
+    if kind == "percent_change":
+        return None if a == 0 else (b - a) / abs(a) * 100
+    if kind == "ratio":
+        return None if a == 0 else b / a
+    return None
+
+
+class NumericalValidator:
+    def __init__(self, cfg: VerificationConfig) -> None:
+        self.cfg = cfg
+
+    def operands(self, evidence: Iterable[EvidenceRecord]) -> dict[str, list[Operand]]:
+        return {e.evidence_id: evidence_operands(e, self.cfg.min_ocr_confidence) for e in evidence}
+
+    def check_claim(self, claim: ClaimRecord, cited: Sequence[EvidenceRecord],
+                    operands: dict[str, list[Operand]]) -> ClaimNumericResult:
+        res = ClaimNumericResult(claim.claim_id, extract_quantities(claim.text))
+        if not res.quantities:
+            return res
+        claim_periods = periods_in(claim.text)
+        pool = [op for e in cited for op in operands.get(e.evidence_id, [])]
+        bound_ops = [op for op in pool if bound(claim.text, op)]
+        matched: list[tuple[Quantity, Operand]] = []
+        for q in res.quantities:
+            out = self._check_quantity(q, bound_ops, claim_periods)
+            res.outcomes.append(out)
+            if out.check is not None:
+                res.checks.append(out.check)
+            if out.status == "matched":
+                matched.append((q, out.operands[0]))
+        self._arithmetic(claim, res, matched, bound_ops, claim_periods)
+        for o in res.outcomes:
+            res.trace.append(f"{o.quantity.text!r}: {o.status}" + (f" ({'; '.join(o.proof)})" if o.proof else ""))
+        return res
+
+    def _check_quantity(self, q: Quantity, ops: list[Operand], claim_periods: set[str]) -> QuantityOutcome:
+        dims = [op for op in ops if units_compatible(q.unit, op.unit) is not False]
+        if not dims:
+            if ops:
+                op = min(ops, key=lambda o: abs(o.operand.value - q.value))
+                why = (f"different units: claimed '{q.unit.raw}' ({q.unit.describe()}), evidence "
+                       f"'{op.unit.raw}' ({op.unit.describe()}); no conversion between currencies or families")
+                check = _identity_check(q, op, False, self.cfg, _proof_notes(q, op) + [why])
+                return QuantityOutcome(q, "unit_mismatch", check, [op], [why])
+            return QuantityOutcome(q, "unbound")
+        in_period = [op for op in dims if _period_compatible(claim_periods, op.operand.period)]
+        hits = [op for op in in_period if abs(op.base - q.base) <= _tolerance(q, op.base, self.cfg)
+                or op.operand.raw_text.strip() == q.raw.strip() and op.unit.scale == q.unit.scale]
+        if hits:
+            # semantic match only; extraction quality is reported separately (Part V §4). Clean operands first.
+            hits = sorted(hits, key=lambda o: (o.suspect or o.low_ocr))
+            op = hits[0]
+            notes = _proof_notes(q, op)
+            flags = [f"{o.operand.evidence_id}: " + ("OCR-uncertain or suspect cell" if o.suspect else
+                                                     "OCR text below verification.min_ocr_confidence")
+                     for o in hits if o.suspect or o.low_ocr]
+            # every matching operand is a support candidate (several cited documents may state the value)
+            return QuantityOutcome(q, "matched", _identity_check(q, op, True, self.cfg, notes), hits, notes, flags)
+        if in_period:
+            op = min(in_period, key=lambda o: abs(o.base - q.base))
+            notes = _proof_notes(q, op) + ["value differs from the bound evidence value"]
+            return QuantityOutcome(q, "mismatch", _identity_check(q, op, False, self.cfg, notes), [op], notes)
+        op = dims[0]
+        return QuantityOutcome(q, "period_mismatch", operands=dims,
+                               proof=[f"bound evidence values are for period(s) "
+                                      f"{sorted({o.operand.period for o in dims if o.operand.period})}, claim states "
+                                      f"{sorted(claim_periods)}"])
+
+    def _arithmetic(self, claim: ClaimRecord, res: ClaimNumericResult, matched, bound_ops, claim_periods) -> None:
+        kind = next((k for k, rx in ARITH_CUES if rx.search(claim.text)), None)
+        if kind is None:
+            return
+        # a derived figure (e.g. "rose 30%" over EUR values) is not a direct unit mismatch
+        targets = [o for o in res.outcomes if o.status in ("unbound", "mismatch", "period_mismatch", "unit_mismatch")]
+        if not targets:
+            return
+        target = targets[-1]
+        q = target.quantity
+        if kind == "percent_change" and q.unit.family != "percent":
+            kind = "change"
+        scale_free = kind in ("percent_change", "ratio")
+        if target.status == "unit_mismatch" and not scale_free:
+            return                                  # wrong currency/family: stays a failed unit check
+        operands: list[Operand] = [op for _, op in matched]
+        if len(operands) < 2:
+            # implicit operands: the bound evidence values, one per (row label, period), in evidence order
+            seen: set[tuple] = set()
+            implicit: list[Operand] = []
+            for op in bound_ops:
+                if not (scale_free or units_compatible(q.unit, op.unit) is not False):
+                    continue
+                if claim_periods and op.operand.period and op.operand.period not in claim_periods:
+                    continue
+                key = (op.row_label, op.operand.period)
+                if key not in seen:
+                    seen.add(key)
+                    implicit.append(op)
+            if kind == "sum" and len(implicit) >= 2 or len(implicit) == 2:
+                operands = sorted(implicit, key=lambda o: (o.operand.period or "", 0)) if claim_periods else implicit
+        if len(operands) < 2:
+            self._unverified(res, target, f"{kind} claimed but its operands could not be identified in the evidence")
+            return
+        if kind != "sum":
+            operands = operands[:2]
+        a, b = operands[0], operands[1]
+        if not scale_free and units_compatible(q.unit, a.unit) is False:
+            if target.status != "unit_mismatch":
+                self._unverified(res, target, f"{kind}: claimed unit '{q.unit.raw}' differs from the operands' "
+                                              f"'{a.unit.raw}'")
+            return                                  # a currency/family mismatch stays a failed unit check
+        if kind == "sum":
+            if len({(o.unit.currency, o.unit.family) for o in operands}) > 1:
+                self._unverified(res, target, "sum not computed: operands have different units")
+                return
+            value = sum(o.base for o in operands)
+            formula = " + ".join(f"'{o.operand.raw_text}'" for o in operands)
+        else:
+            if units_compatible(a.unit, b.unit) is False:
+                self._unverified(res, target, f"{kind} not computed: operands have different units")
+                return
+            value = _compute(kind, a.base, b.base)
+            formula = {"difference": "|b - a|", "change": "b - a", "percent_change": "(b - a) / |a| * 100",
+                       "ratio": "b / a"}[kind] + f" with a='{a.operand.raw_text}', b='{b.operand.raw_text}'"
+        if value is None:
+            self._unverified(res, target, f"{kind} undefined (division by zero)")
+            return
+        claimed = q.value if scale_free else q.base
+        tol = 0.5 * 10 ** (-q.decimals) * (1 if scale_free else q.unit.scale * q.unit.factor)
+        tol = max(tol, self.cfg.numeric_abs_tolerance, self.cfg.numeric_rel_tolerance * abs(value))
+        ok = abs(value - claimed) <= tol
+        check = NumericalCheck(
+            operands=[o.operand for o in operands], formula=f"{kind}: {formula}", computed_value=value,
+            computed_unit="%" if kind == "percent_change" else (None if kind == "ratio" else (a.unit.raw or None)),
+            claimed_value=claimed, claimed_unit=q.unit.raw or None, abs_tolerance=tol,
+            rel_tolerance=self.cfg.numeric_rel_tolerance, units_consistent=True, matches=ok,
+            notes=[f"{kind} recomputed deterministically from evidence values"]
+            + ([] if ok else [f"arithmetic error: claimed {claimed:g}, computed {value:g}"]))
+        if target.check is not None and target.check in res.checks:
+            res.checks.remove(target.check)       # the arithmetic check replaces the identity comparison
+        res.checks.append(check)
+        target.check = check
+        target.status = "matched" if ok else "arithmetic_error"
+        target.operands = operands
+        target.proof = check.notes
+        target.quality_flags = [f"{o.operand.evidence_id}: " + ("OCR-uncertain or suspect cell" if o.suspect else
+                                                                "OCR text below verification.min_ocr_confidence")
+                                for o in operands if o.suspect or o.low_ocr]
+
+    @staticmethod
+    def _unverified(res: ClaimNumericResult, target: QuantityOutcome, why: str) -> None:
+        """An arithmetic claim whose computation is impossible is UNVERIFIED, never contradicted."""
+        if target.check is not None and target.check in res.checks:
+            res.checks.remove(target.check)
+        target.check = None
+        target.status = "unverified_arithmetic"
+        target.proof = [why]

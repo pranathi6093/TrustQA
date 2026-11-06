@@ -255,6 +255,28 @@ class GenerationConfig(_Section):
         return self
 
 
+class VerificationConfig(_Section):
+    """Phase 6 independent verification. Every threshold and score here is an INITIAL,
+    UNCALIBRATED value (Phase 8 calibrates them on the benchmark); none is a probability."""
+
+    # Part V §4: support is decided from NLI + numbers WITHOUT extraction quality; quality is then applied as
+    # a qualification, score reduction or abstention. False = quality recorded only, never changes a status.
+    quality_aware: bool = True
+    entailment_threshold: float = Field(default=0.70, gt=0, lt=1)      # P(entailment) for NLI support
+    contradiction_threshold: float = Field(default=0.70, gt=0, lt=1)   # P(contradiction) for NLI contradiction
+    concatenate_premises: bool = True          # multi-premise: try the cited evidence jointly when no single one entails
+    max_concatenated_premises: PositiveInt = 3
+    check_uncited_evidence: bool = True        # NLI + numbers against ALL retrieved evidence (cross-document checks)
+    numeric_rel_tolerance: float = Field(default=0.0, ge=0)   # beyond the rounding of the stated figure
+    numeric_abs_tolerance: float = Field(default=0.0, ge=0)
+    min_ocr_confidence: float = Field(default=0.70, ge=0, le=1)  # OCR evidence below this cannot support numbers
+    min_claim_score: float = Field(default=0.50, ge=0, le=1)     # SUPPORTED needs at least this uncalibrated score
+    abstain_below_score: float = Field(default=0.50, ge=0, le=1) # answer-level abstention threshold (uncalibrated)
+    unload_retrieval_models: bool = True       # D-05: free embedder + reranker before the NLI model loads
+    unload_nli_after: bool = False             # keep the NLI model resident between questions
+    score_method: str = "uncalibrated-heuristic-v1"
+
+
 class APIConfig(_Section):
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
@@ -280,6 +302,7 @@ class TrustQAConfig(_Section):
     retrieval: RetrievalConfig
     models: ModelsConfig
     generation: GenerationConfig
+    verification: VerificationConfig = Field(default_factory=VerificationConfig)
     api: APIConfig
     ui: UIConfig
     logging: LoggingConfig

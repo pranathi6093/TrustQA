@@ -4,8 +4,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 5 — Grounded answer generation: complete and committed (2026-11-04)** |
-| Last updated | 2026-11-04 (Phase 5) |
+| Current phase | **Phase 6 — Independent verification engine: APPROVED and committed (2026-11-06)** |
+| Last updated | 2026-11-06 (Phase 6 approved) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -18,7 +18,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | 3 | Normalization, quality and chunking | Implemented; sandbox 379 passed, 1 skipped; **laptop 2026-11-04: full suite 380 passed, 0 skipped, incl. real Docling** (§7.1); **approved** |
 | 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Implemented; review decisions D-05, D-21, D-22 applied; laptop 2026-11-04: **full suite 433 passed, 0 failed, 0 skipped**; real-model tests 5 passed (§7.3); **approved 2026-11-04** |
 | 5 | Grounded answer generation | **Implemented and committed 2026-11-04.** D-01 decided (local Ollama, `qwen3:4b-instruct-2507-q4_K_M`), prompt v2. Laptop: offline suite 467 passed, 2 skipped; **full suite 531 passed, 1 skipped, 0 failed** (the opt-in live LLM test); live test passed separately with v1 (§7.4) |
-| 6 | Independent verification engine | Not started |
+| 6 | Independent verification engine | **APPROVED 2026-11-06** (D-04, D-05, D-32..D-34). Review round 1 applied 2026-11-05 (Part V §4 quality-aware split, spec §8 conflict explanations). Real NLI model loaded offline: 3 real-model tests passed. Offline suite 544 passed, 2 skipped; full suite **614 passed, 1 skipped, 0 failed** in 188.6 s; 5 warnings (Docling deprecations, torch.jit). Skip: the opt-in live LLM test; the 3 real-NLI tests ran and passed (§7.5) |
 | 7 | FastAPI and Streamlit interface | Not started |
 | 8 | Evaluation and final integration | Not started |
 
@@ -117,6 +117,32 @@ tests/
   unit/generation/test_{llm_client,prompts,claim_decomposer,answer_generator,examples}.py
   integration/test_generation_pipeline.py   real index (fake retrieval models) -> generation via the mocked HTTP API
   integration/test_generation_live.py       ONE live test (requires_ollama), runs only with TRUSTQA_RUN_OLLAMA_TESTS=1
+```
+
+Phase 6 additions:
+
+```
+configs/default.yaml         verification.* (all thresholds labelled initial and UNCALIBRATED);
+                             chunking.child_budget_tokenizers += cross-encoder/nli-deberta-v3-large (Known issue 15)
+scripts/measure_model_memory.py   + scenarios nli, all3, verification (D-05; not yet run: NLI weights missing)
+src/trustqa/verification/                          PHASE 6 (no LLM call anywhere in this package)
+  __init__.py                exports AnswerVerifier, VerificationReport, verify_answer(_report), ask_trustqa(_report)
+  nli_verifier.py            HFNLIModel (labels from config.id2label), NLIVerifier (batched, truncation-flagged)
+  numerical_validator.py     units/scales/currencies/periods, number words, structured table operands, arithmetic
+  citation_validator.py      CitationValidator against stored document.jsonl / pages.jsonl (stored_pages)
+  contradiction_detector.py  cross-document NLI + numeric contradictions, resolved period/unit conflicts
+  confidence_calibrator.py   HeuristicScorer: uncalibrated-heuristic-v1 (FinalAnswer.confidence stays None)
+  answer_verifier.py         AnswerVerifier, per-claim rules, aggregation, verify_answer, ask_trustqa
+src/trustqa/config.py        VerificationConfig
+src/trustqa/retrieval/gate.py  check_budget_coverage also requires the NLI model (D-22, Known issue 15)
+tests/
+  verification_builders.py   FakeNLI (odd id2label order), multi-document text/table evidence, page ground truth
+  unit/verification/test_{numerical_validator,nli_verifier,citation_validator,confidence_calibrator,answer_verifier}.py
+  integration/test_verification_pipeline.py   ask_trustqa end to end on real files (fake models, mocked LLM/NLI)
+  integration/test_verification_models.py     real NLI model (requires_models; skipped while weights are missing)
+  unit/verification/test_quality_and_conflicts.py   (round 1) quality_aware true/false, explained conflicts
+  changed: retrieval_builders.retrieval_config (local tokenizer also stands in for the NLI model),
+           unit/retrieval/test_retrieval_store.py (NLI coverage), integration/test_retrieval_models.py (NLI counts)
 ```
 
 Index layout on disk: `indexes_dir/CURRENT` (active `index_build_id`) and
@@ -337,6 +363,43 @@ The schema is unchanged (still `1.1`). Phase 5 emits the existing `ClaimRecord`,
 - **`GenerationMetadata`:**
   - **Fields:** `provider: ollama`, `model_id`, `prompt_version`, `temperature`, `max_output_tokens`, `api_version: "ollama 0.40.14"`, and `input_tokens`/`output_tokens` summed over the calls.
   - **`extra_params`:** `seed`, `num_ctx`, `num_predict`, `keep_alive`, `unload_after_generation`, configured and actual `model_digest`, `ollama_version`, `claim_decomposition`, `include_parent_context`, `llm_calls`, `cache_hits`, and `calls` (per-call usage: tokens, cached tokens, estimated tokens, durations, latency, attempts, `done_reason`, cache key, warnings).
+
+### Phase 6 — Independent verification engine
+
+The schema is unchanged (still `1.1`). Phase 6 fills the existing `VerificationResult`, `NLIResult`, `NumericalCheck`, `CitationRecord`/`CitationValidation`, `ConflictRecord` and `FinalAnswer` records. A Phase 6 `VerificationReport` (not a JSONL record) wraps the `FinalAnswer` with the uncalibrated scores, thresholds, NLI run details and timings. **No LLM is called anywhere in verification** (tested by making `OllamaClient` raise).
+
+- **NLI** (`nli_verifier.py`, D-04):
+  - **Model:** `cross-encoder/nli-deberta-v3-large` via the installed transformers 5.22.1 `AutoModelForSequenceClassification`, local cache first, `ModelPool`-managed, revision recorded.
+  - **Labels:** read from `model.config.id2label` and normalised by name. The real model's order is `{0: contradiction, 1: entailment, 2: neutral}` (verified from its config, §6.1). Any other label set raises `ModelLoadError`; another model is never substituted.
+  - **Limit:** `min(tokenizer.model_max_length, config.max_position_embeddings)` = 512.
+  - **Pairs:** premise = evidence text, hypothesis = claim. Every pair is measured first; a pair over the limit is scored with `truncation="only_first"` (the claim stays whole) but marked `premise_truncated` and **never used as support** (`NLI_PAIR_TRUNCATED`). It may still contradict, because only the premise was cut.
+  - **Batching:** all pairs of one answer in batches of `models.nli.batch_size` (8); softmax over the logits; CPU time per claim recorded.
+  - **Multi-premise:** if no single cited item entails, 2–3 cited items are concatenated (`premise_strategy: concatenated`), only when the joint pair fits the limit.
+- **Numbers** (`numerical_validator.py`, deterministic, Known issue 24):
+  - **Interpretation:** the Phase 2 parser (`ingestion.numbers.parse_number`) for digits, so `(65)` = -65 and OCR-suspect `1O5` or locale-ambiguous `1,234` are never interpreted; number words (`forty two` = 42); scales (`k`, `m`/`mn`/`million`, `bn`/`billion`); currency codes, symbols and words; percent; energy/power/mass families. `USD m` == `USD million`. A bare `m` without a currency is ambiguous and proves nothing. Years without a unit are periods.
+  - **Structured operands first:** table cells' `parsed_value`, the column unit (`column_units`, `cell.unit`, or the unit in the column label), row label, column label and period. When Docling missed the header (`NO_TABLE_HEADER`) and the first body row is all text, that row supplies the column labels; the note says so.
+  - **Binding:** a claim quantity is compared only with operands it is bound to: the claim must contain the row label and, if present, a content word of the column label; for text, half of the claim's content words must occur in the operand's sentence.
+  - **Comparison:** in base units (value × scale) within half a unit of the claim's last decimal plus the configured tolerances (0 by default). Outcomes: matched, mismatch, period_mismatch, unit_mismatch, arithmetic_error, blocked (OCR-suspect cell or OCR confidence below `min_ocr_confidence`), unbound, unverified_arithmetic.
+  - **Arithmetic:** total/sum, difference, change, percentage change and ratio are recomputed from bound operands (explicit in the claim, or one per row label/period). An impossible computation is unverified, never a contradiction. A wrong currency stays a unit mismatch.
+  - **Phase 5 flags:** a claim with `NUMBER_NOT_VERBATIM` / `UNIT_NOT_VERBATIM` can be SUPPORTED only when the normalisation proves equivalence; the proof is in `NumericalCheck.notes` and the decision trace.
+- **Claim decision** (`answer_verifier.py`, order recorded in `decision_trace`):
+  - a failed identity, unit or arithmetic check → CONTRADICTED;
+  - numerical claims need every quantity matched. A TABLE match is proven by the structured cell (NLI over Markdown tables is unreliable); a TEXT match also needs non-truncated NLI entailment of the claim;
+  - non-numerical claims need NLI `P(entailment) >= 0.70` from a non-truncated premise;
+  - support plus contradiction from any retrieved evidence → unresolved conflict → INSUFFICIENT_EVIDENCE;
+  - contradiction without support → CONTRADICTED;
+  - a SUPPORTED claim whose uncalibrated score is below `min_claim_score` (0.50) → INSUFFICIENT_EVIDENCE.
+- **Quality-aware verification (Part V §4, spec text supplied 2026-11-05; review round 1):**
+  - **Support first, independently of quality:** every claim gets a SEMANTIC status from NLI + numbers only (`ClaimReport.semantic_status`, `semantic_score`, decision-trace line `SEMANTIC SUPPORT`). The number engine matches values regardless of extraction quality and only REPORTS operand flags (OCR-uncertain/suspect cell, OCR text below `min_ocr_confidence`). A low-quality page may still support a claim; a clean extraction never proves support.
+  - **Quality always recorded:** minimum OCR confidence, warning codes and operand flags (`ClaimReport.quality`, `VerificationResult.quality_warnings`, trace line `EXTRACTION QUALITY`). Raw OCR confidence is never treated as a calibrated probability.
+  - **Quality applied only with `verification.quality_aware: true` (default)**, as recorded actions (`ClaimReport.quality_actions` + `quality_reasons`, trace line `QUALITY POLICY`): `abstention` when every supporting value comes from an OCR-uncertain/suspect cell or OCR text below `min_ocr_confidence` (0.70); otherwise `score_reduction` + `qualification` (warning `CLAIM_QUALIFIED_BY_EXTRACTION_QUALITY`) when the support has extraction warnings or OCR confidence < 0.90, and `abstention` if that score drops below `min_claim_score`. All rules and values are initial and UNCALIBRATED.
+  - **`quality_aware: false`:** quality is recorded but never changes a status or a score, so Phase 8 can run a controlled comparison (first 3-question comparison in §7.5).
+- **Citations** (`citation_validator.py`): each (claim, cited evidence) pair is checked against the stored `document.jsonl` / `pages.jsonl`: evidence, document and page exist; page is a provenance page; bboxes lie within the stored page size and the normalised evidence text occurs in the stored page text (`region_contains_evidence`, `None` when no page record exists); not stale (`assert_evidence_current`); and `supports_claim` comes from the verifier, never from wording. A citation to evidence that was not retrieved gets `CITATION_TO_UNKNOWN_EVIDENCE` and no record (its page would have to be invented).
+- **Contradictions** (`contradiction_detector.py`, spec §8): every retrieved item (`check_uncited_evidence`) is checked by NLI and by numbers. BEFORE anything is a contradiction, the two sources (or the claim and the evidence, when nothing supports) are compared for detectable differences in reporting period, unit, definition (adjusted/reported/GAAP/organic …), scope (group/segment/domestic …), population (full-time/FTE/headcount …) and version (restated/preliminary/audited …). A detected difference becomes the explanation of a resolved `ConflictRecord` (or, for a cited mismatch, INSUFFICIENT_EVIDENCE instead of CONTRADICTED). Without a detectable difference the conflict stays UNRESOLVED and the trace shows both sources (file, page, verbatim value). Support plus an unresolved contradiction → INSUFFICIENT_EVIDENCE. Detection is keyword based. Generator conflicts are kept.
+- **Scores (uncalibrated, D-34):** `uncalibrated-heuristic-v1`: support strength (best entailment, or 0.90 for a structured numeric proof) × OCR, warning, unit-unverified, Phase 5 flag and conflict factors; answer score = minimum over material claims. Not a probability; `FinalAnswer.confidence` stays `None` until Phase 8 calibrates.
+- **Aggregation:** VERIFIED (all material claims SUPPORTED, every citation valid, no unresolved conflict, answer score ≥ `abstain_below_score`) > PARTIALLY_SUPPORTED (≥ 1 SUPPORTED claim) > INSUFFICIENT_EVIDENCE (abstained, with a reason).
+- **Memory (D-05 proposal, §8):** `verification.unload_retrieval_models` (default true) frees the embedder and reranker before the NLI model loads; the LLM is already unloaded after generation.
+- **`ask_trustqa`** (library only): retrieve → generate (D-01 LLM) → verify → `FinalAnswer` with stage timings.
 
 ## 4. Data contract (schema `1.1`)
 
@@ -624,7 +687,37 @@ check_answer_text(answer_text, question, claims, ctx) -> list[ExtractionWarning]
 verbatim_warnings(text, haystack, *, location, scope, claim_id=None, cited=()) -> list[ExtractionWarning]
 ```
 
-Remaining spec §10 functions (`verify_answer`, `ask_trustqa`) are not implemented yet.
+Phase 6 public API:
+
+```python
+# trustqa.verification (spec §10)
+verify_answer(generated, evidence, config=None, *, retriever=None, nli=None, pages=None) -> FinalAnswer
+verify_answer_report(...same...) -> VerificationReport      # + uncalibrated scores, thresholds, NLI details
+ask_trustqa(question, config=None, *, retriever=None, client=None, nli=None, pages=None) -> FinalAnswer
+ask_trustqa_report(...same...) -> VerificationReport
+AnswerVerifier(config=None, nli=None, *, pages=None, release_models=None).verify(generated, evidence, stale=None)
+VerificationReport: final_answer, claims[ClaimReport(claim_id, status, score, score_factors, nli_cpu_seconds,
+    truncated_pairs)], answer_score, score_method, thresholds, nli{model_id, revision, id2label, max_length,
+    pairs, truncated_pairs, cpu_seconds, cpu_seconds_per_claim}, timings_s
+
+# trustqa.verification.nli_verifier
+get_nli_model(cfg) -> HFNLIModel ; label_map_from_config(id2label) -> {int: NLILabel}   # raises ModelLoadError
+HFNLIModel: .labels .id2label .max_length .pair_length(premise, hypothesis) .predict(pairs) .revision .unload()
+NLIVerifier(model).run(jobs: [NLIJob]) -> NLIRun ; NLIModel protocol (tests inject FakeNLI)
+
+# trustqa.verification.numerical_validator
+parse_unit(s) -> Unit | None ; units_compatible(a, b) -> bool | None ; words_to_number(s) ; periods_in(text)
+extract_quantities(text, locale='en') -> [Quantity] ; evidence_operands(ev, min_ocr_conf) -> [Operand]
+NumericalValidator(vcfg).operands(evidence) / .check_claim(claim, cited, operands) -> ClaimNumericResult
+
+# trustqa.verification.citation_validator / contradiction_detector / confidence_calibrator
+stored_pages(extracted_dir) -> PageSource ; CitationValidator(pages).validate(claim, evidence_by_id, support,
+    stale) -> (citations, warnings)
+ContradictionDetector(vcfg, numbers).detect(claim, evidence, nli, operands, supporting, answer_id, start)
+HeuristicScorer().claim_score(ClaimFeatures) / .answer_score(scores) / .calibrated_confidence(score) -> None
+```
+
+All spec §10 functions are now implemented (`verify_answer` and `ask_trustqa` in Phase 6).
 
 ## 6. Dependencies and models
 
@@ -664,7 +757,7 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | Chunking tokenizer | `BAAI/bge-small-en-v1.5` tokenizer | Unavailable in the sandbox (labelled estimate `approx-wordpiece-v1` used there). **Laptop: downloaded (0.9 MB, tokenizer files only) and used**: every demo chunk manifest has `tokenizer_exact: true` (2026-11-04) |
 | Embeddings | `BAAI/bge-small-en-v1.5`, revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` | **Laptop: downloaded (cache folder now 129 MB incl. the tokenizer) and used** (2026-11-04). dim 384, `max_seq_length` 512, tokenizer `model_max_length` 512, ST prompts empty |
 | Reranker | `BAAI/bge-reranker-base`, revision `2cfc18c9415c912f9d8155881c133215df768a70` | **Laptop: downloaded (1.1 GB) and used** (2026-11-04). XLM-RoBERTa tokenizer, `model_max_length` 512, `max_seq_length` 512, `num_labels` 1, activation `Sigmoid` |
-| NLI | `cross-encoder/nli-deberta-v3-large` | Not downloaded (Phase 6) |
+| NLI | `cross-encoder/nli-deberta-v3-large`, revision `bab4bc7178836f731dcfd18c06ca9def0a137712` | **Laptop: downloaded by the user (2026-11-05): `model.safetensors` 1,740,312,740 bytes + config/tokenizer; loaded offline and used.** Only the needed files are cached (no ONNX). First load 53.5 s (cold), later 4.1–4.7 s. Peak working set 3,230 MB (§7.5) |
 | Generator | **`qwen3:4b-instruct-2507-q4_K_M` via Ollama 0.40.14**, digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0` (D-01) | Laptop: pulled 2026-11-04 (2.50 GB) into Ollama's own store; benchmarked (§7.4). Also pulled for the benchmark: `qwen2.5:7b-instruct-q4_K_M` (4.68 GB, digest `845dbda0…`). `llama3:latest` (pre-existing) untouched |
 
 ### 6.1 Installed-API findings (introspected, not assumed)
@@ -686,6 +779,9 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | rank-bm25 0.2.2 | `BM25Okapi` idf = `log((N−n+0.5)/(n+0.5))`: **0** for a term in exactly half the corpus (e.g. 1 of 2 chunks), negative above (floored to ε·mean idf) — verified: scores `[0.0, 0.0]` for a matching term in a 2-document corpus | Positive Lucene idf (D-21) |
 | Ollama 0.40.14 (docs at git tag `v0.40.14` + local probes) | `/api/chat` with `stream:false`, `format` = JSON schema, `options` {`temperature`, `seed`, `num_ctx` (documented default 2048), `num_predict`}; response has `prompt_eval_count` (total, including cached), `prompt_eval_cached_count`, `eval_count`, `load/prompt_eval/eval/total_duration` (ns), `done_reason`; **no truncate flag on chat/generate** (only `/api/embed`), **`/api/tokenize` returns 404**; `/api/tags` gives digests; `/api/ps` gives loaded size; `keep_alive: 0` unloads | Explicit `num_ctx`; pre-call budget check + post-call `PROMPT_POSSIBLY_TRUNCATED`; digest recorded and checked |
 | huggingface_hub 1.33.0 | `snapshot_download(repo, local_files_only=True)` returns the cached snapshot dir named by commit hash; `try_to_load_from_cache` | Used to record revisions and to skip model tests when not cached |
+| cross-encoder/nli-deberta-v3-large (config + tokenizer, laptop 2026-11-04) | `model_type deberta-v2`, `architectures [DebertaV2ForSequenceClassification]` (provided by transformers 5.22.1), `num_labels 3`, **`id2label {0: contradiction, 1: entailment, 2: neutral}`**, `max_position_embeddings 512`, `position_buckets 256`, 24 layers × 1024; tokenizer `DebertaV2Tokenizer`, `model_max_length 512`; sample claim+evidence pair 29 tokens | Labels read by name from the config; limit 512; compatible as far as checkable without the weights |
+| transformers 5.22.1 / torch 2.15.0 (for NLI) | `AutoModelForSequenceClassification.from_pretrained(name, revision=, cache_dir=, local_files_only=)`; tokenizer `__call__(text, text_pair, truncation=, max_length=, padding=, return_tensors=)`; models return logits (softmax applied by TrustQA); `torch.jit.script` emits a FutureWarning on import | Used directly instead of sentence-transformers `CrossEncoder`, for explicit label, softmax and truncation control |
+| huggingface_hub (partial snapshot, laptop 2026-11-05) | `snapshot_download(local_files_only=True)` reports the NLI snapshot as incomplete (9 files missing: ONNX variants etc., deliberately not downloaded) and the Phase 4 `resolve_revision` returned `None` | `HFNLIModel.revision` reads the commit from the cached `config.json` path (`try_to_load_from_cache`): `bab4bc71…` recorded in every `NLIResult` |
 
 ### 6.2 Target laptop environment (verified 2026-11-04)
 
@@ -1013,6 +1109,81 @@ Every call reloaded the model (7–8 s) because it is unloaded after each answer
 
 **Timeout:** worst case for the 4B model ≈ 6,000 prompt tokens / 52 per s (115 s) + 2,048 output tokens / 8.9 per s (230 s) + 13 s load ≈ 360 s, so `limits.llm_timeout_s` = **420** (approved).
 
+### 7.5 Phase 6 results (target laptop, 2026-11-04)
+
+Environment as in §6.2: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, CPU only. The real NLI weights are **not** on disk (below).
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider` | **533 passed, 2 skipped, 69 deselected** in 50.7 s (skips: the two real-Docling tests, offline) |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider` (full suite, network allowed, first run) | 595 passed, 4 skipped, 5 errors in 1,250.9 s (concurrent with a model download; the error details were cut by my `tail`; superseded by the next two rows) |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_retrieval_models.py` | first 4 passed, 1 failed (expected child tokenizer id without NLI; test updated, below), then **5 passed** in 86.7 s |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -rEs` (full suite, network allowed, final) | **599 passed, 4 skipped, 1 failed** in 243.4 s. Failed: `tests/unit/ingestion/test_docling_adapter.py::test_real_docling_table_header_never_silently_lost` with `ExtractionError: Docling conversion failed: RemoteProtocolError: Server disconnected without sending a response` (Docling contacting the Hugging Face Hub). Skips: live LLM test (opt-in) + 3 real-NLI tests (weights not cached) |
+| `pytest tests/unit/ingestion/test_docling_adapter.py -k real_docling` (network) | 1 passed, 1 failed, same `RemoteProtocolError`. No ingestion code or test was changed in Phase 6 (`git diff` empty for `src/trustqa/ingestion`, `tests/unit/ingestion`) |
+
+New tests (72; 532 + 72 = 604 = 599 + 4 + 1):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| unit/verification/test_numerical_validator.py | 29 | Unit parsing (USD m = USD million, €m, billion euros, %, MWh, ambiguous bare m), unit compatibility, number words, quantities with accounting negatives, years as periods, OCR-suspect and ambiguous numbers never parsed, demo-table operands from the body-row labels, identity match with **unit-equivalence proof**, **accounting-negative proof**, wrong value, row/column binding, **sum correct and arithmetic error**, **reporting periods select the column**, **change and percentage change (correct, error, wrong currency)**, unverifiable arithmetic is not a contradiction, **different units** (currency mismatch fails, scales convert), text operands and low OCR blocked, OCR-suspect cell never corrected |
+| unit/verification/test_nli_verifier.py | 8 | Labels by name in the real model's order; incompatible labels refused; **tiny local DeBERTa-v2** (random weights, no download) through the real `HFNLIModel` path: labels, limit = min(tokenizer, positions), softmax, batching (2, 2, 1), truncation flag; fake model mapping and one batched call |
+| unit/verification/test_citation_validator.py | 8 | Every ground-truth field; identical wording is not enough; unknown evidence flagged, never invented; unregistered document and missing page; page text must contain the evidence; bbox outside the page; stale; no page source → region not claimed |
+| unit/verification/test_confidence_calibrator.py | 3 | Formula and factors; unsupported = 0; answer = minimum; no calibrated confidence until Phase 8 |
+| unit/verification/test_answer_verifier.py | 18 | **Verified** text + table answer (contract round trip, confidence None); **arithmetic error** → CONTRADICTED and abstention; **unsupported claim** abstains; **invalid citation** prevents VERIFIED; **contradictory documents** → unresolved cross-document conflict; **different reporting periods** → resolved conflict, VERIFIED; **different units**; **missing evidence** abstains; **low-score abstention**; **Phase 5 flags need a deterministic proof** (USD million, -65) and stay unresolved otherwise; OCR-suspect cell; **truncated pair never support**; **multi-premise** within and beyond the limit; stale citations; one NLI batch + CPU time; retrieval models released only when configured; **no LLM call**; generator conflicts kept |
+| integration/test_verification_pipeline.py | 3 | `ask_trustqa` on real files: VERIFIED with citations checked against the stored `document.jsonl`/`pages.jsonl`, one LLM call in total; a contradicting corpus document → conflict and abstention; evidence from an old index build is stale at verification |
+| integration/test_verification_models.py | 3 (`requires_models`) | Real NLI model: labels from its config, limit 512, revision; entailment/neutral/contradiction; the demo claims end to end. **Skipped: weights not cached** |
+
+Changed tests (D-22 / Known issue 15): `unit/retrieval/test_retrieval_store.py::test_budget_must_cover_every_consuming_model` now expects three child tokenizers and refuses a budget without the NLI tokenizer; `integration/test_retrieval_models.py::test_gate_rechunked_with_the_real_tokenizer_and_checked_512` now expects `max(BGE, XLM-R, DeBERTa-v3)` and checks every child against the **real NLI tokenizer** too (passed: no child exceeds 448 in any of the three counts); `tests/retrieval_builders.retrieval_config` points the NLI model id at the local test tokenizer.
+
+Failures found and fixed during Phase 6:
+
+1. **Code (numbers):** a percentage-change claim (`rose 30%`) over EUR operands was rejected as a unit mismatch before the change was computed. Fixed; a non-percentage arithmetic claim in the wrong currency still fails (test added).
+2. **Code (numbers):** the implicit-operand search skipped wrong-currency cells and then cleared the failed unit check. Fixed: a non-percentage unit mismatch stays failed.
+3. **Code (decision):** a number matched in TEXT evidence supported a claim without NLI entailment, so a non-entailing or truncated premise could support ("three new laboratories"). Fixed: text matches also need non-truncated entailment; table matches are proven structurally.
+4. **Code (numbers):** only the first matching operand was a support candidate, so a second cited document stating the value was ignored. Fixed.
+5. **Test expectations:** the low-score test's claim contained "three", so the OCR number rule fired first; the D-22 tests expected two child tokenizers.
+
+**NLI model download (approved): failed 3 times on this network.**
+
+- **Size check first:** the Hub repository has 9.65 GB, mostly ONNX variants (4 × 643 MB, 1,742 MB, 1,840 MB) and a duplicate `pytorch_model.bin` (1,740 MB). Only `model.safetensors` (1,740.3 MB) and 11 MB of config/tokenizer files were requested (`allow_patterns`), pinned to revision `bab4bc71…`.
+- **Attempt 1** (default Xet transfer): `RuntimeError: … CAS Client Error: Request middleware error: error sending request for url (https://us.aws.cdn.hf.co/xorbs/…)` after 28 min 8 s. The config and tokenizer files had completed.
+- **Attempt 2** (`HF_HUB_DISABLE_XET=1`, plain HTTP): repeated `peer closed connection` / `The read operation timed out`, resuming each time; at most 73 MB of 1,740 MB arrived; failed after 26 min 34 s and the partial file was removed.
+- **Direct check:** `curl -r 0-20000000` of the same URL: HTTP 302 then **exit 35 (SSL connect error)** to the CDN after 55 s.
+- **Attempt 3** (default Xet): the same CAS error after 19 min 24 s.
+- **Consequence:** the real model has not been loaded; its labels and limit are verified from its config and tokenizer only; NLI RAM and CPU time per claim are **not measured** (D-05 below); the 3 real-model tests skip.
+
+**Review round 1 (2026-11-05).** The user downloaded the weights. Environment unchanged (§6.2).
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1`: load `get_nli_model` and score 3 sanity pairs | loaded; `id2label` read from the model config `{0: contradiction, 1: entailment, 2: neutral}`, normalised by name; limit 512; device cpu; first load 53.5 s. Entailment 0.9986 / contradiction 1.0000 / neutral 0.9989 on the expected pairs. Revision first `None` (partial snapshot, §6.1), fixed → `bab4bc71…` |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_verification_models.py` | **3 passed** in 33.8 s |
+| `pytest tests/unit/ingestion/test_docling_adapter.py::test_real_docling_table_header_never_silently_lost` (network) | **1 passed** in 40.6 s (Known issue 31 resolved: earlier failures were the network) |
+| `HF_HUB_OFFLINE=1` + `pytest -m "not integration" -p no:cacheprovider` | **544 passed, 2 skipped, 69 deselected** in 45.7 s |
+| `pytest -p no:cacheprovider -rEs` (full suite, network allowed) | **614 passed, 1 skipped, 0 failed** in 188.6 s; 5 warnings (Docling deprecations, torch.jit). Skip: the opt-in live LLM test; the 3 real-NLI tests ran and passed |
+
+New tests in round 1: `unit/verification/test_quality_and_conflicts.py` (11, incl. both `quality_aware` settings): support decided without quality; a low-quality page with real support is qualified, not dropped; a clean extraction does not prove support; table numbers with warnings stay supported and are qualified only when quality-aware; qualifier kinds; a definition difference explains a cross-document conflict; a scope difference in the cited evidence is not a contradiction; an unexplained conflict stays unresolved and shows both sources. Changed: `test_text_evidence_operands_and_low_ocr` (the number engine now flags, the verifier decides).
+
+**NLI memory and CPU** (`scripts/measure_model_memory.py --scenario …`, each scenario in a fresh process, Windows peak working set; premises of 422 DeBERTa tokens = worst case near the 448 child budget; batch 8; system RAM before: 12.91 of 15.92 GB used by other applications):
+
+| Scenario | Peak working set | RSS after load | Load | 20 pairs: wall / CPU | Per pair: wall / CPU |
+| --- | --- | --- | --- | --- | --- |
+| nli (NLI alone) | **3,230 MB** | 2,240 MB | 4.7 s (cold first load: 53.5 s) | 50.8 s / 400.1 s | 2.54 s / 20.0 s |
+| all3 (embedder + reranker + NLI resident) | **4,420 MB** | 3,842 MB | 0.8 + 6.0 + 4.3 s | 51.6 s / 402.9 s | 2.58 s / 20.1 s |
+| verification (retrieval used, released, then NLI) | **3,258 MB** (RSS 2,057 → 545 MB after release) | 2,324 MB | 0.7 + 6.0 + 4.1 s | 49.2 s / 388.9 s | 2.46 s / 19.4 s |
+
+CPU seconds exceed wall time because torch uses the 8 cores.
+
+**Real end-to-end on the 3 demo questions** (real retrieval + real NLI; generation only from the cached v2 responses, with an HTTP transport that refuses every call, so no LLM call was made):
+
+| Question | `quality_aware: true` | `quality_aware: false` | NLI pairs, CPU per claim |
+| --- | --- | --- | --- |
+| Revenue of North and South (demo table) | VERIFIED; both claims semantic SUPPORTED → final SUPPORTED with `score_reduction` + `qualification` (score 0.948 → 0.772; warnings NO_TABLE_HEADER, MISSING_UNIT, IRREGULAR_ROW_LENGTH, OCR_SUSPECT_NUMBER) | VERIFIED; SUPPORTED, no action, score 0.948 | 10 pairs, 33.6 CPU-s (16.8 per claim), 4.3–6.7 s wall |
+| Stations in the field survey | VERIFIED; SUPPORTED ("forty two" proven + entailment 0.994); no action: the evidence is `docling_ocr` without a confidence (D-11), so no OCR-confidence rule can apply | VERIFIED, same | 5 pairs, 43.8–56.2 CPU-s; wall 7.9 s, but **468 s in one run while system RAM was at 14.72/15.92 GB (paging, Known issue 22)** |
+| Net profit 2025 (unanswerable) | INSUFFICIENT_EVIDENCE (generator: no claims) | same | 0 pairs |
+
+Controlled comparison (3 questions only, Phase 8 does the real one): the statuses were identical with and without quality-aware handling; quality-aware handling only qualified and down-scored the two table claims. Retrieval took 34.8 s on the first question (cold load) and 8.3–10.8 s on later ones because the retrieval models are released before NLI and reloaded per question (D-05 trade-off).
+
 ## 8. Decision register
 
 | ID | Decision | Status |
@@ -1020,8 +1191,8 @@ Every call reloaded the model (7–8 s) because it is unloaded after each answer
 | D-01 | Primary LLM provider and exact model ID | **DECIDED (2026-11-04): local Ollama 0.40.14, model `qwen3:4b-instruct-2507-q4_K_M`, digest `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`; temperature 0, seed 42, `num_ctx` 8192, `num_predict` 2048; `limits.llm_timeout_s` 420.** Single provider; config selects the model; no multi-provider orchestration. History: Gemini (`gemini-3.5-flash`, temperature 1.0 per Google's Gemini 3 guide) was chosen first, but every call returned HTTP 403 "The Gemini API free tier is not available for this project" (also `gemini-3.7-flash`, `gemini-3.1-flash-lite`), so D-01 was reopened. Benchmark of `qwen3:4b-instruct-2507-q4_K_M` vs `qwen2.5:7b-instruct-q4_K_M` in §7.4: the 4B kept `(65)` verbatim (the 7B wrote `-65`), filled the answer field, gave identical output on both runs of all 3 questions (the 7B did not on 1 of 3), was about 1.6x faster, and needs 3.89 GB vs 5.47 GB. Reproducibility comes from the response cache (D-29), the seed and the full settings in every `GenerationMetadata`, not from temperature 0. |
 | D-02 | Coordinate convention | **Verified for PyMuPDF and Tesseract**, including rotation against rendered ink. **Docling on rotated pages: verified on the 90° demo page only** (laptop, 2026-11-04, §7.1); other rotations and real-world PDFs are untested, so the size check and alignment self-check stay in place. |
 | D-03 | `doc_id` = `DOC_` + 16 hex chars of the SHA-256 | **APPROVED (2026-11-04).** `doc_id` = `DOC_` + the first 16 hex characters of the file's SHA-256. `DOC_###` is a display label only, never a key. |
-| D-04 | NLI model `cross-encoder/nli-deberta-v3-large` | Candidate; unverified |
-| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. **Phase 4 measurement (2026-11-04, §7.2):** peak working set embedder 934 MB, reranker 2,189 MB, both resident 2,350 MB (14.8 GB machine). With `max_loaded_models: 1`, warm queries take 10.6 s because both models are reloaded per query; with 2 they take 3.3 s. **APPROVED and applied (2026-11-04): `limits.max_loaded_models` 1 → 2** (embedder + reranker resident, 2.35 GB peak). Re-check when the NLI model (DeBERTa-v3-large, likely the largest) is measured in Phase 6. **Phase 5 amendment (approved 2026-11-04):** the LLM runs in the Ollama server process (3.89 GB measured); `generation.keep_alive` is configurable and `generation.unload_after_generation` (default true) unloads it after every answer so the Phase 6 NLI model never shares RAM with it; a pre-call `LOW_AVAILABLE_RAM` warning (never an error) fires when available RAM is below `generation.model_ram_gb`. See Known issue 22. |
+| D-04 | NLI model `cross-encoder/nli-deberta-v3-large` | **APPROVED (2026-11-06); verified on the laptop 2026-11-05.** Revision `bab4bc7178836f731dcfd18c06ca9def0a137712` loads offline with the installed transformers 5.22.1 (`DebertaV2ForSequenceClassification`); labels read by name from `config.id2label` = `{0: contradiction, 1: entailment, 2: neutral}`; input limit 512 (tokenizer and positions); sanity pairs correct; real-model tests 3/3; demo claims verified end to end. CPU cost: 2.5 s wall / 20 CPU-s per 422-token pair, 0.4–0.7 s wall per pair on the demo chunks. No other model was substituted. |
+| D-05 | Resource limits | **APPROVED and applied to `configs/default.yaml` (2026-11-04).** Target machine: Windows 11, CPU only (Ryzen 7 7730U, 8 cores / 16 threads, no CUDA), 14.8 GB usable RAM, about 87 GB free disk (measured 2026-11-04). Changes: `limits.parse_timeout_s` 900 → 1800 and `limits.max_pages_per_pdf` 300 → 200 (measured Docling CPU time was about 2–6 s per synthetic page, so a 300-page PDF could exceed 900 s); `models.device` `auto` → `cpu` (explicit, no GPU); `ingestion.docling.num_threads` 4 → 6 (8 physical cores, leaving headroom). Unchanged: `max_upload_mb` 50, `ocr_page_timeout_s` 120, `max_concurrent_jobs` 1, `max_loaded_models` 1 and `model_load_timeout_s` 600, to be revisited once embedder, reranker and NLI memory is measured in Phases 4 and 6. **Phase 4 measurement (2026-11-04, §7.2):** peak working set embedder 934 MB, reranker 2,189 MB, both resident 2,350 MB (14.8 GB machine). With `max_loaded_models: 1`, warm queries take 10.6 s because both models are reloaded per query; with 2 they take 3.3 s. **APPROVED and applied (2026-11-04): `limits.max_loaded_models` 1 → 2** (embedder + reranker resident, 2.35 GB peak). Re-check when the NLI model (DeBERTa-v3-large, likely the largest) is measured in Phase 6. **Phase 5 amendment (approved 2026-11-04):** the LLM runs in the Ollama server process (3.89 GB measured); `generation.keep_alive` is configurable and `generation.unload_after_generation` (default true) unloads it after every answer so the Phase 6 NLI model never shares RAM with it; a pre-call `LOW_AVAILABLE_RAM` warning (never an error) fires when available RAM is below `generation.model_ram_gb`. See Known issue 22. **Phase 6 amendment APPROVED (2026-11-06; measured 2026-11-05, §7.5):** during verification only the NLI model is resident in the Python process: the LLM is unloaded after generation (Ollama) and `verification.unload_retrieval_models: true` frees the embedder and reranker before the NLI model loads. Peak working set 3,258 MB (verification scenario) instead of 4,420 MB with all three resident (all3) — 1.16 GB less on a machine where other applications already use about 12.9 GB. Keep `limits.max_loaded_models: 2` (the pool then evicts the NLI model when the next question reloads both retrieval models) and `verification.unload_nli_after: false`. Cost: per question the retrieval models reload (~7 s) and the NLI model reloads (4–5 s warm); measured retrieval 8.3–10.8 s per later question vs 3.3 s warm in Phase 4. |
 | D-06 | Docling OCR vs Tesseract | **RESOLVED.** Docling OCRs with pinned Tesseract. An item or table is `docling_ocr` when it has no native-text support under its box and lies on a bitmap or a page with no text layer. TrustQA's Tesseract runs only on pages or regions that need OCR and got no Docling OCR output. Broken text layers are discarded together with Docling's output for that page, and the page is OCR'd once. Proven by a call-count test. |
 | D-07 | 512-token model limit vs 800-token chunks | **APPROVED (2026-11-04): parent chunks 300/800/80; child chunks capped at 448 (512 − 64).** `min/max/overlap` = 300/800/80 are unchanged and govern **parent** chunks (generation context). **Child** chunks, the units that get embedded, reranked and NLI-checked, are capped at `model_max_input_tokens (512) − reserved_query_tokens (64) = 448`, so query or claim plus chunk fit a 512-token cross-encoder and nothing is silently truncated. 512 comes from the model cards and is to be verified against `tokenizer.model_max_length` in Phase 4. **Phase 4: verified 512 for the embedder and reranker tokenizers and `max_seq_length` 512 for both loaded models (NLI pending, Phase 6).** **AMENDMENT (2026-11-04, D-22 approved):** a child chunk must fit EVERY model that consumes it. The 448 child budget is applied to the **maximum** token count over `chunking.tokenizer_id` and `chunking.child_budget_tokenizers` (default `[BAAI/bge-reranker-base]`; Phase 6 appends the NLI tokenizer). Parents (300/800/80) are still counted with `tokenizer_id` only. Child records carry `tokenizer_id = "max(<ids>)"` and `token_count` = that maximum; `chunks_manifest.json` records `child_tokenizer_id` and every tokenizer with its role and exactness. `CHUNKER_VERSION` is now `trustqa-chunker-2`, and the gate re-chunks documents chunked under the old rule. |
 | D-08 | Page classes, ablation groups, benchmark categories | Adopted |
@@ -1048,6 +1219,9 @@ Every call reloaded the model (7–8 s) because it is unloaded after each answer
 | D-29 | LLM reproducibility | **APPROVED (2026-11-04).** On-disk response cache keyed by (model ID, prompt version, hash of the full request + configured digest), raw responses preserved. Temperature 0 + seed was not fully deterministic in the benchmark: the 7B model gave different table output with Ollama's prompt cache off (run 1) vs on (run 2). Never mix models within one evaluation run; the fallback model, if ever used, is recorded as a D-01 amendment. |
 | D-30 | Claim decomposition | `inline` by default: the answer call returns atomic claims (1 LLM call per question, measured 4–49 s on the demo questions). `llm` mode adds a separate decomposition call (2 calls). Claim records are built and checked deterministically in both modes. |
 | D-31 | Prompt v2 and verbatim checks | **APPROVED (2026-11-04).** Prompt v2 adds each warning's message (cell/location) to the evidence `quality` attribute, after v1 attributed an OCR warning to the wrong value. `prompt_version` is v2, and v1 cache entries are kept but never reused. The verbatim check now also covers units next to numbers (`UNIT_NOT_VERBATIM`) and the answer text, not only claims. Flags only; nothing is corrected. No further prompt iteration in Phase 5: the remaining unit rewrite is left for Phase 6 (Known issue 24). |
+| D-32 | Deterministic number interpretation | **APPROVED (2026-11-06).** Exercised on the real demo table (USD million = USD m proven). Digits via the Phase 2 parser (accounting negatives, separators, %; OCR-suspect and locale-ambiguous values never interpreted); number words; scales k/m/mn/million/bn/billion; currency codes, symbols and words; percent; energy/power/mass families. `USD m` == `USD million`. Bare `m` is ambiguous. Years without a unit are periods. No currency conversion. Tolerance: half a unit of the claim's last decimal + configured tolerances (0). |
+| D-33 | Support rules | **APPROVED (2026-11-06), as revised in round 1.** Semantic support is decided from NLI + numbers only, never from extraction quality: table numbers by structured-cell proof with row- and column-label binding; text numbers by value match AND non-truncated NLI entailment; non-numerical claims by NLI entailment ≥ 0.70. Truncated pairs never support. Before a contradiction, detectable period, unit, definition, scope, population and version differences are checked (spec §8): explained → resolved conflict (or INSUFFICIENT_EVIDENCE for a cited mismatch); unexplained → unresolved conflict showing both sources; support plus unresolved contradiction → INSUFFICIENT_EVIDENCE. |
+| D-34 | Scores, confidence and quality policy | **APPROVED (2026-11-06), as revised in round 1.** `uncalibrated-heuristic-v1`: a semantic score (support strength, unit-unverified, Phase 5 flag and conflict factors) and a quality-adjusted score (× OCR and warning factors), both reported. `verification.quality_aware` (default true) applies quality as recorded actions (abstention / score_reduction / qualification); false records quality only. All thresholds (entailment and contradiction 0.70, OCR 0.70, scores 0.50) are initial and UNCALIBRATED; raw OCR confidence is never a probability. `FinalAnswer.confidence` stays `None` until Phase 8 calibrates. |
 
 ## 9. Known issues and risks
 
@@ -1065,7 +1239,7 @@ Every call reloaded the model (7–8 s) because it is unloaded after each answer
 12. **Docling OSD failures are not surfaced.** Docling's Tesseract orientation detection fails on short scanned pages (`OSD failed … Too few characters`, stderr only; seen on the scanned and garbage-layer demos). OCR text is still produced, but a rotated *scan* might not be auto-corrected, and TrustQA records no warning for it.
 13. **Hugging Face cache on Windows.** Symlinks are unsupported without Developer Mode, so `huggingface_hub` uses a degraded cache that may store duplicate files. Functionally fine; affects disk use only.
 14. **Docling deprecation warnings.** Docling 2.145.0 emits `DeprecationWarning`s for `force_full_page_ocr` and `generate_table_images` from its own defaults (TrustQA sets neither). Re-check when Docling is upgraded.
-15. **Reranker truncated some table row-group children.** **RESOLVED (2026-11-04)** by the D-07 amendment (D-22): the child budget is now the max over the embedder and reranker tokenizers. Phase 6 must add the NLI tokenizer to `chunking.child_budget_tokenizers`; `check_budget_coverage` should then cover the NLI model as well.
+15. **Reranker truncated some table row-group children.** **RESOLVED (2026-11-04)** by the D-07 amendment (D-22). **Phase 6 completed it:** `cross-encoder/nli-deberta-v3-large` is in `chunking.child_budget_tokenizers`; `check_budget_coverage` requires the NLI model; the gate re-chunks (`TOKENIZER_CHANGED`); with the real tokenizers no demo-test child exceeds 448 in the BGE, XLM-R or DeBERTa count (§7.5). Claim + evidence pairs that still exceed 512 are flagged and never support.
 16. **Heading-only child before a table.** A heading directly before a table with no following text (multipage demo: "Expenditure Schedule") becomes its own child chunk and can outrank the table for queries that repeat the heading. Phase 3 chunk text is deliberately unchanged. **Evaluated mitigation (§7.3):** `retrieval.index_section_path=true` ranks the table first for "Which line items are in the expenditure schedule?". For the bare query "Expenditure Schedule" the heading child stays first and the table comes a close second. D-25: default stays `false`; deferred to Phase 8 as an ablation on real PDFs and the benchmark.
 17. **Two Phase 3 tests depended on the tokenizer cache.** **RESOLVED (2026-11-04):** `test_manifest_records_config_tokenizer_and_inputs` now injects `ApproxTokenCounter`, and `test_chunk_script` points `TRUSTQA__CHUNKING__TOKENIZER_ID` at a non-existent path with `TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS=[]`. Both force the labelled estimate and are deterministic on any machine. Their expected chunker version is now `trustqa-chunker-2` (D-22).
 18. **Unexplained 150 s first tokenizer-gate run.** In the first end-to-end build (2026-11-04, §7.2) the gate stage took 149.6 s for 7 small documents. The log shows the re-chunking itself took < 1 s. Later runs on the same machine and data took 14.9 s (profiled, mostly importing `transformers`/`torch`) and 12.8 s (the post-D-22 re-chunk of all 7 documents). Loading the tokenizer takes 0.1 s online and offline. The likely cause is a cold first import (disk cache or antivirus scanning the torch DLLs), but it is **not confirmed**. Watch first-run timings on a fresh boot.
@@ -1077,24 +1251,33 @@ Every call reloaded the model (7–8 s) because it is unloaded after each answer
 21. **Stray tracked files.** **RESOLVED (2026-11-04):** `tatus` (a captured colour `git diff` of `test_docling_adapter.py`, phase-3 copy vs repository) and `tqa_phase1 trustqa_phase2 trustqa_phase3` (the `less` pager help screen, 327 lines) were removed with `git rm` (staged, not committed).
 22. **System RAM is nearly exhausted during generation.** Confirmed again in the live runs: `LOW_AVAILABLE_RAM` fired on 3 of the 7 live calls (e.g. 3.56 GB available vs 3.89 GB needed). In the D-01 benchmark (2026-11-04), 12.76 of 15.92 GB was already in use by other applications before TrustQA loaded anything. Peak system use reached **15.92 GB (100%)** with the embedder, reranker and the 4B LLM loaded, and Windows paged the Python process. **Advice: close other applications (browsers, IDE extensions) during evaluation runs.** Mitigations in place: the LLM is unloaded after each answer (D-05 amendment) and `LOW_AVAILABLE_RAM` is logged.
 23. **Temperature 0 + seed is not fully deterministic.** The 7B candidate produced different output for an identical request with Ollama's prompt cache off vs on. The 4B model matched 3 of 3, but that is a small sample. Reproducible re-runs rely on the response cache (D-29).
-24. **Live prompt behaviour (v1 → v2): one defect remains, left for Phase 6 to catch.** Verified 2026-11-04 with 7 live calls: the live test and 3 examples with v1, then 3 examples with v2 (§7.4).
+24. **Live prompt behaviour (v1 → v2): one defect remains; Phase 6 now catches it.**
     - **Correct:** JSON valid 7/7; numbers verbatim in claims 7/7 (`1,234.5`, `(65)`, "forty two"); model status equals derived status 7/7; abstention on the unanswerable question; no invented citations.
     - **Fixed by v2:** the OCR warning is now attributed to the right cell ("cell (2,2) raw='1O5'"). With v1 the model blamed `(65)`.
-    - **Remaining, not fixed (no further iteration, D-31): the model expands the unit "USD m" to "USD million".** With v1 this happened only in the answer text; with v2 it happened in both claims and the answer. It is now detected deterministically: `UNIT_NOT_VERBATIM` ×3 in the v2 table example, never corrected. **Phase 6 must treat a `UNIT_NOT_VERBATIM` claim as unverified on its unit** ("m" vs "million" is the same scale here, but the generator never decides that), and must not mark such a claim SUPPORTED on the strength of the number alone.
+    - **Remaining, not fixed (no further iteration, D-31): the model expands the unit "USD m" to "USD million".** With v1 this happened only in the answer text; with v2 it happened in both claims and the answer. It is now detected deterministically: `UNIT_NOT_VERBATIM` ×3 in the v2 table example, never corrected. **Phase 6 must treat a `UNIT_NOT_VERBATIM` claim as unverified on its unit** ("m" vs "million" is the same scale here, but the generator never decides that), and must not mark such a claim SUPPORTED on the strength of the number alone. **Phase 6 (2026-11-04):** the verifier treats the flag as an input: "USD million" vs "USD m" is SUPPORTED only through the deterministic unit-equivalence proof recorded in `NumericalCheck.notes` (test `test_phase5_flags_need_a_deterministic_proof`); an unprovable flagged claim stays INSUFFICIENT_EVIDENCE.
 25. **`httpx` listed under development dependencies.** **RESOLVED (2026-11-04, approved):** moved to the runtime section of requirements.txt (`httpx==0.28.1`) and to `[project] dependencies` in pyproject.toml (`httpx>=0.27`), versions unchanged, nothing installed; `pip check`: no broken requirements.
 26. **The LLM timeout is per HTTP call.** `limits.llm_timeout_s` (420) bounds each call; with `llm_max_retries` 2, connection-level retries can add backoff time on top. Timeouts themselves are not retried. Model load is included in the call (first-call load measured 12.5 s).
 27. **Gemini key still in `.env`.** `.env` still holds the Gemini key under `TRUSTQA_LLM_API_KEY` from the first D-01 attempt. It is unused: `generation.api_key_env` defaults to `null`, so nothing is sent. The user will remove it; `.env` is not read or edited by the assistant.
 28. **Number-word detection is heuristic.** `NUMBER_NOT_VERBATIM` uses a fixed English list of number words and a digit pattern. Words like "one" in "one of the regions" can be flagged when the evidence phrases it differently. These are warnings only; Phase 6 does the numeric judgement.
+29. **Real NLI model not downloaded.** **RESOLVED (2026-11-05):** the user downloaded `model.safetensors`; the model loads offline, the real-model tests pass (3/3) and memory/CPU are measured (§7.5).
+30. **Part V §4 interpretation.** **RESOLVED (2026-11-05):** the user supplied the Part V §4 text and the spec §8 conflict requirements. Implemented in review round 1: support decided independently of quality; quality recorded always and applied only under `verification.quality_aware` as recorded actions; the OCR rules are labelled initial and uncalibrated; definition/scope/population/version differences explain conflicts. Remaining for Phase 8: the controlled comparison with and without quality-aware handling.
+31. **Real-Docling test failed while the Hugging Face Hub was unreachable.** **RESOLVED (2026-11-05):** re-run passed (1 passed, 40.6 s); the 2026-11-04 failures were `RemoteProtocolError` from the Hub. Docling still contacts the Hub when online, so a network outage can fail this test again.
+32. **Binding heuristics.** Table binding needs the row label in the claim (and a column-label word when there is one); text binding needs half of the claim's content words in the operand's sentence. Paraphrased entity names ("the northern region" for "North") do not bind, leaving such claims unverified rather than wrong. Arithmetic recognition is cue-word based (total, rose by, %, times).
+33. **Thresholds and scores are uncalibrated.** Entailment/contradiction 0.70, OCR 0.70 and the 0.50 score thresholds are initial values; the score formula is a documented heuristic. Phase 8 calibrates them.
+34. **Region check depends on stored page text.** `region_contains_evidence` compares normalised evidence text with `PageRecord.text_representation`; synthetic test pages without page text give `None` (not checked).
+35. **Answer text is shown as generated.** Claims are verified individually; Phase 5 flags on the answer text itself are passed through (`ANSWER_TEXT_FLAGGED`, info), and the answer text is not rewritten.
+36. **Docling OCR has no confidence (D-11), so the OCR-confidence rule cannot fire for it.** On the demo, the survey sentence is `docling_ocr` with `ocr_confidence: None`; only Tesseract OCR carries a confidence. Quality-aware handling then relies on warning codes alone for Docling OCR.
+37. **Quality warnings are evidence-level, not cell-level.** A table's `OCR_SUSPECT_NUMBER` (for the `1O5` cell) appears in the quality record of every claim citing that table, including claims about other cells, and lowers their quality-adjusted score. Cell-level flags are used only for the numeric operands themselves.
+38. **Retrieval and NLI reload per question under the D-05 proposal.** Releasing the retrieval models before NLI costs ~7 s per question for reloading them and 4–5 s for reloading NLI (§7.5). It is configurable (`verification.unload_retrieval_models`).
+39. **Paging dominates when RAM is short.** One NLI step took 468 s wall for 56 CPU-s while system RAM was at 14.72 of 15.92 GB (§7.5). Same advice as Known issue 22: close other applications during evaluation.
+40. **Conflict explanations are keyword based.** Definitions, scope, populations and versions are detected only when written with listed keywords; paraphrased differences leave a conflict unresolved (the safe side).
 
-## 10. Exact next steps (after Phase 5)
+## 10. Exact next steps (after Phase 6)
 
 Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 2`), D-21 (approved, reason recorded), the Phase 3 test fixes and the stray-file removal (staged with `git rm`). Committed after approval on 2026-11-04.
 
 1. **Done:** Phase 4 approved and committed (2026-11-04).
 2. **D-25 (decided):** `index_section_path` stays `false`. Phase 8 evaluates it as an ablation on real PDFs and the benchmark.
 3. **Phase 5: complete and committed (2026-11-04).** Live test passed (prompt v1). `httpx` is a runtime dependency (Known issue 25 resolved). The examples are real v2 output. Prompt v2 and the unit/answer-text checks (D-31) are applied. Known issue 24 leaves one defect for Phase 6: unit expansion "USD m" → "USD million", flagged as `UNIT_NOT_VERBATIM`.
-4. **Phase 6:**
-   - add the NLI tokenizer to `chunking.child_budget_tokenizers` and extend `check_budget_coverage` to the NLI model (Known issue 15);
-   - measure NLI memory and re-check D-05;
-   - treat `UNIT_NOT_VERBATIM` and `NUMBER_NOT_VERBATIM` flags from Phase 5 as inputs to the numeric checks (Known issue 24);
-   - optional: re-run the live test with prompt v2 (it last ran with v1).
+4. **Phase 6: APPROVED (2026-11-06) and committed.** D-04, D-05 (only the NLI model resident during verification; `max_loaded_models: 2`; `unload_nli_after: false`), D-32, D-33 and D-34 approved. Carried to Phase 8: the controlled comparison with and without `verification.quality_aware`, and calibration of all thresholds and scores. Optional: re-run the live LLM test with prompt v2 (it last ran with v1).
+5. **Phase 7** (FastAPI + Streamlit): not started; begins only on explicit approval.

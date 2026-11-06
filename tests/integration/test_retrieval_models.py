@@ -61,18 +61,24 @@ def test_gate_rechunked_with_the_real_tokenizer_and_checked_512(indexed):
     # NO child exceeds either model's budget (before D-22, two 3-page-table row groups needed 536 / 548
     # XLM-R tokens).
     assert rep.over_length == {} and build.over_length == {}
-    child_id = f"max({EMBEDDER},{RERANKER})"
+    # Phase 6 (Known issue 15): the NLI tokenizer is part of the child budget too
+    nli_id = cfg.models.nli.model_id
+    child_id = f"max({EMBEDDER},{RERANKER},{nli_id})"
     assert {c.tokenizer_id for c in build.chunks.values() if c.chunk_level is ChunkLevel.PARENT} == {EMBEDDER}
     assert {c.tokenizer_id for c in build.chunks.values() if c.chunk_level is ChunkLevel.CHILD} == {child_id}
     emb, rr = mgr.embedder, mgr.reranker
     assert emb.max_seq_length == 512 and emb.dim == 384
+    from transformers import AutoTokenizer
+
+    nli_tok = AutoTokenizer.from_pretrained(nli_id, local_files_only=True)
     budget = cfg.chunking.child_max_tokens
     for c in build.chunks.values():
         text = c.content.text_representation
         n_emb, n_rr = emb.count_tokens(text) - 2, rr.count_tokens(text) - 2   # minus [CLS]/[SEP], <s>/</s>
+        n_nli = len(nli_tok.encode(text, add_special_tokens=False))
         if c.chunk_level is ChunkLevel.CHILD:
-            assert n_emb <= budget and n_rr <= budget, (c.chunk_id, n_emb, n_rr)
-            assert c.token_count == max(n_emb, n_rr)        # real counts from both tokenizers
+            assert n_emb <= budget and n_rr <= budget and n_nli <= budget, (c.chunk_id, n_emb, n_rr, n_nli)
+            assert c.token_count == max(n_emb, n_rr, n_nli)  # real counts from all three tokenizers
         else:
             assert c.token_count == n_emb                   # parents: embedder tokenizer only
 

@@ -132,10 +132,15 @@ def test_gate_refuses_approximate_counter():
 
 def test_budget_must_cover_every_consuming_model():
     cfg = load_config(env={})
-    assert cfg.chunking.child_tokenizer_ids == ["BAAI/bge-small-en-v1.5", "BAAI/bge-reranker-base"]
-    G.check_budget_coverage(cfg)                                          # defaults cover embedder + reranker
+    assert cfg.chunking.child_tokenizer_ids == ["BAAI/bge-small-en-v1.5", "BAAI/bge-reranker-base",
+                                                "cross-encoder/nli-deberta-v3-large"]
+    G.check_budget_coverage(cfg)                              # defaults cover embedder + reranker + NLI (Phase 6)
     bad = load_config(env={}, overrides={"chunking": {"child_budget_tokenizers": []}})
     with pytest.raises(ConfigError, match="reranker"):
         G.check_budget_coverage(bad)
-    G.check_budget_coverage(load_config(env={}, overrides={"chunking": {"child_budget_tokenizers": []},
-                                                           "retrieval": {"use_reranker": False}}))
+    no_nli = load_config(env={}, overrides={"chunking": {"child_budget_tokenizers": ["BAAI/bge-reranker-base"]}})
+    with pytest.raises(ConfigError, match="nli"):
+        G.check_budget_coverage(no_nli)                       # Known issue 15: the NLI premise must fit too
+    G.check_budget_coverage(load_config(env={}, overrides={
+        "chunking": {"child_budget_tokenizers": ["cross-encoder/nli-deberta-v3-large"]},
+        "retrieval": {"use_reranker": False}}))
