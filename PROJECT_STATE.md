@@ -4,8 +4,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 6 — Independent verification engine: APPROVED and committed (2026-11-06)** |
-| Last updated | 2026-11-06 (Phase 6 approved) |
+| Current phase | **Phase 7 — FastAPI and Streamlit interface: implemented and REVIEWED (2026-11-06); awaiting acceptance; not committed** |
+| Last updated | 2026-11-06 (Phase 7 review round 1) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -19,7 +19,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | 4 | Embeddings and hybrid retrieval (+ index lifecycle) | Implemented; review decisions D-05, D-21, D-22 applied; laptop 2026-11-04: **full suite 433 passed, 0 failed, 0 skipped**; real-model tests 5 passed (§7.3); **approved 2026-11-04** |
 | 5 | Grounded answer generation | **Implemented and committed 2026-11-04.** D-01 decided (local Ollama, `qwen3:4b-instruct-2507-q4_K_M`), prompt v2. Laptop: offline suite 467 passed, 2 skipped; **full suite 531 passed, 1 skipped, 0 failed** (the opt-in live LLM test); live test passed separately with v1 (§7.4) |
 | 6 | Independent verification engine | **APPROVED 2026-11-06** (D-04, D-05, D-32..D-34). Review round 1 applied 2026-11-05 (Part V §4 quality-aware split, spec §8 conflict explanations). Real NLI model loaded offline: 3 real-model tests passed. Offline suite 544 passed, 2 skipped; full suite **614 passed, 1 skipped, 0 failed** in 188.6 s; 5 warnings (Docling deprecations, torch.jit). Skip: the opt-in live LLM test; the 3 real-NLI tests ran and passed (§7.5) |
-| 7 | FastAPI and Streamlit interface | Not started |
+| 7 | FastAPI and Streamlit interface | **Implemented and reviewed 2026-11-06 (review round 1, §7.6); awaiting acceptance; not committed.** D-35..D-37 approved. Offline suite 582 passed, 3 skipped; full suite **662 passed, 2 skipped, 0 failed**. Real-model API end-to-end test (opt-in, approved) **1 passed** in 256 s. Review found and fixed a Windows file-replace race (Known issue 49). Open: a Phase 6 false-contradiction bug found by the real run (Known issue 50, needs approval to fix) |
 | 8 | Evaluation and final integration | Not started |
 
 ## 2. Repository tree (after Phase 3; Phase 4 additions listed at the end)
@@ -143,6 +143,37 @@ tests/
   unit/verification/test_quality_and_conflicts.py   (round 1) quality_aware true/false, explained conflicts
   changed: retrieval_builders.retrieval_config (local tokenizer also stands in for the NLI model),
            unit/retrieval/test_retrieval_store.py (NLI coverage), integration/test_retrieval_models.py (NLI counts)
+```
+
+Phase 7 additions:
+
+```
+.streamlit/config.toml       Streamlit: address 127.0.0.1, maxUploadSize 50, usage statistics off
+configs/default.yaml         api.{max_files_per_request, max_queued_jobs, job_history, page_render_dpi, max_render_dpi,
+                             staging_max_age_hours}, ui.{poll_interval_s, request_timeout_s}
+scripts/run_api.py           uvicorn, one worker, api.host (loopback only)
+scripts/run_ui.py            streamlit run src/trustqa/ui/app.py on 127.0.0.1
+src/trustqa/config.py        APIConfig fields + loopback-only host check (LOOPBACK_HOSTS); UIConfig fields
+src/trustqa/api/                                    PHASE 7
+  __init__.py                lazy exports (create_app, TrustQAService)
+  models.py                  request/response schemas (wrap the unchanged contract records + VerificationReport)
+  jobs.py                    JobManager: queued/running/done/failed + stages; workers = limits.max_concurrent_jobs
+  service.py                 TrustQAService: single owner of index/retriever/LLM client/NLI; uploads; page rendering
+  health.py                  /health checks (no model load)
+  app.py                     create_app: routes, TrustedHost + upload-size middleware, error mapping
+  display.py                 display rules shared with the UI (standard library only)
+src/trustqa/ui/                                     PHASE 7
+  client.py                  TrustQAClient (httpx); the UI's only way to the backend
+  views.py                   pure JSON -> display-row helpers (honesty rules)
+  app.py                     Streamlit page: Documents, Ask (+ source viewer), Evidence Explorer
+tests/
+  api_builders.py            API wired to fake models (FakeEmbedder/Reranker, local tokenizer, OllamaMock, FakeNLI)
+  ui_builders.py             MockAPI (httpx mock transport) serving a REAL Phase 6 VerificationReport
+  unit/api/test_api_{jobs,app}.py
+  unit/ui/test_ui_app.py     Streamlit AppTest against the mocked API
+  integration/test_api_pipeline.py          upload -> process -> index -> retrieve -> ask through the API
+  integration/test_ui_api_integration.py    AppTest UI driving the real API (TestClient transport)
+  integration/test_api_live.py              OPT-IN real models (TRUSTQA_RUN_E2E_TESTS=1)
 ```
 
 Index layout on disk: `indexes_dir/CURRENT` (active `index_build_id`) and
@@ -400,6 +431,23 @@ The schema is unchanged (still `1.1`). Phase 6 fills the existing `VerificationR
 - **Aggregation:** VERIFIED (all material claims SUPPORTED, every citation valid, no unresolved conflict, answer score ≥ `abstain_below_score`) > PARTIALLY_SUPPORTED (≥ 1 SUPPORTED claim) > INSUFFICIENT_EVIDENCE (abstained, with a reason).
 - **Memory (D-05 proposal, §8):** `verification.unload_retrieval_models` (default true) frees the embedder and reranker before the NLI model loads; the LLM is already unloaded after generation.
 - **`ask_trustqa`** (library only): retrieve → generate (D-01 LLM) → verify → `FinalAnswer` with stage timings.
+
+### Phase 7 — FastAPI backend and Streamlit frontend
+
+The schema is unchanged (still `1.1`). No Phase 1–6 module was changed; Phase 7 only calls them. Config gained `api.*` and `ui.*` keys and a loopback-only check for `api.host`.
+
+- **One owner process (D-05 kept).** `TrustQAService` holds one `IndexManager`/`Retriever` (embedder + reranker), one `OllamaClient` and the NLI model (through the Phase 6 verifier and the shared `ModelPool`). The UI never imports model or pipeline code (tested in a subprocess: no `torch`, `transformers`, `sentence_transformers`, `faiss`, `docling`, `trustqa.verification`, `trustqa.ingestion.pipeline` in `sys.modules`).
+- **Jobs** (`jobs.py`). Ingestion, index refresh, retrieval and questions are background jobs with `JOB_<32 hex>` ids, states `queued`/`running`/`done`/`failed`, the current `stage` and the list of stages with timestamps and details (`processing` file i/n, `indexing`, `retrieval`, `generation`, `verification`). Worker threads = `limits.max_concurrent_jobs` (1): jobs run strictly one at a time in FIFO order, with `queue_position`. Model use and index writes additionally hold `service.lock`. The queue is bounded by `api.max_queued_jobs` (HTTP 429 beyond). Failures become `error {code, message, details}` from `TrustQAError` (or `INTERNAL_ERROR`). Jobs are in memory only (`api.job_history` finished jobs kept); documents, records, index and LLM cache persist on disk.
+- **Request reads never touch files a job is writing (review round 1, Known issue 49).** Ingestion and index jobs hold `service.write_lock` while they write the registry, extraction JSONL, chunks and index (all atomic `os.replace`). Request threads (`/documents`, `/documents/{id}`, `/health` index status, the upload duplicate check, the viewer's registry lookup) go through `service.read_files`, which takes that lock WITHOUT blocking: free → fresh read and a stored snapshot; held → the last snapshot with `busy: true` and `as_of`; no snapshot yet → HTTP 503 `BUSY` with `Retry-After: 5` (`/health` reports index `state: busy`). Questions and retrieval only read those files, so they do not hold the write lock. The UI shows "showing the state as of …" and treats `BUSY` as information.
+- **No request blocks for minutes.** Every endpoint that may load a model returns `202` with a job; `/documents/upload` only validates (PyMuPDF open + page touch); `/health` and the document endpoints only read files; `/health` stayed responsive while a processing job ran (tested).
+- **Endpoints, each implemented once:** `POST /documents/upload` (stage + validate), `POST /documents/process` (job), `POST /ingest` = the same two handlers in one request (alias), `GET /documents`, `GET /documents/{doc_id}`, `GET /documents/{doc_id}/pages/{n}/image`, `POST /index/refresh` (job), `POST /retrieve` (job), `POST /ask_trustqa` (job, main route), `POST /query` = same handler as `/ask_trustqa` (alias, same body and result), `GET /jobs`, `GET /jobs/{job_id}`, `GET /health`. All have summaries, descriptions and response models in the OpenAPI schema (tested); the API description states the score, status, trace and coordinate conventions.
+- **Question flow.** The ask job calls exactly what `ask_trustqa_report` calls, in the same order: `Retriever.search` → `generate_answer(..., client, retriever)` → `verify_answer_report(..., retriever, nli)`, then sets `stage_timings_s["retrieval"]`. It is composed in the service only to report stages and to keep the retrieval diagnostics (per-stage candidate lists, retrieval warnings, model revisions) that `ask_trustqa_report` drops. Result `AskResult` = Phase 6 `VerificationReport` + `RetrievalDiagnostics` + `GenerationSummary` (draft status, model-reported status, uncertainty notes, aliases, evidence quality, LLM calls).
+- **Uploads.** PDFs only, checked with the Phase 2 `validate_pdf` (header, encryption, corruption, `limits.max_upload_mb`, `limits.max_pages_per_pdf`). The body size is checked from `Content-Length` before the multipart parser runs (`max_upload_mb × api.max_files_per_request + 1 MB`, HTTP 413), the file count per request is limited, and each file is copied with a running byte limit. Client filenames are never used for paths: each upload goes to `uploads_dir/_staging/UP_<32 hex>/<sanitised name>.pdf` (basename only; characters outside `\w.- ` replaced; Windows reserved names prefixed; the sanitised name is display-only and becomes the registry `filename`). Duplicates are flagged at upload (`already_registered_as`) and at processing (`duplicate`). Staged files are removed after processing when the registry keeps its own copy (`ingestion.copy_uploads`), and unprocessed ones after `api.staging_max_age_hours` at startup. Per-file rejections and failures are listed, never dropped.
+- **Binding.** `api.host` must be `127.0.0.1`, `localhost` or `::1` (config error otherwise); `run_api.py` uses one uvicorn worker; `TrustedHostMiddleware` rejects other `Host` headers (HTTP 400; DNS-rebinding protection). Streamlit runs on 127.0.0.1 with usage statistics off.
+- **`/health`** (always 200, `status` ok/degraded), nothing loaded: Ollama reachable, D-01 model present, installed digest vs `generation.model_digest`, server version, models Ollama has loaded (`OllamaClient.model_info` with a 3 s timeout); embedder, reranker (if enabled) and NLI config + weights in the local HF cache (`try_to_load_from_cache`, never downloads) with the cached commit; index `current`/`stale`/`empty` (or `error`) from `IndexManager.status()`; available RAM vs `generation.model_ram_gb`; Tesseract (cached 5 min); job counts; models loaded in this process.
+- **Source viewer.** `render_page` renders the displayed page with PyMuPDF (`get_pixmap`, rotation applied) and draws only the boxes passed in: pixel = (point − page origin) × pixels per point (D-02 top-left points). Boxes outside the page (1 pt tolerance) are refused (422). Tested at 0/90/180/270°: the drawn box lands within 3 px of the word's displayed position. The UI sends only recorded provenance bboxes; with none on the page it shows the page without a box, the warning "Region unavailable …" and the extracted passage; with some missing it draws the recorded ones and says so.
+- **Display honesty (UI and API).** Scores are printed as `0.812 (uncalibrated score)`, never as a percentage; the score note names `uncalibrated-heuristic-v1` and says calibrated confidence is not available (`FinalAnswer.confidence` stays empty). Raw OCR scores are labelled uncalibrated. NLI columns are labelled as the NLI model's softmax class probabilities used against uncalibrated thresholds. When a claim's semantic status differs from the final status, both are shown with the quality action(s) and reason(s); qualifications without a status change are shown too. The decision trace is labelled "rule outcomes recorded by the independent verifier … not model reasoning; no LLM chain-of-thought is requested or shown". Generator uncertainty notes are labelled as a field of the model's structured answer.
+- **UI** (`ui/app.py`): sidebar health; **Documents** tab (multiple-PDF upload in one request, parser choice and force re-process, processing status polled every `ui.poll_interval_s` by an auto-refreshing fragment, per-file outcome table, rejected/duplicate messages, document manager with index state, refresh-index job, per-document page table, all extraction warnings, OCR-quality warnings, optional page preview); **Ask** tab (question, overall status with explanation and abstention reason, answer text as generated, uncalibrated answer score, claim-level verification with semantic vs quality-adjusted status, citation buttons → source viewer with citation validation, contradictions/conflicts with both sources, answer warnings, OCR quality of the evidence); **Evidence Explorer** (retrieved evidence with dense/BM25/RRF/rerank ranks and raw scores, provenance per piece incl. bbox/method/OCR score/warnings; per claim: cited/supporting/contradicting evidence, NLI per pair incl. truncation, numerical checks with operands (value, raw text, unit, evidence, page, table, row, col, period), formula, claimed vs computed, unit consistency, tolerance, outcome and proof notes, the `numbers:` trace lines, citation validation with failure reasons, recorded extraction quality, decision trace; numerical validation log; conflicts; per-stage retrieval lists, retrieval warnings, generation metadata, thresholds, NLI run details, stage timings).
 
 ## 4. Data contract (schema `1.1`)
 
@@ -719,6 +767,29 @@ HeuristicScorer().claim_score(ClaimFeatures) / .answer_score(scores) / .calibrat
 
 All spec §10 functions are now implemented (`verify_answer` and `ask_trustqa` in Phase 6).
 
+Phase 7 public API:
+
+```python
+# trustqa.api
+create_app(service=None, *, config=None, jobs=None, allowed_hosts=LOOPBACK_HOSTS, ollama_http=None,
+           ram_probe=None) -> FastAPI
+TrustQAService(config=None, *, embedder=None, reranker=None, llm_client=None, nli=None, pipeline=None)
+    .stage_upload(filename, stream) -> UploadedFile ; .staged(upload_id) -> StagedUpload ; .cleanup_staging()
+    .ingest(ctx, upload_ids, force=False, parser=None) -> IngestResult ; .refresh_index(ctx) -> IndexResult
+    .retrieve(ctx, query) -> RetrieveResult ; .ask(ctx, question) -> AskResult
+    .list_documents() -> DocumentList ; .document_detail(doc_id) -> DocumentDetail
+    .render_page(doc_id, page_num, bboxes, dpi=None) -> (png_bytes, meta)
+JobManager(workers=1, max_queued=20, history=100).submit(kind, fn, params) -> JobStatus  # raises QueueFull
+    .get(job_id) / .list(include_results=False) / .counts() / .shutdown()
+health_report(service, jobs, *, ollama_http=None, ram_probe=available_ram_bytes) -> HealthResponse
+safe_filename(name) -> str
+
+# trustqa.ui
+TrustQAClient(base_url, *, http=None, timeout_s=30): health, documents, document, upload, process, refresh_index,
+    retrieve, ask, job, jobs, page_image            # raises APIError(status, code, message, details)
+main(client=None)                                  # the Streamlit page
+```
+
 ## 6. Dependencies and models
 
 Status legend:
@@ -742,7 +813,9 @@ Status legend:
 | psutil 7.2.2 | not declared | Installed transitively; used only by `scripts/measure_model_memory.py` (Phase 5 uses the standard library for its RAM check) |
 | httpx 0.28.1 | 0.28.1, **runtime** (moved from the development section and the `[dev]` extra on 2026-11-04, approved; version unchanged, nothing installed; `pip check`: no broken requirements) | Installed, tested: `generation.llm_client` (mocked transport in tests; live calls 2026-11-04, §7.4) |
 | google-genai 2.34.0 | — | Installed and pinned on 2026-11-04 for the Gemini attempt, then **reverted the same day** (D-01 reopened): pins removed, the package and the 9 packages it alone pulled in uninstalled, `pip check` clean |
-| sentencepiece, fastapi, uvicorn, streamlit | see requirements.txt | Laptop: installed (all 21 pins), not exercised yet |
+| sentencepiece | see requirements.txt | Laptop: installed; used by the DeBERTa-v3 tokenizer (Phase 6) |
+| fastapi 0.162.0 (starlette 1.10.0), uvicorn 0.54.0, streamlit 1.66.1 | as listed | **Laptop: exercised (Phase 7, 2026-11-06)**: API and UI tests; real servers started (§7.6). No package added or changed |
+| python-multipart 0.0.33 | 0.0.33, **runtime** (declared 2026-11-06, approved: `requirements.txt` `python-multipart==0.0.33`, `pyproject.toml` `python-multipart>=0.0.9`; version unchanged, nothing installed; already in `requirements-lock.proposed.txt`; `pip check`: no broken requirements) | Installed (also required by streamlit); used by FastAPI `UploadFile`/`Form` in the API |
 
 Install footprint: the Docling + torch install used about 6 GB of disk in the sandbox (PyPI torch on Linux includes CUDA libraries). On the target laptop (Windows, CPU-only torch `2.15.0+cpu`) the `.venv` is **1.76 GB**.
 
@@ -782,6 +855,10 @@ Install footprint: the Docling + torch install used about 6 GB of disk in the sa
 | cross-encoder/nli-deberta-v3-large (config + tokenizer, laptop 2026-11-04) | `model_type deberta-v2`, `architectures [DebertaV2ForSequenceClassification]` (provided by transformers 5.22.1), `num_labels 3`, **`id2label {0: contradiction, 1: entailment, 2: neutral}`**, `max_position_embeddings 512`, `position_buckets 256`, 24 layers × 1024; tokenizer `DebertaV2Tokenizer`, `model_max_length 512`; sample claim+evidence pair 29 tokens | Labels read by name from the config; limit 512; compatible as far as checkable without the weights |
 | transformers 5.22.1 / torch 2.15.0 (for NLI) | `AutoModelForSequenceClassification.from_pretrained(name, revision=, cache_dir=, local_files_only=)`; tokenizer `__call__(text, text_pair, truncation=, max_length=, padding=, return_tensors=)`; models return logits (softmax applied by TrustQA); `torch.jit.script` emits a FutureWarning on import | Used directly instead of sentence-transformers `CrossEncoder`, for explicit label, softmax and truncation control |
 | huggingface_hub (partial snapshot, laptop 2026-11-05) | `snapshot_download(local_files_only=True)` reports the NLI snapshot as incomplete (9 files missing: ONNX variants etc., deliberately not downloaded) and the Phase 4 `resolve_revision` returned `None` | `HFNLIModel.revision` reads the commit from the cached `config.json` path (`try_to_load_from_cache`): `bab4bc71…` recorded in every `NLIResult` |
+
+| fastapi 0.162.0 / starlette 1.10.0 (Phase 7) | `FastAPI(..., lifespan=, openapi_tags=)` (a new `telemetry` parameter exists, unused); `UploadFile` = starlette's (`filename`, `file`, `size`, `headers`); multipart parts are spooled to a temporary file **before** the handler runs; `fastapi.testclient` emits `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2` | Upload size checked from `Content-Length` in a middleware before parsing, plus a running byte limit; the test warning is suppressed in `tests/api_builders.py` only (Known issue 42) |
+| streamlit 1.66.1 (Phase 7) | `st.fragment(run_every=)`, `st.tabs`, `st.container(border=)`, `st.code(wrap_lines=)`, `st.file_uploader(accept_multiple_files=, type=)`; `streamlit.testing.v1.AppTest.from_function(script, kwargs=)` passes objects in process; `FileUploader.set_value([(name, bytes, mime)])`; **AppTest refuses clicks on disabled widgets**, like a browser | The client is injected through `main(client=...)`; tests rerun after typing before clicking |
+| pymupdf 2.1 (Phase 7) | `page.rect` is the displayed (rotated) page; `get_pixmap(matrix=Matrix(z, z))` renders the displayed page | Highlight pixels = (D-02 points − page origin) × pixmap/page size; verified at 0/90/180/270° |
 
 ### 6.2 Target laptop environment (verified 2026-11-04)
 
@@ -1184,6 +1261,76 @@ CPU seconds exceed wall time because torch uses the 8 cores.
 
 Controlled comparison (3 questions only, Phase 8 does the real one): the statuses were identical with and without quality-aware handling; quality-aware handling only qualified and down-scored the two table claims. Retrieval took 34.8 s on the first question (cold load) and 8.3–10.8 s on later ones because the retrieval models are released before NLI and reloaded per question (D-05 trade-off).
 
+### 7.6 Phase 7 results (target laptop, 2026-11-06)
+
+Environment as in §6.2: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, CPU only, Ollama 0.40.14. FastAPI 0.162.0, starlette 1.10.0, uvicorn 0.54.0, streamlit 1.66.1, httpx 0.28.1, python-multipart 0.0.33 (all already installed; nothing installed or changed).
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider` (final) | **581 passed, 3 skipped, 75 deselected** in 60.2 s; 1 warning (torch.jit). Skips: the two real-Docling tests (offline) and `test_api_live.py` (opt-in; its module-level skip is reported even under `not integration`) |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -rEs` (full suite, network allowed, first run) | 656 passed, 2 skipped, **1 failed** in 232.7 s: `test_health_reports_every_component_without_loading_models` asserted that no model is loaded in the process, but `MODEL_POOL` is process-global and earlier real-model tests had left the reranker and NLI loaded. The test now asserts that `/health` loads nothing new (before == after) |
+| same, final | **657 passed, 2 skipped, 0 failed** in 216.1 s; 5 warnings (Docling deprecations, torch.jit). Skips: `test_generation_live.py` and `test_api_live.py` (both opt-in) |
+| `scripts\run_api.py --port 8765` (real config, real data dirs) | started; `GET /health` in 3.1 s: Ollama reachable, 0.40.14, model present, **digest matches**, nothing loaded in Ollama; embedder `5c38ec7c…`, reranker `2cfc18c9…`, NLI `bab4bc71…` weights cached (`model.safetensors`); index `empty` (no index in `data/`); RAM **0.95 GB available < 3.89 GB** (the full suite was running at the same time) → `degraded`; Tesseract 5.4.0.20240606; `models_loaded_in_process: []`. `GET /documents`: 0 documents. `Host: evil.example.com` → 400. Listening on `127.0.0.1:8765` only (netstat) |
+| `scripts\run_ui.py --port 8766` (`TRUSTQA__UI__API_BASE_URL=http://127.0.0.1:8765`) | started; `/_stcore/health` = `ok`, `/` = 200, listening on `127.0.0.1:8766` only. The page was not opened in a browser in this session (rendering is covered by AppTest) |
+| `TRUSTQA_RUN_E2E_TESTS=1` real-model API test | **not run** (opt-in; loads all real models, minutes, ~4 GB RAM) |
+
+Both servers were stopped afterwards. Starting the API created `data/uploads/_staging/` (git-ignored).
+
+New tests (44; 615 + 44 = 659 = 657 passed + 2 skipped):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| unit/api/test_api_jobs.py | 5 | stages and timestamps; failure → `failed` with code/message/details and the failing stage; `INTERNAL_ERROR`; **one job at a time, FIFO, queue positions**; bounded queue; history pruning and results only on request |
+| unit/api/test_api_app.py | 25 | `safe_filename` (9 cases: traversal with `/` and `\`, Windows paths, reserved `CON`, unicode, empty); staged under a server id and never outside; **rejections: non-PDF, encrypted, > max_upload_mb, > max_pages_per_pdf** (nothing left behind); request too large (413 before parsing) and too many files (413); bad/unknown upload ids; `/ingest` with nothing accepted = 422; unknown document/job; **health: all components, digest match, weights reported missing for tokenizer-only dirs, index empty, nothing loaded, no LLM call**; Ollama model missing / other digest / down; cached weights and RAM; **highlight at 0/90/180/270° lands on the displayed word**; no box without a bbox, bad boxes, page and dpi refused; **OpenAPI: every endpoint with summary and description, aliases described, `/query` body = `/ask_trustqa` body, 202 for jobs**; loopback-only config and Host check |
+| unit/ui/test_ui_app.py | 7 | AppTest against the mocked API (real Phase 6 report): health sidebar, document manager, extraction and OCR-quality warnings; **multiple PDFs in one upload request**, processing status with stage, per-file outcome; overall status, **"(uncalibrated score)" and no percentage**, calibrated confidence not available, **semantic → quality-adjusted status with action and reason**, qualification, **unresolved conflict with both sources**, OCR quality of the evidence; **citation navigation: recorded bbox sent; evidence without bbox → no box, "Region unavailable", passage shown**; Evidence Explorer (per-stage ranks, NLI per pair, operands incl. `1,234.5`, numerical log, citation checks, trace labelled as rule outcomes, proof notes); failed question shows stage and error; **UI imports no model code** (subprocess) |
+| integration/test_api_pipeline.py | 5 | Two real PDFs → processing job (stages, PyMuPDF, staging cleaned) → index → documents indexed → detail (table `OCR_SUSPECT_NUMBER` naming `1O5`) → health `current` → duplicate upload flagged and unchanged in the index; `/retrieve` (per-stage lists) and `/ask_trustqa` → **VERIFIED, citations valid against stored pages, confidence None, 1 LLM call**; `/query` alias; ask without index = failed job (`INDEX_ERROR`, stage retrieval); **question waits (queue position 1) while processing runs; health responsive**; `/ingest` alias and `/index/refresh` |
+| integration/test_ui_api_integration.py | 1 | AppTest UI driving the real API (TestClient transport): upload → processing → indexed → ask → VERIFIED → citation → real PyMuPDF page image |
+| integration/test_api_live.py | 1 (opt-in) | Real ingestion, retrieval models, D-01 LLM and NLI through the API; skipped unless `TRUSTQA_RUN_E2E_TESTS=1` |
+
+Failures found and fixed during Phase 7 (all in new code or new tests; no Phase 1–6 change):
+
+1. **Test expectations:** a racy history test (job pruned before it was awaited); a job test returning a string instead of a typed result (`JobStatus` correctly refused it); `OCR_SUSPECT_NUMBER` is recorded at table level by Phase 2, not cell level; the string `"E"` passed to `FakeNLI` instead of `NLILabel.ENTAILMENT` (everything scored neutral → INSUFFICIENT_EVIDENCE); AppTest clicks on the Ask button before the rerun that enables it; the "running" message expected one poll late; the process-global `MODEL_POOL` (above).
+2. **Code (UI):** elapsed job time could go negative with a skewed clock; clamped at 0.
+3. **Code (service, found in review before any test):** with `ingestion.copy_uploads: false` the staged file is the registered source, so it is no longer deleted after processing; an unreadable index is now reported (`index_error`) instead of failing `GET /documents`.
+
+**Review round 1 (2026-11-06).** Environment unchanged (§6.2).
+
+Inspection: every Phase 7 file re-read; each new module imported alone in a fresh interpreter (no circular imports); placeholder scan (`TODO`/`FIXME`/`NotImplemented`/bare `pass`: only an exception-class body and two deliberate fallbacks); unused-import scan (stdlib AST): 3 in test helpers, removed; every field name the UI reads cross-checked against the API models and the Phase 6 records, and the mocked-API fixtures are now validated against `HealthResponse`, `DocumentList`, `DocumentDetail`, `AskResult`, `JobStatus` by a test.
+
+Findings and fixes:
+
+1. **Windows file-replace race (bug, high; found by the UI ↔ API integration test).** `[WinError 5] Access is denied` on `.registry.jsonl.*.tmp -> registry.jsonl`: the UI polled `GET /documents` while a processing job atomically replaced the registry; on Windows `os.replace` fails while another thread has the target open, so the ingestion of that file failed. The earlier full run passed by timing luck. The same race applied to extraction JSONL, `chunks.jsonl` and index files (detail, health). Fixed in Phase 7 only (no Phase 1–6 change): writer lock + non-blocking snapshot reads (§3 Phase 7). **Proof:** with the guard disabled (scratch monkeypatch), the new polling stress test failed 3/3 with `WinError 5`; with the guard it passed 5/5 (plus 5/5 for the UI integration test and the snapshot test).
+2. **Ingest job all-or-nothing on staged uploads.** Two queued jobs sharing an upload: the second failed entirely. Now resolved per file (`failed` + `NOT_FOUND` for that file only).
+3. **IPv6 Host header.** `TrustedHostMiddleware` received `[::1]` but only `::1` was allowed; bracketed forms are now accepted (tested with `127.0.0.1:8000`, `localhost`, `[::1]:8000`).
+4. **Untested path covered:** an index build with no documents → ask job `done`, `INSUFFICIENT_EVIDENCE`, retrieval warning `INDEX_EMPTY`, no LLM call.
+5. **Known issue 41:** `python-multipart` declared (approved).
+
+| Command | Result |
+| --- | --- |
+| Phase 7 tests after the fixes (`tests/unit/api tests/unit/ui tests/integration/test_api_pipeline.py tests/integration/test_ui_api_integration.py`, `HF_HUB_OFFLINE=1`) | **48 passed** in 43.5 s |
+| race tests repeated 5x (UI integration, polling stress, snapshot test) | 3 passed each time (5/5) |
+| same stress test with the guard disabled (scratch file, not committed), 3x | **failed 3/3** (`WinError 5` in the log) |
+| `.venv\Scripts\python.exe -m pip check` | No broken requirements found |
+| `TRUSTQA_RUN_E2E_TESTS=1` + `pytest tests\integration\test_api_live.py -s` (approved; network allowed; default Docling parser; real embedder, reranker, D-01 LLM, NLI; temp data dirs) | **1 passed** in 256.0 s (266.8 s wall incl. start-up); 3 warnings (Docling deprecations) |
+| `HF_HUB_OFFLINE=1` + `pytest -m "not integration" -p no:cacheprovider` (final) | **582 passed, 3 skipped, 79 deselected** in 65.3 s (skips: 2 real-Docling offline, the opt-in API live module) |
+| `pytest -p no:cacheprovider -rEs` (full suite, final) | **662 passed, 2 skipped, 0 failed** in 215.9 s; 5 warnings (Docling deprecations, torch.jit). Skips: the two opt-in live tests |
+
+Tests added in review round 1 (5; 659 + 5 = 664 = 662 passed + 2 skipped): `unit/ui/test_ui_app.py::test_mocked_api_fixtures_match_the_real_response_models`; in `integration/test_api_pipeline.py`: `test_one_missing_upload_does_not_fail_the_others`, `test_reads_during_an_ingestion_job_use_snapshots_never_the_files` (no pipeline file is opened by a request during the job, spied on `open`), `test_ui_like_polling_during_ingestion_never_breaks_it` (3 polling threads, 4 PDFs), `test_ask_against_an_index_without_documents`. Extended: `test_only_loopback_hosts` (bracketed IPv6 Host), `test_unknown_document_and_job` (`busy`/`as_of`).
+
+The live test was strengthened, not loosened: it now also asserts that the D-01 model is no longer loaded in Ollama after the answer and that the document was processed, and it reports stage timings and RAM.
+
+**Real-model run through the API (`table_heavy` demo PDF, question "What was the revenue of the North region?"):**
+
+| Item | Value |
+| --- | --- |
+| RAM before | 1.31 GB available (health `degraded`); 2.27 GB a few minutes earlier |
+| Ingestion job | Docling; warnings `ACCOUNTING_NEGATIVE, IRREGULAR_ROW_LENGTH, MISSING_UNIT, NO_TABLE_HEADER, OCR_SUSPECT_NUMBER`; stages processing 36.3 s, indexing 15.4 s (gate + real embedder/reranker) |
+| Ask job stages | retrieval 9.3 s, generation 75.6 s (`llm_answer` 74.95 s, 1 LLM call, no cache), verification 10.5 s (NLI 6 pairs, 7.35 s wall / 19.75 CPU-s) |
+| Answer | `PARTIALLY_SUPPORTED`: "The revenue of the North region was 1,234.5 USD m." Claim 1 SUPPORTED with `score_reduction` + `qualification` (0.813, uncalibrated); claims 2 and 3 **CONTRADICTED** (see Known issue 50); `confidence: null` |
+| `LOW_AVAILABLE_RAM` | **raised** (generation warning) |
+| Peak RAM | Python process peak working set **2,458 MB**; Ollama model loaded at most **3.62 GB** (`/api/ps`); minimum available system RAM **< 0.01 GB** (printed as 0.0 GB): RAM was exhausted and Windows paged |
+| LLM unloaded afterwards | **yes**: `/api/ps` empty after the answer (asserted) |
+
 ## 8. Decision register
 
 | ID | Decision | Status |
@@ -1222,6 +1369,10 @@ Controlled comparison (3 questions only, Phase 8 does the real one): the statuse
 | D-32 | Deterministic number interpretation | **APPROVED (2026-11-06).** Exercised on the real demo table (USD million = USD m proven). Digits via the Phase 2 parser (accounting negatives, separators, %; OCR-suspect and locale-ambiguous values never interpreted); number words; scales k/m/mn/million/bn/billion; currency codes, symbols and words; percent; energy/power/mass families. `USD m` == `USD million`. Bare `m` is ambiguous. Years without a unit are periods. No currency conversion. Tolerance: half a unit of the claim's last decimal + configured tolerances (0). |
 | D-33 | Support rules | **APPROVED (2026-11-06), as revised in round 1.** Semantic support is decided from NLI + numbers only, never from extraction quality: table numbers by structured-cell proof with row- and column-label binding; text numbers by value match AND non-truncated NLI entailment; non-numerical claims by NLI entailment ≥ 0.70. Truncated pairs never support. Before a contradiction, detectable period, unit, definition, scope, population and version differences are checked (spec §8): explained → resolved conflict (or INSUFFICIENT_EVIDENCE for a cited mismatch); unexplained → unresolved conflict showing both sources; support plus unresolved contradiction → INSUFFICIENT_EVIDENCE. |
 | D-34 | Scores, confidence and quality policy | **APPROVED (2026-11-06), as revised in round 1.** `uncalibrated-heuristic-v1`: a semantic score (support strength, unit-unverified, Phase 5 flag and conflict factors) and a quality-adjusted score (× OCR and warning factors), both reported. `verification.quality_aware` (default true) applies quality as recorded actions (abstention / score_reduction / qualification); false records quality only. All thresholds (entailment and contradiction 0.70, OCR 0.70, scores 0.50) are initial and UNCALIBRATED; raw OCR confidence is never a probability. `FinalAnswer.confidence` stays `None` until Phase 8 calibrates. |
+
+| D-35 | API process model and jobs (Phase 7) | **APPROVED (2026-11-06).** Review round 1 added a writer lock: ingestion/index jobs hold it while writing pipeline files, and request threads read those files only through a non-blocking guard (snapshots, HTTP 503 `BUSY`), Known issue 49. One FastAPI process with one uvicorn worker owns every model (D-05 unchanged). Everything that may load a model or write the index (ingestion, index refresh, retrieval, questions) is an in-process background job; workers = `limits.max_concurrent_jobs` (1), FIFO, bounded by `api.max_queued_jobs`, plus a service lock. Jobs are in memory (lost on restart). |
+| D-36 | Endpoint overlap (Phase 7) | **APPROVED (2026-11-06).** `POST /documents/upload` + `POST /documents/process` are the implementations; `POST /ingest` calls the same two handlers in one request. `POST /ask_trustqa` is the main question route; `POST /query` is the same handler (alias, identical body and result). `POST /retrieve` and `POST /index/refresh` are jobs as well. Added beyond the requested list (needed for polling, the viewer and index maintenance): `GET /jobs`, `GET /jobs/{job_id}`, `GET /documents/{doc_id}/pages/{n}/image`, `POST /index/refresh`. |
+| D-37 | Source viewer and display rules (Phase 7) | **APPROVED (2026-11-06).** Pages are rendered server-side by PyMuPDF (displayed orientation); only recorded provenance bboxes are drawn (pixel = (point − origin) × pixels/point); missing bbox → page + passage + "Region unavailable", never a guessed box. Scores always labelled "uncalibrated score"; confidence shown as not available; semantic and quality-adjusted statuses both shown when they differ; the decision trace is labelled as rule outcomes, not model reasoning. |
 
 ## 9. Known issues and risks
 
@@ -1272,6 +1423,20 @@ Controlled comparison (3 questions only, Phase 8 does the real one): the statuse
 39. **Paging dominates when RAM is short.** One NLI step took 468 s wall for 56 CPU-s while system RAM was at 14.72 of 15.92 GB (§7.5). Same advice as Known issue 22: close other applications during evaluation.
 40. **Conflict explanations are keyword based.** Definitions, scope, populations and versions are detected only when written with listed keywords; paraphrased differences leave a conflict unresolved (the safe side).
 
+41. **`python-multipart` was used but not declared.** **RESOLVED (2026-11-06, approved):** declared as a runtime dependency (`==0.0.33` / `>=0.0.9`), version unchanged, nothing installed, `pip check` clean.
+42. **Starlette TestClient deprecation.** `fastapi.testclient` warns that using `httpx` is deprecated in favour of `httpx2`. Only tests use it; the warning is suppressed in `tests/api_builders.py`. A future Starlette may require `httpx2` for the tests (not installed; would be a dependency change).
+43. **Jobs are in memory.** A backend restart loses queued/running jobs and job history (the UI reports `JOB_LOST` for a polled job that disappeared). A job running when the process stops leaves a document in `PROCESSING` status in the registry (Phase 2 behaviour); re-processing with `force` repairs it.
+44. **No cancellation and no per-job timeout.** A running job cannot be cancelled from the API; the existing stage timeouts (Docling `parse_timeout_s`, OCR per page, LLM per call) still apply, and `model_load_timeout_s` is still not enforced (Known issue 19).
+45. **Uploads are spooled before the handler.** Starlette writes multipart parts to a temporary file before the endpoint runs; the `Content-Length` check bounds this per request, but a chunked request without `Content-Length` is only stopped by the per-file running limit after spooling.
+46. **The real-model API end-to-end test had not been run.** **RESOLVED (2026-11-06):** run once (approved), 1 passed; results in §7.6. It remains opt-in.
+47. **Browser rendering not checked by hand.** The UI is tested with Streamlit's AppTest (element tree), and the real Streamlit server started and served `/`; the page was not looked at in a browser in this session.
+48. **Health is strict.** `status: degraded` whenever available RAM is below the LLM footprint, which is the usual state on the target laptop with other applications open (Known issue 22); it is informative, not blocking.
+
+49. **Windows file-replace race between request reads and job writes.** **RESOLVED (2026-11-06, review round 1):** see §7.6. Remaining limits: during an ingestion/index job the document views show the snapshot taken before it (`busy`, `as_of`); a document never viewed before returns 503 `BUSY` until the job finishes. Processes OTHER than the backend (e.g. `scripts/build_index.py` run by hand while the API runs) are not covered by the in-process lock: do not run the CLI scripts against the same data directory while the backend is running.
+50. **Phase 6 false contradiction for a bare number from a scaled column (bug, OPEN; found by the real-model API run).** A claim that states the value without a unit next to it ("The revenue (USD m) for the North region is 1,234.5.") is compared as claimed 1234.5 (no unit) against the cell's scaled value 1,234,500,000 (`USD m`), with `units_consistent: None`, and gets `matches: False` → `mismatch` → **CONTRADICTED**, although the value is correct. "…was 1,234.5 USD m." (unit next to the number) is matched correctly. Reproduced offline with `NumericalValidator` on the demo table (no model). The safe behaviour would be to compare the unscaled cell value when the claim's number has no unit, or to leave the unit unverified (INSUFFICIENT_EVIDENCE), never a contradiction. This is Phase 6 code (D-32/D-33, approved and committed): **not changed; a fix needs approval.** It makes real answers look contradicted (2 of the 3 claims in the real run).
+51. **Redundant claims from the LLM.** In the real run the model returned three paraphrases of the same fact as three material claims; with Known issue 50 two of them were contradicted, which made the answer PARTIALLY_SUPPORTED. Prompt and claim deduplication are Phase 5 matters; recorded for Phase 8 evaluation.
+52. **RAM on the target laptop.** The real run exhausted system RAM (min available < 0.01 GB, `LOW_AVAILABLE_RAM` raised, paging) with 1.31 GB free at the start; it still passed. Same advice as Known issue 22.
+
 ## 10. Exact next steps (after Phase 6)
 
 Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 2`), D-21 (approved, reason recorded), the Phase 3 test fixes and the stray-file removal (staged with `git rm`). Committed after approval on 2026-11-04.
@@ -1280,4 +1445,5 @@ Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 
 2. **D-25 (decided):** `index_section_path` stays `false`. Phase 8 evaluates it as an ablation on real PDFs and the benchmark.
 3. **Phase 5: complete and committed (2026-11-04).** Live test passed (prompt v1). `httpx` is a runtime dependency (Known issue 25 resolved). The examples are real v2 output. Prompt v2 and the unit/answer-text checks (D-31) are applied. Known issue 24 leaves one defect for Phase 6: unit expansion "USD m" → "USD million", flagged as `UNIT_NOT_VERBATIM`.
 4. **Phase 6: APPROVED (2026-11-06) and committed.** D-04, D-05 (only the NLI model resident during verification; `max_loaded_models: 2`; `unload_nli_after: false`), D-32, D-33 and D-34 approved. Carried to Phase 8: the controlled comparison with and without `verification.quality_aware`, and calibration of all thresholds and scores. Optional: re-run the live LLM test with prompt v2 (it last ran with v1).
-5. **Phase 7** (FastAPI + Streamlit): not started; begins only on explicit approval.
+5. **Phase 7** (FastAPI + Streamlit): **implemented and reviewed 2026-11-06 (round 1); awaiting acceptance; not committed.** D-35..D-37 approved; Known issue 41 resolved; real-model API test passed once. Decision needed: Known issue 50 (Phase 6 false contradiction): approve a Phase 6 fix (now or in Phase 8)? Still open: look at the UI in a browser with real documents (Known issue 47).
+6. **Phase 8** (evaluation and final integration): not started; begins only on explicit approval.

@@ -1,0 +1,177 @@
+"""Streamlit UI with the official testing API (streamlit.testing.v1.AppTest) against a mocked API.
+
+The mocked API serves genuine Phase 6 VerificationReport JSON (tests/ui_builders.py)."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+
+from streamlit.testing.v1 import AppTest
+
+from ui_builders import DETAIL, DOCUMENTS, HEALTH, SURVEY, MockAPI, _job, ask_result, mock_api_client
+from trustqa.api.display import REGION_UNAVAILABLE, TRACE_NOTE
+from trustqa.api.models import AskResult, DocumentDetail, DocumentList, HealthResponse, JobStatus
+
+TIMEOUT = 30
+
+
+def _app(client):
+    from trustqa.ui.app import main
+
+    main(client=client)
+
+
+def _start(api: MockAPI) -> AppTest:
+    at = AppTest.from_function(_app, kwargs={"client": mock_api_client(api)}, default_timeout=TIMEOUT)
+    return at.run()
+
+
+def _text(at: AppTest) -> str:
+    parts = []
+    for kind in ("markdown", "caption", "info", "warning", "error", "success", "code", "metric", "title",
+                 "subheader", "header"):
+        for el in getattr(at, kind):
+            parts.append(str(getattr(el, "value", "")) + " " + str(getattr(el, "label", "")))
+    for ex in at.expander:
+        parts.append(ex.label)
+    for b in at.button:
+        parts.append(b.label)
+    return "\n".join(parts)
+
+
+def _frames(at: AppTest) -> list:
+    return [df.value for df in at.dataframe]
+
+
+def _ask(api: MockAPI) -> AppTest:
+    at = _start(api)
+    at.text_area(key="tq_question").set_value("What do the reports say?").run()   # enables the button
+    at.button(key="tq_ask_btn").click().run()          # submit -> job queued
+    at.run()                                           # poll 1: running
+    at.run()                                           # poll 2: done -> answer rendered
+    assert not at.exception, at.exception
+    return at
+
+
+def test_mocked_api_fixtures_match_the_real_response_models():
+    """The mocked API must not drift from the API's schema (field names, types)."""
+    HealthResponse.model_validate(HEALTH)
+    DocumentList.model_validate(DOCUMENTS)
+    DocumentDetail.model_validate(DETAIL)
+    AskResult.model_validate(ask_result())
+    JobStatus.model_validate(_job("JOB_" + "3" * 32, "ask", "running", "generation"))
+    JobStatus.model_validate(_job("JOB_" + "3" * 32, "ask", "done", "verification", result=ask_result()))
+
+
+def test_health_sidebar_and_document_manager():
+    at = _start(MockAPI())
+    assert not at.exception, at.exception
+    side = "\n".join(str(m.value) for m in at.sidebar.markdown)
+    assert "degraded" in side and "Index: current" in side and "nli: weights NOT cached" in side
+    assert "RAM available: 3.1 GB (LLM needs 3.89 GB)" in side
+    text = _text(at)
+    assert "Document manager" in text
+    docs = _frames(at)[0]
+    assert list(docs["file"]) == ["table_heavy.pdf"] and list(docs["index"]) == ["indexed"]
+    # extraction warnings and OCR-quality warnings of the selected document
+    assert any("LOW_OCR_CONFIDENCE (page 1" in w.value for w in at.warning)
+    assert "0.620 (uncalibrated)" in str(_frames(at)[1]["raw OCR score"].tolist())
+
+
+def test_multiple_pdf_upload_and_processing_status():
+    api = MockAPI()
+    at = _start(api)
+    up = at.file_uploader(key="tq_uploader")
+    assert up.accept_multiple_files and up.allowed_type == [".pdf"]
+    up.set_value([("a.pdf", b"%PDF-1.7 a", "application/pdf"), ("b.pdf", b"%PDF-1.7 b", "application/pdf")])
+    at.run()
+    at.button(key="tq_upload_btn").click().run()
+    assert not at.exception, at.exception
+    body = api.requests("POST", "/documents/upload")[0].content
+    assert b'filename="a.pdf"' in body and b'filename="b.pdf"' in body           # both files in ONE request
+    assert len(api.requests("POST", "/documents/process")) == 1
+    running = [i.value for i in at.info if "Processing job running" in i.value]   # first poll: running + stage
+    assert running and "stage **processing**" in running[0]
+    at.run()                                                                      # second poll: done
+    assert not at.exception, at.exception
+    assert "Last processing job" in _text(at)
+    ingest = next(df for df in _frames(at) if "outcome" in df.columns)
+    assert list(ingest["outcome"]) == ["processed"]
+
+
+def test_answer_status_claims_and_honest_scores():
+    at = _ask(MockAPI())
+    text = _text(at)
+    assert "PARTIALLY_SUPPORTED" in text and "Claim-level verification" in text
+    assert "(uncalibrated score)" in text and "not probabilities" in text
+    assert "Calibrated confidence: not available" in text
+    assert "%" not in "\n".join(c.value for c in at.caption if "score" in c.value)   # never a percentage
+    # semantic vs quality-adjusted status shown with the action and reason
+    differ = [w.value for w in at.warning if "Semantic status (NLI + numbers only)" in w.value]
+    assert differ and "SUPPORTED" in differ[0] and "INSUFFICIENT_EVIDENCE" in differ[0] and "abstention" in differ[0]
+    assert any("Quality action(s): score_reduction, qualification" in i.value for i in at.info)
+    # conflict with both sources
+    assert any("Unresolved conflict" in e.value for e in at.error)
+    conflict = next(df for df in _frames(at) if "value (verbatim)" in df.columns)
+    assert len(conflict) == 2 and {"report_a.pdf", "press.pdf"} == set(conflict["document"])
+    # OCR quality of the evidence: the low-OCR survey sentence
+    ocr = next(df for df in _frames(at) if "raw OCR score" in df.columns and "method" in df.columns)
+    assert "0.550 (uncalibrated)" in list(ocr["raw OCR score"])
+    assert "Generator uncertainty notes" in text
+
+
+def test_citation_navigation_and_source_viewer_with_and_without_bbox():
+    api = MockAPI()
+    at = _ask(api)
+    cit_buttons = [b for b in at.button if b.key and b.key.startswith("tq_cit_")]
+    assert len(cit_buttons) == 3
+    table_btn = next(b for b in cit_buttons if "table_heavy.pdf" in b.label)
+    table_btn.click().run()
+    assert not at.exception, at.exception
+    img_calls = api.requests("GET", f"/documents/")
+    img = [r for r in img_calls if r.url.path.endswith("/image")][-1]
+    assert img.url.params.get_list("bbox") == ["72.00,100.00,540.00,300.00"]    # the recorded box only
+    assert any("Highlighted: the region(s) recorded" in c.value for c in at.caption)
+    assert at.image                                                                 # page image shown
+    assert any("Citation validation" in m.value for m in at.markdown)
+
+    survey_btn = next(b for b in at.button if b.key and b.key.startswith("tq_cit_") and "survey.pdf" in b.label)
+    survey_btn.click().run()
+    img = [r for r in api.calls if r.url.path.endswith("/image")][-1]
+    assert img.url.params.get_list("bbox") == []                                    # no box guessed
+    assert any(REGION_UNAVAILABLE in w.value for w in at.warning)
+    assert any(SURVEY in c.value for c in at.code)                                 # the extracted passage
+
+
+def test_evidence_explorer_shows_evidence_nli_numbers_citations_and_trace():
+    at = _ask(MockAPI())
+    frames = _frames(at)
+    ev = next(df for df in frames if "rerank rank" in df.columns)
+    assert len(ev) == 4 and {"dense rank", "bm25 rank", "rrf rank", "rerank score"} <= set(ev.columns)
+    nli = next(df for df in frames if "P(entailment)" in df.columns)
+    assert {"P(neutral)", "P(contradiction)", "premise truncated"} <= set(nli.columns)
+    ops = next(df for df in frames if "raw text" in df.columns and "row" in df.columns)
+    assert "1,234.5" in list(ops["raw text"])                                       # operand from the table cell
+    log = next(df for df in frames if "formula" in df.columns and "claim" in df.columns)
+    assert "match" in set(log["outcome"])
+    cits = next(df for df in frames if "region contains evidence" in df.columns)
+    assert {"supports claim", "stale", "failure reasons"} <= set(cits.columns)
+    text = _text(at)
+    assert TRACE_NOTE in text and "SEMANTIC SUPPORT" in text and "QUALITY POLICY" in text
+    assert "proof note:" in text
+    assert "chain-of-thought" not in text.replace(TRACE_NOTE, "")                   # only the disclaimer
+
+
+def test_failed_question_shows_stage_and_error():
+    at = _ask(MockAPI(ask_error={"code": "INDEX_ERROR", "message": "no index has been built", "details": {}}))
+    assert any("failed at stage retrieval: [INDEX_ERROR] no index has been built" in e.value for e in at.error)
+
+
+def test_ui_never_imports_model_code():
+    code = ("import sys; import trustqa.ui.app, trustqa.ui.views, trustqa.ui.client; "
+            "heavy = ['torch', 'transformers', 'sentence_transformers', 'faiss', 'docling', 'trustqa.retrieval.models',"
+            " 'trustqa.verification', 'trustqa.ingestion.pipeline']; print([m for m in heavy if m in sys.modules])")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "[]"

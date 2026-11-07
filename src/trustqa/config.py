@@ -277,13 +277,34 @@ class VerificationConfig(_Section):
     score_method: str = "uncalibrated-heuristic-v1"
 
 
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
 class APIConfig(_Section):
+    """Phase 7 FastAPI backend. It binds to the loopback interface only (no remote access)."""
+
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
+    max_files_per_request: PositiveInt = 10      # /documents/upload and /ingest
+    max_queued_jobs: PositiveInt = 20            # queued + running jobs; further submissions get HTTP 429
+    job_history: PositiveInt = 100               # finished jobs kept in memory (lost on restart)
+    page_render_dpi: int = Field(default=110, ge=36, le=200)   # source viewer default
+    max_render_dpi: int = Field(default=200, ge=36, le=300)
+    staging_max_age_hours: PositiveInt = 24      # unprocessed uploads older than this are removed at startup
+
+    @model_validator(mode="after")
+    def _check(self) -> "APIConfig":
+        if self.host not in LOOPBACK_HOSTS:
+            raise ValueError(f"api.host must be a loopback address {LOOPBACK_HOSTS}; got {self.host!r}")
+        if self.page_render_dpi > self.max_render_dpi:
+            raise ValueError("api.page_render_dpi must be <= api.max_render_dpi")
+        return self
 
 
 class UIConfig(_Section):
     api_base_url: str = "http://127.0.0.1:8000"
+    poll_interval_s: float = Field(default=2.0, ge=0.5, le=60)   # job status polling
+    request_timeout_s: float = Field(default=30.0, gt=0)          # every UI call is short; long work runs as jobs
 
 
 class LoggingConfig(_Section):
