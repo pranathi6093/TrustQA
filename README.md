@@ -102,6 +102,65 @@ a labelled estimate is used instead: `tokenizer_id` starts with `approx-` and th
 manifest records `tokenizer_exact: false`. Re-chunk with the real tokenizer before
 indexing.
 
+## Run the API and the UI (Phase 7)
+
+Two processes, both bound to `127.0.0.1` only. The **API process owns every model**
+(embedder, reranker, NLI; the LLM runs in Ollama); the Streamlit UI never loads a
+model and only calls the API.
+
+Prerequisites: Ollama running with the D-01 model
+(`ollama pull qwen3:4b-instruct-2507-q4_K_M`), the embedder, reranker and NLI
+weights in the local Hugging Face cache, and Tesseract on PATH. `GET /health`
+reports each of these without loading anything.
+
+```powershell
+# terminal 1: backend  (http://127.0.0.1:8000, docs at http://127.0.0.1:8000/docs)
+.venv\Scripts\python.exe scripts\run_api.py
+
+# terminal 2: frontend (http://127.0.0.1:8501)
+.venv\Scripts\python.exe scripts\run_ui.py
+```
+
+Close other memory-heavy applications first: answering a question peaks at about
+4 GB of RAM (Known issue 22). Processing a PDF takes minutes on the target CPU,
+answering roughly one to several minutes; both run as background jobs.
+
+**Endpoints** (full schema at `/openapi.json`):
+
+| Method and path | What it does |
+| --- | --- |
+| `GET /health` | Ollama + model digest, cached model weights, index current/stale/empty, free RAM, Tesseract, job counts |
+| `POST /documents/upload` | Stage and validate PDFs (multipart `files`, repeatable; PDF only; size and page limits) |
+| `POST /documents/process` | Job: ingest the staged uploads, then index them |
+| `POST /ingest` | Alias: upload + process in one request |
+| `GET /documents`, `GET /documents/{doc_id}` | Document manager: status, index state, every extraction warning |
+| `GET /documents/{doc_id}/pages/{n}/image?bbox=x0,y0,x1,y1` | Page PNG (rotation applied) with the given evidence boxes drawn |
+| `POST /index/refresh` | Job: bring the index in line with all processed documents |
+| `POST /retrieve` | Job: hybrid retrieval only |
+| `POST /ask_trustqa` | Job: retrieve, generate, verify (main question route) |
+| `POST /query` | Alias of `/ask_trustqa` |
+| `GET /jobs`, `GET /jobs/{job_id}` | Poll jobs: `queued` / `running` / `done` / `failed`, current `stage`, result or error |
+
+Jobs run one at a time (`limits.max_concurrent_jobs: 1`); further jobs queue
+(at most `api.max_queued_jobs`, then HTTP 429). Jobs are kept in memory and are
+lost on restart; documents, extraction records and the index are on disk.
+
+Example with curl:
+
+```bash
+curl -F "files=@report.pdf" -F "files=@scan.pdf" http://127.0.0.1:8000/ingest
+curl -H "Content-Type: application/json" -d "{\"question\": \"What was the revenue?\"}" http://127.0.0.1:8000/ask_trustqa
+curl http://127.0.0.1:8000/jobs/JOB_...     # repeat until state is done or failed
+```
+
+**Reading the results.** Every score is an *uncalibrated* heuristic score, not
+a probability; calibrated confidence stays empty until Phase 8. A claim shows its
+semantic status (NLI + numbers) and, when extraction quality changed it, the
+quality-adjusted status with the action and reason. The decision trace lists rule
+outcomes from the verifier, not model reasoning. In the source viewer a region is
+highlighted only where a bounding box was recorded; otherwise the page and the
+extracted passage are shown and the region is marked unavailable.
+
 ## Configuration
 
 All settings live in [`configs/default.yaml`](configs/default.yaml) and are
@@ -127,6 +186,13 @@ pytest -m "not integration"  # unit tests only
 Tests that need model downloads or the Tesseract executable carry the
 `requires_models` / `requires_tesseract` markers and are skipped with a reason
 when unavailable.
+
+API and UI tests (Phase 7) use fake models and a mocked Ollama, so they load
+nothing. The real-model end-to-end API test is opt-in:
+
+```powershell
+$env:TRUSTQA_RUN_E2E_TESTS = "1"; .venv\Scripts\python.exe -m pytest tests\integration\test_api_live.py -s
+```
 
 ## Data contract (summary)
 

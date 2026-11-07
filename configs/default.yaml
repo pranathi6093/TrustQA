@@ -174,12 +174,23 @@ verification:
   unload_nli_after: false
   score_method: uncalibrated-heuristic-v1
 
+# Phase 7 FastAPI backend: ONE process owns every model (D-05). Long work (ingestion, indexing,
+# retrieval, questions) runs as background jobs, limits.max_concurrent_jobs at a time.
 api:
-  host: 127.0.0.1
+  host: 127.0.0.1              # loopback only; any other value is rejected
   port: 8000
+  max_files_per_request: 10    # /documents/upload and /ingest (each file <= limits.max_upload_mb)
+  max_queued_jobs: 20          # queued + running; further submissions get HTTP 429
+  job_history: 100             # finished jobs kept in memory (lost on restart; documents and index persist)
+  page_render_dpi: 110         # source viewer page images
+  max_render_dpi: 200
+  staging_max_age_hours: 24    # uploads never processed are removed at startup after this age
 
+# Phase 7 Streamlit frontend. It never loads models; it only calls the API.
 ui:
   api_base_url: http://127.0.0.1:8000
+  poll_interval_s: 2.0         # job status polling
+  request_timeout_s: 30        # every UI request is short; long work runs as API jobs
 
 logging:
   level: INFO

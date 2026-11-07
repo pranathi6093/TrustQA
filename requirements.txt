@@ -47,6 +47,7 @@ numpy==2.5.4
 fastapi==0.162.0
 uvicorn==0.54.0
 streamlit==1.66.1
+python-multipart==0.0.33     # runtime since Phase 7: FastAPI file uploads / form fields (version unchanged)
 httpx==0.28.1                # runtime since Phase 5: Ollama HTTP client (generation.llm_client)
 
 # --- development (also: pip install -e .[dev]) ---
