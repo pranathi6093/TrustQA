@@ -4,8 +4,8 @@ The repository, not chat history, is the source of truth. Update this file at th
 
 | Field | Value |
 | --- | --- |
-| Current phase | **Phase 7 — FastAPI and Streamlit interface: APPROVED and committed (`782e64a`, 2026-11-07).** Phase 6 bug fix for Known issue 50 applied 2026-11-08 (§7.7). Phase 8 not started |
-| Last updated | 2026-11-08 (Phase 6 fix: Known issue 50) |
+| Current phase | **Phase 8 stage A — evaluation framework: APPROVED and committed (2026-11-12, "Phase 8 stage A: evaluation framework, annotation protocol, ablations, demos (D-38..D-41)").** Review round 1 applied (gold schema 1.1, Part V §5). Tested on synthetic data only; **no real evaluation run**. Stage B (real evaluation) waits for the user's PDFs and 50 annotated questions |
+| Last updated | 2026-11-12 (Phase 8 stage A, review round 1, committed) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -20,7 +20,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | 5 | Grounded answer generation | **Implemented and committed 2026-11-04.** D-01 decided (local Ollama, `qwen3:4b-instruct-2507-q4_K_M`), prompt v2. Laptop: offline suite 467 passed, 2 skipped; **full suite 531 passed, 1 skipped, 0 failed** (the opt-in live LLM test); live test passed separately with v1 (§7.4) |
 | 6 | Independent verification engine | **APPROVED 2026-11-06** (D-04, D-05, D-32..D-34). Review round 1 applied 2026-11-05 (Part V §4 quality-aware split, spec §8 conflict explanations). Real NLI model loaded offline: 3 real-model tests passed. Offline suite 544 passed, 2 skipped; full suite **614 passed, 1 skipped, 0 failed** in 188.6 s; 5 warnings (Docling deprecations, torch.jit). Skip: the opt-in live LLM test; the 3 real-NLI tests ran and passed (§7.5). **Bug fix 2026-11-08 (approved): Known issue 50**, bare numbers vs column-scaled table units (§7.7); full suite then **675 passed, 2 skipped, 0 failed** |
 | 7 | FastAPI and Streamlit interface | **APPROVED and committed (`782e64a`, 2026-11-07).** Implemented and reviewed 2026-11-06 (review round 1, §7.6). D-35..D-37 approved. Offline suite 582 passed, 3 skipped; full suite **662 passed, 2 skipped, 0 failed**. Real-model API end-to-end test (opt-in, approved) **1 passed** in 256 s. Review found and fixed a Windows file-replace race (Known issue 49). The Phase 6 false-contradiction bug found by the real run (Known issue 50) was fixed afterwards as a separate Phase 6 fix (§7.7) |
-| 8 | Evaluation and final integration | Not started |
+| 8 | Evaluation and final integration | **Stage A (framework) APPROVED and committed 2026-11-12** after review round 1 (gold schema 1.1 per Part V §5, adjudication, §12.4 reporting; §3 Phase 8, §7.8). D-38..D-41 approved. Tested on SYNTHETIC data with fake models only. **Stage B** (real evaluation on the user's PDFs and 50 questions; first-run plan in §7.8) not started |
 
 ## 2. Repository tree (after Phase 3; Phase 4 additions listed at the end)
 
@@ -175,6 +175,42 @@ tests/
   integration/test_api_pipeline.py          upload -> process -> index -> retrieve -> ask through the API
   integration/test_ui_api_integration.py    AppTest UI driving the real API (TestClient transport)
   integration/test_api_live.py              OPT-IN real models (TRUSTQA_RUN_E2E_TESTS=1)
+```
+
+Phase 8 (stage A) additions:
+
+```
+.gitignore                   adds data/eval/workspaces/*, data/eval/demos/*, data/eval/documents/*
+data/eval/dataset.example.yaml   dataset manifest template (documents dir, gold, references, conflicting/degrade docs)
+docs/annotation_guide.md     annotation protocol, field rules, second annotator, references, claim judgements, reporting
+docs/annotation/questions.template.jsonl    50 EMPTY gold records (fail validation until filled in)
+docs/annotation/references.template.jsonl   transcription / table / extraction_failure examples (empty)
+scripts/validate_gold.py     gold validator (+ second annotator, references, judgements; --write-template)
+scripts/run_eval.py          variants | plan | run | status | evaluate | export-claims
+scripts/run_demo.py          the six demonstrations (--check, --synthetic, --list)
+src/trustqa/evaluation/                            PHASE 8 (stage A)
+  gold.py                    GoldQuestion schema trustqa-gold-1.0, load_gold, scan_documents, validate_gold,
+                             RunQuestion/run_questions (the only door to the runner), agreement_report, template_record
+  references.py              TranscriptionReference, TableReference, ExtractionFailureReference, ClaimJudgement,
+                             load_references, load_judgements, export_claims_for_judgement
+  metrics.py                 retrieval / answer / numeric / classification / kappa / abstention / bbox / CER / WER /
+                             table / latency metrics, bootstrap CI, paired differences
+  calibration.py             ECE, Brier, reliability bins, Isotonic (PAV), Platt, cross_validated_calibration
+  ablations.py               WORKSPACES, VARIANTS (15), ABLATIONS (11 + 2 extras), runtime estimates, PROPOSED_SCHEDULE
+  transforms.py              flatten_tables, degrade_pdf, copy_documents
+  baseline.py                basic RAG baseline (prompt baseline-rag-v1)
+  workspace.py               DatasetManifest, Models (injection), WorkspaceBuilder (fingerprinted, resumable)
+  runner.py                  EvalRunner (resumable, crash-safe, per-stage saves, frozen config, manifest)
+  views.py                   QuestionView / build_view (delivered vs generated; derived views)
+  evaluate.py                evaluate_run, evaluate_variant, evaluate_processing, compare (paired ablations)
+  report.py                  render_markdown
+  demos.py                   DEMOS, run_demo, check_expectation, format_summary
+tests/
+  eval_builders.py           SYNTHETIC documents (pdf_factory) + SYNTHETIC gold with canaries, RoutedLLM, PyMuPDFOnly,
+                             eval_models, eval_overrides
+  unit/evaluation/test_eval_{metrics,calibration,gold,ablations}.py
+  integration/test_eval_runner.py   all variants, resume, crash, gold separation, evaluation, transforms
+  integration/test_eval_demos.py    six demo dry runs on synthetic PDFs, run_demo --check, run_eval plan/variants
 ```
 
 Index layout on disk: `indexes_dir/CURRENT` (active `index_build_id`) and
@@ -450,6 +486,125 @@ The schema is unchanged (still `1.1`). No Phase 1–6 module was changed; Phase 
 - **Source viewer.** `render_page` renders the displayed page with PyMuPDF (`get_pixmap`, rotation applied) and draws only the boxes passed in: pixel = (point − page origin) × pixels per point (D-02 top-left points). Boxes outside the page (1 pt tolerance) are refused (422). Tested at 0/90/180/270°: the drawn box lands within 3 px of the word's displayed position. The UI sends only recorded provenance bboxes; with none on the page it shows the page without a box, the warning "Region unavailable …" and the extracted passage; with some missing it draws the recorded ones and says so.
 - **Display honesty (UI and API).** Scores are printed as `0.812 (uncalibrated score)`, never as a percentage; the score note names `uncalibrated-heuristic-v1` and says calibrated confidence is not available (`FinalAnswer.confidence` stays empty). Raw OCR scores are labelled uncalibrated. NLI columns are labelled as the NLI model's softmax class probabilities used against uncalibrated thresholds. When a claim's semantic status differs from the final status, both are shown with the quality action(s) and reason(s); qualifications without a status change are shown too. The decision trace is labelled "rule outcomes recorded by the independent verifier … not model reasoning; no LLM chain-of-thought is requested or shown". Generator uncertainty notes are labelled as a field of the model's structured answer.
 - **UI** (`ui/app.py`): sidebar health; **Documents** tab (multiple-PDF upload in one request, parser choice and force re-process, processing status polled every `ui.poll_interval_s` by an auto-refreshing fragment, per-file outcome table, rejected/duplicate messages, document manager with index state, refresh-index job, per-document page table, all extraction warnings, OCR-quality warnings, optional page preview); **Ask** tab (question, overall status with explanation and abstention reason, answer text as generated, uncalibrated answer score, claim-level verification with semantic vs quality-adjusted status, citation buttons → source viewer with citation validation, contradictions/conflicts with both sources, answer warnings, OCR quality of the evidence); **Evidence Explorer** (retrieved evidence with dense/BM25/RRF/rerank ranks and raw scores, provenance per piece incl. bbox/method/OCR score/warnings; per claim: cited/supporting/contradicting evidence, NLI per pair incl. truncation, numerical checks with operands (value, raw text, unit, evidence, page, table, row, col, period), formula, claimed vs computed, unit consistency, tolerance, outcome and proof notes, the `numbers:` trace lines, citation validation with failure reasons, recorded extraction quality, decision trace; numerical validation log; conflicts; per-stage retrieval lists, retrieval warnings, generation metadata, thresholds, NLI run details, stage timings).
+
+### Phase 8 (stage A) — Evaluation framework (implemented 2026-11-12; awaiting review)
+
+Stage A only: the framework was built and tested on SYNTHETIC data with fake models. **No real evaluation was run, no ground-truth label was created for the real evaluation, and no metric about TrustQA's quality has been measured.** No Phase 1–7 source file, config value or dependency changed. The schema is unchanged (still `1.1`). New code lives in `src/trustqa/evaluation/`, three new scripts, tests and docs.
+
+**Part V §5 text not available (Known issue 53).** The annotation protocol and reporting requirements were implemented from the Phase 8 instructions. The guide says so and asks for a comparison with Part V §5.
+
+- **Gold data (`gold.py`, `docs/annotation_guide.md`):**
+  - **Format:** JSONL schema `trustqa-gold-1.0`, one `GoldQuestion` per line, Pydantic `extra="forbid"`.
+  - **Fields:** `question_id`, `question`, `category` (`digital_factual`, `scanned`, `table_numerical`, `multi_document`, `insufficient_evidence`, `conflicting`, `other`; the first six match the demos), `answerable`, `gold_answer`, `answer_aliases`, `numeric_answer` (`value`, `unit`, `raw_text`, `abs_tolerance`, `rel_tolerance`), `evidence[]` (`filename`, 1-based displayed `page`, optional `bbox` in D-02 points, `quote`, `relevance` 1–3, `role` = answer, supporting or conflict), `expected_conflict`, `tags`, `annotator`, `notes`.
+  - **Rules enforced:** see the annotation guide §4.
+  - **Validator (`validate_gold`, `scripts/validate_gold.py`):**
+    - schema errors carry line numbers; malformed JSON is an error, never dropped;
+    - unique ids; duplicate question texts give a warning;
+    - every evidence filename must exist in the documents folder; the validator hashes each PDF and maps filename → `doc_id` (`DOC_` + SHA-256[:16], D-03);
+    - page within the page count; bbox within the displayed page;
+    - quote in the PDF text layer (warning only, because scanned pages have no text layer);
+    - warnings for an empty category and for a size other than 50.
+  - **Templates:** `docs/annotation/questions.template.jsonl` (50 empty records that fail validation until filled in), `docs/annotation/references.template.jsonl`, `data/eval/dataset.example.yaml`.
+  - **Second annotator (`agreement_report`):** Cohen's kappa for answerable, category and expected_conflict; mean Jaccard of evidence pages; EM and F1 between the two gold answers; numeric agreement. With one annotator the report states "only one annotator: not computable".
+- **References (`references.py`):**
+  - CER/WER `transcription` records (manually checked; `checked` must be `true`);
+  - `table` grids;
+  - `extraction_failure` labels;
+  - post-run `claim_judgements` (`export_claims_for_judgement` writes claims with their cited evidence but **without** the system status, to avoid anchoring).
+- **Gold separation:** the runner gets `RunQuestion(question_id, question, category, tags)` from `load_run_questions` only. Gold answers, evidence, aliases and notes are read only by `evaluate.py`. Run outputs and the manifest hold the gold file's path and SHA-256 only. A test plants canary strings in the gold aliases, notes and annotator, and proves that none reaches any LLM request, retrieval query or saved output.
+- **Runner (`runner.py`, `scripts/run_eval.py run`):**
+  - **Not the API:** it calls `Retriever.search` → `generate_answer` → `verify_answer_report`.
+  - **Raw outputs:** one file per question per variant (`data/eval/runs/<run_id>/<variant>/questions/<qid>.json`), saved atomically after each stage. Each holds evidence, per-stage retrieval lists, the `GeneratedAnswer` (claims, LLM usage, digest), the `VerificationReport` (statuses, NLI, numerical checks, citations, conflicts, traces), timings, available RAM and errors with stage and traceback.
+  - **Resume:** a finished question is skipped; an interrupted one continues from its last saved stage. Errors are kept unless `--retry-errors` is given.
+  - **`--until retrieval|generation`:** stops after that stage.
+  - **`manifest.json`:** git commit, branch and dirty files; Python, platform, package and Tesseract versions; dataset (gold path and SHA-256, PDF hashes); per variant the configuration hash and the configured model ids, revisions and digest; workspace fingerprints and index build ids; every invocation with its argv.
+  - **Per-variant `config.json`:** frozen on first use. A changed configuration or a changed gold file for an existing run id is refused.
+- **Workspaces (`workspace.py`):** documents are processed once per workspace, in `data/eval/workspaces/<name>-<fingerprint>/`, never the repo `data/`.
+  - The fingerprint hashes the corpus SHA-256s, the ingestion/OCR/chunking/index settings and the transform.
+  - Ingestion is resumable (`ingestion.jsonl`), and failed documents are recorded.
+  - Each workspace writes `documents.json` (filename → `doc_id`, page types, timings, warnings), `index_report.json` and `workspace.json`.
+  - **Workspaces:**
+    - `docling`;
+    - `pymupdf`;
+    - `docling_flat_tables` (copy + `flatten_tables`);
+    - `docling_degraded_ocr`: degraded copies of the documents in the manifest's `degrade_documents`, or else of every document with a SCANNED or MIXED page in `docling` (chosen from page types, never from gold); the other documents are copied;
+    - `docling_consistent` (copy without `conflicting_documents`);
+    - `docling_section_path` (copy, `index_section_path: true`).
+- **Ablations (`ablations.py`):** 15 named variants of one pipeline. Each changes one factor relative to `trustqa_full`, which unit tests check by diffing the full configurations.
+
+  | Ablation | Variant(s) |
+  | --- | --- |
+  | 1 | `basic_rag` |
+  | 2 | `parsing_basic` |
+  | 3 | `retrieval_dense`, `retrieval_bm25` |
+  | 4 | `retrieval_no_rerank` |
+  | 5 | `tables_flattened` |
+  | 6 | `no_verification` vs `verify_nli_only` |
+  | 7 | `verify_nli_only` vs `trustqa_full` |
+  | 8 | `citations_unvalidated` |
+  | 9 | `no_abstention` |
+  | 10 | `ocr_degraded` |
+  | 11 | `corpus_consistent` |
+  | extras | `quality_aware_off` (Known issue 30), `index_section_path` (D-25) |
+
+  Kinds:
+  - `verify_replay`: re-verifies the base run's saved evidence and generated answer; no retrieval, no LLM call. Ablation 7 swaps in a numbers-off validator by injection, with no Phase 6 code change.
+  - `derived`: a deterministic view of the base outputs, recomputed at scoring time, with no model at all.
+  - **Re-ingestion:** only ablations 2, 5 and 10, plus the corpus change (11) and the index-text change (D-25).
+- **Basic RAG (`baseline.py`, D-39 proposal):** same LLM client, model, digest, temperature, seed, `num_ctx` and `num_predict`; same final evidence count (`reranker_top_k` 5) and context budget; dense retrieval only. Plain prompt `baseline-rag-v1` (own cache namespace), JSON `{"answer"}`, with the abstain token `INSUFFICIENT_EVIDENCE`. No claims, no verification, no citations.
+- **Transforms (`transforms.py`):**
+  - `flatten_tables` replaces each `TableRecord` with paragraph `ElementRecord`s (one per page, row text linearised, provenance and warnings kept, info warning `FLATTENED_TABLE`). It puts the flattened text into the page's `text_representation` in place of the Markdown, so the citation region check stays comparable. It removes chunks so the gate re-chunks.
+  - `degrade_pdf` produces an image-only copy: 110 dpi, grayscale, blur 0.8, Gaussian noise σ = 12, JPEG quality 35, seed 42.
+- **Views (`views.py`):** one `QuestionView` per raw output whatever the variant, so every variant is scored by the same code.
+  - **Delivered answer:** empty when the system abstained.
+  - **Delivered citations:** TrustQA delivers only valid citations; the unvalidated and no-verification views deliver all generated citations.
+- **Metrics (`metrics.py`, `calibration.py`):** plain Python and numpy, no package added.
+  - **Retrieval** (page level, each gold page counted once): Recall/Precision/nDCG@{1,3,5}, MRR.
+  - **Answers:** EM and token F1 (SQuAD normalisation; delivered and generated); numerical accuracy with an independent number reader (accounting negatives, scale words, number words, tolerances).
+  - **Citations:**
+    - claim support rate (system);
+    - citation precision and recall;
+    - document, page and region correctness (overlap ≥ 0.5 of the smaller box, plus mean IoU);
+    - unsupported claim rate (system; human with judgements);
+    - validator vs gold agreement.
+  - **Verification:** claim-level classification report (per-class P/R/F1, macro-F1, confusion, kappa); contradiction detection P/R at question level (unresolved conflicts; also counting resolved ones).
+  - **Abstention:** abstention accuracy, coverage, selective accuracy; ECE (10 equal-width bins) and Brier of the uncalibrated answer score, against correctness of the generated answer, over questions with claims.
+  - **Optional calibration:** cross-validated isotonic (PAV) and Platt (Newton), 5-fold, stratified, seed 42, out-of-fold only. Labelled a pilot and never written to `FinalAnswer.confidence`; tests assert `confidence` and `calibration_method` stay `None`.
+  - **Document processing:** CER/WER (Levenshtein, micro and per page) on a page's plain text (elements + linearised tables); table cell accuracy and shape match; extraction-failure detection P/R (flag = warning/error-severity warning on the page).
+  - **Performance:** per-stage, total and uncached-generation latency; tokens; ingestion stage timings per workspace. Cost is not computable (local model).
+  - **Statistics:** percentile bootstrap 95% interval (2,000 resamples, seed 42); paired bootstrap differences for every ablation.
+  - **Not computable:** every metric that cannot be measured is reported as `computable: false` with the reason.
+- **Evaluation (`evaluate.py`, `report.py`, `scripts/run_eval.py evaluate`):** writes `metrics.json`, `report.md` and `per_question.csv`.
+  - **What the report states:** synthetic data (when it is); the gold hash at run time vs now; the number of annotators and their agreement; the commit and dirty flag; versions; observed model digests and revisions; failed questions and documents by name; the correctness rule. Correctness: unanswerable → incorrect if answered; numeric gold → numeric match; otherwise EM or F1 ≥ 0.5 (configurable).
+  - **Corpus-aware gold:** gold pages and expected conflicts are restricted to the documents in the variant's workspace, so ablation 11's consistent corpus expects no conflict.
+- **Runtime estimates (`estimate_variant`, `estimate_plan`, `scripts/run_eval.py plan`):** low–high ranges from measured stage costs (§7.2–§7.7), with the unmeasured ones labelled ASSUMPTION (OCR per page, PyMuPDF per page, index per page). The user's 1.5–2 min per question is the floor for a full question. `PROPOSED_SCHEDULE` lists stages S0–S8. `plan` loads no model.
+- **Demos (`demos.py`, `scripts/run_demo.py`):** six demonstrations with configurable PDFs and question, each in its own work directory, through the same library calls as the API.
+  - **Expectation check** (reported as met or NOT met): digital = VERIFIED; scanned = answered with a valid citation to OCR evidence; table = answered with a matched NumericalCheck; multi-document = valid citations from ≥ 2 documents; insufficient = INSUFFICIENT_EVIDENCE; conflicting = conflict records and not VERIFIED unless every conflict is resolved.
+  - **Modes:** `--check` validates the inputs without loading a model; `--synthetic DIR` uses SYNTHETIC PDFs. All six need the user's real documents for the real demonstration.
+
+**Review round 1 (2026-11-12): gold schema `trustqa-gold-1.1` (Part V §5 and spec §12.4 texts supplied by the user).** Backward compatible: `trustqa-gold-1.0` records stay valid, and a 1.0 record may not use 1.1-only fields.
+
+- **Answer type:** `answer_type` ∈ answerable / unanswerable / false_premise / contradictory. The boolean `answerable` is derived; if both are given they must agree. `contradictory` requires a `conflict` with interpretation `unresolved`. All three non-answerable types are scored as "should abstain"; metrics are also broken down by answer type and by tag.
+- **Evidence tables:** evidence items gain optional `table_id` (label as printed), `table_index` (0 = topmost on the page) and `cells[]` (row, col, text, row/col label). Cells require a table reference; cell text is checked against the text layer (warning).
+- **Expected claims:** `expected_claims[]` (claim_id, text, label SUPPORTED / CONTRADICTED / INSUFFICIENT_EVIDENCE, page refs). Scoring aligns each system claim to at most one expected claim (`metrics.align_claims`: one-to-one greedy; token F1 ≥ 0.5; numbers must be identical when either claim has any), labelled an AUTOMATIC PROXY.
+  - Gives claim-level classification and expected-claim recall.
+  - Post-run claim judgements label only the claims left unmatched (fallback); the label sources are counted in the report.
+- **Numbers:** `numeric_answer` gains `expected_result` (1.0 `value` still accepted; both must agree), `operands[]` (name, value, unit, raw_text, file, page, table_id/index, row, col, period) and `formula`. The formula evaluator is restricted (AST: + - * / unary, numbers, names, `abs`).
+  - Validator: unknown names → error; result outside tolerance → warning; operand raw text not on the page → warning.
+  - New metrics: `numerical_operand_recall` (gold operands among the operands of the system's MATCHED checks: same file, page and printed value) and `numerical_accuracy_grounded` (result correct AND all operands used).
+- **Conflicts:** `conflict` = sources[≥2] (file, page, verbatim value, period, date, unit, definition) + interpretation (unresolved or different_period / unit / definition / scope / population / version, or other_resolved) + explanation; it implies `expected_conflict`.
+  - New metrics: `conflict_interpretation_accuracy` (resolved vs unresolved), `..._fine` (the kind, read from the verifier's "different …" resolution text; keyword mapping, labelled) and `conflict_source_recall`.
+  - Ablation 11: a contradictory question whose conflicting source is not in the corpus is excluded from that corpus's abstention metrics, with the reason reported.
+- **Adjudication:** `disagreements` lists the differing scored fields per question. `validate_gold.py --write-adjudication-template` writes one empty decision per disagreement (primary / secondary / custom + record, adjudicator, rationale), with manifest key `adjudication`.
+  - `apply_adjudication` errors on any undecided disagreement and on a change of the question text.
+  - `scoring_gold` (used by `evaluate_run`) refuses to score until every disagreement is decided. Agreement before adjudication and the decisions are reported. A second annotator may cover a subset.
+- **Spec §12.4:**
+  - every `Ablation` states exactly what it changes (basic RAG: five components at once, listed in the report);
+  - optional calibration uses document-grouped folds (connected components of questions sharing a gold document; `calibration.group_folds`);
+  - every report states "ground truth: human annotation; no LLM-as-judge", labels the F1 ≥ 0.5 correctness rule as an AUTOMATIC PROXY, and states the pilot sample size and the no-generalisation limitation.
+- **Files and tests:** template regenerated (50 empty 1.1 records); `docs/annotation/adjudication.template.jsonl` added; annotation guide rewritten for 1.1; README updated. Synthetic test gold moved to 1.1 (S06 is now `contradictory` with a structured conflict, S03 has operands + cells, expected claims everywhere).
+
+- **Other changes:** `.gitignore` adds `data/eval/workspaces/*`, `data/eval/demos/*` and `data/eval/documents/*`. The user's PDFs are not versioned; the gold JSONL is.
 
 ## 4. Data contract (schema `1.1`)
 
@@ -790,6 +945,42 @@ safe_filename(name) -> str
 TrustQAClient(base_url, *, http=None, timeout_s=30): health, documents, document, upload, process, refresh_index,
     retrieve, ask, job, jobs, page_image            # raises APIError(status, code, message, details)
 main(client=None)                                  # the Streamlit page
+```
+
+Phase 8 (stage A) public API:
+
+```python
+# trustqa.evaluation.gold
+load_gold(path) -> (list[GoldQuestion], list[Issue]) ; validate_gold(gold, documents_dir, *, expected_size=50,
+    check_quotes=True) -> ValidationReport ; scan_documents(dir) -> ({filename: DocumentInfo}, issues)
+run_questions(golds) -> list[RunQuestion] ; agreement_report(primary, secondary|None) -> dict ; template_record(qid)
+# trustqa.evaluation.references
+load_references(path) ; load_judgements(path) ; export_claims_for_judgement(outputs, run_id, variant, path) -> int
+# trustqa.evaluation.metrics / calibration
+recall_at_k / precision_at_k / ndcg_at_k(ranked_units, gold_units, k) ; reciprocal_rank ; exact_match ; token_f1 ;
+numeric_correct(answer, value, unit, abs_tol, rel_tol) ; classification_report ; binary_pr ; cohen_kappa ;
+abstention_metrics ; bbox_overlap ; cer / wer ; table_structure ; latency_summary ; bootstrap_ci ; paired_difference
+ece ; brier ; reliability_bins ; Isotonic ; Platt ; cross_validated_calibration(scores, labels, method, k, seed)
+# trustqa.evaluation.ablations
+VARIANTS ; WORKSPACES ; ABLATIONS ; required_variants(names) ; required_workspaces(names) ;
+estimate_variant(name, n, pages=, scanned_pages=) ; estimate_plan(names, counts, pages=, scanned_pages=)
+# trustqa.evaluation.runner / workspace / evaluate / demos
+load_run_questions(gold) -> list[RunQuestion]
+EvalRunner(run_dir, dataset, *, workspace_root, models=Models(), base_overrides=None, env=None)
+    .run(variants, *, question_ids=None, categories=None, default_subsets=False, limit=None, until="verification",
+         retry_errors=False) -> {variant: {questions, done, skipped, errors}}
+WorkspaceBuilder(root, dataset, ...).build(name) -> Workspace ; load_manifest(path) -> DatasetManifest
+evaluate_run(run_dir, dataset, *, variants=None, f1_threshold=0.5, calibrate=True, write=True) -> dict
+run_demo(name, pdfs, question, workdir, *, models=None, ...) -> summary ; check_expectation(name, report, evidence)
+
+# trustqa.evaluation (review round 1 additions)
+gold: AnswerType ; GoldQuestion.conflict_filenames() / documents() / page_refs() ; eval_formula(formula, values)
+      disagreements(primary, secondary) -> {qid: [fields]} ; AdjudicationDecision ; load_adjudication(path)
+      adjudication_template(primary, secondary) ; apply_adjudication(primary, secondary, decisions) -> AdjudicationResult
+      scoring_gold(dataset) -> (golds, {agreement, adjudication, annotators})      # raises while undecided
+metrics: align_claims(system, expected, threshold=0.5) ; conflict_kind(resolution)
+calibration: group_folds(groups, k, seed) ; cross_validated_calibration(..., groups=None)
+evaluate: document_groups(golds) ; operand_recall(gold_operands, system_operands) ; not_applicable(g, corpus)
 ```
 
 ## 6. Dependencies and models
@@ -1354,6 +1545,96 @@ New tests (13, `test_known_issue_50.py`): the **three verbatim claims of the rea
 
 662 + 13 = 675. The real-model API test was **not** re-run after the fix (opt-in, minutes, about 4 GB RAM); the three claims of that run are covered offline by the new tests.
 
+### 7.8 Phase 8 stage A results (target laptop, 2026-11-12)
+
+Environment as in §6.2: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, CPU only. Nothing was installed or changed (no new package; `requirements.txt`, `pyproject.toml` and `configs/default.yaml` unchanged; no Phase 1–7 source file changed). **No real model was loaded and no real evaluation or demonstration was run.** All Phase 8 tests use SYNTHETIC documents (built with `tests/pdf_factory.py`) and SYNTHETIC gold labels (annotator `SYNTHETIC-TEST`), with fake embedder, reranker and NLI and a scripted LLM; ingestion is the real PyMuPDF pipeline incl. real Tesseract on the scanned page.
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest tests/unit/evaluation -p no:cacheprovider -q` (first run) | 67 passed, **2 failed**: (1) code bug in `estimate_variant` (unpacked a 3-tuple), fixed; (2) wrong hand computation in my nDCG test (duplicate case is 3.5/3.631 = 0.964, not 1), test corrected |
+| same, after the fixes | **69 passed** in 7.6 s |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_eval_runner.py tests/integration/test_eval_demos.py -x` (first run) | 3 passed, **1 failed**: the gold-leak test asserted that gold ANSWERS never appear in prompts, but an extractive gold answer legitimately also occurs in the retrieved PDF text. The test was wrong, not the runner: it now plants canary strings that exist only in the gold file (aliases, notes, annotator) and checks prompts, retrieval queries and every saved file |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_eval_runner.py tests/integration/test_eval_demos.py tests/unit/evaluation` | 93 passed, **1 failed**: degraded-PDF determinism compared file bytes, which differ in PyMuPDF's per-save trailer `/ID`; the test now compares rendered page images |
+| same test alone after the fix | 1 passed |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider -q -rs` (final) | **663 passed, 3 skipped, 105 deselected** in 82.4 s; 1 warning (torch.jit). Skips: 2 real-Docling (offline), the opt-in API live module (unchanged). 595 + 68 new unit tests = 663 |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q -rEs` (full suite, network allowed, final) | **769 passed, 2 skipped, 0 failed** in 349.1 s; 5 warnings (Docling deprecations, torch.jit). Skips: `test_api_live.py`, `test_generation_live.py` (both opt-in). 675 + 94 new = 769. The real-Docling tests ran (network) and passed |
+
+New tests (94: 68 unit + 26 integration-marked; 69 in tests/unit/evaluation, of which the script test is marked integration):
+
+| File | Tests | Covers |
+| --- | --- | --- |
+| unit/evaluation/test_eval_metrics.py | 20 | hand-computed Recall/Precision@K (divides by K), MRR, nDCG with graded relevance and each gold page once; EM/F1 normalisation and aliases; numeric correctness (as written, other scale, accounting negative, number words, tolerances); per-class P/R/F1, macro-F1, confusion; Cohen's kappa (0.5 case, undefined case); binary P/R with not-computable reasons; abstention accuracy/coverage/selective accuracy; bbox IoU; Levenshtein, CER, WER; table cell accuracy and shape; helpers never invent values |
+| unit/evaluation/test_eval_calibration.py | 8 | Brier .1025 and two-bin ECE by hand; reliability bins; input checks; PAV pooling; Platt monotone; CV calibration not computable (too few / one class); out-of-fold, deterministic, labelled "not applied to FinalAnswer.confidence" |
+| unit/evaluation/test_eval_gold.py | 21 (1 integration) | synthetic gold validates and filenames map to `make_doc_id(sha256)`; 12 schema rejections with line numbers; cross-checks (page > page count, missing file, bbox outside page, quote warning, duplicate id, pilot size); malformed JSON line; empty template fails; `RunQuestion` exposes no gold field; one annotator stated; two-annotator kappa/Jaccard by hand; references (unchecked transcription refused, ragged table) and claim export without the system status; `validate_gold.py` script (exit 0/1, template of 50) |
+| unit/evaluation/test_eval_ablations.py | 20 | all 11 ablations defined; for 15 variants the full configuration differs from `trustqa_full` in exactly the ablated keys; parsing/corpus ablations change only the workspace; replay/derived variants reuse the base and need no LLM; basic RAG has the same model/digest/decoding/evidence count and its own cache namespace, prompt without quality notes; estimates are ranges, never below the 1.5 min/question guidance, workspace built once, sources labelled |
+| integration/test_eval_runner.py | 15 | all 15 variants on 6 synthetic questions without error; raw outputs complete and valid (`FinalAnswer` revalidates, `confidence`/`calibration_method` None, numerical checks, citation validation, per-stage retrieval lists, timings); manifest (git, config hash, digest, packages); **gold canaries never reach prompts, queries or outputs**; replay/derived variants add no LLM call; visible ablation effects (NLI-only and flattened tables lose the table claim; the consistent corpus removes the conflict; basic RAG abstains on the unanswerable question; degrade set chosen from page types); evaluation report with not-computable reasons and all 11 paired comparisons; resume (skip, re-run a deleted output only); continue from the last saved stage without redoing retrieval; simulated crash recorded with stage and retried; `--until retrieval` makes no LLM call; changed config and changed gold refused; replay without its base reports an error; `flatten_tables` record consistency and re-chunking; degraded PDF image-only and deterministic |
+| integration/test_eval_demos.py | 10 | six demos defined (all need real documents); **six dry runs on synthetic PDFs, each expectation met**; too few PDFs refused; `run_demo.py --check`; `run_eval.py plan --json` (7 pages, 1 without a text layer) and `variants` |
+
+Failures found and fixed during stage A: listed in the first rows of the table above (1 code bug, 3 test errors). The synthetic smoke run of all 15 variants (scratch script, before the tests) passed without errors in 28.7 s.
+
+**Synthetic dry run, observed behaviour (not a result about TrustQA).** `trustqa_full` on the 6 synthetic questions: retrieval MRR 1.0; numerical accuracy 2/2; exact match 0/5 by construction (sentence answers vs short gold, Known issue 57); S06 (conflicting) → unresolved conflict → abstention, which the synthetic gold scores as an abstention error because it marks S06 answerable: the annotation guide §6 now explains when to mark a conflicting question unanswerable.
+
+**Runtime estimates for the real evaluation** (`estimate_plan`; ILLUSTRATIVE corpus of 200 pages, 40 scanned, because the real PDFs are not available yet; `scripts/run_eval.py plan` recomputes from the real files). Per-question floor 90–120 s (user guidance); measured stage costs and labelled assumptions in `ablations.COSTS`:
+
+| Variant | Questions | LLM calls | Estimate |
+| --- | --- | --- | --- |
+| trustqa_full (incl. Docling ingestion of 200 pages) | 50 | 50 | 1h30m – 2h36m |
+| basic_rag | 50 | 50 | 0h39m – 1h09m |
+| parsing_basic (PyMuPDF re-ingestion) | 50 | 50 | 1h23m – 2h18m |
+| retrieval_dense / _bm25 / _no_rerank, full generation | 50 each | 50 each | 1h15m – 1h50m each |
+| same three, `--until retrieval` | 50 each | 0 | 0h20m – 0h27m together |
+| tables_flattened | 10 (table subset) / 50 | 10 / 50 | 0h16m – 0h27m / 1h16m – 1h55m |
+| verify_nli_only, quality_aware_off (replay) | 50 each | 0 | 0h06m – 0h34m each |
+| no_verification, citations_unvalidated, no_abstention (derived) | 50 each | 0 | seconds |
+| ocr_degraded | 8 (scanned subset) / 50 | 8 / 50 | 0h27m – 1h04m / 1h30m – 2h36m (over-estimate, Known issue 56) |
+| corpus_consistent | 7 (conflicting subset) / 50 | 7 / 50 | 0h12m – 0h21m / 1h16m – 1h55m |
+| index_section_path (extra) | 50 | 50 | 1h16m – 1h55m |
+| **everything, all 50 questions everywhere** | | 500 | **12h54m – 21h04m** |
+| **everything with the default subsets** | | 375 | **9h47m – 16h31m** |
+
+**Proposed schedule** (`PROPOSED_SCHEDULE`; nothing started): S0 validate gold + build the `docling` workspace; S1 smoke test `trustqa_full` on 6 questions (one per category) and evaluate; S2 `trustqa_full` on all 50 (ablations 6/8/9 follow for free); S3 replays (7, quality_aware); S4 retrieval ablations 3/4 with `--until retrieval`; S5 basic RAG; S6 re-ingestion ablations 5/10/11 on their category subsets; S7 ablation 2 on all questions; S8 optional full generation for 3/4 and D-25. **S0–S7 ≈ 5h00m – 9h30m** (sum of the rows above with subsets and retrieval-only 3/4), best run in several sittings; every step is resumable.
+
+Not run in this session (by instruction): the real evaluation, any real-model demo, any long run.
+
+**Review round 1 results (2026-11-12, same environment, after the gold-schema 1.1 changes):**
+
+| Command | Result |
+| --- | --- |
+| `HF_HUB_OFFLINE=1` + `pytest tests/unit/evaluation -p no:cacheprovider -q` (first run) | 79 passed, **1 failed**: `scripts/validate_gold.py` had a syntax error (my scripted edit turned `"\\n"` into a real line break); fixed |
+| same, after the fix | **80 passed** |
+| `HF_HUB_OFFLINE=1` + `pytest tests/integration/test_eval_runner.py tests/integration/test_eval_demos.py` | 24 passed, **1 failed**: a stale assertion expected claim classification to be not computable; with 1.1 expected claims it is now measured (the intended change), assertion removed; the test then passed |
+| `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider -q -rs` (final) | **674 passed, 3 skipped, 105 deselected, 0 failed** in 72.5 s; 1 warning (torch.jit). Skips unchanged (2 real-Docling offline, API live module) |
+| `.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q -rEs` (full suite, network allowed, final) | **780 passed, 2 skipped, 0 failed** in 326.6 s; 5 warnings (Docling deprecations, torch.jit). Skips: `test_api_live.py`, `test_generation_live.py` (both opt-in). 675 + 105 Phase 8 tests = 780; the real-Docling tests ran (network) and passed |
+
+Phase 8 tests now 105 (+11): `test_eval_gold.py` 28 (1.0 compatibility, answer types, operands/formula incl. restricted evaluator, cells need a table, 14 rejections, PDF cross-checks for operands/conflict values/formula/tags, two-annotator kappas by hand incl. expected-claim labels 8/14, adjudication required/applied/refused on question change, `scoring_gold`, script with adjudication template), `test_eval_metrics.py` 22 (+ claim alignment with the number guard, conflict-kind mapping), `test_eval_calibration.py` 10 (+ grouped folds never split a group, grouped CV labelled), integration assertions for expected-claim classification (6 labels from expected claims, accuracy 1.0 on synthetic), operand recall and grounded accuracy (1.0; NLI-only 0.0), conflict interpretation and source recall, the ablation-11 exclusion, per-answer-type/tag breakdowns and the report statements (AUTOMATIC PROXY, the five basic-RAG changes, single annotator, pilot size).
+
+**First real run plan (proposed; ~4–6 h on this laptop; nothing started).** Estimates from `estimate_variant` with an ILLUSTRATIVE 200-page corpus (40 scanned); `scripts/run_eval.py plan` recomputes from the real PDFs. Ingestion of the corpus is the largest uncertainty (0h15m–0h46m here; real scans may be slower, Known issue 56).
+
+| Step | Command (run id `pilot1`) | Questions | LLM calls | Estimate |
+| --- | --- | --- | --- | --- |
+| 0 | `validate_gold.py --manifest data\eval\dataset.yaml` (+ adjudication if 2 annotators); `run_eval.py plan` | — | 0 | minutes |
+| 1 | smoke: `run --variants trustqa_full --questions <one per category>`; `evaluate`; inspect `report.md` and two raw outputs | 6 (incl. corpus ingestion) | 6 | 0h25m – 1h00m |
+| 2 | `run --variants trustqa_full` (resumes; the 6 are skipped) | 44 more | 44 | 1h05m – 1h36m |
+| 3 | `run --variants verify_nli_only quality_aware_off no_verification citations_unvalidated no_abstention` (ablations 6/7/8/9 + Known issue 30; replay/derived, NO LLM) | 50 each | 0 | 0h12m – 1h08m |
+| 4 | `run --variants retrieval_dense retrieval_bm25 retrieval_no_rerank --until retrieval` (ablations 3/4, retrieval metrics only) | 50 each | 0 | 0h20m – 0h28m |
+| 5 | `evaluate --run-id pilot1` | — | 0 | < 1 min |
+| | **core total** | | 50 | **≈ 2h04m – 4h12m** |
+| 6 (if time remains) | `run --variants basic_rag` (ablation 1) | 50 | 50 | 0h39m – 1h09m → **2h44m – 5h22m** with the core |
+
+What the remaining ablations add and cost (later sessions; estimates with the `docling` workspace already built):
+
+| Ablation | Adds | Cost |
+| --- | --- | --- |
+| 1 basic RAG (if not in step 6) | the headline comparison with a plain RAG pipeline (five components changed at once) | 0h39m – 1h09m, 50 LLM calls |
+| 2 parsing_basic (PyMuPDF) | effect of layout-aware extraction on retrieval, numbers, citations; also CER/table metrics per parser if references exist | 1h23m – 2h18m (re-ingest + 50 LLM calls) |
+| 3/4 with generation | whether retrieval differences change answers and verification (only if step 4 shows retrieval differences) | 1h15m – 1h50m per variant, 50 LLM calls each |
+| 5 tables_flattened (`--default-subsets`, ~10 table questions) | value of structured cells for numerical verification | 0h16m – 0h27m, ~10 LLM calls |
+| 10 ocr_degraded (~8 scanned questions) | robustness to worse scans (re-OCR of degraded copies) | 0h27m – 1h04m (over-estimate), ~8 LLM calls |
+| 11 corpus_consistent (~7 conflicting questions) | conflict detection vs a clean corpus; abstention without conflicts | 0h12m – 0h21m, ~7 LLM calls |
+| extra D-25 index_section_path | the deferred index-text decision on real PDFs | 1h16m – 1h55m, 50 LLM calls |
+
+A second session of ≈ 2h20m – 4h10m covers 2, 5, 10 and 11 (plus 1 if not done); 3/4 with generation and D-25 only if warranted.
+
 ## 8. Decision register
 
 | ID | Decision | Status |
@@ -1395,6 +1676,10 @@ New tests (13, `test_known_issue_50.py`): the **three verbatim claims of the rea
 
 | D-35 | API process model and jobs (Phase 7) | **APPROVED (2026-11-06).** Review round 1 added a writer lock: ingestion/index jobs hold it while writing pipeline files, and request threads read those files only through a non-blocking guard (snapshots, HTTP 503 `BUSY`), Known issue 49. One FastAPI process with one uvicorn worker owns every model (D-05 unchanged). Everything that may load a model or write the index (ingestion, index refresh, retrieval, questions) is an in-process background job; workers = `limits.max_concurrent_jobs` (1), FIFO, bounded by `api.max_queued_jobs`, plus a service lock. Jobs are in memory (lost on restart). |
 | D-36 | Endpoint overlap (Phase 7) | **APPROVED (2026-11-06).** `POST /documents/upload` + `POST /documents/process` are the implementations; `POST /ingest` calls the same two handlers in one request. `POST /ask_trustqa` is the main question route; `POST /query` is the same handler (alias, identical body and result). `POST /retrieve` and `POST /index/refresh` are jobs as well. Added beyond the requested list (needed for polling, the viewer and index maintenance): `GET /jobs`, `GET /jobs/{job_id}`, `GET /documents/{doc_id}/pages/{n}/image`, `POST /index/refresh`. |
+| D-38 | Gold annotation schema and protocol (Phase 8) | **APPROVED (2026-11-12) after review round 1: schema `trustqa-gold-1.1` per Part V §5 (answer types, table/cell references, expected claims, numerical operands/formula, structured conflicts, tags, adjudication before scoring); 1.0 records stay valid.** JSONL `trustqa-gold-1.0` (§3 Phase 8, `docs/annotation_guide.md`): documents by filename + 1-based displayed page (+ optional D-02 bbox), mapped to `doc_id` by SHA-256 in the validator; categories = the six demos + other; graded relevance 1–3; roles answer/supporting/conflict; `expected_conflict` describes the full corpus. Only `RunQuestion` reaches the runner. Implemented from the Phase 8 instructions because the Part V §5 text is not in the repository (Known issue 53). |
+| D-39 | Basic RAG baseline (ablation 1) | **APPROVED (2026-11-12).** The report states the five components basic RAG changes (spec §12.4). Same D-01 model, digest and decoding settings; same final evidence count (5) and context budget; dense retrieval only; plain JSON prompt `baseline-rag-v1` with abstain token; no claims, verification or citations. Ablation 6 (`no_verification` vs `verify_nli_only`) isolates verification with identical retrieval and generation. |
+| D-40 | Ablation implementations | **APPROVED (2026-11-12).** 7 = numbers-off validator injected into the unchanged verifier (NLI decides numerical claims); 6/7/quality_aware = replay of the base run's saved evidence + generation (no LLM); 6/8/9 = deterministic views of the base outputs; 5 = tables linearised to paragraph elements (no structured cells), page text updated; 10 = image-only degraded copies (110 dpi, blur 0.8, noise σ 12, JPEG 35, seed 42) of the manifest's `degrade_documents` or of every document with a SCANNED/MIXED page (chosen without gold); 11 = full corpus (with conflicting documents) vs a copy without the manifest's `conflicting_documents`. |
+| D-41 | Scoring conventions | **APPROVED (2026-11-12).** The F1 >= 0.5 correctness rule is labelled an AUTOMATIC PROXY in every report; claim alignment to expected claims and the conflict-kind mapping likewise; optional calibration uses document-grouped folds (spec §12.4). Page-level retrieval relevance, each gold page counted once; delivered answer = empty when abstained, TrustQA delivers only valid citations; correctness = numeric match for numeric gold, else EM or token F1 ≥ 0.5, any answer to an unanswerable question is incorrect; ECE/Brier of the uncalibrated answer score vs correctness of the generated answer over questions with claims; contradiction detection at question level; percentile bootstrap 95% CIs (2,000, seed 42); calibration optional, cross-validated, labelled pilot, never written to `FinalAnswer.confidence`. |
 | D-37 | Source viewer and display rules (Phase 7) | **APPROVED (2026-11-06).** Pages are rendered server-side by PyMuPDF (displayed orientation); only recorded provenance bboxes are drawn (pixel = (point − origin) × pixels/point); missing bbox → page + passage + "Region unavailable", never a guessed box. Scores always labelled "uncalibrated score"; confidence shown as not available; semantic and quality-adjusted statuses both shown when they differ; the decision trace is labelled as rule outcomes, not model reasoning. |
 
 ## 9. Known issues and risks
@@ -1459,6 +1744,17 @@ New tests (13, `test_known_issue_50.py`): the **three verbatim claims of the rea
 50. **Phase 6 false contradiction for a bare number from a scaled column. RESOLVED (2026-11-08, approved Phase 6 fix, §7.7):** a bare number is compared with the cell as written (or in the unit the claim mentions elsewhere); a number can contradict only when both units are known and compatible; unknown units give `unverified_unit` / INSUFFICIENT_EVIDENCE. The three real claims are SUPPORTED in regression tests; wrong values and other currencies are still caught. Original report (bug, found by the real-model API run): A claim that states the value without a unit next to it ("The revenue (USD m) for the North region is 1,234.5.") is compared as claimed 1234.5 (no unit) against the cell's scaled value 1,234,500,000 (`USD m`), with `units_consistent: None`, and gets `matches: False` → `mismatch` → **CONTRADICTED**, although the value is correct. "…was 1,234.5 USD m." (unit next to the number) is matched correctly. Reproduced offline with `NumericalValidator` on the demo table (no model). The safe behaviour would be to compare the unscaled cell value when the claim's number has no unit, or to leave the unit unverified (INSUFFICIENT_EVIDENCE), never a contradiction. This is Phase 6 code (D-32/D-33, approved and committed): **not changed; a fix needs approval.** It makes real answers look contradicted (2 of the 3 claims in the real run).
 51. **Redundant claims from the LLM.** In the real run the model returned three paraphrases of the same fact as three material claims; with Known issue 50 two of them were contradicted, which made the answer PARTIALLY_SUPPORTED (with the 2026-11-08 fix all three are SUPPORTED offline). Prompt and claim deduplication are Phase 5 matters; recorded for Phase 8 evaluation.
 52. **RAM on the target laptop.** The real run exhausted system RAM (min available < 0.01 GB, `LOW_AVAILABLE_RAM` raised, paging) with 1.31 GB free at the start; it still passed. Same advice as Known issue 22.
+53. **Part V §5 text not in the repository.** **RESOLVED (2026-11-12):** the user supplied Part V §5 and spec §12.4; every gap was closed in review round 1 (gold schema 1.1, adjudication, §12.4 reporting and document-grouped folds); D-38 approved.
+54. **Workspace fingerprints ignore code changes.** A workspace is reused when the corpus and the ingestion/chunking/index settings are unchanged, even if pipeline code changed; the run manifest records the git commit. Use a new `--workspace-root` after changing pipeline code.
+55. **Replayed verification has no freshness check.** `verify_replay` variants re-verify saved evidence without a retriever; freshness was checked when the base variant ran. The citation validator still checks the stored pages of the base workspace.
+56. **Runtime estimates are partly assumptions.** OCR per scanned page (10–30 s), PyMuPDF per page and index per page are not measured on real documents; the degraded-OCR estimate counts a full re-ingestion (an over-estimate: only the degraded documents are re-processed). `plan` labels each source.
+57. **Exact match is strict for sentence answers.** The generator writes full sentences, so EM against a short gold answer is near 0 by construction (seen on the synthetic data); token F1 and numerical accuracy are the informative answer metrics; aliases help.
+58. **Docling OCR time cannot be separated** from `docling_parse`; only TrustQA's own Tesseract stage is reported as `ocr`.
+59. **Tests never exercise Docling in workspaces.** The synthetic evaluation tests force the PyMuPDF parser (`PyMuPDFOnly`) to avoid model downloads; the Docling path inside a workspace has not been run.
+60. **Demos and the evaluation have not been run with real models.** Only dry runs with fake models on synthetic PDFs (§7.8).
+61. **Claim labels from expected claims depend on an automatic alignment.** Token F1 >= 0.5 with identical numbers; paraphrases below the threshold stay unmatched (then judgements or unlabelled), and two near-identical expected claims are matched one-to-one by score. Labelled as a proxy; the label sources are counted in every report.
+62. **Contradictory questions outside their corpus.** In ablation 11's consistent corpus a `contradictory` question loses its conflicting source; it is excluded from that corpus's abstention metrics (reported), because the gold describes the full corpus only.
+63. **Conflict-kind mapping is keyword based**, from the verifier's resolution text ("different reporting periods/units/definitions/…"); the coarse resolved-vs-unresolved accuracy does not depend on it.
 
 ## 10. Exact next steps (after Phase 6)
 
@@ -1469,4 +1765,5 @@ Applied on 2026-11-04 (§7.3): D-22 (D-07 amendment), D-05 (`max_loaded_models: 
 3. **Phase 5: complete and committed (2026-11-04).** Live test passed (prompt v1). `httpx` is a runtime dependency (Known issue 25 resolved). The examples are real v2 output. Prompt v2 and the unit/answer-text checks (D-31) are applied. Known issue 24 leaves one defect for Phase 6: unit expansion "USD m" → "USD million", flagged as `UNIT_NOT_VERBATIM`.
 4. **Phase 6: APPROVED (2026-11-06) and committed.** D-04, D-05 (only the NLI model resident during verification; `max_loaded_models: 2`; `unload_nli_after: false`), D-32, D-33 and D-34 approved. Carried to Phase 8: the controlled comparison with and without `verification.quality_aware`, and calibration of all thresholds and scores. Optional: re-run the live LLM test with prompt v2 (it last ran with v1).
 5. **Phase 7** (FastAPI + Streamlit): **APPROVED and committed (`782e64a`, 2026-11-07).** D-35..D-37 approved; Known issue 41 resolved; real-model API test passed once. **Known issue 50 fixed 2026-11-08** as a separate Phase 6 fix (§7.7; commit "Phase 6 fix: bare numbers vs column-scaled table units (Known issue 50)"). Still open: look at the UI in a browser with real documents (Known issue 47); optionally re-run the opt-in real-model API test to see the fix on live output.
-6. **Phase 8** (evaluation and final integration): not started; begins only on explicit approval.
+6. **Phase 8** (evaluation and final integration): **stage A approved and committed 2026-11-12** (§3 Phase 8, §7.8) after review round 1; D-38..D-41 approved; Known issue 53 resolved.
+7. **Phase 8 stage B (after approval, needs the user's data):** (1) user places PDFs in `data/eval/documents/`, fills `data/eval/gold/questions.jsonl` (template in `docs/annotation/`), creates `data/eval/dataset.yaml`; optional second annotator and references; (2) `scripts/validate_gold.py --manifest data/eval/dataset.yaml` until OK; (3) `scripts/run_eval.py plan` on the real documents (estimates per variant); (4) the first-run plan in §7.8 (≈ 4–6 h: smoke run, trustqa_full on all 50, the zero-LLM ablations 6/7/8/9 + quality_aware, retrieval-only 3/4, optionally basic RAG), remaining ablations in a later session; (5) `evaluate`, then optional claim judgements; (6) the six demos on real documents. Close other applications during runs (Known issues 22, 39, 52).
