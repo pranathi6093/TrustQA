@@ -1,0 +1,10 @@
+# Copy to data/eval/dataset.yaml and adjust. Paths are relative to the repository root.
+documents_dir: data/eval/documents          # your PDFs (git-ignored); referenced by filename in the gold file
+gold: data/eval/gold/questions.jsonl         # your 50 annotated questions (docs/annotation_guide.md)
+second_annotator: null                       # optional: data/eval/gold/questions.annotator2.jsonl (a subset is fine)
+adjudication: null                           # required with a second annotator: data/eval/gold/adjudication.jsonl
+references: null                             # optional: data/eval/gold/references.jsonl (CER/WER, tables, failures)
+claim_judgements: []                         # optional, after a run: [data/eval/gold/claim_judgements.jsonl]
+conflicting_documents: []                    # ablation 11: removed from the consistent corpus
+degrade_documents: null                      # ablation 10: null = every document with a SCANNED/MIXED page
+synthetic: false                             # true ONLY for synthetic test data
