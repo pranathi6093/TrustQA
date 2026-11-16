@@ -7,7 +7,9 @@ cited ones otherwise) is checked independently with:
   contradict (only the premise is cut, so a contradiction in the visible part is real) but can
   never support;
 * numbers: the claim's quantities against that evidence's bound operands
-  (``NumericalValidator``). A different value for the same row/column/period is a contradiction;
+  (``NumericalValidator``). A different value for the SAME quantity (table: same row/column/period;
+  text: same local label or identifier, ``same_quantity``, Known issues 64/65) is a contradiction;
+  unrelated numbers in a passage never are;
   the same attribute for a DIFFERENT reporting period, or in a different currency/unit family, is
   not a contradiction but is recorded as a resolved conflict with the evidenced reason.
 
@@ -67,13 +69,21 @@ def qualifiers(text: str) -> dict[str, set[str]]:
 
 
 def explain_difference(a: str, b: str,
-                       kinds: tuple[str, ...] = ("period", "definition", "scope", "population", "version")
-                       ) -> list[str]:
-    """Detectable qualifier differences between two contexts (empty = nothing detectable)."""
+                       kinds: tuple[str, ...] = ("period", "definition", "scope", "population", "version"),
+                       require_both: bool = False) -> list[str]:
+    """Detectable qualifier differences between two contexts (empty = nothing detectable).
+
+    ``require_both`` (Known issue 67): a difference counts only when BOTH contexts state a qualifier of
+    that kind and they differ. A qualifier stated on one side only ("WMT 2014" vs a table that names no
+    year) is not evidence that the two values are about different periods/definitions/..., so it must
+    not resolve a conflict. Used when an explanation would RESOLVE a cross-evidence conflict (and so
+    let a support stand); the cited-mismatch path, which can only soften a contradiction to
+    INSUFFICIENT_EVIDENCE, keeps the one-sided rule."""
     qa, qb = qualifiers(a), qualifiers(b)
     out = []
     for kind in kinds:
-        if qa[kind] != qb[kind] and (qa[kind] or qb[kind]):
+        stated = (qa[kind] and qb[kind]) if require_both else (qa[kind] or qb[kind])
+        if qa[kind] != qb[kind] and stated:
             label = "reporting periods" if kind == "period" else f"{kind}s"
             out.append(f"different {label}: {sorted(qa[kind]) or ['not stated']} vs "
                        f"{sorted(qb[kind]) or ['not stated']}")
@@ -144,7 +154,8 @@ class ContradictionDetector:
             ev = by_id[eid]
             sup = next((s for s in supporting if s != eid), None)
             ref_text = _context(by_id[sup], claim.text, support_ops.get(sup)) if sup else claim.text
-            explanations = res.explained.get(eid, []) + explain_difference(ref_text, _context(ev, claim.text, op))
+            explanations = res.explained.get(eid, []) + explain_difference(ref_text, _context(ev, claim.text, op),
+                                                                           require_both=True)
             explanations = list(dict.fromkeys(explanations))
             sup_val = None
             if sup is not None:

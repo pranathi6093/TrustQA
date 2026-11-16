@@ -34,10 +34,24 @@ base units against a scaled evidence value: it is compared with the evidence val
 say where the evidence unit came from. A number can fail (and so contradict) only when the claimed
 and evidence units are both known and compatible (two unit-less values count as compatible); when
 ``units_consistent`` is unknown (None) a differing value is ``unverified_unit``, never a mismatch.
+
+Same quantity (Known issues 64/65, 2026-11-16): binding a TEXT sentence to a claim only says the
+sentence is about the claim's topic; a sentence holds many numbers. A claimed number can therefore
+FAIL (mismatch, unit or period mismatch) against a text value only when the two are the same
+quantity (``same_quantity``): when either is written as an identifier assignment ("N = 6",
+"d_model = 512") the identifiers must be equal; otherwise the two numbers' local labels (content
+words within 3 words before and 2 after the number, never across a neighbouring number or the words
+attached to it, plus its unit) must share at least half of the larger label. A text value that is the same
+quantity as the claimed number is a candidate even when its own sentence is not bound (a claim can
+span several evidence sentences). And a claimed value that the cited text states verbatim (equal
+value, compatible unit) is never failed against a different number: if it is not proven, it is
+``unbound`` (INSUFFICIENT_EVIDENCE for that number), never a mismatch. Table cells are unchanged:
+their row and column labels already identify the quantity.
 """
 
 from __future__ import annotations
 
+import functools
 import math
 import re
 from collections.abc import Iterable, Sequence
@@ -360,10 +374,16 @@ class Operand:
     low_ocr: bool = False              # OCR evidence below min confidence: cannot support a number
     # where the unit came from: "cell", "column_units", "column_label" (table), "text", or None (no unit)
     unit_source: Optional[str] = None
+    # text operands: (start, end) of the number (and its unit) in ``context`` (Known issues 64/65)
+    span: Optional[tuple[int, int]] = None
 
     @property
     def doc_id(self) -> str:
         return self.evidence.document.doc_id
+
+    @property
+    def is_table(self) -> bool:
+        return self.row_label is not None or self.col_label is not None
 
 
 _BLOCKING_CELL_CODES = {"OCR_SUSPECT_NUMBER", "OCR_UNCERTAIN_NUMBER", "AMBIGUOUS_NUMBER_FORMAT"}
@@ -450,7 +470,7 @@ def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
             op = NumericOperand(value=q.value, raw_text=q.raw, unit=q.unit.raw or None, evidence_id=ev.evidence_id,
                                 page_num=ev.page_nums[0], period=next(iter(sorted(periods)), None))
             out.append(Operand(op, q.base, q.unit, ev, None, None, sent, list(q.notes), False, low,
-                               None if q.unit.is_empty else "text"))
+                               None if q.unit.is_empty else "text", span=(q.start, q.end)))
     return out
 
 
@@ -476,6 +496,63 @@ def bound(claim_text: str, op: Operand) -> bool:
     if not cw:
         return False
     return len(cw & content_words(op.context)) / len(cw) >= 0.5
+
+
+# --------------------------------------------------------------------------- same quantity (Known issues 64/65)
+LABEL_WORDS_BEFORE = 3
+LABEL_WORDS_AFTER = 2
+_LABEL_WORD = re.compile(r"[A-Za-z][A-Za-z\-]*")
+_IDENT = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*(?:=|:=)\s*$")
+
+
+@functools.lru_cache(maxsize=8192)
+def _number_spans(text: str) -> tuple[tuple[int, int], ...]:
+    """Every written number: parsed quantities (with their units) AND raw digit runs the parser leaves
+    uninterpreted (years, locale-ambiguous '300,000'), so a label never runs across another number."""
+    spans = {(q.start, q.end) for q in extract_quantities(text, locale=None)}
+    spans |= {(m.start(), m.end()) for m in _DIGITS.finditer(text)}
+    return tuple(sorted(spans))
+
+
+def _stem(w: str) -> str:
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+@functools.lru_cache(maxsize=16384)
+def quantity_label(text: str, start: int, end: int) -> tuple[frozenset[str], Optional[str]]:
+    """(local label, identifier) of the number at ``text[start:end]``: the content words within
+    ``LABEL_WORDS_BEFORE`` words before and ``LABEL_WORDS_AFTER`` after it (never past a neighbouring
+    number), its unit words, and the identifier when it is written as an assignment ("N = 6")."""
+    spans = [s for s in _number_spans(text) if not (s[0] < end and start < s[1])]
+    prev = [e for s, e in spans if e <= start]
+    prev_end = max(prev, default=0)
+    next_start = min((s for s, e in spans if s >= end), default=len(text))
+    before, after = text[prev_end:start], text[end:next_start]
+    m = _IDENT.search(before)
+    ident = m.group(1) if m else None
+    before_words = _LABEL_WORD.findall(before)
+    if prev:
+        # words directly attached to the previous number are ITS label ("100,000 steps or 12 hours"), but not
+        # across punctuation ("table 3), step time was 1.0 seconds")
+        attached = re.match(r"[^,;:()\[\].!?]*", before).group(0)
+        before_words = before_words[min(LABEL_WORDS_AFTER, len(_LABEL_WORD.findall(attached))):]
+    words = before_words[-LABEL_WORDS_BEFORE:] + _LABEL_WORD.findall(after)[:LABEL_WORDS_AFTER] \
+        + _LABEL_WORD.findall(text[start:end])
+    if ident is not None:
+        words = [w for w in words if w != ident]
+    return frozenset(_stem(w) for w in content_words(" ".join(words))), ident
+
+
+def same_quantity(claim_text: str, q: Quantity, op: Operand) -> bool:
+    """Whether evidence operand ``op`` states the same quantity as claim number ``q`` (see module doc).
+    Table cells are identified by their row/column binding and always qualify."""
+    if op.is_table or op.span is None:
+        return True
+    cl, cid = quantity_label(claim_text, q.start, q.end)
+    ol, oid = quantity_label(op.context, op.span[0], op.span[1])
+    if cid is not None or oid is not None:
+        return cid is not None and cid == oid
+    return bool(cl) and bool(ol) and len(cl & ol) / max(len(cl), len(ol)) >= 0.5
 
 
 def _tolerance(q: Quantity, ref: float, cfg: VerificationConfig, multiplier: Optional[float] = None) -> float:
@@ -662,7 +739,8 @@ class NumericalValidator:
         bound_ops = [op for op in pool if bound(claim.text, op)]
         matched: list[tuple[Quantity, Operand]] = []
         for q in res.quantities:
-            out = self._check_quantity(q, bound_ops, claim_periods, mention)
+            out = self._check_quantity(q, bound_ops, claim_periods, mention, claim_text=claim.text, pool=pool,
+                                       cited=cited)
             res.outcomes.append(out)
             if out.check is not None:
                 res.checks.append(out.check)
@@ -674,8 +752,32 @@ class NumericalValidator:
         return res
 
     def _check_quantity(self, q: Quantity, ops: list[Operand], claim_periods: set[str],
-                        mention: Optional[tuple[Unit, str]] = None) -> QuantityOutcome:
-        cmps = [_compare(q, op, mention, self.cfg) for op in ops]
+                        mention: Optional[tuple[Unit, str]] = None, *, claim_text: str = "",
+                        pool: Sequence[Operand] = (), cited: Sequence[EvidenceRecord] = ()) -> QuantityOutcome:
+        # candidates: the bound operands, plus text values elsewhere in the cited evidence that are the
+        # SAME quantity as this number (a claim may span several evidence sentences; Known issue 64)
+        seen = {id(op) for op in ops}
+        extra = [op for op in pool if id(op) not in seen and not op.is_table and same_quantity(claim_text, q, op)]
+        cmps_all = [_compare(q, op, mention, self.cfg) for op in list(ops) + extra]
+        dims_all = [c for c in cmps_all if c.units_consistent is not False]
+        in_period_all = [c for c in dims_all if _period_compatible(claim_periods, c.op.operand.period)]
+        hits = [c for c in in_period_all if c.matches]
+        if not hits:
+            # a number may FAIL only against the same quantity: never against another number that merely
+            # shares a bound sentence (Known issues 64/65)
+            cmps = [c for c in cmps_all if same_quantity(claim_text, q, c.op)]
+            if any(not c.op.is_table for c in cmps):
+                stated = self._stated_verbatim(q, mention, pool, cited)
+                if stated is not None:
+                    why = (f"the claimed value '{q.raw}' is stated in the cited evidence ({stated}) but is not "
+                           "proven to be the same quantity: not compared with a different number, not contradicted")
+                    return QuantityOutcome(q, "unbound", proof=[why])
+            if len(cmps) < len(cmps_all) and not cmps:
+                return QuantityOutcome(q, "unbound", proof=[
+                    f"no bound evidence value is the same quantity as '{q.raw}' (other numbers in the bound "
+                    "sentences are about different quantities)"])
+        else:
+            cmps = cmps_all
         dims = [c for c in cmps if c.units_consistent is not False]
         if not dims:
             if cmps:
@@ -686,7 +788,6 @@ class NumericalValidator:
                 return QuantityOutcome(q, "unit_mismatch", check, [c.op], [why])
             return QuantityOutcome(q, "unbound")
         in_period = [c for c in dims if _period_compatible(claim_periods, c.op.operand.period)]
-        hits = [c for c in in_period if c.matches]
         if hits:
             # semantic match only; extraction quality is reported separately (Part V §4). Clean operands first.
             hits = sorted(hits, key=lambda c: (c.op.suspect or c.op.low_ocr))
@@ -716,6 +817,37 @@ class NumericalValidator:
                                proof=[f"bound evidence values are for period(s) "
                                       f"{sorted({o.operand.period for o in ops_in if o.operand.period})}, claim states "
                                       f"{sorted(claim_periods)}"])
+
+    def _stated_verbatim(self, q: Quantity, mention: Optional[tuple[Unit, str]], pool: Sequence[Operand],
+                         cited: Sequence[EvidenceRecord] = ()) -> Optional[str]:
+        """Where cited TEXT evidence states the claimed value, or None: a text operand with an equal value
+        (units not incompatible), or the claimed number written verbatim in the text (this also covers
+        values the parser deliberately leaves uninterpreted, e.g. the locale-ambiguous '300,000').
+        Such a value is never failed against a different number (Known issue 64)."""
+        for op in pool:
+            if op.is_table:
+                continue
+            c = _compare(q, op, mention, self.cfg)
+            if c.units_consistent is not False and c.matches:
+                return f"'{op.operand.raw_text}' in {op.context.strip()[:120]!r}"
+        raw = q.raw.strip()
+        if not re.search(r"\d", raw):
+            return None
+        rx = re.compile(r"(?<![\w.,])" + re.escape(raw) + r"(?![\w]|[.,]\d)")
+        for ev in cited:
+            if ev.content.type == ContentType.TABLE and ev.content.structured_data is not None:
+                continue
+            # only numbers the parser left UNINTERPRETED: a parsed operand with this text was already
+            # compared above with its unit (e.g. '4.2 billion euros' must still fail '4.2 billion dollars')
+            parsed = {op.operand.raw_text.strip() for op in pool if op.evidence is ev or
+                      op.operand.evidence_id == ev.evidence_id}
+            if raw in parsed:
+                continue
+            m = rx.search(ev.content.text_representation)
+            if m:
+                t = ev.content.text_representation
+                return f"'{raw}' written verbatim in {t[max(0, m.start() - 60):m.end() + 40].strip()!r}"
+        return None
 
     def _arithmetic(self, claim: ClaimRecord, res: ClaimNumericResult, matched, bound_ops, claim_periods,
                     mention: Optional[tuple[Unit, str]] = None) -> None:
