@@ -7,3 +7,28 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+# UI redesign (Path A): ONE native dark theme, so dark is the default whatever the visitor's OS
+# setting. The in-app sun/moon toggle switches to the warm light theme through a CSS variable layer
+# (src/trustqa/ui/styles.py). Colours must match the "dark" tokens in src/trustqa/ui/theme.py.
+# Native theming matters because st.dataframe is canvas-drawn and takes its colours from here.
+[theme]
+base = "dark"
+primaryColor = "#E8624F"
+backgroundColor = "#0E0F11"
+secondaryBackgroundColor = "#1D2024"
+textColor = "#ECEDEE"
+linkColor = "#E8624F"
+borderColor = "#2A2E33"
+codeBackgroundColor = "#1D2024"
+dataframeBorderColor = "#2A2E33"
+dataframeHeaderBackgroundColor = "#1D2024"
+baseRadius = "8px"
+showWidgetBorder = true
+font = "Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+codeFont = "'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
+
+[theme.sidebar]
+backgroundColor = "#16181B"
+secondaryBackgroundColor = "#1D2024"
+borderColor = "#2A2E33"

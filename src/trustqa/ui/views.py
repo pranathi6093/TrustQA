@@ -11,6 +11,7 @@ Display honesty rules applied here:
 
 from __future__ import annotations
 
+import json
 from typing import Any, Optional
 
 from trustqa.api.display import OCR_QUALITY_CODES, SCORE_LABEL
@@ -22,6 +23,48 @@ STATUS_TEXT = {
     "PARTIALLY_SUPPORTED": "Partially supported: at least one claim is supported, but not all of them.",
     "INSUFFICIENT_EVIDENCE": "Insufficient evidence: the system abstains.",
 }
+
+
+# Friendly labels shown NEXT TO the raw enum (the raw value always stays visible).
+STATUS_LABEL = {
+    "VERIFIED": "Verified", "PARTIALLY_SUPPORTED": "Partially supported", "INSUFFICIENT_EVIDENCE": "Insufficient evidence",
+    "SUPPORTED": "Supported", "CONTRADICTED": "Contradicted",
+    "indexed": "Indexed", "stale": "Stale", "not_indexed": "Not indexed",
+    "REGISTERED": "Registered", "PROCESSING": "Processing", "PROCESSED": "Processed",
+    "PROCESSED_WITH_WARNINGS": "Processed with warnings", "FAILED": "Failed", "DUPLICATE": "Duplicate",
+    "REMOVED": "Removed",
+}
+# Meaning of a status for colour and icon: ok | warn | bad | neutral (never decoration).
+STATUS_TONE = {
+    "VERIFIED": "ok", "SUPPORTED": "ok", "PARTIALLY_SUPPORTED": "warn", "CONTRADICTED": "bad",
+    "INSUFFICIENT_EVIDENCE": "neutral",
+    "indexed": "ok", "stale": "warn", "not_indexed": "neutral",
+    "PROCESSED": "ok", "PROCESSED_WITH_WARNINGS": "warn", "FAILED": "bad", "PROCESSING": "neutral",
+    "REGISTERED": "neutral", "DUPLICATE": "neutral", "REMOVED": "neutral",
+}
+
+
+def status_label(status: Optional[str]) -> str:
+    return STATUS_LABEL.get(status or "", status or "Unknown")
+
+
+def status_tone(status: Optional[str]) -> str:
+    return STATUS_TONE.get(status or "", "neutral")
+
+
+def kv_rows(data: Optional[dict]) -> list[dict]:
+    """Two-column ``field`` / ``value`` rows for a former JSON block. Values are strings (nested
+    structures as compact JSON) so the table has one column type; nothing is dropped."""
+    rows = []
+    for k, v in (data or {}).items():
+        if isinstance(v, (dict, list, tuple)):
+            value = json.dumps(v, ensure_ascii=False, default=str)
+        elif v is None:
+            value = "null"
+        else:
+            value = str(v)
+        rows.append({"field": str(k), "value": value})
+    return rows
 
 
 def fmt_score(x: Optional[float]) -> str:
