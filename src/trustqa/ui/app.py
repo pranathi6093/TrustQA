@@ -20,8 +20,11 @@ from typing import Optional
 import streamlit as st
 
 from trustqa.api.display import REGION_UNAVAILABLE, SCORE_NOTE, TRACE_NOTE
+from trustqa.ui import components as C
 from trustqa.ui import views as V
 from trustqa.ui.client import APIError, TrustQAClient
+from trustqa.ui.styles import inject_css
+from trustqa.ui.theme import init_theme
 
 ACTIVE = "tq_active_jobs"      # {job_id: kind} of queued/running jobs
 STATUS = "tq_job_status"       # {job_id: last JobStatus JSON}
@@ -29,6 +32,9 @@ RESULTS = "tq_results"         # {kind: last finished JobStatus JSON}
 VIEWER = "tq_viewer"           # {"evidence_id", "page", "citation_id"}
 FULL_RUN = "tq_full_run"
 JOB_LABEL = {"ingest": "Processing", "index": "Index refresh", "ask": "Question", "retrieve": "Retrieval"}
+# Pipeline stages the backend reports per job kind (api/jobs.py), in order, for the step indicator.
+JOB_STEPS = {"ingest": (("processing", "Processing"), ("indexing", "Indexing")),
+             "ask": (("retrieval", "Retrieval"), ("generation", "Generation"), ("verification", "Verification"))}
 
 
 # --------------------------------------------------------------------------- setup
@@ -101,8 +107,12 @@ def _show_active_jobs() -> None:
     for job_id in st.session_state[ACTIVE]:
         job = st.session_state[STATUS].get(job_id, {})
         label = JOB_LABEL.get(job.get("kind"), job.get("kind"))
+        steps = JOB_STEPS.get(job.get("kind"))
         if job.get("state") == "queued":
-            st.info(f"⏳ {label} job queued (position {job.get('queue_position') or '?'}). One job runs at a time.")
+            st.info(f"{label} job queued (position {job.get('queue_position') or '?'}). One job runs at a time.",
+                    icon=":material/hourglass_top:")
+            if steps:
+                C.stage_steps(steps, None, queued=True)
             continue
         started = job.get("started_at")
         secs = ""
@@ -114,62 +124,103 @@ def _show_active_jobs() -> None:
         stages = job.get("stages") or []
         detail = stages[-1].get("detail", {}) if stages else {}
         extra = f" — {detail.get('file')} ({detail.get('index')}/{detail.get('total')})" if detail.get("file") else ""
-        st.info(f"⚙️ {label} job running{secs}: stage **{job.get('stage') or 'starting'}**{extra}")
+        st.info(f"{label} job running{secs}: stage **{job.get('stage') or 'starting'}**{extra}", icon=":material/sync:")
+        if steps:
+            C.stage_steps(steps, job.get("stage"))
+        i, total = detail.get("index"), detail.get("total")
+        if detail.get("file") and isinstance(i, int) and isinstance(total, int) and total > 0:
+            st.progress(min(1.0, max(0.0, i / total)), text=f"File {i} of {total}")   # file progress, not a score
 
 
 def _jobs_panel(client: TrustQAClient) -> None:
-    if not st.session_state[ACTIVE]:
-        return
+    # Always rendered, even with no active job: st.tabs below then keeps the same position in the element
+    # tree, so the browser does not remount the tabs (which jumped back to "Documents" when a job started
+    # or finished).
+    with st.container():
+        if not st.session_state[ACTIVE]:
+            return
 
-    def panel() -> None:
-        changed = _poll(client)
-        if changed and not st.session_state.get(FULL_RUN):
-            st.rerun()                                 # timer run of the fragment: re-render everything
-        _show_active_jobs()
+        def panel() -> None:
+            changed = _poll(client)
+            if changed and not st.session_state.get(FULL_RUN):
+                st.rerun()                             # timer run of the fragment: re-render everything
+            _show_active_jobs()
 
-    st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(panel)()
+        st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(panel)()
 
 
 # --------------------------------------------------------------------------- sidebar: health
+def _refresh_health(client: TrustQAClient) -> None:
+    """Fetch /health into ``tq_health`` (first load, and ``on_click`` of the Check health button)."""
+    try:
+        st.session_state["tq_health"] = client.health()
+    except APIError as e:
+        st.session_state["tq_health"] = {"error": f"[{e.code}] {e.message}"}
+
+
 def _sidebar(client: TrustQAClient) -> None:
     with st.sidebar:
-        st.header("Backend")
-        st.caption(f"API: {client.base_url}")
-        if st.button("Check health", key="health_btn") or "tq_health" not in st.session_state:
-            try:
-                st.session_state["tq_health"] = client.health()
-            except APIError as e:
-                st.session_state["tq_health"] = {"error": f"[{e.code}] {e.message}"}
+        C.brand()
+        if "tq_health" not in st.session_state:
+            _refresh_health(client)
         h = st.session_state["tq_health"]
         if "error" in h:
             st.error(f"API unavailable: {h['error']}")
-            return
-        st.markdown(f"**Status:** {'✅ ok' if h['status'] == 'ok' else '⚠️ degraded'}")
+            st.info("Start the backend in a second terminal: `.venv\\Scripts\\python.exe scripts\\run_api.py`, "
+                    "then press Check health.")
+        else:
+            _health_card(h)
+        st.button("Check health", key="health_btn", icon=":material/refresh:", on_click=_refresh_health,
+                  args=(client,), width="stretch")
+        if "error" not in h:
+            jobs = h.get("jobs", {})
+            st.caption(f"Jobs: {jobs.get('running', 0)} running, {jobs.get('queued', 0)} queued")
+        with st.expander("Technical details"):
+            st.caption(f"API: {client.base_url}")
+            if "error" not in h:
+                od = h["ollama"]["detail"]
+                st.caption(f"Ollama {od.get('server_version') or 'version unknown'} at {od.get('base_url')}; "
+                           f"installed digest {od.get('installed_digest') or 'none'}; configured digest "
+                           f"{od.get('configured_digest') or 'none'}")
+                for comp in ("ollama", "index", "ram", "tesseract"):
+                    if h[comp].get("message"):
+                        st.caption(f"{comp}: {h[comp]['message']}")
 
-        def line(ok: bool, text: str) -> None:
-            st.markdown(f"{'✅' if ok else '⚠️'} {text}")
 
-        o = h["ollama"]
-        od = o["detail"]
-        line(o["ok"], f"Ollama: {'reachable' if od.get('reachable') else 'unreachable'}; model "
-                      f"{od.get('model_id')} {'present' if od.get('model_present') else 'missing'}"
-                      + (f", digest {'matches' if od.get('digest_matches') else 'DIFFERS'}"
-                         if od.get("digest_matches") is not None else ""))
-        for name, m in h["models"].items():
-            rev = m["detail"].get("revision")
-            line(m["ok"], f"{name}: weights {'cached' if m['ok'] else 'NOT cached'}"
-                          + (f" (rev {rev[:8]})" if rev else ""))
-        idx = h["index"]
-        line(idx["ok"], f"Index: {idx['detail'].get('state')}"
-                        + (f" ({idx['detail'].get('index_build_id')})" if idx["detail"].get("index_build_id") else ""))
-        ram = h["ram"]["detail"]
-        line(h["ram"]["ok"], f"RAM available: {ram.get('available_gb')} GB (LLM needs {ram.get('llm_model_ram_gb')} GB)")
-        line(h["tesseract"]["ok"], f"Tesseract: {h['tesseract']['detail'].get('version') or 'not found'}")
-        jobs = h.get("jobs", {})
-        st.caption(f"Jobs: {jobs.get('running', 0)} running, {jobs.get('queued', 0)} queued")
-        for comp in ("ollama", "index", "ram", "tesseract"):
-            if h[comp].get("message"):
-                st.caption(f"{comp}: {h[comp]['message']}")
+def _health_card(h: dict) -> None:
+    """Compact health summary: one line per check in the existing wording (kept contiguous, the tests
+    read it from the sidebar markdown), grouped LLM / Models / Index / Resources."""
+    ok = h["status"] == "ok"
+    o, od = h["ollama"], h["ollama"]["detail"]
+    llm = (f"Ollama: {'reachable' if od.get('reachable') else 'unreachable'}; model {od.get('model_id')} "
+           f"{'present' if od.get('model_present') else 'missing'}"
+           + (f", digest {'matches' if od.get('digest_matches') else 'DIFFERS'}"
+              if od.get("digest_matches") is not None else ""))
+    models = []
+    for name, m in h["models"].items():
+        rev = m["detail"].get("revision")
+        models.append(C.health_row(m["ok"], f"{name}: weights {'cached' if m['ok'] else 'NOT cached'}"
+                                            + (f" (rev {rev[:8]})" if rev else "")))
+    idx = h["index"]
+    index = (f"Index: {idx['detail'].get('state')}"
+             + (f" ({idx['detail'].get('index_build_id')})" if idx["detail"].get("index_build_id") else ""))
+    ram = h["ram"]["detail"]
+    with st.container(border=True):
+        C.block(
+            f'<div class="tq-hrow tq-overall tq-{"ok" if ok else "warn"}"><span class="tq-dot"></span>'
+            f'<span>{"System healthy" if ok else "Needs attention"} '
+            f'<span class="tq-raw">Status: {"ok" if ok else "degraded"}</span></span></div>'
+            + C.group("LLM") + C.health_row(o["ok"], llm)
+            + C.group("Models") + "".join(models)
+            + C.group("Index") + C.health_row(idx["ok"], index)
+            + C.group("Resources")
+            + C.health_row(h["ram"]["ok"], f"RAM available: {ram.get('available_gb')} GB "
+                                           f"(LLM needs {ram.get('llm_model_ram_gb')} GB)")
+            + C.health_row(h["tesseract"]["ok"], f"Tesseract: {h['tesseract']['detail'].get('version') or 'not found'}"))
+    failing = [name for name, comp in (("Ollama", o), *h["models"].items(), ("index", idx), ("RAM", h["ram"]),
+                                       ("Tesseract", h["tesseract"])) if not comp["ok"]]
+    if failing:
+        st.warning("Check: " + ", ".join(f"{n} weights" if n in h["models"] else n for n in failing), icon=":material/warning:")
 
 
 # --------------------------------------------------------------------------- documents tab
@@ -575,9 +626,9 @@ def main(client: Optional[TrustQAClient] = None) -> None:
     client = _client(client)
     _init_state()
     st.session_state[FULL_RUN] = True
-    st.title("TrustQA")
-    st.caption("Answers from your PDFs, verified claim by claim against the sources. Scores are uncalibrated "
-               "heuristic scores, not probabilities.")
+    inject_css(init_theme())
+    C.header("TrustQA", "Answers from your PDFs, verified claim by claim against the sources. Scores are "
+                        "uncalibrated heuristic scores, not probabilities.")
     _sidebar(client)
     _jobs_panel(client)
     tab_docs, tab_ask, tab_explorer = st.tabs(["Documents", "Ask", "Evidence Explorer"])

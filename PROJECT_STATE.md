@@ -5,7 +5,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | Field | Value |
 | --- | --- |
 | Current phase | **Phase 8 stage B — real evaluation: evaluation run `eval2` COMPLETE; six demonstrations RUN (2026-11-17).** `eval2` (commit `24cec88`, `dirty: false`): 10 variants, each 50/50 ok, `evaluation/report.md` written (§7.11). Demos: 5 of 6 showed the intended behaviour on the first run; Demo 2 (synthetic scan) with Docling did NOT (silent upside-down OCR, Known issue 71); the approved retry with `--parser pymupdf` met the check (PARTIALLY_SUPPORTED, valid OCR citations; caveat in §7.11); write-up in `docs/demos.md`. Remaining ablations (2, 5, 10, 11, D-25) not run |
-| Last updated | 2026-11-17 (Phase 8 stage B: `eval2` results summary, six demonstrations) |
+| Last updated | 2026-11-30 (UI redesign S1 + M1–M5, §7.12); 2026-11-29 (UI redesign Phase 0 baseline); before that 2026-11-17 (Phase 8 stage B: `eval2` results summary, six demonstrations) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -1778,6 +1778,61 @@ Command form (PowerShell, `HF_HUB_OFFLINE=1`): `.venv\Scripts\python.exe scripts
 | Command (after this session's changes: `docs/demos.md` and this file only) | Result |
 | --- | --- |
 | `HF_HUB_OFFLINE=1` + `.venv\Scripts\python.exe -m pytest -m "not integration" -p no:cacheprovider -q -rs` | **685 passed, 3 skipped, 105 deselected** in 71.7 s; 1 warning (torch.jit). Skips: 2 real-Docling (offline), the opt-in API live module. Same counts as §7.10 |
+
+### 7.12 UI redesign (frontend only): Phase 0 baseline (2026-11-29)
+
+Streamlit UI redesign (dark default + warm light theme with an in-app toggle), approved by the user to run in stages. Frontend only: no change to `src/trustqa/api/`, `src/trustqa/ui/client.py`, `scripts/`, `configs/`, `tests/` or dependencies. The working spec is a local file (`TRUSTQA_UI_REDESIGN_SPEC.md`, excluded via `.git/info/exclude`, never committed), verified against commit `59f9b27`; HEAD was `59f9b27` with a clean tree, `ui/app.py` 594 lines and `ui/views.py` 203 lines, as the spec states. Phase 0 made no code change.
+
+Environment: Windows 11 Home Single Language 10.0.26200, CPython 3.12.10 (`.venv`), Tesseract 5.4.0.20240606, streamlit 1.66.1.
+
+| Command (`HF_HUB_OFFLINE=1`) | Result |
+| --- | --- |
+| `.venv\Scripts\python.exe -m pytest tests\unit\ui -q -p no:cacheprovider` | **8 passed**, 0 failed, 0 skipped in 26.9 s |
+| `.venv\Scripts\python.exe -m pytest tests\integration\test_ui_api_integration.py -q -p no:cacheprovider` | **1 passed**, 0 failed, 0 skipped in 66.1 s |
+
+Verified in the installed streamlit 1.66.1 (not assumed): `[theme]`, `[theme.sidebar]`, `[theme.light]`, `[theme.dark]`, `[theme.light.sidebar]`, `[theme.dark.sidebar]` config sections; `st.context.theme`; `st.button(icon=, type=)`; `st.container(key=)` (CSS class `st-key-<key>`); `st.html` sends style-only content to the event container (no layout space).
+
+Decisions by the user (2026-11-29) on spec gaps found in Phase 0:
+
+- The Evidence Explorer gets ONE source viewer (`_viewer(..., "explorer")`) in a right-hand column beside the nested tabs (rendering it on two panels would duplicate widget keys and add page-image calls).
+- "Last processing job", "Claim-level verification", "VERIFIED" and "Citation validation" stay plain `st.markdown` (tests read them from `at.markdown` only).
+- The Documents tab fetches `GET /documents` once at the top (order change accepted, no new call); the upload card is still shown when that call fails.
+- The Ask-tab "no indexed documents" hint reuses that same fetch (no new API call).
+
+**Spike S1 (2026-11-29, outside the repo; decided: Path A).** A throwaway launcher in `%TEMP%` ran the unchanged `main()` against `tests/ui_builders.MockAPI` with a native dark theme, CSS injected through `st.html` and the header toggle. The user checked it in a browser; their first check found 5 problems. Findings:
+- streamlit 1.66.1 renders tabs, the selectbox, the checkbox and tooltips with react-aria (`[data-testid=stTab]`, `.react-aria-ComboBox`, `.react-aria-SelectionIndicator`, `stTooltipContent`), and the text area as `stTextAreaRootElement`, NOT baseweb, so the first CSS did not match (dark text area with dark text in light mode; the native coral focus outline on the active tab).
+- The test mock's page image is a blank 4x4 white PNG (`tests/ui_builders.tiny_png`), not hidden by CSS.
+- The reported `tq_viewer` loss on toggle was not reproduced (AppTest, and headless Edge driven over the DevTools protocol with real clicks, debug log of every viewer change).
+- Pre-existing bug found in the real browser: the tabs jumped back to "Documents" whenever a job started or finished, because the jobs panel appears and disappears before `st.tabs`.
+
+The user approved Path A and folding the tab-jump fix into M5 (2026-11-30).
+
+**M1–M5 (2026-11-30).** Same environment as above.
+- M1: `.streamlit/config.toml` gets `[theme]` (base dark + dark tokens) and `[theme.sidebar]`; `[server]`/`[browser]` unchanged.
+- M2: new `ui/theme.py` (tokens, `tq_theme`, toggle callback) and `ui/styles.py` (`inject_css`, one `st.html` style block; light layer; dataframe-only invert filter, images never filtered). The header row (title + `tq_theme_toggle`, container key `tq_header` as the CSS hook) goes into `main()`.
+- M3: `views.py` adds `STATUS_LABEL`, `STATUS_TONE`, `status_label`, `status_tone`, `kv_rows` (additive; `status_badge` unchanged); new `ui/components.py` (chips, verdict banner, claim header, step indicator, health rows, empty state, key/value table, header and toggle; all text `html.escape`d).
+- M4: the sidebar shows brand, a health card in the existing wording grouped LLM / Models / Index / Resources, a warning only for failing checks, Check health (`on_click`, same single `/health` call), the jobs line and a "Technical details" expander; "API unavailable" stays an `st.error`, plus a start hint.
+- M5: step indicators (ask: retrieval → generation → verification; ingest: processing → indexing), `st.progress` for FILE progress only, same `st.info` texts, and the jobs panel inside an always-present container (tab-jump fix). Polling, `FULL_RUN`, `st.rerun` and the API calls are unchanged.
+
+Found and fixed during the milestones: the browser-side sanitiser dropped the whole style block because a CSS comment contained a tag-like `<p>`, so `build_css` now removes `<`. Markdown containers carry a -1rem bottom margin that clipped HTML blocks, so components use a `tq-block` wrapper that cancels it.
+
+| Command (`HF_HUB_OFFLINE=1`, `-q -p no:cacheprovider`) | Result |
+| --- | --- |
+| `pytest tests\unit\ui` after M1, M2, M3, M4, M5 and the final CSS fix | **8 passed** each time. One M2 run reported 1 failed (`test_ui_never_imports_model_code`, subprocess timeout) with a wall time of 13 h 06 min: the laptop slept during the run. Re-run alone: 1 passed in 5.8 s, and `import trustqa.ui.app` loads none of the model modules |
+| `pytest tests\integration\test_ui_api_integration.py` (final) | **1 passed** in 68.1 s |
+| `pytest tests\unit\api` (final) | **30 passed** in 35.0 s |
+| `git diff -- src/trustqa/api src/trustqa/ui/client.py tests scripts configs` | empty (0 bytes; no untracked files there) |
+
+Scratch checks (AppTest, outside the repo, all passed):
+- dark default; 3 toggles keep `tq_viewer`, the question, `tq_results` and every session key;
+- the CSS is never a markdown element; dataframe order unchanged; exactly 3 `tq_cit_` buttons;
+- API down: sidebar error + hint + Check health, three tabs;
+- jobs: queued → running (steps, "File 2 of 3") → done;
+- components: escaping, unknown statuses, raw enums next to friendly labels.
+
+Real browser (headless Edge 1440x1000 against the repo code, MockAPI): stylesheet present; the tab stays on Ask when the answer arrives; the viewer survives both toggles; light text area, select, dropdown, tooltip and checkbox use the light tokens; primary label `#141414` (dark) / white (light); title and toggle centred at the same y. The UI was NOT checked with a real backend or at 1024/390 px.
+
+Next: M6 (Documents tab), only after the user's go-ahead.
 
 ## 8. Decision register
 

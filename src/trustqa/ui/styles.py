@@ -1,0 +1,238 @@
+"""The TrustQA UI stylesheet: one ``<style>`` block per run, injected with ``st.html``.
+
+The block is ``:root{--tq-*}`` for the active theme (tokens from ``theme.py``), then static rules that
+use ``var(--tq-*)`` only (no literal colour in any rule). For the light theme a second layer re-colours
+the native dark Streamlit widgets (selectors verified against streamlit 1.66.1 in a real browser,
+Spike S1 2026-11-29). Selectors are kept to ``data-testid`` attributes, ``st-key-<key>`` classes of
+keyed containers and the react-aria roles; if one stops matching after an upgrade the widget falls
+back to the native dark style, the app stays usable.
+
+Canvas-drawn ``st.dataframe`` cannot be re-coloured by CSS: in light mode it is approximated with an
+invert filter on the dataframe element ONLY (never on images or the page preview).
+"""
+
+from __future__ import annotations
+
+import streamlit as st
+
+from trustqa.ui.theme import TOKENS, get_theme
+
+# --------------------------------------------------------------------------- both themes
+BASE_CSS = """
+.stApp { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+.tq-mono, .tq-raw { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+
+/* header row: title and theme toggle on one centred line */
+.st-key-tq_header [data-testid="stHorizontalBlock"] { align-items: center !important; }
+.st-key-tq_header [data-testid="stHeading"], .st-key-tq_header [data-testid="stHeadingWithActionElements"],
+.st-key-tq_header [data-testid="stHeading"] [data-testid="stMarkdownContainer"] { margin: 0 !important; padding: 0 !important; }
+.st-key-tq_header [data-testid="stHeading"] h1 { padding: 0 !important; margin: 0 !important; font-size: 1.625rem;
+  line-height: 1.2; letter-spacing: -0.01em; }
+.st-key-tq_theme_toggle { display: flex; justify-content: flex-end; }
+.st-key-tq_theme_toggle button { min-height: 2.25rem; }
+
+/* buttons: accent fill with accent-text label; focus ring on buttons only */
+[data-testid="stBaseButton-primary"] { background-color: var(--tq-accent) !important; border-color: var(--tq-accent) !important;
+  color: var(--tq-accent-text) !important; }
+[data-testid="stBaseButton-primary"]:hover:not(:disabled) { background-color: var(--tq-accent-hover) !important;
+  border-color: var(--tq-accent-hover) !important; }
+[data-testid^="stBaseButton"] [data-testid="stMarkdownContainer"],
+[data-testid^="stBaseButton"] [data-testid="stMarkdownContainer"] p { color: inherit !important; }
+[data-testid^="stBaseButton"]:focus-visible { outline: 2px solid var(--tq-accent) !important; outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+[data-testid^="stBaseButton"], [data-testid="stFileUploaderDropzone"], [data-testid="stExpander"] details {
+  transition: border-color 140ms, background-color 140ms; }
+
+/* tabs (react-aria): no focus rectangle; the coral underline is the selection indicator */
+[data-testid="stTab"], [data-testid="stTab"]:focus, [data-testid="stTab"]:focus-visible,
+[data-testid="stTab"][data-focused], [data-testid="stTab"][data-focus-visible] { outline: none !important; box-shadow: none !important; }
+[data-testid="stTab"][data-focus-visible] p { text-decoration: underline 2px var(--tq-border-strong); text-underline-offset: 6px; }
+[data-testid="stTab"] .react-aria-SelectionIndicator { background: var(--tq-accent) !important; height: 2px !important; }
+
+/* file uploader drop zone */
+[data-testid="stFileUploaderDropzone"] { border: 1px dashed var(--tq-border-strong) !important; }
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--tq-accent) !important; }
+
+/* images are never filtered or re-coloured */
+[data-testid="stImage"], [data-testid="stImage"] img { filter: none !important; }
+
+/* ---------- components (components.py) ---------- */
+/* Streamlit gives markdown containers margin-bottom:-1rem to cancel a trailing paragraph margin;
+   component HTML has no such margin, so cancel the negative margin or the block overlaps what follows. */
+[data-testid="stMarkdownContainer"]:has(> .tq-block) { margin-bottom: 0 !important; }
+.tq-overall .tq-raw { display: block; margin-top: 1px; }
+.tq-ok { --tq-tone: var(--tq-ok); } .tq-warn { --tq-tone: var(--tq-warn); }
+.tq-bad { --tq-tone: var(--tq-bad); } .tq-neutral { --tq-tone: var(--tq-neutral); }
+.tq-ico { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 1.05em;
+  line-height: 1; vertical-align: -0.15em; letter-spacing: normal; text-transform: none; white-space: nowrap;
+  font-feature-settings: "liga"; -webkit-font-feature-settings: "liga"; user-select: none; }
+.tq-raw { font-size: 0.75rem; color: var(--tq-text-muted); font-weight: 400; }
+.tq-muted { color: var(--tq-text-muted); }
+
+.tq-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; line-height: 1.5; color: var(--tq-tone);
+  background: color-mix(in srgb, var(--tq-tone) var(--tq-tint), var(--tq-surface-1));
+  border: 1px solid color-mix(in srgb, var(--tq-tone) 35%, transparent); white-space: nowrap; }
+.tq-chip .tq-raw { color: inherit; opacity: .8; }
+
+.tq-banner { background: color-mix(in srgb, var(--tq-tone) var(--tq-tint), var(--tq-surface-1));
+  border: 1px solid var(--tq-border); border-left: 3px solid var(--tq-tone); border-radius: 12px;
+  padding: 14px 18px; margin: 4px 0 8px; }
+.tq-banner-label { font-size: 1.3rem; font-weight: 600; color: var(--tq-tone); letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.tq-banner-text { color: var(--tq-text); font-size: 0.9375rem; margin-top: 4px; }
+
+.tq-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; font-size: 0.8125rem; }
+.tq-step { display: inline-flex; align-items: center; gap: 6px; color: var(--tq-text-muted); }
+.tq-step-dot { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 0.6875rem; font-weight: 700; border: 1.5px solid var(--tq-border-strong); }
+.tq-step.done { color: var(--tq-text); } .tq-step.done .tq-step-dot { border-color: var(--tq-ok); color: var(--tq-ok); }
+.tq-step.current { color: var(--tq-text); font-weight: 600; }
+.tq-step.current .tq-step-dot { border-color: var(--tq-accent); background: var(--tq-accent); color: var(--tq-accent-text); }
+.tq-step-line { width: 28px; height: 1px; background: var(--tq-border-strong); }
+
+.tq-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--tq-text); }
+.tq-brand .tq-ico { color: var(--tq-accent); margin-right: 4px; }
+.tq-group { font-size: 0.6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--tq-text-muted); margin: 10px 0 2px; }
+.tq-hrow { display: flex; align-items: baseline; gap: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--tq-text); }
+.tq-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: var(--tq-tone); transform: translateY(-1px); }
+.tq-overall { font-weight: 600; font-size: 0.9375rem; }
+
+.tq-empty { border: 1px dashed var(--tq-border-strong); border-radius: 12px; padding: 24px; text-align: center;
+  background: var(--tq-surface-1); }
+.tq-empty-title { font-size: 1.05rem; font-weight: 600; color: var(--tq-text); margin-bottom: 4px; }
+.tq-empty-text { color: var(--tq-text-muted); margin-bottom: 12px; }
+.tq-empty-steps { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; color: var(--tq-text); font-size: 0.875rem; }
+.tq-empty-steps b { color: var(--tq-accent); margin-right: 4px; }
+
+@media (max-width: 900px) {
+  .st-key-tq_header [data-testid="stHeading"] h1 { font-size: 1.375rem; }
+  .tq-banner { padding: 12px 14px; } .tq-banner-label { font-size: 1.125rem; }
+  .tq-steps { flex-direction: column; align-items: flex-start; } .tq-step-line { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+"""
+
+# --------------------------------------------------------------------------- light layer over native dark
+LIGHT_CSS = """
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"] {
+  background: var(--tq-bg) !important; color: var(--tq-text) !important; }
+[data-testid="stSidebar"], [data-testid="stSidebarContent"] { background: var(--tq-surface-1) !important; color: var(--tq-text) !important; }
+[data-testid="stSidebar"] { border-right: 1px solid var(--tq-border); }
+[data-testid="stToolbar"], [data-testid="stToolbar"] button, [data-testid="stSidebar"] button svg { color: var(--tq-text-muted) !important; }
+
+/* text */
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong, [data-testid="stMarkdownContainer"] h1, [data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3, [data-testid="stMarkdownContainer"] h4, [data-testid="stHeading"] *,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p, [data-testid="stCheckbox"] p { color: var(--tq-text) !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--tq-text-muted) !important; }
+[data-testid="stMarkdownContainer"] blockquote { border-left-color: var(--tq-border-strong) !important; }
+[data-testid="stMarkdownContainer"] code { background: var(--tq-surface-2) !important; color: var(--tq-text) !important; }
+[data-testid="stMarkdownContainer"] .tq-chip, [data-testid="stMarkdownContainer"] .tq-banner-label,
+[data-testid="stMarkdownContainer"] .tq-chip *, [data-testid="stMarkdownContainer"] .tq-banner-label * { color: var(--tq-tone) !important; }
+[data-testid="stMarkdownContainer"] .tq-raw, [data-testid="stMarkdownContainer"] .tq-muted,
+[data-testid="stMarkdownContainer"] .tq-group, [data-testid="stMarkdownContainer"] .tq-empty-text { color: var(--tq-text-muted) !important; }
+[data-testid="stMarkdownContainer"] .tq-step.current .tq-step-dot { color: var(--tq-accent-text) !important; }
+[data-testid="stMarkdownContainer"] .tq-empty-steps b, [data-testid="stMarkdownContainer"] .tq-brand .tq-ico { color: var(--tq-accent) !important; }
+
+/* text area, text input, number input, selectbox (react-aria ComboBox) */
+[data-testid="stTextAreaRootElement"], [data-testid="stTextInputRootElement"], [data-testid="stNumberInputContainer"],
+.react-aria-ComboBox [role="group"],
+[data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input {
+  background-color: var(--tq-surface-2) !important; border-color: var(--tq-border) !important; }
+[data-testid="stTextArea"] textarea, [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+.react-aria-ComboBox input[role="combobox"] {
+  color: var(--tq-text) !important; -webkit-text-fill-color: var(--tq-text) !important; caret-color: var(--tq-text) !important; }
+.react-aria-ComboBox input[role="combobox"] { background: transparent !important; }
+.react-aria-ComboBox button svg, [data-testid="stNumberInput"] button svg { color: var(--tq-text-muted) !important; }
+[data-testid="stNumberInput"] button { background-color: var(--tq-surface-2) !important; border-color: var(--tq-border) !important; }
+[data-testid="stTextArea"] textarea::placeholder, [data-testid="stTextInput"] input::placeholder,
+[data-testid="stNumberInput"] input::placeholder, .react-aria-ComboBox input::placeholder {
+  color: var(--tq-text-muted) !important; -webkit-text-fill-color: var(--tq-text-muted) !important; opacity: 1; }
+[data-testid="stTextAreaRootElement"]:focus-within, [data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stNumberInputContainer"]:focus-within, .react-aria-ComboBox [role="group"]:focus-within {
+  border-color: var(--tq-accent) !important; }
+[data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
+  background-color: var(--tq-surface-1) !important; color: var(--tq-text) !important;
+  border: 1px solid var(--tq-border) !important; box-shadow: var(--tq-shadow); }
+[data-testid="stSelectboxVirtualDropdown"] [role="listbox"] { border: none !important; }
+[role="option"], [role="option"] * { color: var(--tq-text) !important; background-color: transparent; }
+[role="option"]:hover, [role="option"][data-focused], [role="option"][data-hovered] { background-color: var(--tq-surface-3) !important; }
+[role="option"][data-selected] { background-color: var(--tq-surface-2) !important; font-weight: 600; }
+
+/* checkbox box (react-aria: the div right after the visually hidden input) */
+[data-testid="stCheckbox"] label > span + div { background-color: var(--tq-surface-1) !important;
+  border: 1px solid var(--tq-border-strong) !important; }
+[data-testid="stCheckbox"] label:has(input:checked) > span + div { background-color: var(--tq-accent) !important;
+  border-color: var(--tq-accent) !important; color: var(--tq-accent-text) !important; }
+
+/* file uploader */
+[data-testid="stFileUploaderDropzone"] { background: var(--tq-surface-2) !important; }
+[data-testid="stFileUploader"] span, [data-testid="stFileUploader"] div { color: var(--tq-text) !important; }
+[data-testid="stFileUploader"] small { color: var(--tq-text-muted) !important; }
+
+/* secondary and tertiary buttons */
+[data-testid^="stBaseButton-secondary"] { background: var(--tq-surface-1) !important; color: var(--tq-text) !important;
+  border-color: var(--tq-border-strong) !important; box-shadow: var(--tq-shadow); }
+[data-testid^="stBaseButton-secondary"]:hover:not(:disabled) { border-color: var(--tq-accent) !important; color: var(--tq-accent) !important; }
+[data-testid^="stBaseButton-tertiary"] { color: var(--tq-text) !important; }
+
+/* help tooltips */
+[data-testid="stTooltipContent"] { background-color: var(--tq-surface-1) !important; color: var(--tq-text) !important;
+  border: 1px solid var(--tq-border) !important; box-shadow: var(--tq-shadow-pop) !important; }
+[data-testid="stTooltipContent"] * { color: var(--tq-text) !important; }
+
+/* tabs */
+[data-testid="stTab"], [data-testid="stTab"] p { color: var(--tq-text-muted) !important; background: transparent !important; }
+[data-testid="stTab"][aria-selected="true"], [data-testid="stTab"][aria-selected="true"] p { color: var(--tq-text) !important; }
+[role="tablist"] { border-bottom-color: var(--tq-border) !important; box-shadow: inset 0 -1px 0 var(--tq-border); }
+
+/* expanders and bordered containers */
+[data-testid="stExpander"] details { background: var(--tq-surface-1) !important; border-color: var(--tq-border) !important;
+  box-shadow: var(--tq-shadow); }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * { color: var(--tq-text) !important; }
+[data-testid="stExpander"] summary:hover { background: var(--tq-surface-2) !important; }
+[data-testid="stVerticalBlock"] { border-color: var(--tq-border) !important; }
+
+/* alerts: tinted surface, status-coloured text */
+[data-testid="stAlertContainer"] { border: 1px solid var(--tq-border); }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+  background: color-mix(in srgb, var(--tq-neutral) var(--tq-tint), var(--tq-surface-1)) !important; }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+  background: color-mix(in srgb, var(--tq-ok) var(--tq-tint), var(--tq-surface-1)) !important; }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+  background: color-mix(in srgb, var(--tq-warn) var(--tq-tint), var(--tq-surface-1)) !important; }
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+  background: color-mix(in srgb, var(--tq-bad) var(--tq-tint), var(--tq-surface-1)) !important; }
+[data-testid="stAlertContentInfo"], [data-testid="stAlertContentInfo"] * { color: var(--tq-text) !important; }
+[data-testid="stAlertContentSuccess"], [data-testid="stAlertContentSuccess"] * { color: var(--tq-ok) !important; }
+[data-testid="stAlertContentWarning"], [data-testid="stAlertContentWarning"] * { color: var(--tq-warn) !important; }
+[data-testid="stAlertContentError"], [data-testid="stAlertContentError"] * { color: var(--tq-bad) !important; }
+
+/* metrics, code, json, progress */
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * { color: var(--tq-text-muted) !important; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * { color: var(--tq-text) !important; }
+[data-testid="stCode"] pre, [data-testid="stCode"] code { background: var(--tq-surface-2) !important; color: var(--tq-text) !important; }
+[data-testid="stJson"] { background: var(--tq-surface-2) !important; }
+
+/* canvas-drawn dataframes: approximate a light table (the dataframe element only, never images) */
+[data-testid="stDataFrame"] { filter: invert(1) hue-rotate(180deg); }
+"""
+
+
+def build_css(theme: str) -> str:
+    tokens = TOKENS.get(theme, TOKENS["dark"])
+    root = ":root{" + "".join(f"--tq-{k}:{v};" for k, v in tokens.items()) + f"color-scheme:{theme};}}"
+    css = root + BASE_CSS + (LIGHT_CSS if theme == "light" else "")
+    # The browser-side HTML sanitiser drops a whole <style> element whose text contains "<" followed by
+    # a letter or "/" (for example in a comment), which would silently remove every rule. CSS selectors
+    # never need "<", so it is removed defensively.
+    return css.replace("<", "")
+
+
+def inject_css(theme: str | None = None) -> None:
+    """Emit the stylesheet. Style-only ``st.html`` goes to the event container (no layout space and
+    not a markdown element, so it never mixes with the text the tests read)."""
+    st.html("<style>" + build_css(theme or get_theme()) + "</style>")
