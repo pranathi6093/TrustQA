@@ -5,7 +5,7 @@ The repository, not chat history, is the source of truth. Update this file at th
 | Field | Value |
 | --- | --- |
 | Current phase | **Phase 8 stage B — real evaluation: evaluation run `eval2` COMPLETE; six demonstrations RUN (2026-11-17).** `eval2` (commit `24cec88`, `dirty: false`): 10 variants, each 50/50 ok, `evaluation/report.md` written (§7.11). Demos: 5 of 6 showed the intended behaviour on the first run; Demo 2 (synthetic scan) with Docling did NOT (silent upside-down OCR, Known issue 71); the approved retry with `--parser pymupdf` met the check (PARTIALLY_SUPPORTED, valid OCR citations; caveat in §7.11); write-up in `docs/demos.md`. Remaining ablations (2, 5, 10, 11, D-25) not run |
-| Last updated | 2026-11-30 (UI redesign S1 + M1–M5, §7.12); 2026-11-29 (UI redesign Phase 0 baseline); before that 2026-11-17 (Phase 8 stage B: `eval2` results summary, six demonstrations) |
+| Last updated | 2026-11-30 (UI redesign complete: S1, M1–M9, M11; M10 skipped; §7.12); 2026-11-29 (UI redesign Phase 0 baseline); before that 2026-11-17 (Phase 8 stage B: `eval2` results summary, six demonstrations) |
 | Schema version | `1.1` (additive; 1.0 records still readable) |
 | Authoritative spec | TrustQA V1 Final Architecture & Implementation Specification (frozen) + master plan Part 0 register and Part V additions |
 
@@ -1832,7 +1832,88 @@ Scratch checks (AppTest, outside the repo, all passed):
 
 Real browser (headless Edge 1440x1000 against the repo code, MockAPI): stylesheet present; the tab stays on Ask when the answer arrives; the viewer survives both toggles; light text area, select, dropdown, tooltip and checkbox use the light tokens; primary label `#141414` (dark) / white (light); title and toggle centred at the same y. The UI was NOT checked with a real backend or at 1024/390 px.
 
-Next: M6 (Documents tab), only after the user's go-ahead.
+Checkpoint commit `84e9d8a` on branch `ui-redesign` (M1–M5 + this file; not pushed), 2026-11-30.
+
+**M6–M8 (2026-11-30).**
+- **M6 Documents:**
+  - `GET /documents` is fetched once at the top of the tab and reused by the Ask tab.
+  - Overview metrics (Documents / Indexed / Stale / Warnings); an upload card that is still shown when the list fails; a "Last run" card.
+  - Library: documents table with `column_config` for widths and number format only, plus an index legend.
+  - Empty-state card plus the original info line.
+  - Details: status chips with the raw enums and four metrics; nested tabs Pages / Warnings (n) / OCR quality (n) / Preview.
+- **M7 Ask:**
+  - Composer card; a "no indexed documents" hint (the button is not disabled).
+  - Verdict banner (friendly label + raw enum + explanation); abstention `st.warning` under it; answer card with escaped text; score line unchanged.
+  - Claim cards with a 3px status edge, chip + raw enum, the unchanged semantic-vs-quality `st.warning` / quality `st.info`, and 3 `tq_cit_` buttons with Material icons.
+  - Conflicts: unresolved = visible `st.error` + table; resolved = table in an expander.
+  - Visible warning summary; error-severity warnings always shown; "Warnings and OCR quality (n)" expander; uncertainty notes expander.
+  - Failed question: the exact technical `st.error` plus a separate guidance `st.info`; the previous answer is dimmed while a new question runs.
+  - Source card is sticky (CSS, best effort).
+- **M8 Evidence Explorer:**
+  - Header with the question, a status chip and "Technical view…".
+  - Nested tabs Evidence / Claims and verification / Numbers / Conflicts / Run diagnostics; claim expanders labelled "Friendly (RAW) · claim" with icons.
+  - Extraction quality and Generation / Thresholds / NLI run / Stage timings as `field`/`value` tables, each with an "Original JSON" expander (`st.json(expanded=False)`).
+  - ONE `_viewer(..., "explorer")` in a right-hand column beside the nested tabs.
+
+| Command (`HF_HUB_OFFLINE=1`, `-q -p no:cacheprovider`) | Result |
+| --- | --- |
+| `pytest tests\unit\ui` after M6, M7, M8 | **8 passed** each time |
+| `pytest tests\unit\ui` (final) | **8 passed** in 12.3 s |
+| `pytest tests\integration\test_ui_api_integration.py` (final) | **1 passed** in 28.3 s |
+| `pytest tests\unit\api` (final) | **30 passed** in 11.0 s |
+| `git diff 59f9b27 -- src/trustqa/api src/trustqa/ui/client.py tests scripts configs` | empty (0 bytes; no untracked files) |
+
+Scratch checks (AppTest, all passed):
+- docs table first, pages table second; exactly one `GET /documents` per run; empty library; API down;
+- answer view with 3 citation buttons; waiting/dimmed state; INDEX_ERROR guidance; no-index hint; HTML escaping of question and answer;
+- Explorer nested tabs, 7 key/value tables, a single explorer viewer (2 page-image calls per run, as before), no duplicate keys;
+- `chain-of-thought` only inside `TRACE_NOTE`.
+
+Real browser (headless Edge, repo code, MockAPI):
+- all three tabs in both themes, with no Streamlit exception and the stylesheet present;
+- images never filtered; dataframes inverted in light mode only;
+- the selected top-level and nested tabs persist through an ask job and theme toggles;
+- the nested "Original JSON" expander inside a claim expander renders.
+
+Fixed during M6–M8: metric values were truncated (ellipsis), and the light layer's border-colour rule hid the claim-card status edge.
+
+The user reviewed both previews (normal and INDEX_ERROR) in both themes and listed no issues.
+
+**M9 light-mode polish and widths (2026-11-30).**
+- Real browser (headless Edge, repo code, MockAPI): all three tabs in both themes at 1440, 1024 and 390 px wide, after a question and a citation click.
+- Every combination: no horizontal page overflow and no Streamlit exception.
+- The sticky Source card is `sticky` at 1440 and 1024, and `static` at 390.
+- Fixed in `styles.py`:
+  - At 390 px the header columns wrapped, so the theme toggle dropped below the title. The header row is now `nowrap`, and the toggle stays on the title row (centres measured at the same y).
+  - When the nested Explorer tabs overflow, Streamlit's "Scroll tabs right/left" fade was hard-wired to the dark background, which showed as a black block in light mode. It now uses `var(--tq-bg)`. The tab underline `::after` uses `var(--tq-border)` in light mode.
+  - `.tq-muted` is caption size (0.8125rem), used by the Explorer subtitle.
+- Not checked: a real mobile device or touch input. The sidebar was not checked collapsed or open at 390 px; the tour ran with Streamlit's default.
+
+**M10 (question history):** skipped by the user's decision.
+
+**M11 final review (2026-11-30, same laptop, Windows 11 Home 10.0.26200, Python 3.12.10 `.venv`, Tesseract 5.4.0, Streamlit 1.66.1).**
+
+| Command (`HF_HUB_OFFLINE=1`, `-q -p no:cacheprovider`) | Result |
+| --- | --- |
+| `pytest tests\unit\ui` (after M9) | **8 passed** in 13.6 s |
+| `pytest tests\unit\ui` (final) | **8 passed** in 11.7 s |
+| `pytest tests\integration\test_ui_api_integration.py` | **1 passed** in 63.5 s |
+| `pytest tests\unit\api` | **30 passed** in 10.1 s |
+| `pytest` (full suite) | **789 passed, 4 skipped**, 1 warning, in 791.5 s |
+| `git diff 59f9b27 -- src/trustqa/api src/trustqa/ui/client.py tests scripts configs` | empty (0 bytes); no untracked files |
+
+- The 4 skips are expected:
+  - `test_api_live.py` (opt-in `TRUSTQA_RUN_E2E_TESTS`);
+  - `test_generation_live.py` (opt-in `TRUSTQA_RUN_OLLAMA_TESTS`);
+  - 2 × `test_docling_adapter.py`, because `HF_HUB_OFFLINE` is set.
+- The 1 warning is a torch `jit.script` FutureWarning.
+- Static checks:
+  - no literal colours in `app.py`, `components.py` or `styles.py` (colours live only in the `theme.py` token tables and `config.toml`);
+  - no `st.navigation`, `chat_input`, `sleep`, `st.spinner`, `st.status` or `unsafe_allow_javascript` in `src/trustqa/ui`;
+  - `chain-of-thought` appears only in the `app.py` module docstring (already present at 59f9b27; not rendered) and in `TRACE_NOTE`;
+  - one `tq_cit_` key site; the AppTest scenario renders exactly 3 `tq_cit_` buttons;
+  - `TRUSTQA_UI_REDESIGN_SPEC.md` is excluded by `.git/info/exclude`.
+- Preview servers on 8510 and 8511 were stopped; both ports are free.
 
 ## 8. Decision register
 

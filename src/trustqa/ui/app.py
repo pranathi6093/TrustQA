@@ -15,6 +15,7 @@ source region is highlighted only from recorded bounding boxes.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from html import escape
 from typing import Optional
 
 import streamlit as st
@@ -224,46 +225,46 @@ def _health_card(h: dict) -> None:
 
 
 # --------------------------------------------------------------------------- documents tab
-def _documents_tab(client: TrustQAClient) -> None:
-    st.subheader("Upload PDFs")
-    files = st.file_uploader("PDF files", type=["pdf"], accept_multiple_files=True, key="tq_uploader")
-    c1, c2 = st.columns(2)
-    force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
-    parser = c2.selectbox("Parser", ["configured default", "docling", "pymupdf"], key="tq_parser")
-    if st.button("Upload and process", key="tq_upload_btn", disabled=not files, type="primary"):
-        try:
-            up = client.upload([(f.name, f.getvalue()) for f in files])
-            st.session_state["tq_last_upload"] = up
-            if up["accepted"]:
-                _track(client.process([a["upload_id"] for a in up["accepted"]], force,
-                                      None if parser == "configured default" else parser))
-                st.rerun()
-        except APIError as e:
-            _err("Upload failed", e)
-    up = st.session_state.get("tq_last_upload")
-    if up:
-        for r in up.get("rejected", []):
-            st.error(f"Rejected {r.get('filename')}: [{r['code']}] {r['message']}")
-        for a in up.get("accepted", []):
-            if not a.get("duplicate_check_complete", True):
-                st.caption(f"{a['filename']}: duplicate check used a registry snapshot (a job was running); "
-                           "processing checks duplicates again.")
-            if a.get("already_registered_as"):
-                st.info(f"{a['filename']} is identical to the registered document {a['already_registered_as']} "
-                        "(duplicate by SHA-256); it is not processed twice.")
-    _ingest_result(st.session_state[RESULTS].get("ingest"))
-    _index_result(st.session_state[RESULTS].get("index"))
+DOCS_TABLE_CONFIG = {
+    "label": st.column_config.TextColumn("label", width="small"),
+    "file": st.column_config.TextColumn("file", width="medium"),
+    "status": st.column_config.TextColumn("status", width="medium"),
+    "pages": st.column_config.NumberColumn("pages", width="small"),
+    "size KB": st.column_config.NumberColumn("size KB", width="small", format="%.1f"),
+    "document warnings": st.column_config.NumberColumn("document warnings", width="small"),
+    "index": st.column_config.TextColumn("index", width="small"),
+}
 
-    st.subheader("Document manager")
+
+def _documents_tab(client: TrustQAClient) -> Optional[dict]:
+    """Documents: overview, upload card, last run, library, details. ``GET /documents`` is fetched ONCE
+    here; the result is returned so the Ask tab can reuse it (no second call). Returns None when the
+    list could not be read."""
+    docs, docs_error = None, None
     try:
         docs = client.documents()
     except APIError as e:
-        _err("Cannot list documents", e)
-        return
+        docs_error = e
+    if docs is not None and docs["documents"]:
+        ds = docs["documents"]
+        c = st.columns(4)
+        c[0].metric("Documents", len(ds))
+        c[1].metric("Indexed", sum(d["index_state"] == "indexed" for d in ds))
+        c[2].metric("Stale", sum(d["index_state"] == "stale" for d in ds))
+        c[3].metric("Warnings", sum(d["document_warning_count"] for d in ds))
+
+    _upload_card(client)
+    with st.container():                                # always present: stable positions below it
+        _last_run()
+
+    st.subheader("Document manager")
+    if docs_error is not None:
+        _err("Cannot list documents", docs_error)
+        return None
     _snapshot_note(docs)
     if docs.get("index_error"):
         st.error(f"The index could not be read: {docs['index_error']}")
-    if st.button("Refresh index", key="tq_refresh_btn",
+    if st.button("Refresh index", key="tq_refresh_btn", icon=":material/sync:",
                  help="Bring the index in line with every processed document (background job)"):
         try:
             _track(client.refresh_index())
@@ -275,15 +276,65 @@ def _documents_tab(client: TrustQAClient) -> None:
              "index": d["index_state"], "stale reasons": ", ".join(d.get("stale_reasons", [])), "doc_id": d["doc_id"]}
             for d in docs["documents"]]
     if not rows:
+        C.empty_state("No documents yet", "Add PDFs to build a searchable, verifiable library.",
+                      ["Upload PDFs", "Process", "Ask a question"])
         st.info("No documents yet. Upload PDFs above.")
-        return
-    st.caption(f"Index build: {docs.get('index_build_id') or 'none'}")
-    st.dataframe(rows, hide_index=True, key="tq_docs_table")
+        return docs
+    st.caption(f"Index build: {docs.get('index_build_id') or 'none'} · index: indexed = searchable, stale = refresh "
+               "the index, not_indexed = not searchable yet")
+    st.dataframe(rows, hide_index=True, key="tq_docs_table", column_config=DOCS_TABLE_CONFIG)
     ids = [d["doc_id"] for d in docs["documents"]]
     names = {d["doc_id"]: f"{d.get('display_label') or ''} {d['filename']} ({d['status']})" for d in docs["documents"]}
     doc_id = st.selectbox("Document details", ids, format_func=lambda i: names[i], key="tq_doc_select")
     if doc_id:
         _document_detail(client, doc_id)
+    return docs
+
+
+def _upload_card(client: TrustQAClient) -> None:
+    with st.container(border=True):
+        st.markdown("#### Add documents")
+        st.caption("PDF files only. The server enforces the size limit and validates each file.")
+        files = st.file_uploader("PDF files", type=["pdf"], accept_multiple_files=True, key="tq_uploader")
+        if files:
+            st.caption(f"{len(files)} file(s) selected: "
+                       + " · ".join(f"{f.name} ({f.size / 1024:.1f} KB)" for f in files))
+        c1, c2 = st.columns(2)
+        force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
+        parser = c2.selectbox("Parser", ["configured default", "docling", "pymupdf"], key="tq_parser")
+        if st.button("Upload and process", key="tq_upload_btn", disabled=not files, type="primary",
+                     icon=":material/upload:"):
+            try:
+                up = client.upload([(f.name, f.getvalue()) for f in files])
+                st.session_state["tq_last_upload"] = up
+                if up["accepted"]:
+                    _track(client.process([a["upload_id"] for a in up["accepted"]], force,
+                                          None if parser == "configured default" else parser))
+                    st.rerun()
+            except APIError as e:
+                _err("Upload failed", e)
+
+
+def _last_run() -> None:
+    """Results of the last upload, processing job and index refresh, grouped in one card."""
+    up = st.session_state.get("tq_last_upload")
+    ingest, index = st.session_state[RESULTS].get("ingest"), st.session_state[RESULTS].get("index")
+    if not (up or ingest or index):
+        return
+    with st.container(border=True):
+        st.markdown("#### Last run")
+        if up:
+            for r in up.get("rejected", []):
+                st.error(f"Rejected {r.get('filename')}: [{r['code']}] {r['message']}")
+            for a in up.get("accepted", []):
+                if not a.get("duplicate_check_complete", True):
+                    st.caption(f"{a['filename']}: duplicate check used a registry snapshot (a job was running); "
+                               "processing checks duplicates again.")
+                if a.get("already_registered_as"):
+                    st.info(f"{a['filename']} is identical to the registered document {a['already_registered_as']} "
+                            "(duplicate by SHA-256); it is not processed twice.")
+        _ingest_result(ingest)
+        _index_result(index)
 
 
 def _ingest_result(job: Optional[dict]) -> None:
@@ -327,8 +378,9 @@ def _document_detail(client: TrustQAClient, doc_id: str) -> None:
         return
     rec = d["document"]
     _snapshot_note(d)
+    C.block(f'{C.status_chip(rec["status"])}&nbsp; {C.status_chip(d["index_state"])}')
     c = st.columns(4)
-    c[0].metric("Status", rec["status"])
+    c[0].metric("Status", V.status_label(rec["status"]), help=f"Raw status: {rec['status']}")
     c[1].metric("Pages", rec.get("page_count"))
     c[2].metric("Elements / tables", f"{d['element_count']} / {d['table_count']}")
     c[3].metric("Index", d["index_state"])
@@ -336,46 +388,73 @@ def _document_detail(client: TrustQAClient, doc_id: str) -> None:
         st.warning("Index state: " + ", ".join(d["stale_reasons"]))
     if d.get("chunk_status"):
         st.warning("Chunks are out of date: " + ", ".join(d["chunk_status"]) + " (refresh the index)")
-    st.markdown("**Pages**")
-    st.dataframe([{"page": p["page_num"], "type": p["page_type"], "rotation": p["rotation"],
-                   "size (pt)": f"{p['width_pt']:.0f} x {p['height_pt']:.0f}",
-                   "methods": ", ".join(p["extraction_methods"]), "OCR by": p.get("ocr_applied_by"),
-                   "raw OCR score": None if p.get("ocr_mean_confidence") is None
-                   else f"{p['ocr_mean_confidence']:.3f} (uncalibrated)",
-                   "warnings": ", ".join(p["warning_codes"])} for p in d["pages"]],
-                 hide_index=True, key="tq_pages_table")
     ws = d["warnings"]
-    st.markdown("**Extraction warnings**")
-    if ws:
-        st.dataframe([{"level": w["level"], "ref": w["ref_id"], "page": w.get("page_num"), "code": w["code"],
-                       "severity": w["severity"], "message": w["message"]} for w in ws],
-                     hide_index=True, key="tq_warn_table")
-    else:
-        st.success("No extraction warnings.")
-    st.markdown("**OCR quality warnings**")
     ocr = [w for w in ws if w["is_ocr_quality"]]
-    if ocr:
-        for w in ocr:
-            st.warning(f"{w['code']} (page {w.get('page_num')}, {w['level']} {w['ref_id']}): {w['message']}")
-    else:
-        st.success("No OCR-quality warnings.")
-    if d["pages"] and st.checkbox("Show page preview", key="tq_preview"):
-        page = st.selectbox("Page", [p["page_num"] for p in d["pages"]], key="tq_preview_page")
-        try:
-            st.image(client.page_image(doc_id, page), caption=f"{rec['document']['filename']}, page {page}")
-        except APIError as e:
-            _err("Page preview unavailable", e)
+    t_pages, t_warn, t_ocr, t_prev = st.tabs(["Pages", f"Warnings ({len(ws)})", f"OCR quality ({len(ocr)})",
+                                              "Preview"])
+    with t_pages:
+        st.dataframe([{"page": p["page_num"], "type": p["page_type"], "rotation": p["rotation"],
+                       "size (pt)": f"{p['width_pt']:.0f} x {p['height_pt']:.0f}",
+                       "methods": ", ".join(p["extraction_methods"]), "OCR by": p.get("ocr_applied_by"),
+                       "raw OCR score": None if p.get("ocr_mean_confidence") is None
+                       else f"{p['ocr_mean_confidence']:.3f} (uncalibrated)",
+                       "warnings": ", ".join(p["warning_codes"])} for p in d["pages"]],
+                     hide_index=True, key="tq_pages_table")
+        st.caption("Raw OCR scores are the OCR engine's own values rescaled to [0, 1]; they are uncalibrated.")
+    with t_warn:
+        if ws:
+            st.dataframe([{"level": w["level"], "ref": w["ref_id"], "page": w.get("page_num"), "code": w["code"],
+                           "severity": w["severity"], "message": w["message"]} for w in ws],
+                         hide_index=True, key="tq_warn_table")
+        else:
+            st.success("No extraction warnings.")
+    with t_ocr:
+        if ocr:
+            for w in ocr:
+                st.warning(f"{w['code']} (page {w.get('page_num')}, {w['level']} {w['ref_id']}): {w['message']}")
+        else:
+            st.success("No OCR-quality warnings.")
+    with t_prev:
+        if not d["pages"]:
+            st.caption("This document has no pages to preview.")
+        elif st.checkbox("Show page preview", key="tq_preview"):
+            page = st.selectbox("Page", [p["page_num"] for p in d["pages"]], key="tq_preview_page")
+            try:
+                st.image(client.page_image(doc_id, page), caption=f"{rec['document']['filename']}, page {page}")
+            except APIError as e:
+                _err("Page preview unavailable", e)
 
 
 # --------------------------------------------------------------------------- ask tab
-def _ask_tab(client: TrustQAClient) -> None:
-    q = st.text_area("Question", key="tq_question", height=80)
-    if st.button("Ask", key="tq_ask_btn", type="primary", disabled=not (q or "").strip()):
-        try:
-            _track(client.ask(q.strip()))
-            st.rerun()
-        except APIError as e:
-            _err("The question could not be submitted", e)
+# Plain guidance shown NEXT TO (never instead of) the technical error of a failed question.
+FAILURE_HINT = {
+    "INDEX_ERROR": "Open Documents and process your PDFs or refresh the index, then ask again.",
+    "INDEX_CONSISTENCY_ERROR": "The index no longer matches the documents: open Documents, press Refresh index, "
+                               "then ask again.",
+    "STALE_EVIDENCE": "The index changed while the question ran: ask again.",
+    "LLM_UNAVAILABLE": "The local language model could not be reached: check that Ollama is running, then ask again.",
+    "LLM_TIMEOUT": "The local language model took too long: close other applications to free memory, then ask again.",
+    "MODEL_LOAD_ERROR": "A model could not be loaded: see Technical details in the sidebar (Check health).",
+    "LLM_OUTPUT_ERROR": "The language model returned an unusable answer: ask again, possibly rephrased.",
+    "RESOURCE_LIMIT_EXCEEDED": "The question or its evidence exceeded a configured limit: try a shorter question.",
+    "JOB_LOST": "The backend restarted or forgot this job: ask again.",
+}
+
+
+def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
+    with st.container(border=True):
+        q = st.text_area("Question", key="tq_question", height=90,
+                         placeholder="Ask a question about your documents…")
+        if st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/send:",
+                     disabled=not (q or "").strip()):
+            try:
+                _track(client.ask(q.strip()))
+                st.rerun()
+            except APIError as e:
+                _err("The question could not be submitted", e)
+        if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
+            st.info("No indexed documents yet: add documents first (Documents tab). You can still ask; the "
+                    "backend decides.")
     job = st.session_state[RESULTS].get("ask")
     if not job:
         st.info("Ask a question about the processed documents. Answering runs as a background job "
@@ -384,41 +463,47 @@ def _ask_tab(client: TrustQAClient) -> None:
     if job["state"] == "failed":
         e = job.get("error") or {}
         st.error(f"The question failed at stage {job.get('stage')}: [{e.get('code')}] {e.get('message')}")
+        st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, Check health) and ask again."))
         return
     view = V.AnswerView(job["result"])
-    left, right = st.columns([3, 2])
-    with left:
-        _answer(view)
-    with right:
-        _viewer(client, view, "ask")
+    waiting = "ask" in st.session_state[ACTIVE].values()
+    if waiting:
+        st.caption("Showing the previous answer while the new question is processed.")
+    with st.container(key="tq_answer"):
+        if waiting:
+            C.block('<span class="tq-dim"></span>')         # CSS dims this container while a new answer runs
+        left, right = st.columns([3, 2])
+        with left:
+            _answer(view)
+        with right:
+            _viewer(client, view, "ask")
 
 
 def _answer(view: V.AnswerView) -> None:
     fa, rep = view.fa, view.report
-    st.markdown(f"**Question:** {fa['question']}")
-    st.markdown(f"### {V.status_badge(fa['overall_status'])}")
-    st.caption(V.STATUS_TEXT.get(fa["overall_status"], ""))
+    status = fa["overall_status"]
+    explanation = V.STATUS_TEXT.get(status, "").split(": ", 1)[-1]
+    C.verdict_banner(status, explanation[:1].upper() + explanation[1:])
     if fa.get("abstained"):
         st.warning(f"Abstained: {fa.get('abstention_reason')}")
-    st.markdown("**Answer (as generated)**")
-    st.markdown(f"> {fa['answer_text']}" if fa.get("answer_text") else "_(no answer text)_")
+    with st.container(border=True):
+        C.block(f'<div class="tq-label">Question</div><div class="tq-question">{escape(fa["question"])}</div>'
+                '<div class="tq-label">Answer (as generated)</div>'
+                + (f'<div class="tq-answer">{escape(fa["answer_text"])}</div>' if fa.get("answer_text") else ""))
+        if not fa.get("answer_text"):
+            st.markdown("_(no answer text)_")
     st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
     st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
                " Calibrated confidence: not available (empty).")
-    notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
-    if notes:
-        with st.expander("Generator uncertainty notes (a field of the model's structured answer)"):
-            for n in notes:
-                st.markdown(f"- {n}")
 
     st.markdown("#### Claim-level verification")
     if not view.claims():
         st.info("The generator produced no claims.")
-    for c in view.claims():
+    for i, c in enumerate(view.claims()):
         cid = c["claim_id"]
         sv = V.claim_status_view(view.claim_reports.get(cid), view.verifications.get(cid))
-        with st.container(border=True):
-            st.markdown(f"**{V.status_badge(sv['final_status'])}** {c['text']}")
+        with st.container(border=True, key=f"tq_claim_{V.status_tone(sv['final_status'])}_{i}"):
+            C.claim_header(sv["final_status"], c["text"])
             if sv["differs"]:
                 st.warning(f"Semantic status (NLI + numbers only): **{sv['semantic_status']}** → quality-adjusted "
                            f"status: **{sv['final_status']}**. Quality action(s): {', '.join(sv['quality_actions'])}. "
@@ -434,24 +519,39 @@ def _answer(view: V.AnswerView) -> None:
             for cit in cits:
                 val = cit.get("validation") or {}
                 ok = val.get("is_valid")
-                st.button(f"📄 {view.label(cit['evidence_id'])} — citation {'valid' if ok else 'INVALID'}",
+                st.button(f"{view.label(cit['evidence_id'])} — citation {'valid' if ok else 'INVALID'}",
                           key=f"tq_cit_{cit['citation_id']}", on_click=_select,
+                          icon=":material/description:" if ok else ":material/report:",
                           args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
                 if not ok and val.get("failure_reasons"):
                     st.caption("Citation failure: " + "; ".join(val["failure_reasons"]))
 
     _conflicts(view, "ask")
-    st.markdown("#### Warnings")
-    if fa.get("warnings"):
-        st.dataframe(V.warning_rows(fa["warnings"]), hide_index=True, key="tq_answer_warnings")
-    else:
-        st.caption("No answer-level warnings.")
-    st.markdown("#### OCR quality of the evidence")
-    rows = V.ocr_quality_rows(list(view.evidence.values()))
-    if rows:
-        st.dataframe(rows, hide_index=True, key="tq_answer_ocr")
-    else:
-        st.caption("No retrieved evidence comes from OCR or carries OCR-quality warnings.")
+
+    warnings = fa.get("warnings") or []
+    ocr_rows = V.ocr_quality_rows(list(view.evidence.values()))
+    if warnings:
+        codes = sorted({w["code"] for w in warnings})
+        st.warning(f"{len(warnings)} answer-level warning(s): {', '.join(codes)}. Details below.")
+    for w in warnings:
+        if w.get("severity") == "error":                  # error-severity warnings are never hidden
+            st.error(f"{w['code']}: {w.get('message')}")
+    with st.expander(f"Warnings and OCR quality ({len(warnings) + len(ocr_rows)})"):
+        st.markdown("**Answer-level warnings**")
+        if warnings:
+            st.dataframe(V.warning_rows(warnings), hide_index=True, key="tq_answer_warnings")
+        else:
+            st.caption("No answer-level warnings.")
+        st.markdown("**OCR quality of the evidence**")
+        if ocr_rows:
+            st.dataframe(ocr_rows, hide_index=True, key="tq_answer_ocr")
+        else:
+            st.caption("No retrieved evidence comes from OCR or carries OCR-quality warnings.")
+    notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
+    if notes:
+        with st.expander("Generator uncertainty notes (a field of the model's structured answer)"):
+            for n in notes:
+                st.markdown(f"- {n}")
 
 
 def _conflicts(view: V.AnswerView, key: str) -> None:
@@ -461,13 +561,15 @@ def _conflicts(view: V.AnswerView, key: str) -> None:
         st.caption("No conflicts detected between sources.")
     for cf in conflicts:
         cv = V.conflict_view(cf, view)
+        rows = [{k: v for k, v in s.items() if k != "evidence_id"} for s in cv["sources"]]
         if cv["resolved"]:
             st.info(f"Resolved conflict about {cv['attribute']}: {cv['resolution']}")
+            with st.expander(f"Sources of the resolved conflict about {cv['attribute']}"):
+                st.dataframe(rows, hide_index=True, key=f"tq_{key}_conflict_{cv['conflict_id']}")
         else:
             st.error(f"Unresolved conflict about {cv['attribute']}: the sources disagree and no detectable "
                      "difference (period, unit, definition, scope, population, version) explains it.")
-        st.dataframe([{k: v for k, v in s.items() if k != "evidence_id"} for s in cv["sources"]], hide_index=True,
-                     key=f"tq_{key}_conflict_{cv['conflict_id']}")
+            st.dataframe(rows, hide_index=True, key=f"tq_{key}_conflict_{cv['conflict_id']}")
         cols = st.columns(max(1, len(cv["sources"])))
         for col, s in zip(cols, cv["sources"]):
             col.button(f"View {s['source']}", key=f"tq_{key}_cfv_{cv['conflict_id']}_{s['evidence_id']}",
@@ -476,7 +578,12 @@ def _conflicts(view: V.AnswerView, key: str) -> None:
 
 # --------------------------------------------------------------------------- source viewer
 def _viewer(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
-    st.markdown("#### PDF source viewer")
+    with st.container(border=True, key=f"tq_source_{key}"):      # sticky beside the answer (CSS, best effort)
+        _viewer_body(client, view, key)
+
+
+def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
+    st.markdown("#### Source")
     sel = st.session_state.get(VIEWER)
     if not sel or sel["evidence_id"] not in view.evidence:
         st.info("Select a citation or an evidence item to show its source page.")
@@ -516,8 +623,34 @@ def _explorer_tab(client: TrustQAClient) -> None:
                 "traces of the last answered question.")
         return
     view = V.AnswerView(job["result"])
-    fa, rep, res = view.fa, view.report, job["result"]
+    fa = view.fa
+    C.block(f'<div class="tq-label">Question</div><div class="tq-question">{escape(fa["question"])}</div>'
+            f'{C.status_chip(fa["overall_status"])}&nbsp; <span class="tq-muted">Technical view of how this answer '
+            'was produced</span>')
+    main_col, side_col = st.columns([3, 2])
+    with main_col:
+        t_ev, t_claims, t_num, t_conf, t_run = st.tabs(
+            ["Evidence", "Claims and verification", "Numbers", "Conflicts", "Run diagnostics"])
+        with t_ev:
+            _explorer_evidence(view)
+        with t_claims:
+            all_checks = _explorer_claims(view)
+        with t_num:
+            st.markdown("#### Numerical validation log")
+            if all_checks:
+                st.dataframe(all_checks, hide_index=True, key="tq_numlog")
+            else:
+                st.caption("No numerical checks in this answer.")
+        with t_conf:
+            _conflicts(view, "explorer")
+        with t_run:
+            _explorer_run(view)
+    with side_col:                                   # ONE source viewer, beside the nested tabs
+        _viewer(client, view, "explorer")
 
+
+def _explorer_evidence(view: V.AnswerView) -> None:
+    fa, res = view.fa, view.result
     st.markdown("#### Retrieved evidence (per-stage ranks and raw scores)")
     st.caption("Raw retrieval scores (cosine, BM25, RRF, reranker activation) rank candidates; they are not "
                "probabilities.")
@@ -533,15 +666,24 @@ def _explorer_tab(client: TrustQAClient) -> None:
                            "warnings": ", ".join(w["code"] for w in p.get("extraction_warnings", []))}
                           for p in e["provenance"]], hide_index=True, key=f"tq_prov_{e['evidence_id']}")
             st.button("Show in source viewer", key=f"tq_evview_{e['evidence_id']}", on_click=_select,
-                      args=(e["evidence_id"], e["provenance"][0]["page_num"]))
+                      icon=":material/visibility:", args=(e["evidence_id"], e["provenance"][0]["page_num"]))
 
+
+TONE_MATERIAL = {"ok": ":material/check_circle:", "warn": ":material/warning:", "bad": ":material/cancel:",
+                 "neutral": ":material/help:"}
+
+
+def _explorer_claims(view: V.AnswerView) -> list[dict]:
+    """Per-claim verification detail; returns the rows of the numerical validation log."""
     st.markdown("#### Claims and verification")
     st.caption(TRACE_NOTE)
     all_checks = []
     for c in view.claims():
         v = view.verifications.get(c["claim_id"], {})
         sv = V.claim_status_view(view.claim_reports.get(c["claim_id"]), v)
-        with st.expander(f"{V.status_badge(sv['final_status'])} {c['text']}"):
+        status = sv["final_status"]
+        with st.expander(f"{V.status_label(status)} ({status or 'unknown'}) · {c['text']}",
+                         icon=TONE_MATERIAL[V.status_tone(status)]):
             st.markdown("**Cited evidence:** " + (", ".join(view.label(i) for i in c["cited_evidence_ids"]) or "none"))
             st.markdown("**Supporting:** " + (", ".join(view.label(i) for i in v.get("supporting_evidence_ids", []))
                                               or "none") + "  \n**Contradicting:** "
@@ -581,43 +723,35 @@ def _explorer_tab(client: TrustQAClient) -> None:
             else:
                 st.caption("No citation.")
             st.markdown("**Extraction quality (recorded)**")
-            st.json(sv["quality"], expanded=False)
+            C.kv_table(sv["quality"], key=f"tq_kvq_{c['claim_id']}")
             if v.get("quality_warnings"):
                 st.dataframe(V.warning_rows(v["quality_warnings"]), hide_index=True, key=f"tq_qw_{c['claim_id']}")
             st.markdown("**Decision trace (rule outcomes, not model reasoning)**")
             st.code("\n".join(v.get("decision_trace", [])), language=None, wrap_lines=True)
+    return all_checks
 
-    st.markdown("#### Numerical validation log")
-    if all_checks:
-        st.dataframe(all_checks, hide_index=True, key="tq_numlog")
-    else:
-        st.caption("No numerical checks in this answer.")
-    _conflicts(view, "explorer")
 
-    st.markdown("#### Run details")
-    r = res["retrieval"]
-    cols = st.columns(2)
-    with cols[0]:
-        st.markdown("**Retrieval stages**")
-        for stage in ("dense", "bm25", "reranked"):
-            if r.get(stage):
-                st.caption(stage)
-                st.dataframe(r[stage], hide_index=True, key=f"tq_stage_{stage}")
-        if r.get("fused"):
-            st.caption("RRF fusion")
-            st.dataframe([{k: v for k, v in f.items()} for f in r["fused"]], hide_index=True, key="tq_stage_rrf")
-        if r.get("warnings"):
-            st.dataframe(V.warning_rows(r["warnings"]), hide_index=True, key="tq_ret_warn")
-    with cols[1]:
-        st.markdown("**Generation**")
-        st.json(V.generation_rows(fa.get("generation")), expanded=False)
-        st.markdown("**Verification thresholds (initial, uncalibrated)**")
-        st.json(rep.get("thresholds", {}), expanded=False)
-        st.markdown("**NLI run**")
-        st.json(rep.get("nli", {}), expanded=False)
-        st.markdown("**Stage timings (s)**")
-        st.json(fa.get("stage_timings_s", {}), expanded=False)
-    _viewer(client, view, "explorer")
+def _explorer_run(view: V.AnswerView) -> None:
+    fa, rep, r = view.fa, view.report, view.result["retrieval"]
+    st.markdown("#### Retrieval stages")
+    for stage in ("dense", "bm25", "reranked"):
+        if r.get(stage):
+            st.caption(stage)
+            st.dataframe(r[stage], hide_index=True, key=f"tq_stage_{stage}")
+    if r.get("fused"):
+        st.caption("RRF fusion")
+        st.dataframe([{k: v for k, v in f.items()} for f in r["fused"]], hide_index=True, key="tq_stage_rrf")
+    if r.get("warnings"):
+        st.markdown("**Retrieval warnings**")
+        st.dataframe(V.warning_rows(r["warnings"]), hide_index=True, key="tq_ret_warn")
+    st.markdown("#### Generation")
+    C.kv_table(V.generation_rows(fa.get("generation")), key="tq_kv_generation")
+    st.markdown("#### Verification thresholds (initial, uncalibrated)")
+    C.kv_table(rep.get("thresholds", {}), key="tq_kv_thresholds")
+    st.markdown("#### NLI run")
+    C.kv_table(rep.get("nli", {}), key="tq_kv_nli")
+    st.markdown("#### Stage timings (s)")
+    C.kv_table(fa.get("stage_timings_s", {}), key="tq_kv_timings")
 
 
 # --------------------------------------------------------------------------- entry point
@@ -633,9 +767,9 @@ def main(client: Optional[TrustQAClient] = None) -> None:
     _jobs_panel(client)
     tab_docs, tab_ask, tab_explorer = st.tabs(["Documents", "Ask", "Evidence Explorer"])
     with tab_docs:
-        _documents_tab(client)
+        docs = _documents_tab(client)
     with tab_ask:
-        _ask_tab(client)
+        _ask_tab(client, docs)
     with tab_explorer:
         _explorer_tab(client)
     st.session_state[FULL_RUN] = False
