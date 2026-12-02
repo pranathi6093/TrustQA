@@ -124,7 +124,34 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .stApp [class*="st-key-tq_claim_bad"] { border-left-color: var(--tq-bad) !important; }
 .stApp [class*="st-key-tq_claim_neutral"] { border-left-color: var(--tq-neutral) !important; }
 .st-key-tq_answer:has(.tq-dim) { opacity: .55; transition: opacity 140ms; }
-.st-key-tq_source_ask, .st-key-tq_source_explorer { position: sticky; top: 4rem; z-index: 1; }
+.st-key-tq_source_ask, .st-key-tq_source_explorer { position: sticky; top: 4rem; z-index: 1;
+  animation: tq-panel-in 180ms ease-out; }
+@keyframes tq-panel-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+/* Ask conversation: welcome, composer with the send button inside the box, question bubble */
+.tq-welcome { text-align: center; padding: 28px 8px 8px; }
+.tq-welcome-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; color: var(--tq-text); margin-bottom: 6px; }
+.tq-welcome-text { color: var(--tq-text-muted); font-size: 0.9375rem; max-width: 46rem; margin: 0 auto; }
+.st-key-tq_composer { position: relative; }
+.st-key-tq_composer [data-testid="stTextAreaRootElement"], .st-key-tq_composer textarea { border-radius: 16px !important; }
+.st-key-tq_composer [data-testid="stTextAreaRootElement"] { background: var(--tq-surface-2) !important; }
+.st-key-tq_composer [data-testid="stTextAreaRootElement"]:focus-within { border-color: var(--tq-accent) !important; }
+.st-key-tq_composer textarea { padding: 14px 7.5rem 14px 16px !important; resize: none !important; font-size: 0.9375rem; }
+.st-key-tq_composer [data-testid="InputInstructions"] { display: none !important; }
+.st-key-tq_composer .st-key-tq_ask_btn { position: absolute; right: 12px; bottom: 12px; z-index: 2; width: auto !important; }
+.st-key-tq_composer .st-key-tq_ask_btn button { border-radius: 999px !important; padding-left: 14px; padding-right: 16px; }
+.tq-qbubble-row { display: flex; justify-content: flex-end; margin: 6px 0 14px; }
+.tq-qbubble { max-width: 80%; background: var(--tq-surface-2); border: 1px solid var(--tq-border); color: var(--tq-text);
+  border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-key-tq_answer_card .tq-banner { margin-top: 0; }
+/* side panel closed: the split keeps its two columns (stable element tree); the left one takes the width */
+[class*="st-key-tq_split_"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .tq-panel-closed) > [data-testid="stColumn"]:last-child { display: none !important; }
+[class*="st-key-tq_split_"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .tq-panel-closed) > [data-testid="stColumn"]:first-child {
+  flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; }
+/* panel header: "Source" and the close button on one line */
+[class*="st-key-tq_source_head_"] [data-testid="stHeading"], [class*="st-key-tq_source_head_"] [data-testid="stMarkdownContainer"] { margin: 0 !important; }
+[class*="st-key-tq_source_head_"] h4 { padding: 0 !important; margin: 0 !important; }
+[class*="st-key-tq_viewer_close"] button { min-height: 2rem; color: var(--tq-text-muted) !important; }
+[class*="st-key-tq_viewer_close"] button:hover { color: var(--tq-text) !important; }
 /* header row never wraps: the toggle stays beside the title on narrow screens */
 .st-key-tq_header [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; }
 .st-key-tq_header [data-testid="stColumn"] { min-width: 0 !important; }
