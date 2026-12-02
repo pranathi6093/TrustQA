@@ -1914,6 +1914,51 @@ The user reviewed both previews (normal and INDEX_ERROR) in both themes and list
   - one `tq_cit_` key site; the AppTest scenario renders exactly 3 `tq_cit_` buttons;
   - `TRUSTQA_UI_REDESIGN_SPEC.md` is excluded by `.git/info/exclude`.
 - Preview servers on 8510 and 8511 were stopped; both ports are free.
+- Committed as `1530876` on `ui-redesign` (not pushed).
+
+**Ask side panel (2026-12-01, frontend only; P1 and P2 done, P3–P4 pending; not committed).**
+Decisions (user, 2026-12-01):
+- the Explorer X button uses the key `tq_viewer_close_explorer`;
+- one shared `tq_viewer` for Ask and Explorer;
+- a CSS bottom sheet below ~640 px (P3);
+- the composer stays at the top of the Ask tab.
+
+- **P1 side panel:**
+  - Ask and Explorer always render `st.columns([3, 2])` inside a keyed `tq_split_<ask|explorer>` container.
+  - With no selection, the right column holds only a marker and CSS hides it, so the left column is full width. This keeps the element tree stable: expanders and nested tabs keep their state when the panel opens or closes.
+  - With a selection, the right column renders the unchanged `_viewer` body: same keys, recorded boxes only, region notes, citation validation.
+  - The panel header has an X button (`tq_viewer_close` in Ask, `tq_viewer_close_explorer` in Explorer) whose `on_click` sets `tq_viewer = None`.
+  - The panel slides in over 180 ms; the existing reduced-motion rule disables it.
+  - The "Select a citation…" info was removed (not asserted by any test).
+  - No `page_image` call while the panel is closed.
+- **P2 Ask conversation layout:**
+  - a welcome block while there is no answer;
+  - the composer `tq_composer` (text area with a collapsed label, 16 px radius, the Ask button inside the box at the bottom right; the button handler and error now sit after the box);
+  - the question as a right-aligned bubble;
+  - the answer card `tq_answer_card` opens with the verdict banner, then abstention, answer text, score and score note;
+  - then claims, conflicts and warnings as before.
+
+| Command (`HF_HUB_OFFLINE=1`, `-q -p no:cacheprovider`) | Result |
+| --- | --- |
+| `pytest tests\unit\ui` after P1 | **8 passed** in 20.3 s |
+| `pytest tests\unit\ui` after P2 | **8 passed** in 14.2 s |
+
+- **Scratch AppTest checks (all passed):**
+  - closed by default with 0 image calls;
+  - opens from a citation, an Explorer evidence item and a conflict View button;
+  - switching citations makes 2 image calls (one per panel) and the last has `bbox` empty for survey;
+  - both X keys close the panel, and the question, answer and job result stay intact;
+  - exactly 3 `tq_cit_` buttons; no duplicate keys;
+  - the earlier answer, waiting, INDEX_ERROR, no-index, escaping and Explorer checks still pass.
+- **Real browser** (headless Edge, 1440 px, MockAPI, both themes):
+  - closed: the left column is full width (970 of 970 px);
+  - open: 574 + 380 px, animation `tq-panel-in`;
+  - switching updates the caption; a theme toggle with the panel open keeps everything;
+  - the open "Warnings and OCR quality" expander and the Explorer "Conflicts" sub-tab survive opening, closing and toggling;
+  - both X buttons restore full width;
+  - the send button sits inside the composer box in both themes;
+  - no Streamlit exception.
+- **Not checked yet:** narrow widths (P3); the failed-question view in a browser (AppTest only).
 
 ## 8. Decision register
 

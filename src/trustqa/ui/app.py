@@ -67,6 +67,10 @@ def _select(evidence_id: str, page: Optional[int] = None, citation_id: Optional[
     st.session_state[VIEWER] = {"evidence_id": evidence_id, "page": page, "citation_id": citation_id}
 
 
+def _close_viewer() -> None:
+    st.session_state[VIEWER] = None
+
+
 def _err(prefix: str, e: APIError) -> None:
     if e.code == "BUSY":                       # an ingestion/index job is writing; not an error
         st.info(f"{prefix}: a processing or index job is running; this view refreshes when it has finished.")
@@ -441,24 +445,31 @@ FAILURE_HINT = {
 }
 
 
+WELCOME = ("Ask a question about the processed documents. Answering runs as a background job "
+           "(retrieval, generation, verification) and can take a few minutes on this CPU.")
+
+
 def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
-    with st.container(border=True):
-        q = st.text_area("Question", key="tq_question", height=90,
-                         placeholder="Ask a question about your documents…")
-        if st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/send:",
-                     disabled=not (q or "").strip()):
-            try:
-                _track(client.ask(q.strip()))
-                st.rerun()
-            except APIError as e:
-                _err("The question could not be submitted", e)
-        if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
-            st.info("No indexed documents yet: add documents first (Documents tab). You can still ask; the "
-                    "backend decides.")
     job = st.session_state[RESULTS].get("ask")
+    with st.container():                     # always present: the composer keeps its place in the tree
+        if not job:
+            C.block('<div class="tq-welcome"><div class="tq-welcome-title">What would you like to know?</div>'
+                    f'<div class="tq-welcome-text">{escape(WELCOME)}</div></div>')
+    with st.container(key="tq_composer"):    # CSS places the send button inside the box, bottom right
+        q = st.text_area("Question", key="tq_question", height=110, label_visibility="collapsed",
+                         placeholder="Ask a question about your documents…")
+        submit = st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/send:",
+                           disabled=not (q or "").strip())
+    if submit:
+        try:
+            _track(client.ask(q.strip()))
+            st.rerun()
+        except APIError as e:
+            _err("The question could not be submitted", e)
+    if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
+        st.info("No indexed documents yet: add documents first (Documents tab). You can still ask; the "
+                "backend decides.")
     if not job:
-        st.info("Ask a question about the processed documents. Answering runs as a background job "
-                "(retrieval, generation, verification) and can take a few minutes on this CPU.")
         return
     if job["state"] == "failed":
         e = job.get("error") or {}
@@ -472,29 +483,30 @@ def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
     with st.container(key="tq_answer"):
         if waiting:
             C.block('<span class="tq-dim"></span>')         # CSS dims this container while a new answer runs
-        left, right = st.columns([3, 2])
+        left, right = _split("ask")
         with left:
             _answer(view)
         with right:
-            _viewer(client, view, "ask")
+            _source_panel(client, view, "ask")
 
 
 def _answer(view: V.AnswerView) -> None:
     fa, rep = view.fa, view.report
     status = fa["overall_status"]
     explanation = V.STATUS_TEXT.get(status, "").split(": ", 1)[-1]
-    C.verdict_banner(status, explanation[:1].upper() + explanation[1:])
-    if fa.get("abstained"):
-        st.warning(f"Abstained: {fa.get('abstention_reason')}")
-    with st.container(border=True):
-        C.block(f'<div class="tq-label">Question</div><div class="tq-question">{escape(fa["question"])}</div>'
-                '<div class="tq-label">Answer (as generated)</div>'
+    C.block(f'<div class="tq-qbubble-row"><div class="tq-qbubble">{escape(fa["question"])}</div></div>')
+    with st.container(border=True, key="tq_answer_card"):
+        # the verdict comes first, so a partially supported answer is never read as fully supported
+        C.verdict_banner(status, explanation[:1].upper() + explanation[1:])
+        if fa.get("abstained"):
+            st.warning(f"Abstained: {fa.get('abstention_reason')}")
+        C.block('<div class="tq-label">Answer (as generated)</div>'
                 + (f'<div class="tq-answer">{escape(fa["answer_text"])}</div>' if fa.get("answer_text") else ""))
         if not fa.get("answer_text"):
             st.markdown("_(no answer text)_")
-    st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
-    st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
-               " Calibrated confidence: not available (empty).")
+        st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
+        st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
+                   " Calibrated confidence: not available (empty).")
 
     st.markdown("#### Claim-level verification")
     if not view.claims():
@@ -576,18 +588,36 @@ def _conflicts(view: V.AnswerView, key: str) -> None:
                        on_click=_select, args=(s["evidence_id"], s["pages"][0] if s["pages"] else None))
 
 
-# --------------------------------------------------------------------------- source viewer
+# --------------------------------------------------------------------------- source viewer (side panel)
+def _split(key: str):
+    """Conversation/content column and source-panel column. The layout is ALWAYS these two columns, so
+    opening or closing the panel never moves the left column in the element tree (its expanders and
+    nested tabs keep their state); with no source selected the right column holds only a marker and
+    CSS gives the left column the full width."""
+    with st.container(key=f"tq_split_{key}"):
+        return st.columns([3, 2])
+
+
+def _source_panel(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
+    sel = st.session_state.get(VIEWER)
+    if not sel or sel["evidence_id"] not in view.evidence:
+        C.block('<span class="tq-panel-closed"></span>')          # CSS: hide this column, full width
+        return
+    _viewer(client, view, key)
+
+
 def _viewer(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
     with st.container(border=True, key=f"tq_source_{key}"):      # sticky beside the answer (CSS, best effort)
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center",
+                          key=f"tq_source_head_{key}"):
+            st.markdown("#### Source")
+            st.button("", key="tq_viewer_close" if key == "ask" else f"tq_viewer_close_{key}", type="tertiary",
+                      icon=":material/close:", help="Close the source panel", on_click=_close_viewer)
         _viewer_body(client, view, key)
 
 
 def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
-    st.markdown("#### Source")
     sel = st.session_state.get(VIEWER)
-    if not sel or sel["evidence_id"] not in view.evidence:
-        st.info("Select a citation or an evidence item to show its source page.")
-        return
     ev = view.evidence[sel["evidence_id"]]
     t = V.viewer_target(ev, sel.get("page"))
     if len(t["pages"]) > 1:
@@ -627,7 +657,7 @@ def _explorer_tab(client: TrustQAClient) -> None:
     C.block(f'<div class="tq-label">Question</div><div class="tq-question">{escape(fa["question"])}</div>'
             f'{C.status_chip(fa["overall_status"])}&nbsp; <span class="tq-muted">Technical view of how this answer '
             'was produced</span>')
-    main_col, side_col = st.columns([3, 2])
+    main_col, side_col = _split("explorer")
     with main_col:
         t_ev, t_claims, t_num, t_conf, t_run = st.tabs(
             ["Evidence", "Claims and verification", "Numbers", "Conflicts", "Run diagnostics"])
@@ -645,8 +675,8 @@ def _explorer_tab(client: TrustQAClient) -> None:
             _conflicts(view, "explorer")
         with t_run:
             _explorer_run(view)
-    with side_col:                                   # ONE source viewer, beside the nested tabs
-        _viewer(client, view, "explorer")
+    with side_col:                                   # ONE source panel, beside the nested tabs
+        _source_panel(client, view, "explorer")
 
 
 def _explorer_evidence(view: V.AnswerView) -> None:
