@@ -40,16 +40,30 @@ _md = block
 
 
 # --------------------------------------------------------------------------- header and theme
-def header(title: str, caption: str) -> None:
-    """Page header: title left, sun/moon theme toggle right (in a normal column, never fixed-positioned,
-    so it cannot overlap Streamlit's toolbar); the honesty caption below."""
+def header(title: str, caption: str, status_html: str = "") -> None:
+    """Page header: title left, then the compact system-health chip (the sidebar starts collapsed, so a
+    degraded system stays visible) and the sun/moon theme toggle on the right (normal columns, never
+    fixed-positioned, so nothing overlaps Streamlit's toolbar); the honesty caption below."""
     with st.container(key="tq_header"):
-        left, right = st.columns([1, 0.07], vertical_alignment="center")
+        left, mid, right = st.columns([1, 0.2, 0.07], vertical_alignment="center")
         with left:
             st.title(title)
+        with mid:
+            _md(f'<div class="tq-hstatus">{status_html}</div>')
         with right:
             theme_toggle()
     st.caption(caption)
+
+
+def health_chip(h: Optional[dict]) -> str:
+    """Header chip from the already fetched /health result (HTML string; no API call)."""
+    if not h:
+        return ""
+    if "error" in h:
+        return status_chip("error", tone="bad", label="API unavailable")
+    ok = h.get("status") == "ok"
+    return status_chip("ok" if ok else "degraded", tone="ok" if ok else "warn",
+                       label="System healthy" if ok else "Needs attention")
 
 
 def theme_toggle() -> None:
@@ -79,6 +93,13 @@ def verdict_banner(status: Optional[str], explanation: str = "") -> None:
     _md(f'<div class="tq-banner tq-{t}"><div class="tq-banner-label">{icon(TONE_ICON[t])}'
         f'{escape(V.status_label(status))} <span class="tq-raw">{escape(status or "unknown")}</span></div>'
         + (f'<div class="tq-banner-text">{escape(explanation)}</div>' if explanation else "") + "</div>")
+
+
+def verdict_line(status: Optional[str], explanation: str = "") -> None:
+    """Calm verdict at the top of the answer card: status chip (friendly label + raw enum) and one line."""
+    t = _tone(V.status_tone(status))
+    _md(f'<div class="tq-verdict tq-{t}">{status_chip(status)}'
+        + (f'<span class="tq-verdict-text">{escape(explanation)}</span>' if explanation else "") + "</div>")
 
 
 def claim_header(status: Optional[str], text: str) -> None:

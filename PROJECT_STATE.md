@@ -1959,6 +1959,75 @@ Decisions (user, 2026-12-01):
   - the send button sits inside the composer box in both themes;
   - no Streamlit exception.
 - **Not checked yet:** narrow widths (P3); the failed-question view in a browser (AppTest only).
+- P1/P2 committed as `665a680` on the new branch `ui-side-panel` (`ui-redesign` stays at `1530876`; not pushed).
+
+**UI improvement round S1–S5 + P3/P4 (2026-12-02, branch `ui-side-panel`, not committed; frontend only).**
+User decisions (2026-12-02):
+- citation pills are labelled `[n] <filename> p.N · valid|INVALID`; the open one has `type="primary"`;
+- new keys `tq_<key>_viewer_prev` / `tq_<key>_viewer_next` and `tq_example_<n>`;
+- a header health chip;
+- Ask is always enabled; an empty submit shows a hint and makes no API call;
+- Ctrl+Enter is kept only if it works reliably.
+
+- **S1:**
+  - `set_page_config(..., initial_sidebar_state="collapsed")`, still first;
+  - Deploy button hidden by CSS;
+  - the sidebar's first `/health` fetch moved before the header (still one call per session); the header shows a health chip ("Needs attention · degraded" / "System healthy · ok" / "API unavailable");
+  - the Ask split is always rendered with the composer in the left column;
+  - panel closed: the conversation is centred at 760 px max; panel open: `st.columns([1, 1])` (Ask and Explorer).
+- **S2:** hero "Ask your documents" plus one line; three example chips `tq_example_1..3` fill `tq_question`. They show only until the first answer.
+- **S3:**
+  - larger rounded composer with a shadow token;
+  - icon-only round send button (`arrow_upward`); the label "Ask" stays in the DOM, visually hidden, and `help="Ask (Ctrl+Enter)"`;
+  - `shortcut="Ctrl+Enter"` plus a small "Ctrl+Enter to send" hint.
+- **S4:**
+  - compact verdict chip (friendly label + raw enum) and a one-line explanation at the top of the answer card; answer text 17 px / 1.65;
+  - compact claim cards with numbered citation pills; failure reasons as captions after the pills;
+  - one "Details: scores, warnings, OCR quality[, uncertainty notes]" expander under the claims. It holds the score note, the warnings and OCR tables and the uncertainty notes as markdown sections, since expanders cannot nest.
+  - Still visible: "Answer score: … (uncalibrated score)", the warning summary, error-severity warnings and the unresolved-conflict `st.error`.
+- **S5, source panel header:**
+  - filename, "Page X of Y" (Y from the already fetched document list, matched by `doc_id`, omitted when not found), the evidence alias and a citation validity chip;
+  - prev/next only for multi-page evidence; they move the existing `tq_<key>_viewer_page` selectbox;
+  - the X button.
+- **S5, panel body:**
+  - image `width="stretch"`;
+  - with a highlighted region, the passage and validation sit in a collapsed expander;
+  - with no or a partial region, the passage stays visible (the fixed `REGION_UNAVAILABLE` text says the passage is shown) and the validation sits in an expander.
+- **P3:** below 640 px the source panel is a fixed bottom sheet:
+  - 62 vh high, scrollable, with a sticky header and X and a 200 ms slide-up (off under reduced motion);
+  - the main block gets bottom padding while it is open.
+
+| Command (`HF_HUB_OFFLINE=1`, `-q -p no:cacheprovider`) | Result |
+| --- | --- |
+| `pytest tests\unit\ui` after S1, S2, S3, S4, S5 and P3 | **8 passed** each time (11.2–12.4 s) |
+| `pytest tests\unit\ui` (final) | **8 passed** in 11.2 s |
+| `pytest tests\integration\test_ui_api_integration.py` | **1 passed** in 53.7 s |
+| `pytest tests\unit\api` | **30 passed** in 8.8 s |
+| `pytest` (full suite) | **789 passed, 4 skipped**, 1 warning, in 283.7 s (same 4 expected skips and the torch FutureWarning as in M11) |
+| `git diff 59f9b27 -- src/trustqa/api src/trustqa/ui/client.py tests scripts configs` | empty (0 bytes); no untracked files |
+
+- **Scratch AppTest checks (all passed):**
+  - one `/health` call; the example chip fills the box;
+  - an empty submit shows the hint with no `POST /ask`; Ask is never disabled;
+  - exactly 3 `tq_cit_` buttons labelled `[n] … · valid|INVALID`; the open one is primary and is the only primary pill;
+  - the "Details" expander, with the test strings still present;
+  - the panel header: filename, validity chip, collapsed or visible passage rule;
+  - multi-page evidence built in the scratch check: prev/next disable at the ends, move the page selectbox and request page 2, and "Page 2 of 1" proves the `doc_id` lookup (the mock document has `page_count` 1);
+  - no duplicate keys;
+  - the earlier panel, answer, waiting, INDEX_ERROR, no-index, escaping, Explorer, documents, API-down and jobs checks (expectations updated to the new markup).
+- **Real browser** (headless Edge, MockAPI, both themes, 1440 / 1024 / 390 px):
+  - no Streamlit exception; no horizontal overflow; Deploy hidden; sidebar collapsed; header chip shown;
+  - Ask closed: 760 px centred in 1270; open: 627 + 627 (1440) and 419 + 419 (1024);
+  - the open "Details" expander and the Explorer "Conflicts" sub-tab survive opening, switching, theme toggles and both X buttons;
+  - at 390 px the panel is a fixed bottom sheet (top 321, bottom 844 of 844) with the X on screen, and the whole open → switch → toggle → close flow works;
+  - Ctrl+Enter from inside the text area sends the typed text exactly once (one active job line);
+  - the failed question (INDEX_ERROR) shows the technical `st.error` plus the guidance `st.info` in the centred column.
+- **Not verified:**
+  - a real backend and real PDFs (the mock page image is a blank 4×4 PNG, so "image fills the panel" was seen only as a stretched blank image);
+  - prev/next in a browser (the mock has no multi-page evidence; AppTest only);
+  - a real phone or touch input;
+  - screen-reader output for the icon-only send button (only the DOM was inspected).
+- Note: Streamlit renders a hidden 0×0 duplicate of buttons that have a tooltip or shortcut. This does not affect users, but browser scripts must click the visible one.
 
 ## 8. Decision register
 
