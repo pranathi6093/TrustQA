@@ -46,3 +46,5 @@ hf-cache/
 .DS_Store
 Thumbs.db
 CLAUDE.md
+
+.env

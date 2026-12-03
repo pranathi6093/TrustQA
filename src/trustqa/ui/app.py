@@ -445,21 +445,60 @@ FAILURE_HINT = {
 }
 
 
-WELCOME = ("Ask a question about the processed documents. Answering runs as a background job "
-           "(retrieval, generation, verification) and can take a few minutes on this CPU.")
+WELCOME = "Each answer is checked claim by claim against your PDFs, with the cited pages one click away."
+EXAMPLES = ("How many identical layers make up the Transformer's encoder stack?",
+            "What MMLU score did GPT-5 get?",
+            "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?")
+
+
+def _fill_question(text: str) -> None:
+    st.session_state["tq_question"] = text
+
+
+def _welcome() -> None:
+    C.block('<div class="tq-welcome"><div class="tq-welcome-title">Ask your documents</div>'
+            f'<div class="tq-welcome-text">{escape(WELCOME)}</div></div>')
+
+
+def _examples() -> None:
+    with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="tq_examples"):
+        for n, text in enumerate(EXAMPLES, 1):
+            st.button(text, key=f"tq_example_{n}", on_click=_fill_question, args=(text,))
 
 
 def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
+    """Conversation (left) and source panel (right). The split is always rendered so opening or closing
+    the panel never moves the conversation in the element tree; the composer sits at the top of the
+    conversation column."""
     job = st.session_state[RESULTS].get("ask")
+    view = V.AnswerView(job["result"]) if job and job["state"] == "done" else None
+    left, right = _split("ask")
+    with left:
+        _conversation(client, docs, job, view)
+    with right:
+        _source_panel(client, view, "ask", docs)
+
+
+def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dict],
+                  view: Optional[V.AnswerView]) -> None:
     with st.container():                     # always present: the composer keeps its place in the tree
         if not job:
-            C.block('<div class="tq-welcome"><div class="tq-welcome-title">What would you like to know?</div>'
-                    f'<div class="tq-welcome-text">{escape(WELCOME)}</div></div>')
+            _welcome()
     with st.container(key="tq_composer"):    # CSS places the send button inside the box, bottom right
-        q = st.text_area("Question", key="tq_question", height=110, label_visibility="collapsed",
+        q = st.text_area("Question", key="tq_question", height=120, label_visibility="collapsed",
                          placeholder="Ask a question about your documents…")
-        submit = st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/send:",
-                           disabled=not (q or "").strip())
+        # Always enabled: the text area commits its value on blur, so a disabled-until-typed button would
+        # swallow the first click. Empty submits are ignored with a hint. The label "Ask" stays (CSS hides
+        # it visually; screen readers still read it).
+        submit = st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/arrow_upward:",
+                           help="Ask (Ctrl+Enter)", shortcut="Ctrl+Enter")
+    C.block('<div class="tq-composer-hint">Ctrl+Enter to send</div>')
+    if submit and not (q or "").strip():
+        st.caption("Type a question first, or pick an example.")
+        submit = False
+    with st.container():                     # always present: example questions while nothing was asked
+        if not job:
+            _examples()
     if submit:
         try:
             _track(client.ask(q.strip()))
@@ -476,18 +515,13 @@ def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
         st.error(f"The question failed at stage {job.get('stage')}: [{e.get('code')}] {e.get('message')}")
         st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, Check health) and ask again."))
         return
-    view = V.AnswerView(job["result"])
     waiting = "ask" in st.session_state[ACTIVE].values()
     if waiting:
         st.caption("Showing the previous answer while the new question is processed.")
     with st.container(key="tq_answer"):
         if waiting:
             C.block('<span class="tq-dim"></span>')         # CSS dims this container while a new answer runs
-        left, right = _split("ask")
-        with left:
-            _answer(view)
-        with right:
-            _source_panel(client, view, "ask")
+        _answer(view)
 
 
 def _answer(view: V.AnswerView) -> None:
@@ -497,7 +531,7 @@ def _answer(view: V.AnswerView) -> None:
     C.block(f'<div class="tq-qbubble-row"><div class="tq-qbubble">{escape(fa["question"])}</div></div>')
     with st.container(border=True, key="tq_answer_card"):
         # the verdict comes first, so a partially supported answer is never read as fully supported
-        C.verdict_banner(status, explanation[:1].upper() + explanation[1:])
+        C.verdict_line(status, explanation[:1].upper() + explanation[1:])
         if fa.get("abstained"):
             st.warning(f"Abstained: {fa.get('abstention_reason')}")
         C.block('<div class="tq-label">Answer (as generated)</div>'
@@ -505,12 +539,12 @@ def _answer(view: V.AnswerView) -> None:
         if not fa.get("answer_text"):
             st.markdown("_(no answer text)_")
         st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
-        st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
-                   " Calibrated confidence: not available (empty).")
 
     st.markdown("#### Claim-level verification")
     if not view.claims():
         st.info("The generator produced no claims.")
+    sel = st.session_state.get(VIEWER) or {}
+    n = 0
     for i, c in enumerate(view.claims()):
         cid = c["claim_id"]
         sv = V.claim_status_view(view.claim_reports.get(cid), view.verifications.get(cid))
@@ -528,15 +562,22 @@ def _answer(view: V.AnswerView) -> None:
             cits = view.claim_citations(cid)
             if not cits:
                 st.caption("No citation.")
-            for cit in cits:
-                val = cit.get("validation") or {}
-                ok = val.get("is_valid")
-                st.button(f"{view.label(cit['evidence_id'])} — citation {'valid' if ok else 'INVALID'}",
-                          key=f"tq_cit_{cit['citation_id']}", on_click=_select,
-                          icon=":material/description:" if ok else ":material/report:",
-                          args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
-                if not ok and val.get("failure_reasons"):
-                    st.caption("Citation failure: " + "; ".join(val["failure_reasons"]))
+            failures = []
+            with st.container(horizontal=True, gap="small", key=f"tq_pills_{i}"):
+                for cit in cits:
+                    n += 1
+                    val = cit.get("validation") or {}
+                    ok = val.get("is_valid")
+                    st.button(f"[{n}] {_short_label(view, cit['evidence_id'])} · {'valid' if ok else 'INVALID'}",
+                              key=f"tq_cit_{cit['citation_id']}", on_click=_select,
+                              type="primary" if sel.get("citation_id") == cit["citation_id"] else "secondary",
+                              icon=None if ok else ":material/report:",
+                              help="Open the cited page in the source panel",
+                              args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
+                    if not ok and val.get("failure_reasons"):
+                        failures.append(f"[{n}] " + "; ".join(val["failure_reasons"]))
+            for f in failures:
+                st.caption("Citation failure: " + f)
 
     _conflicts(view, "ask")
 
@@ -548,22 +589,31 @@ def _answer(view: V.AnswerView) -> None:
     for w in warnings:
         if w.get("severity") == "error":                  # error-severity warnings are never hidden
             st.error(f"{w['code']}: {w.get('message')}")
-    with st.expander(f"Warnings and OCR quality ({len(warnings) + len(ocr_rows)})"):
-        st.markdown("**Answer-level warnings**")
+    notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
+    with st.expander("Details: scores, warnings, OCR quality" + (", uncertainty notes" if notes else "")):
+        st.markdown("**About the scores**")
+        st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
+                   " Calibrated confidence: not available (empty).")
+        st.markdown(f"**Answer-level warnings ({len(warnings)})**")
         if warnings:
             st.dataframe(V.warning_rows(warnings), hide_index=True, key="tq_answer_warnings")
         else:
             st.caption("No answer-level warnings.")
-        st.markdown("**OCR quality of the evidence**")
+        st.markdown(f"**OCR quality of the evidence ({len(ocr_rows)})**")
         if ocr_rows:
             st.dataframe(ocr_rows, hide_index=True, key="tq_answer_ocr")
         else:
             st.caption("No retrieved evidence comes from OCR or carries OCR-quality warnings.")
-    notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
-    if notes:
-        with st.expander("Generator uncertainty notes (a field of the model's structured answer)"):
-            for n in notes:
-                st.markdown(f"- {n}")
+        if notes:
+            st.markdown("**Generator uncertainty notes (a field of the model's structured answer)**")
+            for note in notes:
+                st.markdown(f"- {note}")
+
+
+def _short_label(view: V.AnswerView, evidence_id: str) -> str:
+    """``filename p.N`` for a citation pill (the evidence alias is dropped; the filename stays)."""
+    label, alias = view.label(evidence_id), view.alias_of.get(evidence_id)
+    return label[len(alias) + 3:] if alias and label.startswith(alias + " · ") else label
 
 
 def _conflicts(view: V.AnswerView, key: str) -> None:
@@ -595,35 +645,66 @@ def _split(key: str):
     nested tabs keep their state); with no source selected the right column holds only a marker and
     CSS gives the left column the full width."""
     with st.container(key=f"tq_split_{key}"):
-        return st.columns([3, 2])
+        return st.columns([1, 1])
 
 
-def _source_panel(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
+def _source_panel(client: TrustQAClient, view: Optional[V.AnswerView], key: str,
+                  docs: Optional[dict] = None) -> None:
     sel = st.session_state.get(VIEWER)
-    if not sel or sel["evidence_id"] not in view.evidence:
+    if view is None or not sel or sel["evidence_id"] not in view.evidence:
         C.block('<span class="tq-panel-closed"></span>')          # CSS: hide this column, full width
         return
-    _viewer(client, view, key)
+    _viewer(client, view, key, docs)
 
 
-def _viewer(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
-    with st.container(border=True, key=f"tq_source_{key}"):      # sticky beside the answer (CSS, best effort)
-        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center",
-                          key=f"tq_source_head_{key}"):
-            st.markdown("#### Source")
-            st.button("", key="tq_viewer_close" if key == "ask" else f"tq_viewer_close_{key}", type="tertiary",
-                      icon=":material/close:", help="Close the source panel", on_click=_close_viewer)
-        _viewer_body(client, view, key)
+def _step_page(page_key: str, pages: list, current: int, delta: int) -> None:
+    """Prev/next of a multi-page evidence item: moves the existing page selectbox (``tq_<key>_viewer_page``)."""
+    i = pages.index(current) + delta
+    if 0 <= i < len(pages):
+        st.session_state[page_key] = pages[i]
 
 
-def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
+def _viewer(client: TrustQAClient, view: V.AnswerView, key: str, docs: Optional[dict] = None) -> None:
     sel = st.session_state.get(VIEWER)
     ev = view.evidence[sel["evidence_id"]]
     t = V.viewer_target(ev, sel.get("page"))
+    page_key = f"tq_{key}_viewer_page"
+    multi = len(t["pages"]) > 1
+    current = st.session_state.get(page_key) if multi and st.session_state.get(page_key) in t["pages"] else t["page"]
+    total = next((d.get("page_count") for d in (docs or {}).get("documents", [])
+                  if d.get("doc_id") == t["doc_id"]), None)
+    cid = sel.get("citation_id")
+    cit = view.citations.get(cid) if cid else None
+    chip = ""
+    if cit is not None:
+        ok = (cit.get("validation") or {}).get("is_valid")
+        chip = C.status_chip("valid" if ok else "INVALID", tone="ok" if ok else "bad",
+                             label="Citation valid" if ok else "Citation invalid")
+    alias = view.alias_of.get(ev["evidence_id"])
+    with st.container(border=True, key=f"tq_source_{key}"):      # sticky beside the answer (CSS, best effort)
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key=f"tq_source_head_{key}"):
+            C.block(f'<div class="tq-src-title">{escape(t["filename"])}</div>'
+                    f'<div class="tq-src-sub">Page {current}' + (f" of {total}" if total else "")
+                    + (f" · {escape(alias)}" if alias else "") + (f" &nbsp;{chip}" if chip else "") + "</div>")
+            if multi:
+                i = t["pages"].index(current)
+                st.button("", key=f"tq_{key}_viewer_prev", type="tertiary", icon=":material/chevron_left:",
+                          help="Previous page of this evidence", disabled=i == 0,
+                          on_click=_step_page, args=(page_key, t["pages"], current, -1))
+                st.button("", key=f"tq_{key}_viewer_next", type="tertiary", icon=":material/chevron_right:",
+                          help="Next page of this evidence", disabled=i == len(t["pages"]) - 1,
+                          on_click=_step_page, args=(page_key, t["pages"], current, 1))
+            st.button("", key="tq_viewer_close" if key == "ask" else f"tq_viewer_close_{key}", type="tertiary",
+                      icon=":material/close:", help="Close the source panel", on_click=_close_viewer)
+        _viewer_body(client, view, key, ev, t, cit)
+
+
+def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str, ev: dict, t: dict,
+                 cit: Optional[dict]) -> None:
     if len(t["pages"]) > 1:
-        page = st.selectbox("Page", t["pages"], index=t["pages"].index(t["page"]), key=f"tq_{key}_viewer_page")
+        page = st.selectbox("Page of this evidence", t["pages"], index=t["pages"].index(t["page"]),
+                            key=f"tq_{key}_viewer_page")
         t = V.viewer_target(ev, page)
-    st.caption(f"{view.label(ev['evidence_id'])} · page {t['page']}")
     if t["region"] == "available":
         st.caption("Highlighted: the region(s) recorded for this evidence at extraction (PDF points, top-left "
                    "origin, scaled to pixels).")
@@ -634,19 +715,32 @@ def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str) -> None:
         st.warning(REGION_UNAVAILABLE)
     try:
         png = client.page_image(t["doc_id"], t["page"], t["boxes"])
-        st.image(png, caption=f"{t['filename']}, page {t['page']}")
+        st.image(png, caption=f"{t['filename']}, page {t['page']}", width="stretch")
     except APIError as e:
         _err("Page image unavailable", e)
-    st.markdown("**Extracted passage**")
-    st.code(t["passage"], language=None, wrap_lines=True)
-    cid = sel.get("citation_id")
-    if cid and cid in view.citations:
+
+    def passage() -> None:
+        st.markdown("**Extracted passage**")
+        st.code(t["passage"], language=None, wrap_lines=True)
+
+    def validation() -> None:
         st.markdown("**Citation validation**")
-        st.dataframe(V.citation_rows([view.citations[cid]], view), hide_index=True, key=f"tq_{key}_viewer_cit")
+        st.dataframe(V.citation_rows([cit], view), hide_index=True, key=f"tq_{key}_viewer_cit")
+
+    if t["region"] == "available":           # the region is highlighted: the text details can wait
+        with st.expander("Extracted passage" + (" and citation validation" if cit is not None else "")):
+            passage()
+            if cit is not None:
+                validation()
+    else:                                     # no or partial highlight: the notes above point to the passage
+        passage()
+        if cit is not None:
+            with st.expander("Citation validation details"):
+                validation()
 
 
 # --------------------------------------------------------------------------- evidence explorer
-def _explorer_tab(client: TrustQAClient) -> None:
+def _explorer_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
     job = st.session_state[RESULTS].get("ask")
     if not job or job["state"] != "done":
         st.info("The Evidence Explorer shows the retrieved evidence, claims, verification outcomes and numerical "
@@ -676,7 +770,7 @@ def _explorer_tab(client: TrustQAClient) -> None:
         with t_run:
             _explorer_run(view)
     with side_col:                                   # ONE source panel, beside the nested tabs
-        _source_panel(client, view, "explorer")
+        _source_panel(client, view, "explorer", docs)
 
 
 def _explorer_evidence(view: V.AnswerView) -> None:
@@ -786,13 +880,16 @@ def _explorer_run(view: V.AnswerView) -> None:
 
 # --------------------------------------------------------------------------- entry point
 def main(client: Optional[TrustQAClient] = None) -> None:
-    st.set_page_config(page_title="TrustQA", layout="wide")
+    st.set_page_config(page_title="TrustQA", layout="wide", initial_sidebar_state="collapsed")
     client = _client(client)
     _init_state()
     st.session_state[FULL_RUN] = True
     inject_css(init_theme())
+    if "tq_health" not in st.session_state:       # the sidebar's first /health fetch, moved before the header
+        _refresh_health(client)                   # so the header chip can show it (same single call)
     C.header("TrustQA", "Answers from your PDFs, verified claim by claim against the sources. Scores are "
-                        "uncalibrated heuristic scores, not probabilities.")
+                        "uncalibrated heuristic scores, not probabilities.",
+             C.health_chip(st.session_state.get("tq_health")))
     _sidebar(client)
     _jobs_panel(client)
     tab_docs, tab_ask, tab_explorer = st.tabs(["Documents", "Ask", "Evidence Explorer"])
@@ -801,7 +898,7 @@ def main(client: Optional[TrustQAClient] = None) -> None:
     with tab_ask:
         _ask_tab(client, docs)
     with tab_explorer:
-        _explorer_tab(client)
+        _explorer_tab(client, docs)
     st.session_state[FULL_RUN] = False
 
 
