@@ -63,7 +63,7 @@ def verify(archive: Path) -> None:
     data = ROOT / "data"
     meta = restore_demo_library(archive, data)
     assert meta, "nothing restored (data dir not empty?)"
-    os.environ["TRUSTQA__MODELS__EMBEDDER__REVISION"] = meta["embedding_revision"]
+    os.environ["TRUSTQA__MODELS__EMBEDDING__REVISION"] = meta["embedding_revision"]
     os.environ["TRUSTQA__API__PORT"] = "8011"
     cfg = load_config(load_dotenv_file=False)
     setup_logging("INFO", log_dir=None)
