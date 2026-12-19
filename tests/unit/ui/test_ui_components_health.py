@@ -26,3 +26,11 @@ def test_real_problems_need_attention_with_reasons():
 
 def test_healthy():
     assert "System healthy" in C.health_chip({**_health(), "status": "ok", "models": {"embedder": OK}})
+
+
+def test_abstention_message_never_presents_a_draft_as_an_answer():
+    from trustqa.ui.views import abstention_message
+
+    assert "unverified" in abstention_message("0 of 1 claims supported", True)
+    assert "don't contain an answer" in abstention_message(None, False)
+    assert "sources disagree" in abstention_message("1 unresolved conflict(s)", True)

@@ -273,7 +273,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [class*="st-key-tq_cit_"] button[kind="primary"], [class*="st-key-tq_cit_"] [data-testid="stBaseButton-primary"] {
   background: color-mix(in srgb, var(--tq-accent) 18%, var(--tq-surface-1)) !important; border-color: var(--tq-accent) !important;
   color: var(--tq-text) !important; }
-[class*="st-key-tq_cit_"] [data-testid="stIconMaterial"] { color: var(--tq-ok); }
+[class*="st-key-tq_cit_ok_"] [data-testid="stIconMaterial"] { color: var(--tq-ok); }
+[class*="st-key-tq_cit_bad_"] [data-testid="stIconMaterial"] { color: var(--tq-text-muted); }
+[class*="st-key-tq_cit_bad_"] button p { color: var(--tq-text-muted) !important; }
+.st-key-tq_answer_card .tq-draft { color: var(--tq-text-muted); border-left: 2px dashed var(--tq-border);
+  padding-left: 12px; font-size: 0.975rem; }
 .st-key-tq_split_ask [data-testid="stExpander"] details { border-radius: 12px !important; }
 .st-key-tq_split_ask [data-testid="stExpander"] { margin-left: 46px; width: calc(100% - 46px) !important; }
 .st-key-tq_split_ask .tq-raw, .tq-hstatus .tq-raw { display: none; }

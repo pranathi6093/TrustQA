@@ -233,3 +233,34 @@ def test_generator_conflicts_are_kept():
     rep, _ = verify([c], [a, b], conflicts=[gen_conflict])
     assert rep.final_answer.conflicts[0] == gen_conflict
     assert rep.final_answer.overall_status is not AnswerStatus.VERIFIED
+
+
+def test_uncited_nli_contradiction_can_be_switched_off_but_numbers_still_conflict():
+    enc = text_ev("The encoder is composed of a stack of six identical layers.", 0, tag="enc")
+    dec = text_ev("The decoder is also composed of a stack of identical layers with a third sub-layer.", 1, tag="dec")
+    c = claim("The encoder has six identical layers.", [enc])
+    rule = {("The encoder is", "encoder"): E, ("The decoder", "encoder"): C}
+    _, v = verify([c], [enc, dec], rule)                                      # default: any retrieved passage
+    assert v[c.claim_id].status is ClaimStatus.INSUFFICIENT_EVIDENCE
+    rep, v = verify([c], [enc, dec], rule, cfg=config(uncited_nli_conflicts=False))
+    assert v[c.claim_id].status is ClaimStatus.SUPPORTED
+    assert any("did not cite; ignored" in t for t in v[c.claim_id].decision_trace)
+    # a numerical mismatch from an uncited passage is deterministic and still a conflict
+    a = text_ev("Revenue reached 4.2 billion euros in 2025.", 0, tag="annual_report")
+    b = text_ev("Revenue reached 3.9 billion euros in 2025.", 1, tag="press_release")
+    c2 = claim("Revenue reached 4.2 billion euros in 2025.", [a])
+    _, v = verify([c2], [a, b], {("4.2 billion", "4.2 billion"): E}, cfg=config(uncited_nli_conflicts=False))
+    assert v[c2.claim_id].status is ClaimStatus.INSUFFICIENT_EVIDENCE
+
+
+def test_numeric_text_support_without_entailment_only_when_configured():
+    ev = text_ev("On the WMT 2014 English-to-French task, our model establishes a BLEU score of 41.8.", 0, tag="mt")
+    c = claim("The big Transformer achieves a BLEU score of 41.8 on WMT 2014 English-to-French.", [ev], numerical=True)
+    _, v = verify([c], [ev])                                                  # NLI neutral: default needs entailment
+    assert v[c.claim_id].status is ClaimStatus.INSUFFICIENT_EVIDENCE
+    rep, v = verify([c], [ev], cfg=config(numeric_text_support="not_contradicted"))
+    assert v[c.claim_id].status is ClaimStatus.SUPPORTED
+    assert rep.claims[0].semantic_score >= 0.5
+    # ... but never when a premise stating the value contradicts the claim
+    _, v = verify([c], [ev], {("41.8", "41.8"): C}, cfg=config(numeric_text_support="not_contradicted"))
+    assert v[c.claim_id].status is not ClaimStatus.SUPPORTED

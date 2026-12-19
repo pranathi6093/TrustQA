@@ -459,8 +459,8 @@ def _low_ocr(ev: EvidenceRecord, min_conf: float) -> bool:
     return bool(confs) and min(confs) < min_conf
 
 
-def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
-    text = ev.content.text_representation
+def text_operands(ev: EvidenceRecord, min_ocr_conf: float, text: Optional[str] = None) -> list[Operand]:
+    text = ev.content.text_representation if text is None else text
     out: list[Operand] = []
     low = _low_ocr(ev, min_ocr_conf)
     for s, e in sentence_spans(text) or [(0, len(text))]:
@@ -476,8 +476,14 @@ def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
 
 def evidence_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
     if ev.content.type == ContentType.TABLE and ev.content.structured_data is not None:
-        return table_operands(ev, min_ocr_conf)
+        # a cell holding prose (model cards, "key facts" tables) is read like text; numeric cells stay cells
+        prose = [c.raw_text for c in ev.content.structured_data.cells
+                 if c.parsed_value is None and c.raw_text and len(c.raw_text.split()) >= PROSE_CELL_WORDS]
+        return table_operands(ev, min_ocr_conf) + [op for t in prose for op in text_operands(ev, min_ocr_conf, t)]
     return text_operands(ev, min_ocr_conf)
+
+
+PROSE_CELL_WORDS = 6
 
 
 # --------------------------------------------------------------------------- claim checking
@@ -552,7 +558,33 @@ def same_quantity(claim_text: str, q: Quantity, op: Operand) -> bool:
     ol, oid = quantity_label(op.context, op.span[0], op.span[1])
     if cid is not None or oid is not None:
         return cid is not None and cid == oid
-    return bool(cl) and bool(ol) and len(cl & ol) / max(len(cl), len(ol)) >= 0.5
+    return bool(cl) and bool(ol) and _shared_label_words(cl, ol) / max(len(cl), len(ol)) >= 0.5
+
+
+def _shared_label_words(a: frozenset[str], b: frozenset[str]) -> int:
+    """Label words in common; a word also matches a longer word it ends ("trained" / "pretrained")."""
+    return sum(1 for w in a if w in b or (len(w) >= 5 and any(len(x) > len(w) and x.endswith(w) for x in b))
+               or any(len(x) >= 5 and len(w) > len(x) and w.endswith(x) for x in b))
+
+
+_NAME_BEFORE = re.compile(r"([A-Z][A-Za-z]*(?:-[A-Za-z]+)*)[\s-]$")
+
+
+def _name_before(text: str, q: Quantity) -> Optional[str]:
+    m = _NAME_BEFORE.search(text[max(0, q.start - 40):q.start])
+    return m.group(1) if m else None
+
+
+def _is_name_number(text: str, q: Quantity, cited: Sequence[EvidenceRecord]) -> bool:
+    """A unit-less integer written right after a capitalised word ("Llama 2", "GPT-4", "Figure 3") whose exact
+    "<Name> <n>" form appears in the cited evidence is part of a name, not a quantity to verify."""
+    if not q.unit.is_empty or q.decimals or not q.raw.isdigit():
+        return False
+    name = _name_before(text, q)
+    if not name or text[q.end:q.end + 1].isalnum():
+        return False
+    pat = re.compile(r"(?<!\w)" + re.escape(name) + r"[\s-]" + re.escape(q.raw) + r"(?![\w.])")
+    return any(pat.search(e.content.text_representation) for e in cited)
 
 
 def _tolerance(q: Quantity, ref: float, cfg: VerificationConfig, multiplier: Optional[float] = None) -> float:
@@ -726,7 +758,12 @@ class NumericalValidator:
 
     def check_claim(self, claim: ClaimRecord, cited: Sequence[EvidenceRecord],
                     operands: dict[str, list[Operand]]) -> ClaimNumericResult:
-        res = ClaimNumericResult(claim.claim_id, extract_quantities(claim.text))
+        quantities = extract_quantities(claim.text)
+        names = [q for q in quantities if _is_name_number(claim.text, q, cited)]
+        res = ClaimNumericResult(claim.claim_id, [q for q in quantities if q not in names])
+        for q in names:
+            res.trace.append(f"'{q.raw}' in '{_name_before(claim.text, q)} {q.raw}' is part of a name the evidence "
+                             "states verbatim, not a quantity")
         if not res.quantities:
             return res
         claim_periods = periods_in(claim.text)
