@@ -58,20 +58,19 @@ def _backend() -> tuple[str, BootstrapState]:
     return base, state
 
 
+ABOUT = ("A college NLP project by Deepti Katti, Dhanishka, Pranathi and Keerthi.<br>"
+         "Demo library: 5 public ML papers. Runs on a small free CPU, so answers take 20-60 s.<br>"
+         '<a href="https://github.com/pranathi6093/TrustQA" target="_blank">Source code on GitHub</a>')
+
+
 def _notice(state: BootstrapState) -> None:
     def render() -> None:
         if not os.environ.get("GROQ_API_KEY"):
             st.warning("This deployment has no GROQ_API_KEY secret, so questions cannot be answered yet.",
                        icon=":material/key:")
-        st.caption("A college NLP project by Deepti Katti, Dhanishka, Pranathi and Keerthi · "
-                   "[Source code on GitHub](https://github.com/pranathi6093/trustqa)")
-        if state.stage == "ready":
-            st.caption("Live demo on a free host: the library holds 5 public papers (Attention Is All You Need, "
-                       "BERT, Gemma, Llama 2, Mistral 7B). Try an example question, or upload your own PDF. "
-                       "Answers take about 20-60 s on this small CPU.")
-        elif state.stage == "failed":
+        if state.stage == "failed":
             st.warning(state.message, icon=":material/warning:")
-        else:
+        elif state.stage != "ready":
             st.info(f"{state.message} The page refreshes by itself.", icon=":material/hourglass_top:")
 
     if state.done:
@@ -88,4 +87,4 @@ def _notice(state: BootstrapState) -> None:
 
 
 base_url, boot = _backend()
-main(TrustQAClient(base_url, timeout_s=60.0), notice=lambda: _notice(boot))
+main(TrustQAClient(base_url, timeout_s=60.0), notice=lambda: _notice(boot), about=ABOUT)
