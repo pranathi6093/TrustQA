@@ -39,6 +39,24 @@ CASES = [
 ]
 
 
+def windows(text: str, k: int = 2) -> list[str]:
+    import re
+    sents = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n{2,}", text) if x.strip()]
+    return [" ".join(sents[i:i + k]) for i in range(max(1, len(sents) - k + 1))] or [text]
+
+
+def probe(models, text: str, claim: str, tag: str) -> None:
+    for name, m in models:
+        full = m.predict([(text, claim)])[0]
+        wins = windows(text)
+        wp = m.predict([(w, claim) for w in wins])
+        best = max(range(len(wins)), key=lambda i: wp[i][list(wp[i])[0].__class__.ENTAILMENT])
+        b = wp[best]
+        E, C = list(b)[0].__class__.ENTAILMENT, list(b)[0].__class__.CONTRADICTION
+        print(f"    {tag} [{name}] full: ent={full[E]:.3f} con={full[C]:.3f} | best window: ent={b[E]:.3f} "
+              f"con={b[C]:.3f} max-con-any-window={max(w[C] for w in wp):.3f} :: {wins[best][:160]!r}")
+
+
 def run(cfg, retriever, nli, question: str, claims: list[str], cite: int = 3) -> None:
     print("\n\n################", question)
     res = retriever.search(question)
@@ -48,9 +66,9 @@ def run(cfg, retriever, nli, question: str, claims: list[str], cite: int = 3) ->
     ids = [f"E{i}" for i in range(1, min(cite, len(res.evidence)) + 1)]
     llm = FakeLLM(answer_json(" ".join(claims), claims=tuple((c, ids, any(ch.isdigit() for ch in c)) for c in claims)))
     gen = generate_answer(question, res.evidence, cfg, client=llm, retriever=retriever)
-    rep = verify_answer_report(gen, res.evidence, cfg, retriever=retriever)
+    rep = verify_answer_report(gen, res.evidence, cfg, retriever=retriever, nli=nli[0][1])
     fa = rep.final_answer
-    print("=== answer status:", fa.status, "| answer score", rep.answer_score)
+    print("=== answer status:", fa.overall_status, "abstained", fa.abstained, "| answer score", rep.answer_score)
     for c, cr in zip(fa.claims, rep.claims):
         print(f"--- claim: {c.text!r}\n    status={cr.status} semantic={cr.semantic_status} score={cr.score} "
               f"semantic_score={cr.semantic_score} factors={cr.score_factors} truncated_pairs={cr.truncated_pairs}")
@@ -61,13 +79,10 @@ def run(cfg, retriever, nli, question: str, claims: list[str], cite: int = 3) ->
                 print("    citation", cit.evidence_id[-6:], "valid" if v and v.is_valid else "INVALID",
                       v.failure_reasons if v else None)
     print("=== nli run:", json.dumps(rep.nli, default=str)[:3000])
-    print("=== direct NLI probes (premise = cited evidence text):")
+    print("=== direct NLI probes (premise = cited evidence text, and best 2-sentence window):")
     for i, ev in enumerate(res.evidence[:cite], 1):
-        text = ev.content.text_representation
         for c in claims:
-            p = nli.predict([(text, c)])[0]
-            print(f"    E{i} len={nli.pair_length(text, c)}/{nli.max_length} {c[:60]!r} -> "
-                  + ", ".join(f"{k.value}={v:.3f}" for k, v in p.items()))
+            probe(nli, ev.content.text_representation, c, f"E{i} {c[:50]!r}")
 
 
 def main() -> None:
@@ -75,10 +90,17 @@ def main() -> None:
 
     cfg = load_config(load_dotenv_file=False)
     retriever = Retriever(cfg)
-    nli = get_nli_model(cfg)
-    print("NLI", nli.model_id, "labels", nli.id2label, "max_length", nli.max_length)
-    print("sanity:", nli.predict([("The encoder is composed of a stack of N = 6 identical layers.",
-                                   "The encoder has six identical layers.")]))
+    small = get_nli_model(cfg)
+    import copy
+    cfg_base = copy.deepcopy(cfg)
+    cfg_base.models.nli = cfg.models.nli.model_copy(update={"model_id": "cross-encoder/nli-deberta-v3-base",
+                                                            "revision": None})
+    base = get_nli_model(cfg_base)
+    nli = [("small", small), ("base", base)]
+    for name, m in nli:
+        print("NLI", name, m.model_id, m.id2label, "max_length", m.max_length, "sanity:",
+              m.predict([("The encoder is composed of a stack of N = 6 identical layers.",
+                          "The encoder has six identical layers.")]))
     for q, claims in CASES:
         run(cfg, retriever, nli, q, claims)
 
