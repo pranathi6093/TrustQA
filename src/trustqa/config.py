@@ -276,6 +276,10 @@ class VerificationConfig(_Section):
     # also score the k sentence windows of each cited chunk closest to the claim (support only; 0 = whole chunk only)
     sentence_windows: int = Field(default=0, ge=0, le=12)
     check_uncited_evidence: bool = True        # NLI + numbers against ALL retrieved evidence (cross-document checks)
+    # an NLI contradiction from a retrieved passage the answer did NOT cite counts as a conflict (numerical
+    # mismatches always do). Small NLI models read related-but-different passages (the decoder vs the encoder) as
+    # contradictions, so the hosted demo turns this off.
+    uncited_nli_conflicts: bool = True
     numeric_rel_tolerance: float = Field(default=0.0, ge=0)   # beyond the rounding of the stated figure
     numeric_abs_tolerance: float = Field(default=0.0, ge=0)
     min_ocr_confidence: float = Field(default=0.70, ge=0, le=1)  # OCR evidence below this cannot support numbers

@@ -25,6 +25,14 @@ STATUS_TEXT = {
 }
 
 
+def abstention_message(reason: Optional[str], has_claims: bool) -> str:
+    """Plain-language abstention notice. With claims, the model wrote a draft that the checks could not confirm;
+    without, the model itself found nothing in the documents."""
+    head = ("The documents don't confirm this answer, so TrustQA abstains. The draft below is unverified."
+            if has_claims else "The documents don't contain an answer to this question, so TrustQA abstains.")
+    return head + (f" Reason: {reason}" if reason else "")
+
+
 # Friendly labels shown NEXT TO the raw enum (the raw value always stays visible).
 STATUS_LABEL = {
     "VERIFIED": "Verified", "PARTIALLY_SUPPORTED": "Partially supported", "INSUFFICIENT_EVIDENCE": "Insufficient evidence",

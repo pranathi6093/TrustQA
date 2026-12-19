@@ -129,6 +129,12 @@ class ContradictionDetector:
                 continue
             eid = o.job.evidence_ids[0]
             p = o.p(NLILabel.CONTRADICTION)
+            if p >= self.cfg.contradiction_threshold and eid in by_id and not self.cfg.uncited_nli_conflicts \
+                    and eid not in claim.cited_evidence_ids:
+                res.trace.append(f"{eid}: NLI P(contradiction)={p:.3f} from evidence the answer did not cite; "
+                                 "ignored (verification.uncited_nli_conflicts=false: only numbers can make an "
+                                 "uncited passage a conflict)")
+                continue
             if p >= self.cfg.contradiction_threshold and eid in by_id:
                 candidates[eid] = (f"NLI P(contradiction)={p:.3f} (uncalibrated threshold "
                                    f"{self.cfg.contradiction_threshold})"
