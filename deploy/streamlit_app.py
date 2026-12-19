@@ -81,6 +81,7 @@ def _notice(state: BootstrapState) -> None:
         def live() -> None:
             render()
             if state.done:
+                st.session_state.pop("tq_health", None)   # re-check health now that the library and models are ready
                 st.rerun()
 
         live()

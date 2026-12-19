@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import threading
 import time
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
@@ -148,5 +149,8 @@ def _warm_models(cfg: TrustQAConfig) -> None:
 
     m = cfg.models
     for spec in (m.reranker, m.nli):
-        snapshot_download(spec.model_id, revision=spec.revision, cache_dir=cfg.paths.model_cache_dir,
-                          allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"])
+        path = snapshot_download(spec.model_id, revision=spec.revision, cache_dir=cfg.paths.model_cache_dir,
+                                 allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"])
+        if not any(Path(path).glob("*.safetensors")):     # older repos ship only PyTorch .bin weights
+            snapshot_download(spec.model_id, revision=spec.revision, cache_dir=cfg.paths.model_cache_dir,
+                              allow_patterns=["pytorch_model.bin"])
