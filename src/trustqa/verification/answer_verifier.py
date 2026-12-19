@@ -315,6 +315,15 @@ class AnswerVerifier:
                                   score_method=self.scorer.method, thresholds=thresholds, nli=nli_info,
                                   timings_s=timings)
 
+    @staticmethod
+    def _number_contradiction(outcomes, eid: str, raw: str) -> Optional[float]:
+        """Highest P(contradiction) among the non-truncated single/window premises of ``eid`` that contain the
+        value ``raw``; None when no such premise was scored."""
+        ps = [o.p(NLILabel.CONTRADICTION) for o in outcomes
+              if o.job.strategy in ("single", "window") and o.job.evidence_ids == [eid] and not o.truncated
+              and raw in " ".join(o.job.premise.split())]
+        return max(ps) if ps else None
+
     # ------------------------------------------------------------------ one claim
     def _verify_claim(self, c: ClaimRecord, evidence, by_id, run: NLIRun, operands, flags, stale, validator,
                       answer_id: str, conflict_start: int):
@@ -376,6 +385,14 @@ class AnswerVerifier:
                             # text: the number must match AND the (non-truncated) premise must entail the claim
                             supporting[eid] = (f"value {op.operand.raw_text!r} in the evidence text and NLI "
                                                f"P(entailment)={entail[eid]:.3f}")
+                        elif self.vcfg.numeric_text_support == "not_contradicted" and eid in cited_ids \
+                                and (worst := self._number_contradiction(outcomes, eid, op.operand.raw_text)) \
+                                is not None and worst < self.vcfg.contradiction_threshold:
+                            # the cited sentence states the claimed value for the same quantity (bound by the
+                            # numerical validator) and no premise stating it contradicts the claim
+                            supporting[eid] = (f"value {op.operand.raw_text!r} stated in the cited text for the same "
+                                               f"quantity; no premise containing it contradicts the claim "
+                                               f"(max P(contradiction)={worst:.3f})")
                         else:
                             trace.append(f"{eid}: value {op.operand.raw_text!r} matches, but the text does not "
                                          "entail the claim (or the pair was truncated): not support")
