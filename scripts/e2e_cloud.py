@@ -39,22 +39,28 @@ CASES = [
      [("Gemma 2B uses multi-query attention.", r"multi-query", False),
       ("Mistral 7B uses grouped-query attention (GQA).", r"grouped-query attention", False)],
      "supported"),
+    ("How many tokens were the Llama 2 models pretrained on?",
+     [("The Llama 2 models were pretrained on 2 trillion tokens of data.", r"2 trillion tokens", True)], "supported"),
+    ("What sliding window size does Mistral 7B use?",
+     [("Mistral 7B uses a sliding window attention with a window size of 4096.", r"W\s*=\s*4096|4096", True)],
+     "supported"),
+    # the paper itself reports 41.8 (abstract, Table 2) and 41.0 (Section 6.1): an honest conflict
     ("What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
      [("The big Transformer model achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
        r"41\.8", True)],
-     "supported"),
+     "not_supported"),
     ("What MMLU score did GPT-5 get?", [], "abstain"),
     ("What MMLU score did GPT-5 get? (hallucinating LLM)",
      [("GPT-5 scored 92.3% on MMLU.", r".", True)], "not_supported"),
     # the uploaded paper
     ("What masking strategy does RoBERTa use?",
      [("RoBERTa uses dynamic masking, generating the masking pattern every time a sequence is fed to the model.",
-       r"dynamic masking", False)], "supported"),
+       r"dynamic\W*mask|dy-\s?namic", False)], "supported"),
     ("How large is the CC-News dataset used to train RoBERTa?",
      [("The CC-News dataset contains 76GB of data after filtering.", r"76\s?GB", True)], "supported"),
     ("Does RoBERTa keep BERT's next sentence prediction objective?",
      [("Removing the next sentence prediction loss matches or slightly improves downstream task performance.",
-       r"NSP loss|next sentence prediction loss", False)], "supported"),
+       r"matches or slightly improve", False)], "supported"),
     ("How large is the CC-News dataset? (wrong number)",
      [("The CC-News dataset contains 120GB of data after filtering.", r"76\s?GB", True)], "not_supported"),
 ]
@@ -106,9 +112,9 @@ def main() -> int:
     args = ap.parse_args()
     if args.nli:
         os.environ["TRUSTQA__MODELS__NLI__MODEL_ID"] = args.nli
-        if args.nli != "cross-encoder/nli-deberta-v3-small":     # same DeBERTa-v3 tokenizer: same chunk budget
-            os.environ["TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS"] = (
-                f"[cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small, {args.nli}]")
+        # every DeBERTa-v3 NLI model shares one tokenizer, so the chunk budget is the same
+        os.environ["TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS"] = (
+            f"[cross-encoder/ms-marco-MiniLM-L6-v2, {args.nli}]")
     os.environ["TRUSTQA__API__PORT"] = args.port
 
     import httpx

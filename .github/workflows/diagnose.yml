@@ -1,12 +1,12 @@
-# End-to-end check of the hosted demo profile with the real models (scripts/e2e_cloud.py): the 4 UI example
+# End-to-end check of the hosted demo profile with the real models (scripts/e2e_cloud.py): the UI example
 # questions and a freshly uploaded PDF, through the real API. Only the LLM is scripted (no key in CI).
-name: Diagnose verification
+name: End-to-end demo check
 
 on:
   workflow_dispatch:
     inputs:
       nli:
-        description: "NLI model id (empty = configs/cloud.yaml)"
+        description: "NLI model id to try instead of configs/cloud.yaml's (empty = the configured one)"
         required: false
         default: ""
 
@@ -14,10 +14,6 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        nli: ["cross-encoder/nli-deberta-v3-small", "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,4 +23,4 @@ jobs:
           cache-dependency-path: deploy/requirements.txt
       - run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
       - run: pip install -r deploy/requirements.txt pytest
-      - run: python scripts/e2e_cloud.py --nli "${{ inputs.nli || matrix.nli }}"
+      - run: python scripts/e2e_cloud.py --strict ${{ inputs.nli && format('--nli "{0}"', inputs.nli) || '' }}
