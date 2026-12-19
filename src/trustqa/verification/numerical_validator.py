@@ -459,8 +459,8 @@ def _low_ocr(ev: EvidenceRecord, min_conf: float) -> bool:
     return bool(confs) and min(confs) < min_conf
 
 
-def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
-    text = ev.content.text_representation
+def text_operands(ev: EvidenceRecord, min_ocr_conf: float, text: Optional[str] = None) -> list[Operand]:
+    text = ev.content.text_representation if text is None else text
     out: list[Operand] = []
     low = _low_ocr(ev, min_ocr_conf)
     for s, e in sentence_spans(text) or [(0, len(text))]:
@@ -476,8 +476,14 @@ def text_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
 
 def evidence_operands(ev: EvidenceRecord, min_ocr_conf: float) -> list[Operand]:
     if ev.content.type == ContentType.TABLE and ev.content.structured_data is not None:
-        return table_operands(ev, min_ocr_conf)
+        # a cell holding prose (model cards, "key facts" tables) is read like text; numeric cells stay cells
+        prose = [c.raw_text for c in ev.content.structured_data.cells
+                 if c.parsed_value is None and c.raw_text and len(c.raw_text.split()) >= PROSE_CELL_WORDS]
+        return table_operands(ev, min_ocr_conf) + [op for t in prose for op in text_operands(ev, min_ocr_conf, t)]
     return text_operands(ev, min_ocr_conf)
+
+
+PROSE_CELL_WORDS = 6
 
 
 # --------------------------------------------------------------------------- claim checking
