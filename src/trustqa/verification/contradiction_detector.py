@@ -39,7 +39,7 @@ from trustqa.config import VerificationConfig
 from trustqa.ids import make_conflict_id
 from trustqa.schemas.schema import ClaimRecord, ConflictRecord, EvidenceRecord, NLILabel
 from trustqa.verification.nli_verifier import NLIOutcome
-from trustqa.verification.numerical_validator import NumericalValidator, Operand, content_words, periods_in
+from trustqa.verification.numerical_validator import NumericalValidator, Operand, bound, content_words, periods_in
 
 
 def best_sentence(text: str, claim: str) -> str:
@@ -148,6 +148,12 @@ class ContradictionDetector:
                 elif out.status in ("mismatch", "arithmetic_error", "period_mismatch", "unit_mismatch") \
                         and out.operands:
                     op = out.operands[0]
+                    if not bound(claim.text, op):
+                        # the differing value sits in a sentence that is not about the claim (e.g. a figure's axis
+                        # labels): the same label words alone do not make it a contradiction
+                        res.trace.append(f"{ev.evidence_id}: value {op.operand.raw_text!r} differs, but its sentence "
+                                         "is not about the claim: not a contradiction")
+                        continue
                     reason = f"numbers: claimed {out.quantity.text!r}; evidence states {op.operand.raw_text!r}"
                     candidates[ev.evidence_id] = (reason, op, op.operand.raw_text)
                     if out.status in ("period_mismatch", "unit_mismatch"):

@@ -186,7 +186,7 @@ def main() -> int:
             print(f"   - {v['status']:<22} score={cr['score']:.3f} {c['text']!r}")
             for line in v["decision_trace"]:
                 if not line.startswith(("NLI single", "NLI window", "EXTRACTION", "QUALITY", "SEMANTIC")):
-                    print("       ", line[:230])
+                    print("       ", line[:600])
         evid = {e["evidence_id"]: e for e in fa.get("evidence", [])}
         for (text, needle, _), c in zip(claims, fa["claims"]):
             for eid in c["cited_evidence_ids"][:1]:
