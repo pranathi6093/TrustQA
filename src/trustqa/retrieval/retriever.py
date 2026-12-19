@@ -90,7 +90,9 @@ class Retriever:
                     details={"index_build_id": build.build_id, "problems": problems})
         return build
 
-    def search(self, query: str, query_id: Optional[str] = None) -> RetrievalResult:
+    def search(self, query: str, query_id: Optional[str] = None,
+               exclude_docs: Optional[frozenset[str]] = None) -> RetrievalResult:
+        """``exclude_docs``: documents that must never be returned (another visitor's private uploads)."""
         if not isinstance(query, str) or not query.strip():
             raise RetrievalError("query must be a non-empty string")
         r = self.cfg.retrieval
@@ -112,7 +114,8 @@ class Retriever:
                                           f"{self.embedder.max_seq_length}; the embedder truncates it",
                                           tokens=n_q))
             qv = self.embedder.encode_query(query)
-            res.dense = rank_scored(build.dense.search(qv, r.dense_top_k), r.dense_top_k)
+            k = len(build.dense) if exclude_docs else r.dense_top_k      # filter first, then keep the top k
+            res.dense = rank_scored(self._allowed(build, build.dense.search(qv, k), exclude_docs), r.dense_top_k)
             rankings[DENSE] = res.dense
             timings["dense"] = time.perf_counter() - t
         if r.use_bm25:
@@ -120,7 +123,7 @@ class Retriever:
             toks = bm25_tokenize(query)
             if not toks:
                 res.warnings.append(_warn(QUERY_NO_BM25_TOKENS, "query has no BM25 tokens"))
-            scored = build.bm25.scores(toks)
+            scored = dict(self._allowed(build, build.bm25.scores(toks).items(), exclude_docs))
             res.bm25 = rank_scored(scored.items(), r.bm25_top_k) if scored else []
             rankings[SPARSE] = res.bm25
             timings["bm25"] = time.perf_counter() - t
@@ -161,6 +164,13 @@ class Retriever:
         for k in timings:
             timings[k] = round(timings[k], 4)
         return res
+
+    @staticmethod
+    def _allowed(build: IndexBuild, hits, exclude_docs: Optional[frozenset[str]]) -> list[tuple[str, float]]:
+        hits = list(hits)
+        if not exclude_docs:
+            return hits
+        return [(cid, s) for cid, s in hits if build.chunks[cid].document.doc_id not in exclude_docs]
 
     @staticmethod
     def _evidence(build: IndexBuild, query_id: str, f: FusedHit, rerank: Optional[tuple[int, float]],

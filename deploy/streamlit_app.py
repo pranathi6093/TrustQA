@@ -11,6 +11,7 @@ start the five evaluated papers are downloaded from arXiv and indexed (a few min
 from __future__ import annotations
 
 import os
+import secrets
 import sys
 import threading
 from pathlib import Path
@@ -76,6 +77,7 @@ def _backend() -> tuple[str, BootstrapState]:
 
 ABOUT = ("A college NLP project by Deepti Katti, Dhanishka, Pranathi and Keerthi.<br>"
          "Demo library: 5 public ML papers. Runs on a small free CPU, so answers take 20-60 s.<br>"
+         "PDFs you upload are private to this browser session and deleted after 6 hours.<br>"
          '<a href="https://github.com/pranathi6093/TrustQA" target="_blank">Source code on GitHub</a>')
 
 
@@ -105,4 +107,8 @@ def _notice(state: BootstrapState) -> bool:
 
 
 base_url, boot = _backend()
-main(TrustQAClient(base_url, timeout_s=60.0), notice=lambda: _notice(boot), about=ABOUT)
+# one random token per browser session: the backend shows and searches this visitor's uploads for them only
+visitor = st.session_state.setdefault("tq_visitor", secrets.token_urlsafe(24))
+main(TrustQAClient(base_url, timeout_s=60.0, owner=visitor), notice=lambda: _notice(boot), about=ABOUT,
+     upload_note="Your PDFs are private: only you can see and search them in this browser session, and they "
+                 "are deleted after 6 hours without use.")
