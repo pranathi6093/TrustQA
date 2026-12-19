@@ -39,7 +39,7 @@ def _secret(name: str) -> None:
 _secret("GROQ_API_KEY")
 _secret("HF_TOKEN")
 
-from trustqa.cloud import BootstrapState, bootstrap_demo_corpus, start_backend  # noqa: E402
+from trustqa.cloud import BootstrapState, bootstrap_demo_corpus, restore_demo_library, start_backend  # noqa: E402
 from trustqa.config import load_config  # noqa: E402
 from trustqa.logging_utils import setup_logging  # noqa: E402
 
@@ -65,6 +65,11 @@ from trustqa.ui.client import TrustQAClient  # noqa: E402
 @st.cache_resource(show_spinner="Starting TrustQA…")
 def _backend() -> tuple[str, BootstrapState]:
     """Once per server process: start the API, then load the demo library in the background."""
+    # first boot: unpack the pre-built demo library (no indexing on this CPU), and use the exact embedder
+    # revision it was indexed with so the index is never considered stale
+    library = restore_demo_library(ROOT / "deploy" / "demo_library.tar.gz", ROOT / "data")
+    if library and library.get("embedding_revision"):
+        os.environ.setdefault("TRUSTQA__MODELS__EMBEDDER__REVISION", library["embedding_revision"])
     cfg = load_config(load_dotenv_file=False)
     setup_logging(cfg.logging.level, log_dir=None, json_format=cfg.logging.json_format)
     base = start_backend(cfg)
@@ -74,11 +79,6 @@ def _backend() -> tuple[str, BootstrapState]:
                      daemon=True).start()
     return base, state
 
-
-ABOUT = ("A college NLP project by Deepti Katti, Dhanishka, Pranathi and Keerthi.<br>"
-         "Demo library: 5 public ML papers. Runs on a small free CPU, so answers take 20-60 s.<br>"
-         "PDFs you upload are private to this browser session and deleted after 6 hours.<br>"
-         '<a href="https://github.com/pranathi6093/TrustQA" target="_blank">Source code on GitHub</a>')
 
 
 def _notice(state: BootstrapState) -> bool:
@@ -109,6 +109,6 @@ def _notice(state: BootstrapState) -> bool:
 base_url, boot = _backend()
 # one random token per browser session: the backend shows and searches this visitor's uploads for them only
 visitor = st.session_state.setdefault("tq_visitor", secrets.token_urlsafe(24))
-main(TrustQAClient(base_url, timeout_s=60.0, owner=visitor), notice=lambda: _notice(boot), about=ABOUT,
+main(TrustQAClient(base_url, timeout_s=60.0, owner=visitor), notice=lambda: _notice(boot),
      upload_note="Your PDFs are private: only you can see and search them in this browser session, and they "
                  "are deleted after 6 hours without use.")

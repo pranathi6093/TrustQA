@@ -61,15 +61,44 @@ def section(title: str, text: str = "") -> None:
         + (f'<div class="tq-section-text">{escape(text)}</div>' if text else "") + "</div>")
 
 
+def health_reasons(h: dict) -> list[str]:
+    """Plain-language reasons behind a degraded /health (what a visitor sees on hovering the header chip)."""
+    out = []
+    o = h.get("ollama") or {}
+    if not o.get("ok", True):
+        out.append("The language model can't be reached, so questions can't be answered yet.")
+    missing = [n for n, m in (h.get("models") or {}).items() if not m.get("ok", True)]
+    if missing:
+        out.append(f"AI model files not downloaded yet ({', '.join(missing)}); they download on first use.")
+    idx = h.get("index") or {}
+    if not idx.get("ok", True):
+        state = (idx.get("detail") or {}).get("state")
+        out.append({"empty": "No documents are indexed yet.",
+                    "stale": "Some documents changed and need re-indexing.",
+                    "busy": "Documents are being indexed right now."}.get(state, "The search index needs attention."))
+    if not (h.get("ram") or {}).get("ok", True):
+        out.append("Memory is low on this machine; answers may be slow.")
+    if not (h.get("tesseract") or {}).get("ok", True):
+        out.append("The OCR tool for scanned PDFs is missing.")
+    return out
+
+
 def health_chip(h: Optional[dict]) -> str:
-    """Header chip from the already fetched /health result (HTML string; no API call)."""
+    """Header chip from the already fetched /health result (HTML string; no API call). Hovering it explains
+    the state; System status in the sidebar has the full breakdown."""
     if not h:
         return ""
     if "error" in h:
-        return status_chip("error", tone="bad", label="API unavailable")
+        tip = "The app's backend isn't answering. Reload the page in a minute."
+        return f'<span class="tq-tip" data-tip="{escape(tip)}">' + status_chip("error", tone="bad",
+                                                                              label="API unavailable") + "</span>"
     ok = h.get("status") == "ok"
-    return status_chip("ok" if ok else "degraded", tone="ok" if ok else "warn",
-                       label="System healthy" if ok else "Needs attention")
+    reasons = [] if ok else health_reasons(h)
+    tip = ("Everything is ready." if ok else " ".join(reasons) or "Some components are not ready yet.")
+    tip += " Details: System status in the sidebar."
+    return (f'<span class="tq-tip" data-tip="{escape(tip)}">'
+            + status_chip("ok" if ok else "degraded", tone="ok" if ok else "warn",
+                          label="System healthy" if ok else "Needs attention") + "</span>")
 
 
 def theme_toggle() -> None:

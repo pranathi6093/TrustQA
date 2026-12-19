@@ -315,6 +315,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   [data-testid="stSidebarHeader"] button { pointer-events: auto; }
   [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 16px !important; }
 }
+/* header health chip: hover explains it */
+.tq-tip { position: relative; display: inline-flex; cursor: help; }
+.tq-tip:hover::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; z-index: 1000;
+  width: max-content; max-width: 300px; white-space: normal; text-align: left; font-size: 0.8125rem; line-height: 1.45;
+  padding: 8px 12px; border-radius: 10px; background: var(--tq-surface-3); color: var(--tq-text);
+  border: 1px solid var(--tq-border-strong); box-shadow: var(--tq-shadow-pop); }
 /* chrome: Streamlit's Deploy button is not part of this app */
 [data-testid="stAppDeployButton"] { display: none !important; }
 /* tab overflow arrows: the native fade is hard-wired to the dark background */
