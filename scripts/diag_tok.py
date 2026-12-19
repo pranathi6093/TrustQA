@@ -1,21 +1,25 @@
-import transformers, torch
+"""Compare TrustQA's model-loading path with a plain transformers load, each in a fresh cache."""
+import sys, tempfile, torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
-print("transformers", transformers.__version__, "torch", torch.__version__)
-for mid in ["cross-encoder/nli-deberta-v3-small", "cross-encoder/ms-marco-MiniLM-L6-v2"]:
-    tok = AutoTokenizer.from_pretrained(mid)
-    print(mid, type(tok).__name__)
-    for s in ["The encoder has six identical layers.", "Paris is the capital of France."]:
-        ids = tok(s)["input_ids"]
-        print("  ", ids[:20], tok.convert_ids_to_tokens(ids)[:12])
-    m, info = AutoModelForSequenceClassification.from_pretrained(mid, output_loading_info=True)
-    print("  loading info:", {k: (v[:8] if isinstance(v, list) else v) for k, v in info.items()})
-    pairs = [("A man is eating pizza.", "A man eats something."), ("A man is eating pizza.", "A woman is sleeping."),
-             ("The sky is blue.", "The sky is green.")]
-    enc = tok([p for p, _ in pairs], [h for _, h in pairs], padding=True, return_tensors="pt")
-    with torch.no_grad():
-        print("  logits", m(**enc).logits.tolist())
-for name in ["sentencepiece", "tiktoken", "protobuf", "tokenizers"]:
-    try:
-        mod = __import__(name if name != "protobuf" else "google.protobuf", fromlist=["x"]); print(name, getattr(mod, "__version__", "?"))
-    except Exception as e:
-        print(name, "MISSING", e)
+from trustqa.retrieval.models import ModelPool
+from trustqa.verification.nli_verifier import HFNLIModel
+
+PAIRS = [("A man is eating pizza.", "A man eats something."), ("A man is eating pizza.", "A woman is sleeping."),
+         ("The sky is blue.", "The sky is green.")]
+for mid in sys.argv[1:]:
+    for mode in ("trustqa", "plain"):
+        cache = tempfile.mkdtemp()
+        if mode == "trustqa":
+            m = HFNLIModel(mid, None, "cpu", cache, True, 8, ModelPool(2))
+            tok = m._tokenizer()
+            print(mid, mode, "max_length", m.max_length, "tok", type(tok).__name__, "vocab", len(tok))
+            print("   ids", tok("The encoder has six identical layers.")["input_ids"])
+            print("   probs", [{k.value: round(v, 3) for k, v in r.items()} for r in m.predict(PAIRS)])
+        else:
+            tok = AutoTokenizer.from_pretrained(mid, cache_dir=cache)
+            mm = AutoModelForSequenceClassification.from_pretrained(mid, cache_dir=cache).eval()
+            print(mid, mode, "tok", type(tok).__name__, "vocab", len(tok))
+            print("   ids", tok("The encoder has six identical layers.")["input_ids"])
+            enc = tok([p for p, _ in PAIRS], [h for _, h in PAIRS], padding=True, return_tensors="pt")
+            with torch.no_grad():
+                print("   probs", torch.softmax(mm(**enc).logits, -1).round(decimals=3).tolist(), mm.config.id2label)
