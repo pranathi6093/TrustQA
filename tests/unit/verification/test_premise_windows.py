@@ -48,3 +48,12 @@ def test_window_entailment_supports_a_claim_the_whole_chunk_does_not():
 def test_without_windows_the_same_claim_is_not_supported():
     _, v = _verify(0)
     assert v.status is ClaimStatus.INSUFFICIENT_EVIDENCE
+
+
+def test_dehyphenate_line_breaks_but_not_compounds():
+    from trustqa.verification.answer_verifier import dehyphenate
+
+    text = "We compare this with dynamic mask-ing, where masking changes. It uses multi-head attention."
+    out = dehyphenate(text, "RoBERTa uses dynamic masking.")
+    assert "dynamic masking," in out and "multi-head" in out
+    assert dehyphenate("self-attention layers", "The self-attention is fast.") == "self-attention layers"

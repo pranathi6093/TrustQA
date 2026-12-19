@@ -86,6 +86,24 @@ STALE_EVIDENCE = "STALE_EVIDENCE"
 _NUM = re.compile(r"\d+(?:[.,]\d+)?")
 
 
+_HYPHEN = re.compile(r"\b([A-Za-z]{2,})-\s?([a-z]{2,})\b")
+
+
+def dehyphenate(text: str, claim: str) -> str:
+    """Undo PDF line-break hyphenation ("mask-ing", "impor-tant") where the joined word is the claim's or the
+    text's own spelling elsewhere; real compounds ("multi-head", "self-attention") are left alone."""
+    known = set(re.findall(r"[a-z]+", (claim + " " + text).lower()))
+    keep = (claim or "").lower()
+
+    def join(m: re.Match) -> str:
+        whole = m.group(1) + m.group(2)
+        if whole.lower() in known and f"{m.group(1)}-{m.group(2)}".lower() not in keep:
+            return whole
+        return m.group(0)
+
+    return _HYPHEN.sub(join, text or "")
+
+
 def _units(text: str) -> list[str]:
     """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
     out: list[str] = []
@@ -201,8 +219,13 @@ class AnswerVerifier:
             targets = evidence if self.vcfg.check_uncited_evidence else [by_id[i] for i in c.cited_evidence_ids
                                                                            if i in by_id]
             for e in targets:
-                jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], e.content.text_representation))
-                for w in premise_windows(e.content.text_representation, c.text, self.vcfg.sentence_windows):
+                text = e.content.text_representation
+                if self.vcfg.sentence_windows:
+                    text = dehyphenate(text, c.text)
+                jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], text))
+                # windows only add support, and support is looked for in what the answer cites
+                k = self.vcfg.sentence_windows if e.evidence_id in c.cited_evidence_ids else 0
+                for w in premise_windows(text, c.text, k):
                     jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], w, "window"))
         return jobs
 
