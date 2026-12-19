@@ -45,6 +45,7 @@ verification:
   unload_retrieval_models: false   # small models: keep them warm between questions
   sentence_windows: 4              # also judge the 4 sentence windows of each chunk closest to the claim
   uncited_nli_conflicts: false     # small NLI models misread related passages as contradictions; numbers still count
+  numeric_text_support: not_contradicted   # a value stated in the cited sentence is support unless NLI contradicts it
 
 logging:
   to_file: false

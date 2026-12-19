@@ -280,6 +280,10 @@ class VerificationConfig(_Section):
     # mismatches always do). Small NLI models read related-but-different passages (the decoder vs the encoder) as
     # contradictions, so the hosted demo turns this off.
     uncited_nli_conflicts: bool = True
+    # a number matched in cited TEXT also needs NLI support: "entailment" (P(entailment) >= threshold), or
+    # "not_contradicted" (no scored premise containing the value contradicts the claim), for small NLI models that
+    # read paraphrases such as "our model" / "the big Transformer" as neutral
+    numeric_text_support: Literal["entailment", "not_contradicted"] = "entailment"
     numeric_rel_tolerance: float = Field(default=0.0, ge=0)   # beyond the rounding of the stated figure
     numeric_abs_tolerance: float = Field(default=0.0, ge=0)
     min_ocr_confidence: float = Field(default=0.70, ge=0, le=1)  # OCR evidence below this cannot support numbers

@@ -251,3 +251,16 @@ def test_uncited_nli_contradiction_can_be_switched_off_but_numbers_still_conflic
     c2 = claim("Revenue reached 4.2 billion euros in 2025.", [a])
     _, v = verify([c2], [a, b], {("4.2 billion", "4.2 billion"): E}, cfg=config(uncited_nli_conflicts=False))
     assert v[c2.claim_id].status is ClaimStatus.INSUFFICIENT_EVIDENCE
+
+
+def test_numeric_text_support_without_entailment_only_when_configured():
+    ev = text_ev("On the WMT 2014 English-to-French task, our model establishes a BLEU score of 41.8.", 0, tag="mt")
+    c = claim("The big Transformer achieves a BLEU score of 41.8 on WMT 2014 English-to-French.", [ev], numerical=True)
+    _, v = verify([c], [ev])                                                  # NLI neutral: default needs entailment
+    assert v[c.claim_id].status is ClaimStatus.INSUFFICIENT_EVIDENCE
+    rep, v = verify([c], [ev], cfg=config(numeric_text_support="not_contradicted"))
+    assert v[c.claim_id].status is ClaimStatus.SUPPORTED
+    assert rep.claims[0].semantic_score >= 0.5
+    # ... but never when a premise stating the value contradicts the claim
+    _, v = verify([c], [ev], {("41.8", "41.8"): C}, cfg=config(numeric_text_support="not_contradicted"))
+    assert v[c.claim_id].status is not ClaimStatus.SUPPORTED
