@@ -147,11 +147,12 @@ def _download(url: str) -> bytes:
 
 
 def _warm_models(cfg: TrustQAConfig) -> None:
-    """Download (never load) the reranker and NLI weights so the first question does not wait for them."""
+    """Download (never load) the embedder, reranker and NLI weights so the first question does not wait for them
+    (with a pre-built library nothing on this machine has needed the embedder yet)."""
     from huggingface_hub import snapshot_download
 
     m = cfg.models
-    for spec in (m.reranker, m.nli):
+    for spec in (m.embedding, m.reranker, m.nli):
         path = snapshot_download(spec.model_id, revision=spec.revision, cache_dir=cfg.paths.model_cache_dir,
                                  allow_patterns=["*.json", "*.txt", "*.model", "*.safetensors"])
         if not any(Path(path).glob("*.safetensors")):     # older repos ship only PyTorch .bin weights
