@@ -50,12 +50,11 @@ def test_ui_against_the_real_api(tmp_path):
     docs = next(df.value for df in at.dataframe if "index" in df.value.columns and "file" in df.value.columns)
     assert list(docs["index"]) == ["indexed"]
 
-    at.text_area(key="tq_question").set_value("Who reviewed the methodology?").run()
-    at.button(key="tq_ask_btn").click().run()
+    at.chat_input(key="tq_question").set_value("Who reviewed the methodology?").run()
     _until(at, lambda a: any("Claim-level verification" in m.value for m in a.markdown))
     assert any("VERIFIED" in m.value for m in at.markdown)
     cit = next(b for b in at.button if b.key and b.key.startswith("tq_cit_"))
-    assert "digital.pdf" in cit.label and "valid" in cit.label
+    assert "digital.pdf" in cit.label and "invalid" not in cit.label
     cit.click().run()
     assert not at.exception, at.exception
     assert at.image                                                   # rendered by the API with PyMuPDF

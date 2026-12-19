@@ -14,6 +14,7 @@ source region is highlighted only from recorded bounding boxes.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 from html import escape
 from typing import Callable, Optional
@@ -32,6 +33,10 @@ STATUS = "tq_job_status"       # {job_id: last JobStatus JSON}
 RESULTS = "tq_results"         # {kind: last finished JobStatus JSON}
 VIEWER = "tq_viewer"           # {"evidence_id", "page", "citation_id"}
 FULL_RUN = "tq_full_run"
+HISTORY = "tq_history"         # finished question jobs of this session, oldest first
+QUESTIONS = "tq_questions"     # {job_id: question text} of submitted questions
+PENDING = "tq_pending_question"  # a suggestion card's question, submitted on the next run
+STREAMED = "tq_streamed"       # answer ids already revealed with the typing effect
 JOB_LABEL = {"ingest": "Processing", "index": "Index refresh", "ask": "Question", "retrieve": "Retrieval"}
 # Pipeline stages the backend reports per job kind (api/jobs.py), in order, for the step indicator.
 JOB_STEPS = {"ingest": (("processing", "Processing"), ("indexing", "Indexing")),
@@ -53,9 +58,42 @@ def _client(client: Optional[TrustQAClient]) -> TrustQAClient:
 
 
 def _init_state() -> None:
-    for k in (ACTIVE, STATUS, RESULTS):
+    for k in (ACTIVE, STATUS, RESULTS, QUESTIONS):
         st.session_state.setdefault(k, {})
+    st.session_state.setdefault(HISTORY, [])
+    st.session_state.setdefault(STREAMED, set())
     st.session_state.setdefault(VIEWER, None)
+
+
+def _new_chat() -> None:
+    st.session_state[RESULTS].pop("ask", None)
+    st.session_state[VIEWER] = None
+
+
+def _show_history(i: int) -> None:
+    st.session_state[RESULTS]["ask"] = st.session_state[HISTORY][i]
+    st.session_state[VIEWER] = None
+
+
+def _ask_example(text: str) -> None:
+    st.session_state[PENDING] = text
+
+
+def _question_of(job: dict) -> str:
+    if job.get("state") == "done" and job.get("result"):
+        return job["result"]["report"]["final_answer"]["question"]
+    return st.session_state[QUESTIONS].get(job.get("job_id"), (job.get("params") or {}).get("question", ""))
+
+
+def _submit(client: TrustQAClient, question: str) -> None:
+    try:
+        job = client.ask(question)
+    except APIError as e:
+        _err("The question could not be submitted", e)
+        return
+    st.session_state[QUESTIONS][job["job_id"]] = question
+    _track(job)
+    st.rerun()
 
 
 def _track(job: dict) -> None:
@@ -103,13 +141,16 @@ def _poll(client: TrustQAClient) -> bool:
             st.session_state[RESULTS][kind] = job
             if kind == "ask":
                 st.session_state[VIEWER] = None
+                st.session_state[HISTORY].append(job)
             changed = True
     return changed
 
 
 def _show_active_jobs() -> None:
     now = datetime.now(timezone.utc)
-    for job_id in st.session_state[ACTIVE]:
+    for job_id, kind in st.session_state[ACTIVE].items():
+        if kind == "ask":                              # questions show their progress in the chat itself
+            continue
         job = st.session_state[STATUS].get(job_id, {})
         label = JOB_LABEL.get(job.get("kind"), job.get("kind"))
         steps = JOB_STEPS.get(job.get("kind"))
@@ -163,24 +204,44 @@ def _refresh_health(client: TrustQAClient) -> None:
         st.session_state["tq_health"] = {"error": f"[{e.code}] {e.message}"}
 
 
-def _sidebar(client: TrustQAClient) -> None:
+def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] = None) -> None:
+    """Sidebar: brand, new question, this session's questions, the library at a glance, and system status
+    (health, technical details) folded into one expander."""
     with st.sidebar:
         C.brand()
+        st.button("New question", key="tq_new_btn", icon=":material/add:", width="stretch", on_click=_new_chat)
+        hist = st.session_state[HISTORY]
+        if hist:
+            C.block('<div class="tq-side-label">Recent</div>')
+            current = (st.session_state[RESULTS].get("ask") or {}).get("job_id")
+            for i in range(len(hist) - 1, max(-1, len(hist) - 9), -1):
+                q = _question_of(hist[i]) or "Question"
+                st.button(q if len(q) <= 46 else q[:44] + "…", key=f"tq_hist_{i}", type="tertiary",
+                          width="stretch", on_click=_show_history, args=(i,),
+                          disabled=hist[i].get("job_id") == current)
+        ds = (docs or {}).get("documents") or []
+        C.block(f'<div class="tq-side-label">Library · {len(ds)} document{"" if len(ds) == 1 else "s"}</div>'
+                + "".join(f'<div class="tq-side-doc" title="{escape(d["filename"])}">'
+                          f'<span class="tq-dot tq-{"ok" if d["index_state"] == "indexed" else "warn"}"></span>'
+                          f'<span>{escape(V.doc_title(d))}</span></div>' for d in ds)
+                + ('<div class="tq-muted tq-side-hint">No documents yet.</div>' if not ds else ""))
+        st.caption("Add or manage PDFs in the **Library** tab.")
         if "tq_health" not in st.session_state:
             _refresh_health(client)
         h = st.session_state["tq_health"]
-        if "error" in h:
-            st.error(f"API unavailable: {h['error']}")
-            st.info("Start the backend in a second terminal: `.venv\\Scripts\\python.exe scripts\\run_api.py`, "
-                    "then press Check health.")
-        else:
-            _health_card(h)
-        st.button("Check health", key="health_btn", icon=":material/refresh:", on_click=_refresh_health,
-                  args=(client,), width="stretch")
-        if "error" not in h:
-            jobs = h.get("jobs", {})
-            st.caption(f"Jobs: {jobs.get('running', 0)} running, {jobs.get('queued', 0)} queued")
-        with st.expander("Technical details"):
+        with st.expander("System status", icon=":material/monitor_heart:"):
+            if "error" in h:
+                st.error(f"API unavailable: {h['error']}")
+                st.info("Start the backend in a second terminal: `.venv\\Scripts\\python.exe scripts\\run_api.py`, "
+                        "then press Check health.")
+            else:
+                _health_card(h)
+            st.button("Check health", key="health_btn", icon=":material/refresh:", on_click=_refresh_health,
+                      args=(client,), width="stretch")
+            if "error" not in h:
+                jobs = h.get("jobs", {})
+                st.caption(f"Jobs: {jobs.get('running', 0)} running, {jobs.get('queued', 0)} queued")
+            st.markdown("**Technical details**")
             st.caption(f"API: {client.base_url}")
             if "error" not in h:
                 od = h["ollama"]["detail"]
@@ -193,6 +254,8 @@ def _sidebar(client: TrustQAClient) -> None:
                 for comp in ("ollama", "index", "ram", "tesseract"):
                     if h[comp].get("message"):
                         st.caption(f"{comp}: {h[comp]['message']}")
+        if about:
+            C.block(f'<div class="tq-side-about">{about}</div>')
 
 
 def _hosted_llm(detail: dict) -> bool:
@@ -239,44 +302,71 @@ def _health_card(h: dict) -> None:
 
 # --------------------------------------------------------------------------- documents tab
 DOCS_TABLE_CONFIG = {
-    "label": st.column_config.TextColumn("label", width="small"),
-    "file": st.column_config.TextColumn("file", width="medium"),
-    "status": st.column_config.TextColumn("status", width="medium"),
-    "pages": st.column_config.NumberColumn("pages", width="small"),
-    "size KB": st.column_config.NumberColumn("size KB", width="small", format="%.1f"),
-    "document warnings": st.column_config.NumberColumn("document warnings", width="small"),
-    "index": st.column_config.TextColumn("index", width="small"),
+    "title": st.column_config.TextColumn("Title", width="medium"),
+    "file": st.column_config.TextColumn("File", width="medium"),
+    "pages": st.column_config.NumberColumn("Pages", width="small"),
+    "status": st.column_config.TextColumn("Status", width="medium"),
+    "index": st.column_config.TextColumn("Search index", width="small"),
+    "warnings": st.column_config.NumberColumn("Warnings", width="small"),
 }
 
 
-def _documents_tab(client: TrustQAClient) -> Optional[dict]:
-    """Documents: overview, upload card, last run, library, details. ``GET /documents`` is fetched ONCE
-    here; the result is returned so the Ask tab can reuse it (no second call). Returns None when the
-    list could not be read."""
-    docs, docs_error = None, None
+def _fetch_docs(client: TrustQAClient) -> tuple[Optional[dict], Optional[APIError]]:
+    """``GET /documents`` once per run; the sidebar, the chat and the Library tab share the result."""
     try:
-        docs = client.documents()
+        return client.documents(), None
     except APIError as e:
-        docs_error = e
-    if docs is not None and docs["documents"]:
-        ds = docs["documents"]
+        return None, e
+
+
+def _documents_tab(client: TrustQAClient, docs: Optional[dict], docs_error: Optional[APIError]) -> None:
+    """Library: add PDFs, the list of documents, and (folded away) index diagnostics and per-document
+    details."""
+    C.section("Library", "Your PDFs. Every answer is searched and verified against these documents.")
+    _upload_card(client)
+    with st.container():                                # always present: stable positions below it
+        _last_run()
+
+    if docs_error is not None:
+        _err("Cannot list documents", docs_error)
+        return
+    _snapshot_note(docs)
+    if docs.get("index_error"):
+        st.error(f"The index could not be read: {docs['index_error']}")
+    ds = docs["documents"]
+    if not ds:
+        C.empty_state("No documents yet", "Add PDFs to build a searchable, verifiable library.",
+                      ["Upload PDFs", "Process", "Ask a question"])
+        st.info("No documents yet. Upload PDFs above.")
+        with st.expander("Index and diagnostics", icon=":material/tune:"):
+            _index_tools(client, docs)
+        return
+    rows = [{"title": V.doc_title(d), "file": d["filename"], "pages": d.get("page_count"),
+             "status": V.status_label(d["status"]), "index": d["index_state"],
+             "warnings": d["document_warning_count"]} for d in ds]
+    st.dataframe(rows, hide_index=True, key="tq_docs_table", column_config=DOCS_TABLE_CONFIG, width="stretch")
+    with st.expander("Index and diagnostics", icon=":material/tune:"):
         c = st.columns(4)
         c[0].metric("Documents", len(ds))
         c[1].metric("Indexed", sum(d["index_state"] == "indexed" for d in ds))
         c[2].metric("Stale", sum(d["index_state"] == "stale" for d in ds))
         c[3].metric("Warnings", sum(d["document_warning_count"] for d in ds))
+        _index_tools(client, docs)
+        st.dataframe([{"label": d.get("display_label"), "file": d["filename"], "raw status": d["status"],
+                       "size KB": round(d["file_size_bytes"] / 1024, 1), "index": d["index_state"],
+                       "stale reasons": ", ".join(d.get("stale_reasons", [])), "doc_id": d["doc_id"]} for d in ds],
+                     hide_index=True, key="tq_docs_raw")
+    with st.expander("Document details: pages, warnings, OCR quality, preview", icon=":material/description:"):
+        ids = [d["doc_id"] for d in ds]
+        names = {d["doc_id"]: f"{V.doc_title(d)} ({d['filename']})" for d in ds}
+        doc_id = st.selectbox("Document", ids, format_func=lambda i: names[i], key="tq_doc_select")
+        if doc_id:
+            _document_detail(client, doc_id)
 
-    _upload_card(client)
-    with st.container():                                # always present: stable positions below it
-        _last_run()
 
-    st.subheader("Document manager")
-    if docs_error is not None:
-        _err("Cannot list documents", docs_error)
-        return None
-    _snapshot_note(docs)
-    if docs.get("index_error"):
-        st.error(f"The index could not be read: {docs['index_error']}")
+def _index_tools(client: TrustQAClient, docs: dict) -> None:
+    st.caption(f"Index build: {docs.get('index_build_id') or 'none'} · indexed = searchable, stale = refresh the "
+               "index, not_indexed = not searchable yet")
     if st.button("Refresh index", key="tq_refresh_btn", icon=":material/sync:",
                  help="Bring the index in line with every processed document (background job)"):
         try:
@@ -284,39 +374,18 @@ def _documents_tab(client: TrustQAClient) -> Optional[dict]:
             st.rerun()
         except APIError as e:
             _err("Index refresh failed", e)
-    rows = [{"label": d.get("display_label"), "file": d["filename"], "status": d["status"], "pages": d.get("page_count"),
-             "size KB": round(d["file_size_bytes"] / 1024, 1), "document warnings": d["document_warning_count"],
-             "index": d["index_state"], "stale reasons": ", ".join(d.get("stale_reasons", [])), "doc_id": d["doc_id"]}
-            for d in docs["documents"]]
-    if not rows:
-        C.empty_state("No documents yet", "Add PDFs to build a searchable, verifiable library.",
-                      ["Upload PDFs", "Process", "Ask a question"])
-        st.info("No documents yet. Upload PDFs above.")
-        return docs
-    st.caption(f"Index build: {docs.get('index_build_id') or 'none'} · index: indexed = searchable, stale = refresh "
-               "the index, not_indexed = not searchable yet")
-    st.dataframe(rows, hide_index=True, key="tq_docs_table", column_config=DOCS_TABLE_CONFIG)
-    ids = [d["doc_id"] for d in docs["documents"]]
-    names = {d["doc_id"]: f"{d.get('display_label') or ''} {d['filename']} ({d['status']})" for d in docs["documents"]}
-    doc_id = st.selectbox("Document details", ids, format_func=lambda i: names[i], key="tq_doc_select")
-    if doc_id:
-        _document_detail(client, doc_id)
-    return docs
 
 
 def _upload_card(client: TrustQAClient) -> None:
-    with st.container(border=True):
-        st.markdown("#### Add documents")
-        st.caption("PDF files only. The server enforces the size limit and validates each file.")
-        files = st.file_uploader("PDF files", type=["pdf"], accept_multiple_files=True, key="tq_uploader")
-        if files:
-            st.caption(f"{len(files)} file(s) selected: "
-                       + " · ".join(f"{f.name} ({f.size / 1024:.1f} KB)" for f in files))
-        c1, c2 = st.columns(2)
-        force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
-        parser = c2.selectbox("Parser", ["configured default", "docling", "pymupdf"], key="tq_parser")
-        if st.button("Upload and process", key="tq_upload_btn", disabled=not files, type="primary",
-                     icon=":material/upload:"):
+    with st.container(border=True, key="tq_upload_card"):
+        files = st.file_uploader("Add PDFs", type=["pdf"], accept_multiple_files=True, key="tq_uploader",
+                                 help="PDF files only. The server enforces the size limit and validates each file.")
+        with st.expander("Processing options"):
+            c1, c2 = st.columns(2)
+            force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
+            parser = c2.selectbox("Parser", ["configured default", "docling", "pymupdf"], key="tq_parser")
+        if st.button("Upload and process" + (f" {len(files)} file{'s' if len(files) > 1 else ''}" if files else ""),
+                     key="tq_upload_btn", disabled=not files, type="primary", icon=":material/upload:"):
             try:
                 up = client.upload([(f.name, f.getvalue()) for f in files])
                 st.session_state["tq_last_upload"] = up
@@ -441,30 +510,30 @@ def _document_detail(client: TrustQAClient, doc_id: str) -> None:
 # --------------------------------------------------------------------------- ask tab
 # Plain guidance shown NEXT TO (never instead of) the technical error of a failed question.
 FAILURE_HINT = {
-    "INDEX_ERROR": "Open Documents and process your PDFs or refresh the index, then ask again.",
-    "INDEX_CONSISTENCY_ERROR": "The index no longer matches the documents: open Documents, press Refresh index, "
-                               "then ask again.",
+    "INDEX_ERROR": "Open the Library tab and add your PDFs or refresh the index, then ask again.",
+    "INDEX_CONSISTENCY_ERROR": "The index no longer matches the documents: in the Library tab, open Index and "
+                               "diagnostics, press Refresh index, then ask again.",
     "STALE_EVIDENCE": "The index changed while the question ran: ask again.",
     "LLM_UNAVAILABLE": "The language model could not be reached (local: check that Ollama is running; hosted: "
                        "check the API key and rate limits), then ask again.",
     "LLM_TIMEOUT": "The local language model took too long: close other applications to free memory, then ask again.",
-    "MODEL_LOAD_ERROR": "A model could not be loaded: see Technical details in the sidebar (Check health).",
+    "MODEL_LOAD_ERROR": "A model could not be loaded: see System status in the sidebar (Check health).",
     "LLM_OUTPUT_ERROR": "The language model returned an unusable answer: ask again, possibly rephrased.",
     "RESOURCE_LIMIT_EXCEEDED": "The question or its evidence exceeded a configured limit: try a shorter question.",
     "JOB_LOST": "The backend restarted or forgot this job: ask again.",
 }
 
 
-WELCOME = "Each answer is checked claim by claim against your PDFs, with the cited pages one click away."
+WELCOME = "Ask anything about your documents. Every answer is checked claim by claim against the source pages."
 EXAMPLES = ("How many identical layers make up the Transformer's encoder stack?",
             "What attention variants do Gemma 2B and Mistral 7B use instead of standard multi-head attention?",
-            "What MMLU score did GPT-5 get?",
-            "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?")
-
-
-def _fill_question(text: str) -> None:
-    st.session_state["tq_question"] = text
-
+            "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+            "What MMLU score did GPT-5 get?")
+EXAMPLE_HINTS = ("A fact from one paper", "Compare two papers", "Sources that disagree", "Not in the papers")
+FOOTNOTE = ("Every claim is checked against the source pages. Scores are uncalibrated heuristic scores, "
+            "not probabilities.")
+ASK_STEPS = (("retrieval", "Searching your documents"), ("generation", "Drafting the answer"),
+             ("verification", "Checking every claim"))
 
 PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
             ("edit_note", "Answer", "LLM drafts claims that cite evidence"),
@@ -475,21 +544,22 @@ PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
 def _welcome() -> None:
     steps = "".join(f'<div class="tq-pipe-step">{C.icon(ic)}<div><div class="tq-pipe-step-title">{escape(t)}</div>'
                     f'<div class="tq-pipe-step-text">{escape(d)}</div></div></div>' for ic, t, d in PIPELINE)
-    C.block('<div class="tq-welcome"><div class="tq-welcome-title">Ask your documents</div>'
+    C.block(f'<div class="tq-welcome">{C.logo(48)}<div class="tq-welcome-title">What would you like to know?</div>'
             f'<div class="tq-welcome-text">{escape(WELCOME)}</div>'
             f'<div class="tq-pipe">{steps}</div></div>')
 
 
 def _examples() -> None:
-    with st.container(horizontal=True, horizontal_alignment="center", gap="small", key="tq_examples"):
-        for n, text in enumerate(EXAMPLES, 1):
-            st.button(text, key=f"tq_example_{n}", on_click=_fill_question, args=(text,))
+    with st.container(key="tq_examples"):
+        cols = st.columns(2)
+        for n, (text, hint) in enumerate(zip(EXAMPLES, EXAMPLE_HINTS), 1):
+            cols[(n - 1) % 2].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
+                                     args=(text,), width="stretch")
 
 
-def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
+def _chat_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
     """Conversation (left) and source panel (right). The split is always rendered so opening or closing
-    the panel never moves the conversation in the element tree; the composer sits at the top of the
-    conversation column."""
+    the panel never moves the conversation in the element tree."""
     job = st.session_state[RESULTS].get("ask")
     view = V.AnswerView(job["result"]) if job and job["state"] == "done" else None
     left, right = _split("ask")
@@ -499,119 +569,160 @@ def _ask_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
         _source_panel(client, view, "ask", docs)
 
 
+def _active_ask() -> Optional[str]:
+    return next((jid for jid, kind in st.session_state[ACTIVE].items() if kind == "ask"), None)
+
+
 def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dict],
                   view: Optional[V.AnswerView]) -> None:
-    with st.container():                     # always present: the composer keeps its place in the tree
-        if not job:
+    active = _active_ask()
+    with st.container():                     # always present: the conversation keeps its place in the tree
+        if not job and not active:
             _welcome()
-    with st.container(key="tq_composer"):    # CSS places the send button inside the box, bottom right
-        q = st.text_area("Question", key="tq_question", height=120, label_visibility="collapsed",
-                         placeholder="Ask a question about your documents…")
-        # Always enabled: the text area commits its value on blur, so a disabled-until-typed button would
-        # swallow the first click. Empty submits are ignored with a hint. The label "Ask" stays (CSS hides
-        # it visually; screen readers still read it).
-        submit = st.button("Ask", key="tq_ask_btn", type="primary", icon=":material/arrow_upward:",
-                           help="Ask (Ctrl+Enter)", shortcut="Ctrl+Enter")
-    C.block('<div class="tq-composer-hint">Ctrl+Enter to send</div>')
-    if submit and not (q or "").strip():
-        st.caption("Type a question first, or pick an example.")
-        submit = False
-    with st.container():                     # always present: example questions while nothing was asked
-        if not job:
             _examples()
-    if submit:
-        try:
-            _track(client.ask(q.strip()))
-            st.rerun()
-        except APIError as e:
-            _err("The question could not be submitted", e)
-    if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
-        st.info("No indexed documents yet: add documents first (Documents tab). You can still ask; the "
-                "backend decides.")
-    if not job:
+            if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
+                st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
+                        "backend decides.")
+    if job:
+        if job["state"] == "failed":
+            _user_bubble(_question_of(job))
+            e = job.get("error") or {}
+            st.error(f"The question failed at stage {job.get('stage')}: [{e.get('code')}] {e.get('message')}")
+            st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, System status) and ask again."))
+        else:
+            with st.container(key="tq_answer"):
+                if active:
+                    C.block('<span class="tq-dim"></span>')     # CSS dims the previous answer while a new one runs
+                _answer(view)
+    if active:
+        _ask_progress(active)
+    C.block(f'<div class="tq-footnote">{escape(FOOTNOTE)}</div>')
+
+
+def _user_bubble(text: str) -> None:
+    C.block(f'<div class="tq-qbubble-row"><div class="tq-qbubble">{escape(text)}</div></div>')
+
+
+def _ask_progress(job_id: str) -> None:
+    _user_bubble(st.session_state[QUESTIONS].get(job_id, ""))
+
+    def render() -> None:
+        job = st.session_state[STATUS].get(job_id, {})
+        stage = job.get("stage")
+        names = [n for n, _ in ASK_STEPS]
+        pos = names.index(stage) if stage in names else (-1 if job.get("state") == "queued" else 0)
+        rows = []
+        for i, (_, label) in enumerate(ASK_STEPS):
+            state = "done" if i < pos else ("current" if i == pos else "todo")
+            mark = C.icon("check") if state == "done" else ('<span class="tq-spin"></span>' if state == "current" else "")
+            rows.append(f'<div class="tq-think-row {state}"><span class="tq-think-mark">{mark}</span>{escape(label)}</div>')
+        queued = (f'<div class="tq-muted">Queued (position {job.get("queue_position") or "?"}); one job runs at a '
+                  "time.</div>" if job.get("state") == "queued" else "")
+        C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(22)}</div><div class="tq-think">'
+                + "".join(rows) + queued + "</div></div>")
+
+    st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(render)()
+
+
+def _reveal(answer_id: str, html_text: str, words: list[str]) -> None:
+    """Show the answer with a short typing effect the first time it appears (about 1.5 s at most)."""
+    done = st.session_state[STREAMED]
+    if answer_id in done or len(words) < 4:
+        C.block(html_text)
         return
-    if job["state"] == "failed":
-        e = job.get("error") or {}
-        st.error(f"The question failed at stage {job.get('stage')}: [{e.get('code')}] {e.get('message')}")
-        st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, Check health) and ask again."))
-        return
-    waiting = "ask" in st.session_state[ACTIVE].values()
-    if waiting:
-        st.caption("Showing the previous answer while the new question is processed.")
-    with st.container(key="tq_answer"):
-        if waiting:
-            C.block('<span class="tq-dim"></span>')         # CSS dims this container while a new answer runs
-        _answer(view)
+    done.add(answer_id)
+    slot = st.empty()
+    step = max(1, len(words) // 60)
+    for k in range(step, len(words), step):
+        slot.markdown(f'<div class="tq-block"><div class="tq-answer">{escape(" ".join(words[:k]))}'
+                      '<span class="tq-caret"></span></div></div>', unsafe_allow_html=True)
+        time.sleep(0.022)
+    slot.markdown(f'<div class="tq-block">{html_text}</div>', unsafe_allow_html=True)
 
 
 def _answer(view: V.AnswerView) -> None:
     fa, rep = view.fa, view.report
     status = fa["overall_status"]
     explanation = V.STATUS_TEXT.get(status, "").split(": ", 1)[-1]
-    C.block(f'<div class="tq-qbubble-row"><div class="tq-qbubble">{escape(fa["question"])}</div></div>')
-    with st.container(border=True, key="tq_answer_card"):
+    _user_bubble(fa["question"])
+    claims = view.claims()
+    with st.container(key="tq_answer_card"):
+        C.block(f'<div class="tq-avatar tq-avatar-abs">{C.logo(22)}</div>')
         # the verdict comes first, so a partially supported answer is never read as fully supported
         C.verdict_line(status, explanation[:1].upper() + explanation[1:])
         if fa.get("abstained"):
             st.warning(f"Abstained: {fa.get('abstention_reason')}")
-        C.block('<div class="tq-label">Answer (as generated)</div>'
-                + (f'<div class="tq-answer">{escape(fa["answer_text"])}</div>' if fa.get("answer_text") else ""))
-        if not fa.get("answer_text"):
+        text = fa.get("answer_text") or ""
+        if text:
+            _reveal(fa.get("answer_id") or fa["question"], f'<div class="tq-answer">{escape(text)}</div>',
+                    text.split())
+        else:
             st.markdown("_(no answer text)_")
-        st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
 
-    st.markdown("#### Claim-level verification")
-    if not view.claims():
-        st.info("The generator produced no claims.")
-    sel = st.session_state.get(VIEWER) or {}
-    n = 0
-    for i, c in enumerate(view.claims()):
-        cid = c["claim_id"]
-        sv = V.claim_status_view(view.claim_reports.get(cid), view.verifications.get(cid))
-        with st.container(border=True, key=f"tq_claim_{V.status_tone(sv['final_status'])}_{i}"):
-            C.claim_header(sv["final_status"], c["text"])
-            if sv["differs"]:
-                st.warning(f"Semantic status (NLI + numbers only): **{sv['semantic_status']}** → quality-adjusted "
-                           f"status: **{sv['final_status']}**. Quality action(s): {', '.join(sv['quality_actions'])}. "
-                           f"Reason(s): {'; '.join(sv['quality_reasons'])}")
-            elif sv["quality_actions"]:
-                st.info(f"Quality action(s): {', '.join(sv['quality_actions'])}. "
-                        f"Reason(s): {'; '.join(sv['quality_reasons'])}")
-            st.caption(f"Semantic score {V.fmt_score(sv['semantic_score'])} · quality-adjusted score "
-                       f"{V.fmt_score(sv['score'])}")
-            cits = view.claim_citations(cid)
-            if not cits:
-                st.caption("No citation.")
-            failures = []
-            with st.container(horizontal=True, gap="small", key=f"tq_pills_{i}"):
-                for cit in cits:
-                    n += 1
-                    val = cit.get("validation") or {}
-                    ok = val.get("is_valid")
-                    st.button(f"[{n}] {_short_label(view, cit['evidence_id'])} · {'valid' if ok else 'INVALID'}",
+        # sources: one chip per citation, numbered in claim order
+        sel = st.session_state.get(VIEWER) or {}
+        numbered: list[tuple[int, dict]] = []
+        for c in claims:
+            for cit in view.claim_citations(c["claim_id"]):
+                numbered.append((len(numbered) + 1, cit))
+        number_of = {cit["citation_id"]: n for n, cit in numbered}
+        if numbered:
+            C.block('<div class="tq-label">Sources</div>')
+            with st.container(horizontal=True, gap="small", key="tq_sources"):
+                for n, cit in numbered:
+                    ok = (cit.get("validation") or {}).get("is_valid")
+                    st.button(f"{n} · {_short_label(view, cit['evidence_id'])}" + ("" if ok else " · invalid"),
                               key=f"tq_cit_{cit['citation_id']}", on_click=_select,
                               type="primary" if sel.get("citation_id") == cit["citation_id"] else "secondary",
-                              icon=None if ok else ":material/report:",
-                              help="Open the cited page in the source panel",
+                              icon=":material/check_circle:" if ok else ":material/report:",
+                              help="Citation valid: open the cited page" if ok
+                              else "Citation failed validation: open the cited page",
                               args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
-                    if not ok and val.get("failure_reasons"):
-                        failures.append(f"[{n}] " + "; ".join(val["failure_reasons"]))
-            for f in failures:
-                st.caption("Citation failure: " + f)
 
-    _conflicts(view, "ask")
+    supported = sum(1 for c in claims if V.claim_status_view(view.claim_reports.get(c["claim_id"]),
+                                                             view.verifications.get(c["claim_id"]))["final_status"]
+                    == "SUPPORTED")
+    with st.expander(f"How this answer was checked · {supported} of {len(claims)} claims supported",
+                     icon=":material/fact_check:"):
+        st.markdown("**Claim-level verification**")
+        if not claims:
+            st.info("The generator produced no claims.")
+        for i, c in enumerate(claims):
+            cid = c["claim_id"]
+            sv = V.claim_status_view(view.claim_reports.get(cid), view.verifications.get(cid))
+            with st.container(border=True, key=f"tq_claim_{V.status_tone(sv['final_status'])}_{i}"):
+                C.claim_header(sv["final_status"], c["text"])
+                if sv["differs"]:
+                    st.warning(f"Semantic status (NLI + numbers only): **{sv['semantic_status']}** → quality-adjusted "
+                               f"status: **{sv['final_status']}**. Quality action(s): {', '.join(sv['quality_actions'])}. "
+                               f"Reason(s): {'; '.join(sv['quality_reasons'])}")
+                elif sv["quality_actions"]:
+                    st.info(f"Quality action(s): {', '.join(sv['quality_actions'])}. "
+                            f"Reason(s): {'; '.join(sv['quality_reasons'])}")
+                cits = view.claim_citations(cid)
+                refs = " ".join(f"[{number_of[x['citation_id']]}]" for x in cits) if cits else "no citation"
+                st.caption(f"Sources {refs} · semantic score {V.fmt_score(sv['semantic_score'])} · quality-adjusted "
+                           f"score {V.fmt_score(sv['score'])}")
+                for x in cits:
+                    val = x.get("validation") or {}
+                    if not val.get("is_valid") and val.get("failure_reasons"):
+                        st.caption(f"Citation failure: [{number_of[x['citation_id']]}] "
+                                   + "; ".join(val["failure_reasons"]))
+
+    if fa.get("conflicts"):
+        with st.container(key="tq_ask_conflicts"):
+            _conflicts(view, "ask")
 
     warnings = fa.get("warnings") or []
     ocr_rows = V.ocr_quality_rows(list(view.evidence.values()))
-    if warnings:
-        codes = sorted({w["code"] for w in warnings})
-        st.warning(f"{len(warnings)} answer-level warning(s): {', '.join(codes)}. Details below.")
     for w in warnings:
         if w.get("severity") == "error":                  # error-severity warnings are never hidden
             st.error(f"{w['code']}: {w.get('message')}")
     notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
-    with st.expander("Details: scores, warnings, OCR quality" + (", uncertainty notes" if notes else "")):
-        st.markdown("**About the scores**")
+    label = "Details: answer score" + (f", {len(warnings)} warning(s)" if warnings else "") + ", OCR quality" \
+        + (", uncertainty notes" if notes else "")
+    with st.expander(label, icon=":material/info:"):
+        st.markdown(f"**Answer score:** {V.fmt_score(rep.get('answer_score'))}")
         st.caption(SCORE_NOTE.format(method=rep.get("score_method")) +
                    " Calibrated confidence: not available (empty).")
         st.markdown(f"**Answer-level warnings ({len(warnings)})**")
@@ -628,6 +739,8 @@ def _answer(view: V.AnswerView) -> None:
             st.markdown("**Generator uncertainty notes (a field of the model's structured answer)**")
             for note in notes:
                 st.markdown(f"- {note}")
+    with st.container(key="tq_answer_foot"):
+        st.caption("Retrieval ranks, NLI scores and number checks for this answer: **Evidence** tab.")
 
 
 def _short_label(view: V.AnswerView, evidence_id: str) -> str:
@@ -637,7 +750,10 @@ def _short_label(view: V.AnswerView, evidence_id: str) -> str:
 
 
 def _conflicts(view: V.AnswerView, key: str) -> None:
-    st.markdown("#### Contradictions and conflicts")
+    if key == "ask":
+        C.block('<div class="tq-label">Sources disagree</div>')
+    else:
+        st.markdown("#### Contradictions and conflicts")
     conflicts = view.fa.get("conflicts", [])
     if not conflicts:
         st.caption("No conflicts detected between sources.")
@@ -899,29 +1015,37 @@ def _explorer_run(view: V.AnswerView) -> None:
 
 
 # --------------------------------------------------------------------------- entry point
-def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], None]] = None) -> None:
-    """``notice``: optional callable rendered under the header (the hosted demo shows its loading state)."""
-    st.set_page_config(page_title="TrustQA", layout="wide", initial_sidebar_state="collapsed")
+def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], None]] = None,
+         about: Optional[str] = None) -> None:
+    """``notice``: optional callable rendered under the header (the hosted demo shows its loading state).
+    ``about``: optional trusted HTML for the foot of the sidebar (credits, links)."""
+    st.set_page_config(page_title="TrustQA", page_icon=str(C.ASSETS / "favicon.png"), layout="wide",
+                       initial_sidebar_state="expanded")
     client = _client(client)
     _init_state()
     st.session_state[FULL_RUN] = True
     inject_css(init_theme())
-    if "tq_health" not in st.session_state:       # the sidebar's first /health fetch, moved before the header
-        _refresh_health(client)                   # so the header chip can show it (same single call)
-    C.header("TrustQA", "Answers from your PDFs, verified claim by claim against the sources. Scores are "
-                        "uncalibrated heuristic scores, not probabilities.",
-             C.health_chip(st.session_state.get("tq_health")))
+    if "tq_health" not in st.session_state:       # the first /health fetch, before the header chip needs it
+        _refresh_health(client)
+    C.header("TrustQA", "Verified answers from your PDFs", C.health_chip(st.session_state.get("tq_health")))
     if notice is not None:
         notice()
-    _sidebar(client)
+    docs, docs_error = _fetch_docs(client)
+    _sidebar(client, docs, about)
     _jobs_panel(client)
-    tab_docs, tab_ask, tab_explorer = st.tabs(["Documents", "Ask", "Evidence Explorer"])
+    pending = st.session_state.pop(PENDING, None)
+    if pending:
+        _submit(client, pending)
+    tab_chat, tab_docs, tab_explorer = st.tabs(["Chat", "Library", "Evidence"])
+    with tab_chat:
+        _chat_tab(client, docs)
     with tab_docs:
-        docs = _documents_tab(client)
-    with tab_ask:
-        _ask_tab(client, docs)
+        _documents_tab(client, docs, docs_error)
     with tab_explorer:
         _explorer_tab(client, docs)
+    question = st.chat_input("Ask anything about your documents…", key="tq_question")
+    if question and question.strip():
+        _submit(client, question.strip())
     st.session_state[FULL_RUN] = False
 
 
