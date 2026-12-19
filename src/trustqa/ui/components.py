@@ -93,12 +93,24 @@ def health_chip(h: Optional[dict]) -> str:
         return f'<span class="tq-tip" data-tip="{escape(tip)}">' + status_chip("error", tone="bad",
                                                                               label="API unavailable") + "</span>"
     ok = h.get("status") == "ok"
+    if not ok and warming_up(h):        # normal on a fresh start: not a problem, so no warning colour
+        tip = ("Downloading the AI model files after a restart (about a minute, first start only). "
+               "Questions already work; the first one may take a little longer.")
+        return (f'<span class="tq-tip" data-tip="{escape(tip)}">'
+                + status_chip("warming", tone="neutral", label="Warming up") + "</span>")
     reasons = [] if ok else health_reasons(h)
     tip = ("Everything is ready." if ok else " ".join(reasons) or "Some components are not ready yet.")
     tip += " Details: System status in the sidebar."
     return (f'<span class="tq-tip" data-tip="{escape(tip)}">'
             + status_chip("ok" if ok else "degraded", tone="ok" if ok else "warn",
                           label="System healthy" if ok else "Needs attention") + "</span>")
+
+
+def warming_up(h: dict) -> bool:
+    """Degraded only because model weights are not downloaded yet (they download on first use)."""
+    others = [h.get(k) or {} for k in ("ollama", "index", "ram", "tesseract")]
+    models = (h.get("models") or {}).values()
+    return all(c.get("ok", True) for c in others) and any(not m.get("ok", True) for m in models)
 
 
 def theme_toggle() -> None:
