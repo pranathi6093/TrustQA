@@ -48,6 +48,21 @@ def status_label(status: Optional[str]) -> str:
     return STATUS_LABEL.get(status or "", status or "Unknown")
 
 
+# Friendly titles for the hosted demo's papers (trustqa.cloud.DEMO_PAPERS); other files get a tidied name.
+KNOWN_TITLES = {"attention_2017.pdf": "Attention Is All You Need", "bert_2018.pdf": "BERT",
+                "gemma_2024.pdf": "Gemma", "llama2_2023.pdf": "Llama 2", "mistral_7b_2023.pdf": "Mistral 7B"}
+
+
+def doc_title(doc: dict) -> str:
+    """A readable document title for lists: a known title, else the file name without extension or
+    underscores (the file name itself stays visible elsewhere)."""
+    name = doc.get("filename") or ""
+    if name in KNOWN_TITLES:
+        return KNOWN_TITLES[name]
+    stem = name[:-4] if name.lower().endswith(".pdf") else name
+    return stem.replace("_", " ").replace("-", " ").strip() or name
+
+
 def status_tone(status: Optional[str]) -> str:
     return STATUS_TONE.get(status or "", "neutral")
 

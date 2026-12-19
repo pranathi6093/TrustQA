@@ -46,8 +46,7 @@ def _frames(at: AppTest) -> list:
 
 def _ask(api: MockAPI) -> AppTest:
     at = _start(api)
-    at.text_area(key="tq_question").set_value("What do the reports say?").run()   # enables the button
-    at.button(key="tq_ask_btn").click().run()          # submit -> job queued
+    at.chat_input(key="tq_question").set_value("What do the reports say?").run()   # submit -> job queued
     at.run()                                           # poll 1: running
     at.run()                                           # poll 2: done -> answer rendered
     assert not at.exception, at.exception
@@ -71,12 +70,14 @@ def test_health_sidebar_and_document_manager():
     assert "degraded" in side and "Index: current" in side and "nli: weights NOT cached" in side
     assert "RAM available: 3.1 GB (LLM needs 3.89 GB)" in side
     text = _text(at)
-    assert "Document manager" in text
+    assert "Library" in text and "System status" in text and "Index and diagnostics" in text
     docs = _frames(at)[0]
     assert list(docs["file"]) == ["table_heavy.pdf"] and list(docs["index"]) == ["indexed"]
+    assert "table heavy" in side                                    # the sidebar library lists the document
     # extraction warnings and OCR-quality warnings of the selected document
     assert any("LOW_OCR_CONFIDENCE (page 1" in w.value for w in at.warning)
-    assert "0.620 (uncalibrated)" in str(_frames(at)[1]["raw OCR score"].tolist())
+    pages = next(df for df in _frames(at) if "raw OCR score" in df.columns and "rotation" in df.columns)
+    assert "0.620 (uncalibrated)" in str(pages["raw OCR score"].tolist())
 
 
 def test_multiple_pdf_upload_and_processing_status():
@@ -161,6 +162,22 @@ def test_evidence_explorer_shows_evidence_nli_numbers_citations_and_trace():
     assert TRACE_NOTE in text and "SEMANTIC SUPPORT" in text and "QUALITY POLICY" in text
     assert "proof note:" in text
     assert "chain-of-thought" not in text.replace(TRACE_NOTE, "")                   # only the disclaimer
+
+
+def test_suggestion_cards_ask_and_new_question_clears_the_chat():
+    api = MockAPI()
+    at = _start(api)
+    at.button(key="tq_example_1").click().run()                     # a suggestion card asks right away
+    at.run()
+    at.run()
+    assert not at.exception, at.exception
+    assert len(api.requests("POST", "/ask_trustqa")) == 1
+    assert "Claim-level verification" in _text(at)
+    assert any(b.key == "tq_hist_0" for b in at.sidebar.button)        # the question is listed under Recent
+    at.button(key="tq_new_btn").click().run()
+    assert "What would you like to know?" in _text(at) and "Claim-level verification" not in _text(at)
+    at.button(key="tq_hist_0").click().run()                        # and can be shown again
+    assert "Claim-level verification" in _text(at)
 
 
 def test_failed_question_shows_stage_and_error():
