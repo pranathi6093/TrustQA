@@ -273,6 +273,8 @@ class VerificationConfig(_Section):
     contradiction_threshold: float = Field(default=0.70, gt=0, lt=1)   # P(contradiction) for NLI contradiction
     concatenate_premises: bool = True          # multi-premise: try the cited evidence jointly when no single one entails
     max_concatenated_premises: PositiveInt = 3
+    # also score the k sentence windows of each cited chunk closest to the claim (support only; 0 = whole chunk only)
+    sentence_windows: int = Field(default=0, ge=0, le=12)
     check_uncited_evidence: bool = True        # NLI + numbers against ALL retrieved evidence (cross-document checks)
     numeric_rel_tolerance: float = Field(default=0.0, ge=0)   # beyond the rounding of the stated figure
     numeric_abs_tolerance: float = Field(default=0.0, ge=0)

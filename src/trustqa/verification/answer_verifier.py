@@ -42,6 +42,7 @@ claim) > INSUFFICIENT_EVIDENCE (abstained, with a reason).
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Optional
@@ -71,7 +72,8 @@ from trustqa.verification.citation_validator import CitationValidator, PageSourc
 from trustqa.verification.confidence_calibrator import ClaimFeatures, HeuristicScorer
 from trustqa.verification.contradiction_detector import ContradictionDetector, _context, explain_difference
 from trustqa.verification.nli_verifier import NLIJob, NLIModel, NLIRun, NLIVerifier, get_nli_model
-from trustqa.verification.numerical_validator import NumericalValidator
+from trustqa.verification.numerical_validator import NumericalValidator, content_words
+from trustqa.chunking.segmentation import sentence_spans
 
 log = get_logger("verification.answer_verifier")
 
@@ -79,6 +81,47 @@ PHASE5_NUMBER_FLAGS = {"NUMBER_NOT_VERBATIM", "UNIT_NOT_VERBATIM"}
 NLI_PAIR_TRUNCATED = "NLI_PAIR_TRUNCATED"
 CLAIM_QUALIFIED = "CLAIM_QUALIFIED_BY_EXTRACTION_QUALITY"
 STALE_EVIDENCE = "STALE_EVIDENCE"
+
+
+_NUM = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _units(text: str) -> list[str]:
+    """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
+    out: list[str] = []
+    for block in re.split(r"\n\s*\n", text or ""):
+        block = " ".join(block.split())
+        out += [block[s:e].strip() for s, e in (sentence_spans(block) or [(0, len(block))]) if block[s:e].strip()]
+    return out
+
+
+def premise_windows(text: str, claim: str, k: int, max_chars: int = 900) -> list[str]:
+    """Short premises for NLI: the ``k`` windows of one to three consecutive sentences that share the most
+    content words and numbers with the claim. A cited chunk is ~400 tokens of mixed content; small NLI models
+    lose a one-sentence fact inside it (it reads as neutral), but judge the sentence that states it reliably.
+    Windows can only ADD entailment: contradiction is still decided on the whole chunk."""
+    if k <= 0:
+        return []
+    units = _units(text)
+    if len(units) <= 1:
+        return []
+    words = content_words(claim)
+    nums = set(_NUM.findall(claim))
+    if not words and not nums:
+        return []
+    scored: dict[str, float] = {}
+    for size in (1, 2, 3):
+        for i in range(len(units) - size + 1):
+            w = " ".join(units[i:i + size])
+            if len(w) > max_chars:
+                continue
+            hit = len(words & content_words(w)) + 2 * len(nums & set(_NUM.findall(w)))
+            if hit:
+                # prefer the shortest window with the most overlap
+                scored[w] = max(scored.get(w, 0.0), hit - 0.1 * (size - 1))
+    full = " ".join(units)
+    ranked = sorted((w for w in scored if w != full), key=lambda w: (-scored[w], len(w)))
+    return ranked[:k]
 
 
 class ClaimReport(BaseModel):
@@ -159,6 +202,8 @@ class AnswerVerifier:
                                                                            if i in by_id]
             for e in targets:
                 jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], e.content.text_representation))
+                for w in premise_windows(e.content.text_representation, c.text, self.vcfg.sentence_windows):
+                    jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], w, "window"))
         return jobs
 
     def _concat_jobs(self, claims, evidence, run: NLIRun) -> list[NLIJob]:
