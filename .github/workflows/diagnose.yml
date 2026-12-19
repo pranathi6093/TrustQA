@@ -1,21 +1,19 @@
-# Runs one question through the demo's real retrieval and verification models with a scripted answer (no LLM key)
-# and prints the full verification report. For debugging verdicts seen on the hosted demo.
-name: Diagnose verification
+# End-to-end check of the hosted demo profile with the real models (scripts/e2e_cloud.py): the UI example
+# questions and a freshly uploaded PDF, through the real API. Only the LLM is scripted (no key in CI).
+name: End-to-end demo check
 
 on:
   workflow_dispatch:
     inputs:
-      question:
-        required: true
-        default: "How many identical layers make up the Transformer's encoder stack?"
-      claim:
-        required: true
-        default: "The Transformer's encoder stack is composed of six identical layers."
+      nli:
+        description: "NLI model id to try instead of configs/cloud.yaml's (empty = the configured one)"
+        required: false
+        default: ""
 
 jobs:
-  diagnose:
+  e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,4 +23,4 @@ jobs:
           cache-dependency-path: deploy/requirements.txt
       - run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
       - run: pip install -r deploy/requirements.txt pytest
-      - run: python scripts/diagnose_verification.py "${{ inputs.question }}" "${{ inputs.claim }}"
+      - run: python scripts/e2e_cloud.py --strict ${{ inputs.nli && format('--nli "{0}"', inputs.nli) || '' }}

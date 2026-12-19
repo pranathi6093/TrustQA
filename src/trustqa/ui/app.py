@@ -701,10 +701,15 @@ def _answer(view: V.AnswerView) -> None:
         C.block(f'<div class="tq-avatar tq-avatar-abs">{C.logo(22)}</div>')
         # the verdict comes first, so a partially supported answer is never read as fully supported
         C.verdict_line(status, explanation[:1].upper() + explanation[1:])
-        if fa.get("abstained"):
-            st.warning(f"Abstained: {fa.get('abstention_reason')}")
+        abstained = bool(fa.get("abstained"))
         text = fa.get("answer_text") or ""
-        if text:
+        if abstained:
+            # an abstained answer is never presented as an answer: the model's draft is shown only as unverified
+            st.warning(V.abstention_message(fa.get("abstention_reason"), bool(claims)))
+            if text and claims:
+                C.block('<div class="tq-label">Unverified draft · not confirmed by the documents</div>'
+                        f'<div class="tq-answer tq-draft">{escape(text)}</div>')
+        elif text:
             _reveal(fa.get("answer_id") or fa["question"], f'<div class="tq-answer">{escape(text)}</div>',
                     text.split())
         else:
@@ -718,16 +723,16 @@ def _answer(view: V.AnswerView) -> None:
                 numbered.append((len(numbered) + 1, cit))
         number_of = {cit["citation_id"]: n for n, cit in numbered}
         if numbered:
-            C.block('<div class="tq-label">Sources</div>')
+            C.block('<div class="tq-label">' + ("Pages the draft cited" if abstained else "Sources") + '</div>')
             with st.container(horizontal=True, gap="small", key="tq_sources"):
                 for n, cit in numbered:
                     ok = (cit.get("validation") or {}).get("is_valid")
-                    st.button(f"{n} · {_short_label(view, cit['evidence_id'])}" + ("" if ok else " · invalid"),
-                              key=f"tq_cit_{cit['citation_id']}", on_click=_select,
+                    st.button(f"{n} · {_short_label(view, cit['evidence_id'])}" + ("" if ok else " · not supporting"),
+                              key=f"tq_cit_{'ok' if ok else 'bad'}_{cit['citation_id']}", on_click=_select,
                               type="primary" if sel.get("citation_id") == cit["citation_id"] else "secondary",
-                              icon=":material/check_circle:" if ok else ":material/report:",
-                              help="Citation valid: open the cited page" if ok
-                              else "Citation failed validation: open the cited page",
+                              icon=":material/check_circle:" if ok else ":material/do_not_disturb_on:",
+                              help="This page supports the claim: open it" if ok
+                              else "This page does not confirm the claim: open it to see why",
                               args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
 
     supported = sum(1 for c in claims if V.claim_status_view(view.claim_reports.get(c["claim_id"]),

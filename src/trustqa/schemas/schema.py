@@ -793,7 +793,7 @@ class CitationRecord(RecordBase):
 
 class NLIResult(ContractModel):
     evidence_ids: list[EvidenceId] = Field(min_length=1, description=">1 = multi-premise")
-    premise_strategy: Literal["single", "concatenated", "aggregated"] = "single"
+    premise_strategy: Literal["single", "concatenated", "aggregated", "window"] = "single"
     label: NLILabel
     scores: dict[NLILabel, UnitInterval]
     model_id: StrictStr
@@ -806,7 +806,7 @@ class NLIResult(ContractModel):
             raise ValueError("scores must contain exactly entailment, neutral and contradiction")
         if abs(sum(self.scores.values()) - 1.0) > 1e-3:
             raise ValueError("NLI scores must sum to 1 (softmax output)")
-        if self.premise_strategy == "single" and len(self.evidence_ids) != 1:
+        if self.premise_strategy in ("single", "window") and len(self.evidence_ids) != 1:
             raise ValueError("single-premise NLI must reference exactly one evidence id")
         return self
 

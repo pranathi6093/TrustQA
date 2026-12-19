@@ -39,7 +39,7 @@ from trustqa.config import VerificationConfig
 from trustqa.ids import make_conflict_id
 from trustqa.schemas.schema import ClaimRecord, ConflictRecord, EvidenceRecord, NLILabel
 from trustqa.verification.nli_verifier import NLIOutcome
-from trustqa.verification.numerical_validator import NumericalValidator, Operand, content_words, periods_in
+from trustqa.verification.numerical_validator import NumericalValidator, Operand, bound, content_words, periods_in
 
 
 def best_sentence(text: str, claim: str) -> str:
@@ -129,6 +129,12 @@ class ContradictionDetector:
                 continue
             eid = o.job.evidence_ids[0]
             p = o.p(NLILabel.CONTRADICTION)
+            if p >= self.cfg.contradiction_threshold and eid in by_id and not self.cfg.uncited_nli_conflicts \
+                    and eid not in claim.cited_evidence_ids:
+                res.trace.append(f"{eid}: NLI P(contradiction)={p:.3f} from evidence the answer did not cite; "
+                                 "ignored (verification.uncited_nli_conflicts=false: only numbers can make an "
+                                 "uncited passage a conflict)")
+                continue
             if p >= self.cfg.contradiction_threshold and eid in by_id:
                 candidates[eid] = (f"NLI P(contradiction)={p:.3f} (uncalibrated threshold "
                                    f"{self.cfg.contradiction_threshold})"
@@ -142,6 +148,12 @@ class ContradictionDetector:
                 elif out.status in ("mismatch", "arithmetic_error", "period_mismatch", "unit_mismatch") \
                         and out.operands:
                     op = out.operands[0]
+                    if not bound(claim.text, op):
+                        # the differing value sits in a sentence that is not about the claim (e.g. a figure's axis
+                        # labels): the same label words alone do not make it a contradiction
+                        res.trace.append(f"{ev.evidence_id}: value {op.operand.raw_text!r} differs, but its sentence "
+                                         "is not about the claim: not a contradiction")
+                        continue
                     reason = f"numbers: claimed {out.quantity.text!r}; evidence states {op.operand.raw_text!r}"
                     candidates[ev.evidence_id] = (reason, op, op.operand.raw_text)
                     if out.status in ("period_mismatch", "unit_mismatch"):

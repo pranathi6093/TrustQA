@@ -6,18 +6,20 @@
 #     read from the GROQ_API_KEY secret and never stored here.
 #   * Free hosts have roughly 2-3 GB of RAM, so the reranker and the NLI verifier are smaller models and PDFs
 #     are parsed with PyMuPDF (+ Tesseract for scanned pages) instead of Docling.
+#   * With a smaller NLI model, claims are also judged on the cited chunk's sentence windows, only cited passages
+#     can veto a claim on wording, and a value stated in cited text counts unless NLI contradicts it.
 # The evaluation results in the README were measured with default.yaml, not with this profile.
 
 ingestion:
   parser: pymupdf
 
 chunking:
-  child_budget_tokenizers: [cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small]
+  child_budget_tokenizers: [cross-encoder/ms-marco-MiniLM-L6-v2, MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli]
 
 limits:
   max_pages_per_pdf: 100
   llm_timeout_s: 120
-  max_loaded_models: 3           # the three small models fit together
+  max_loaded_models: 3           # embedder, reranker and NLI model fit together (~1.1 GB)
 
 models:
   device: cpu
@@ -25,7 +27,9 @@ models:
     model_id: cross-encoder/ms-marco-MiniLM-L6-v2
     batch_size: 16
   nli:
-    model_id: cross-encoder/nli-deberta-v3-small
+    # DeBERTa-v3-base trained on MNLI + FEVER + ANLI: the small cross-encoder misread plain statements in the demo
+    # papers (e.g. "the 2B checkpoints use multi-query attention") as contradictions. ~0.7 GB in float32.
+    model_id: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
     batch_size: 8
 
 generation:
@@ -43,6 +47,9 @@ generation:
 
 verification:
   unload_retrieval_models: false   # small models: keep them warm between questions
+  sentence_windows: 4              # also judge the 4 sentence windows of each chunk closest to the claim
+  uncited_nli_conflicts: false     # small NLI models misread related passages as contradictions; numbers still count
+  numeric_text_support: not_contradicted   # a value stated in the cited sentence is support unless NLI contradicts it
 
 logging:
   to_file: false

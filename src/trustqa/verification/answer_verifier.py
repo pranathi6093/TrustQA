@@ -42,6 +42,7 @@ claim) > INSUFFICIENT_EVIDENCE (abstained, with a reason).
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Optional
@@ -71,7 +72,8 @@ from trustqa.verification.citation_validator import CitationValidator, PageSourc
 from trustqa.verification.confidence_calibrator import ClaimFeatures, HeuristicScorer
 from trustqa.verification.contradiction_detector import ContradictionDetector, _context, explain_difference
 from trustqa.verification.nli_verifier import NLIJob, NLIModel, NLIRun, NLIVerifier, get_nli_model
-from trustqa.verification.numerical_validator import NumericalValidator
+from trustqa.verification.numerical_validator import NumericalValidator, content_words
+from trustqa.chunking.segmentation import sentence_spans
 
 log = get_logger("verification.answer_verifier")
 
@@ -79,6 +81,65 @@ PHASE5_NUMBER_FLAGS = {"NUMBER_NOT_VERBATIM", "UNIT_NOT_VERBATIM"}
 NLI_PAIR_TRUNCATED = "NLI_PAIR_TRUNCATED"
 CLAIM_QUALIFIED = "CLAIM_QUALIFIED_BY_EXTRACTION_QUALITY"
 STALE_EVIDENCE = "STALE_EVIDENCE"
+
+
+_NUM = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+_HYPHEN = re.compile(r"\b([A-Za-z]{2,})-\s?([a-z]{2,})\b")
+
+
+def dehyphenate(text: str, claim: str) -> str:
+    """Undo PDF line-break hyphenation ("mask-ing", "impor-tant") where the joined word is the claim's or the
+    text's own spelling elsewhere; real compounds ("multi-head", "self-attention") are left alone."""
+    known = set(re.findall(r"[a-z]+", (claim + " " + text).lower()))
+    keep = (claim or "").lower()
+
+    def join(m: re.Match) -> str:
+        whole = m.group(1) + m.group(2)
+        if whole.lower() in known and f"{m.group(1)}-{m.group(2)}".lower() not in keep:
+            return whole
+        return m.group(0)
+
+    return _HYPHEN.sub(join, text or "")
+
+
+def _units(text: str) -> list[str]:
+    """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
+    out: list[str] = []
+    for block in re.split(r"\n\s*\n", text or ""):
+        block = " ".join(block.split())
+        out += [block[s:e].strip() for s, e in (sentence_spans(block) or [(0, len(block))]) if block[s:e].strip()]
+    return out
+
+
+def premise_windows(text: str, claim: str, k: int, max_chars: int = 900) -> list[str]:
+    """Short premises for NLI: the ``k`` windows of one to three consecutive sentences that share the most
+    content words and numbers with the claim. A cited chunk is ~400 tokens of mixed content; small NLI models
+    lose a one-sentence fact inside it (it reads as neutral), but judge the sentence that states it reliably.
+    Windows can only ADD entailment: contradiction is still decided on the whole chunk."""
+    if k <= 0:
+        return []
+    units = _units(text)
+    if len(units) <= 1:
+        return []
+    words = content_words(claim)
+    nums = set(_NUM.findall(claim))
+    if not words and not nums:
+        return []
+    scored: dict[str, float] = {}
+    for size in (1, 2, 3):
+        for i in range(len(units) - size + 1):
+            w = " ".join(units[i:i + size])
+            if len(w) > max_chars:
+                continue
+            hit = len(words & content_words(w)) + 2 * len(nums & set(_NUM.findall(w)))
+            if hit:
+                # prefer the shortest window with the most overlap
+                scored[w] = max(scored.get(w, 0.0), hit - 0.1 * (size - 1))
+    full = " ".join(units)
+    ranked = sorted((w for w in scored if w != full), key=lambda w: (-scored[w], len(w)))
+    return ranked[:k]
 
 
 class ClaimReport(BaseModel):
@@ -158,7 +219,14 @@ class AnswerVerifier:
             targets = evidence if self.vcfg.check_uncited_evidence else [by_id[i] for i in c.cited_evidence_ids
                                                                            if i in by_id]
             for e in targets:
-                jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], e.content.text_representation))
+                text = e.content.text_representation
+                if self.vcfg.sentence_windows:
+                    text = dehyphenate(text, c.text)
+                jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], text))
+                # windows only add support, and support is looked for in what the answer cites
+                k = self.vcfg.sentence_windows if e.evidence_id in c.cited_evidence_ids else 0
+                for w in premise_windows(text, c.text, k):
+                    jobs.append(NLIJob(c.claim_id, c.text, [e.evidence_id], w, "window"))
         return jobs
 
     def _concat_jobs(self, claims, evidence, run: NLIRun) -> list[NLIJob]:
@@ -270,6 +338,15 @@ class AnswerVerifier:
                                   score_method=self.scorer.method, thresholds=thresholds, nli=nli_info,
                                   timings_s=timings)
 
+    @staticmethod
+    def _number_contradiction(outcomes, eid: str, raw: str) -> Optional[float]:
+        """Highest P(contradiction) among the non-truncated single/window premises of ``eid`` that contain the
+        value ``raw``; None when no such premise was scored."""
+        ps = [o.p(NLILabel.CONTRADICTION) for o in outcomes
+              if o.job.strategy in ("single", "window") and o.job.evidence_ids == [eid] and not o.truncated
+              and raw in " ".join(o.job.premise.split())]
+        return max(ps) if ps else None
+
     # ------------------------------------------------------------------ one claim
     def _verify_claim(self, c: ClaimRecord, evidence, by_id, run: NLIRun, operands, flags, stale, validator,
                       answer_id: str, conflict_start: int):
@@ -331,6 +408,14 @@ class AnswerVerifier:
                             # text: the number must match AND the (non-truncated) premise must entail the claim
                             supporting[eid] = (f"value {op.operand.raw_text!r} in the evidence text and NLI "
                                                f"P(entailment)={entail[eid]:.3f}")
+                        elif self.vcfg.numeric_text_support == "not_contradicted" and eid in cited_ids \
+                                and (worst := self._number_contradiction(outcomes, eid, op.operand.raw_text)) \
+                                is not None and worst < self.vcfg.contradiction_threshold:
+                            # the cited sentence states the claimed value for the same quantity (bound by the
+                            # numerical validator) and no premise stating it contradicts the claim
+                            supporting[eid] = (f"value {op.operand.raw_text!r} stated in the cited text for the same "
+                                               f"quantity; no premise containing it contradicts the claim "
+                                               f"(max P(contradiction)={worst:.3f})")
                         else:
                             trace.append(f"{eid}: value {op.operand.raw_text!r} matches, but the text does not "
                                          "entail the claim (or the pair was truncated): not support")
