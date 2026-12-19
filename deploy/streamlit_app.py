@@ -73,7 +73,7 @@ def _backend() -> tuple[str, BootstrapState]:
     # revision it was indexed with so the index is never considered stale
     library = restore_demo_library(ROOT / "deploy" / "demo_library.tar.gz", ROOT / "data")
     if library and library.get("embedding_revision"):
-        os.environ.setdefault("TRUSTQA__MODELS__EMBEDDER__REVISION", library["embedding_revision"])
+        os.environ.setdefault("TRUSTQA__MODELS__EMBEDDING__REVISION", library["embedding_revision"])
     cfg = load_config(load_dotenv_file=False)
     setup_logging(cfg.logging.level, log_dir=None, json_format=cfg.logging.json_format)
     base = start_backend(cfg)
