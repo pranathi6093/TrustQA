@@ -150,6 +150,12 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .st-key-tq_ask_btn button [data-testid="stMarkdownContainer"] { position: absolute !important; width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .st-key-tq_ask_btn button kbd, .st-key-tq_ask_btn button [data-testid*="Shortcut"] { display: none !important; }
+.tq-pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 52rem; margin: 22px auto 0; text-align: left; }
+.tq-pipe-step { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--tq-border); border-radius: 8px; background: var(--tq-surface-1); }
+.tq-pipe-step .tq-ico { color: var(--tq-accent); flex: none; }
+.tq-pipe-step-title { font-size: 0.8125rem; font-weight: 600; color: var(--tq-text); }
+.tq-pipe-step-text { font-size: 0.75rem; color: var(--tq-text-muted); line-height: 1.35; }
+@media (max-width: 720px) { .tq-pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tq-composer-hint { text-align: right; font-size: 0.75rem; color: var(--tq-text-muted); margin-top: -6px; }
 .tq-qbubble-row { display: flex; justify-content: flex-end; margin: 6px 0 14px; }
 .tq-qbubble { max-width: 80%; background: var(--tq-surface-2); border: 1px solid var(--tq-border); color: var(--tq-text);

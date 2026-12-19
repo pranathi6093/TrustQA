@@ -8,7 +8,8 @@ Modules:
 """
 
 from trustqa.generation.answer_generator import AnswerGenerator, DraftStatus, GeneratedAnswer, generate_answer
-from trustqa.generation.llm_client import LLMRequest, LLMResponse, OllamaClient, ResponseCache
+from trustqa.generation.llm_client import (LLMRequest, LLMResponse, OllamaClient, OpenAICompatibleClient, ResponseCache,
+                                          make_llm_client)
 
 __all__ = ["AnswerGenerator", "DraftStatus", "GeneratedAnswer", "generate_answer", "LLMRequest", "LLMResponse",
-           "OllamaClient", "ResponseCache"]
+           "OllamaClient", "OpenAICompatibleClient", "ResponseCache", "make_llm_client"]
