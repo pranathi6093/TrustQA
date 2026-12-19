@@ -11,6 +11,7 @@ is always rendered next to the friendly label.
 from __future__ import annotations
 
 from html import escape
+from pathlib import Path
 from typing import Optional, Sequence
 
 import streamlit as st
@@ -41,18 +42,23 @@ _md = block
 
 # --------------------------------------------------------------------------- header and theme
 def header(title: str, caption: str, status_html: str = "") -> None:
-    """Page header: title left, then the compact system-health chip (the sidebar starts collapsed, so a
-    degraded system stays visible) and the sun/moon theme toggle on the right (normal columns, never
-    fixed-positioned, so nothing overlaps Streamlit's toolbar); the honesty caption below."""
+    """Slim top bar: logo + product name + one-line tagline on the left, the system-health chip and the
+    sun/moon theme toggle on the right (normal columns, never fixed-positioned)."""
     with st.container(key="tq_header"):
-        left, mid, right = st.columns([1, 0.2, 0.07], vertical_alignment="center")
+        left, mid, right = st.columns([1, 0.25, 0.06], vertical_alignment="center")
         with left:
-            st.title(title)
+            _md(f'<div class="tq-topbar">{logo(30)}<span class="tq-topbar-name">{escape(title)}</span>'
+                f'<span class="tq-topbar-tag">{escape(caption)}</span></div>')
         with mid:
             _md(f'<div class="tq-hstatus">{status_html}</div>')
         with right:
             theme_toggle()
-    st.caption(caption)
+
+
+def section(title: str, text: str = "") -> None:
+    """Uniform page-section heading: title and one muted line."""
+    _md(f'<div class="tq-section"><div class="tq-section-title">{escape(title)}</div>'
+        + (f'<div class="tq-section-text">{escape(text)}</div>' if text else "") + "</div>")
 
 
 def health_chip(h: Optional[dict]) -> str:
@@ -73,9 +79,19 @@ def theme_toggle() -> None:
               help="Switch to the light theme" if dark else "Switch to the dark theme", on_click=toggle_theme)
 
 
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOGO_SVG = (ASSETS / "logo.svg").read_text(encoding="utf-8")
+
+
+def logo(size: int = 28) -> str:
+    """The TrustQA mark (chat bubble with a check) as inline SVG (HTML string; decorative)."""
+    return (f'<span class="tq-logo" aria-hidden="true">'
+            + LOGO_SVG.replace('width="48" height="48"', f'width="{size}" height="{size}"') + "</span>")
+
+
 def brand() -> None:
-    _md(f'<div class="tq-brand">{icon("verified")}TrustQA</div>'
-        '<div class="tq-muted" style="font-size:0.8125rem">Verified answers from your PDFs</div>')
+    _md(f'<div class="tq-brand">{logo(26)}<span>TrustQA</span></div>'
+        '<div class="tq-muted tq-brand-sub">Verified answers from your PDFs</div>')
 
 
 # --------------------------------------------------------------------------- status
