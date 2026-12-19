@@ -30,7 +30,7 @@ BLOCK = re.compile(r'<evidence id="(E\d+)"[^>]*>(.*?)</evidence>', re.S)
 
 # question -> (claims as (text, needle regex the cited evidence must contain, numerical), expected answer status)
 #   expected: "supported" = every claim SUPPORTED; "abstain" = INSUFFICIENT_EVIDENCE; "not_supported" = the false
-#   claim must not be SUPPORTED.
+#   claim must not be SUPPORTED; "conflict" = abstains with an unresolved conflict between two stated values.
 CASES = [
     ("How many identical layers make up the Transformer's encoder stack?",
      [("The Transformer's encoder is composed of a stack of N = 6 identical layers.", r"encoder is composed of a stack", True)],
@@ -48,7 +48,7 @@ CASES = [
     ("What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
      [("The big Transformer model achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
        r"41\.8", True)],
-     "not_supported"),
+     "conflict"),
     ("What MMLU score did GPT-5 get?", [], "abstain"),
     ("What MMLU score did GPT-5 get? (hallucinating LLM)",
      [("GPT-5 scored 92.3% on MMLU.", r".", True)], "not_supported"),
@@ -201,7 +201,11 @@ def main() -> int:
         statuses = [v["status"] for v in fa["verifications"]]
         ok = {"supported": bool(statuses) and all(s == "SUPPORTED" for s in statuses) and status != "INSUFFICIENT_EVIDENCE",
               "abstain": status == "INSUFFICIENT_EVIDENCE",
-              "not_supported": "SUPPORTED" not in statuses}[expected]
+              "not_supported": "SUPPORTED" not in statuses,
+              "conflict": status == "INSUFFICIENT_EVIDENCE" and any(not x["is_resolved"] for x in fa["conflicts"])
+              }[expected]
+        for x in fa.get("conflicts") or []:
+            print(f"   conflict resolved={x['is_resolved']} values={x['values']}")
         print("   RESULT:", "PASS" if ok else "FAIL", f"(expected {expected})")
         if not ok:
             failures.append(question)
