@@ -178,6 +178,13 @@ def main() -> int:
             for line in v["decision_trace"]:
                 if line.startswith(("NLI", "numbers", "no non", "contradicted", "supporting AND", "FINAL")):
                     print("       ", line[:230])
+        evid = {e["evidence_id"]: e for e in fa.get("evidence", [])}
+        for (text, needle, _), c in zip(claims, fa["claims"]):
+            for eid in c["cited_evidence_ids"][:1]:
+                body = " ".join(evid[eid]["content"]["text_representation"].split())
+                m = re.search(needle, body, re.I)
+                if m:
+                    print(f"     evidence {eid[-6:]}: ...{body[max(0, m.start() - 160):m.end() + 120]!r}")
         for cit in fa["citations"]:
             val = cit.get("validation") or {}
             print(f"     cite {cit['evidence_id'][-6:]} valid={val.get('is_valid')} "
