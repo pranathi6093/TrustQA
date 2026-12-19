@@ -204,7 +204,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .tq-topbar-name { font-weight: 650; font-size: 1.2rem; letter-spacing: -0.01em; color: var(--tq-text); }
 .tq-topbar-tag { color: var(--tq-text-muted); font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tq-topbar-tag::before { content: "·"; margin-right: 8px; }
-[data-testid="stSidebar"] ~ * .tq-topbar .tq-logo { display: none; }
+/* the sidebar already shows the brand: the top bar shows it only while the sidebar is collapsed */
+.stApp:has([data-testid="stSidebar"][data-collapsed="false"]) .tq-topbar { visibility: hidden; }
 .st-key-tq_header { padding-bottom: 6px; border-bottom: 1px solid var(--tq-border); margin-bottom: 4px; }
 .stMainBlockContainer, [data-testid="stMainBlockContainer"] { padding-top: 3.6rem !important; padding-bottom: 7rem !important; }
 /* sidebar */
@@ -237,8 +238,10 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .tq-section-text { color: var(--tq-text-muted); font-size: 0.875rem; margin-top: 2px; }
 /* welcome + suggestion cards */
 .tq-welcome .tq-logo { margin-bottom: 14px; }
-.tq-welcome { padding: 56px 8px 8px; }
-.st-key-tq_examples { max-width: 52rem; margin: 14px auto 0; }
+.tq-welcome { padding: 40px 0 4px; }
+.tq-welcome .tq-pipe { max-width: none; }
+.st-key-tq_examples { max-width: none; margin: 10px 0 0; }
+.st-key-tq_scroll_top, [data-testid="stElementContainer"]:has(> .st-key-tq_scroll_top) { display: none !important; }
 [class*="st-key-tq_example_"] button { border-radius: 12px !important; min-height: 4.2rem !important; padding: 10px 14px !important;
   justify-content: flex-start !important; background: var(--tq-surface-1) !important; border: 1px solid var(--tq-border) !important;
   color: var(--tq-text-muted) !important; }
@@ -278,7 +281,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* pinned composer (st.chat_input) */
 [data-testid="stBottom"] > div { background: linear-gradient(to bottom, transparent, var(--tq-bg) 28%) !important; }
 [data-testid="stBottomBlockContainer"] { background: transparent !important; }
-[data-testid="stBottomBlockContainer"] { max-width: 820px !important; padding-bottom: 18px !important; }
+/* one column: the composer is exactly as wide as the 760px conversation column above it */
+[data-testid="stBottomBlockContainer"] { max-width: calc(760px + 2rem) !important; padding: 0 1rem 18px !important; }
 [data-testid="stChatInput"] { border-radius: 18px !important; background: var(--tq-surface-2) !important;
   border: 1px solid var(--tq-border-strong) !important; box-shadow: var(--tq-shadow-pop); }
 [data-testid="stChatInput"]:focus-within { border-color: var(--tq-accent) !important; }
