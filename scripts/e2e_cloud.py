@@ -179,7 +179,7 @@ def main() -> int:
         for c, v, cr in zip(fa["claims"], fa["verifications"], rep["claims"]):
             print(f"   - {v['status']:<22} score={cr['score']:.3f} {c['text']!r}")
             for line in v["decision_trace"]:
-                if line.startswith(("NLI", "numbers", "no non", "contradicted", "supporting AND", "FINAL")):
+                if not line.startswith(("NLI single", "NLI window", "EXTRACTION", "QUALITY", "SEMANTIC")):
                     print("       ", line[:230])
         evid = {e["evidence_id"]: e for e in fa.get("evidence", [])}
         for (text, needle, _), c in zip(claims, fa["claims"]):
