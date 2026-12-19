@@ -197,7 +197,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .st-key-tq_header [data-testid="stColumn"]:not(:first-child) { flex: 0 0 auto !important; width: auto !important; }
 .tq-hstatus { display: flex; justify-content: flex-end; white-space: nowrap; }
 /* ---------- chat-first redesign (2026-12) ---------- */
-.tq-logo { display: inline-flex; line-height: 0; flex: none; }
+.tq-logo { display: inline-flex; line-height: 0; flex: none; color: var(--tq-text); }
 .tq-brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
 .tq-brand-sub { margin: 2px 0 14px 36px; font-size: 0.75rem; }
 .tq-topbar { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -283,6 +283,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   border: 1px solid var(--tq-border-strong) !important; box-shadow: var(--tq-shadow-pop); }
 [data-testid="stChatInput"]:focus-within { border-color: var(--tq-accent) !important; }
 [data-testid="stChatInput"] textarea { font-size: 1rem !important; }
+[data-testid="stChatInput"] > div, [data-testid="stChatInput"] [data-baseweb="textarea"], [data-testid="stChatInput"] [data-baseweb="base-input"],
+[data-testid="stChatInput"] textarea { background: transparent !important; color: var(--tq-text) !important; border-color: transparent !important; }
+[data-testid="stChatInput"] textarea::placeholder { color: var(--tq-text-muted) !important; }
 [data-testid="stChatInputSubmitButton"] { background: var(--tq-accent) !important; border-radius: 999px !important; color: var(--tq-accent-text) !important; }
 .st-key-tq_ask_conflicts, .st-key-tq_answer_foot { margin-left: 46px; width: calc(100% - 46px) !important; }
 .st-key-tq_ask_conflicts [data-testid="stAlertContainer"] p { font-size: 0.875rem !important; }
