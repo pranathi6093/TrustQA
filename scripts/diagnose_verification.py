@@ -28,20 +28,60 @@ from trustqa.retrieval.retriever import Retriever  # noqa: E402
 from trustqa.verification.answer_verifier import verify_answer_report  # noqa: E402
 
 
-def main(question: str, claims: list[str]) -> None:
+CASES = [
+    ("How many identical layers make up the Transformer's encoder stack?",
+     ["The encoder is composed of a stack of N = 6 identical layers.",
+      "The Transformer's encoder stack is composed of six identical layers."]),
+    ("What attention variants do Gemma 2B and Mistral 7B use instead of standard multi-head attention?",
+     ["Gemma 2B uses multi-query attention.", "Mistral 7B uses grouped-query attention."]),
+    ("What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+     ["The Transformer (big) model achieves a BLEU score of 41.8 on the WMT 2014 English-to-French task."]),
+]
+
+
+def run(cfg, retriever, nli, question: str, claims: list[str], cite: int = 3) -> None:
+    print("\n\n################", question)
+    res = retriever.search(question)
+    for i, ev in enumerate(res.evidence, 1):
+        print(f"E{i} {ev.document.filename} p.{ev.page_nums} ({len(ev.content.text_representation)} chars) :: "
+              f"{ev.content.text_representation[:300]!r}")
+    ids = [f"E{i}" for i in range(1, min(cite, len(res.evidence)) + 1)]
+    llm = FakeLLM(answer_json(" ".join(claims), claims=tuple((c, ids, any(ch.isdigit() for ch in c)) for c in claims)))
+    gen = generate_answer(question, res.evidence, cfg, client=llm, retriever=retriever)
+    rep = verify_answer_report(gen, res.evidence, cfg, retriever=retriever)
+    fa = rep.final_answer
+    print("=== answer status:", fa.status, "| answer score", rep.answer_score)
+    for c, cr in zip(fa.claims, rep.claims):
+        print(f"--- claim: {c.text!r}\n    status={cr.status} semantic={cr.semantic_status} score={cr.score} "
+              f"semantic_score={cr.semantic_score} factors={cr.score_factors} truncated_pairs={cr.truncated_pairs}")
+        print("    quality:", cr.quality_actions, cr.quality_reasons)
+        for cit in fa.citations:
+            if cit.claim_id == c.claim_id:
+                v = cit.validation
+                print("    citation", cit.evidence_id[-6:], "valid" if v and v.is_valid else "INVALID",
+                      v.failure_reasons if v else None)
+    print("=== nli run:", json.dumps(rep.nli, default=str)[:3000])
+    print("=== direct NLI probes (premise = cited evidence text):")
+    for i, ev in enumerate(res.evidence[:cite], 1):
+        text = ev.content.text_representation
+        for c in claims:
+            p = nli.predict([(text, c)])[0]
+            print(f"    E{i} len={nli.pair_length(text, c)}/{nli.max_length} {c[:60]!r} -> "
+                  + ", ".join(f"{k.value}={v:.3f}" for k, v in p.items()))
+
+
+def main() -> None:
+    from trustqa.verification.nli_verifier import get_nli_model
+
     cfg = load_config(load_dotenv_file=False)
     retriever = Retriever(cfg)
-    res = retriever.search(question)
-    print("=== evidence")
-    for i, ev in enumerate(res.evidence, 1):
-        print(f"E{i} {ev.document.filename} p.{[p.page_num for p in ev.provenance]} :: {ev.text[:400]!r}\n")
-    llm = FakeLLM(answer_json(" ".join(claims), claims=tuple((c, ["E1"], False) for c in claims)))
-    gen = generate_answer(question, res.evidence, cfg, client=llm, retriever=retriever)
-    print("=== generated claims", [(c.text, c.evidence_ids) for c in gen.claims])
-    rep = verify_answer_report(gen, res.evidence, cfg, retriever=retriever)
-    print("=== report")
-    print(json.dumps(json.loads(rep.model_dump_json()), indent=1)[:20000])
+    nli = get_nli_model(cfg)
+    print("NLI", nli.model_id, "labels", nli.id2label, "max_length", nli.max_length)
+    print("sanity:", nli.predict([("The encoder is composed of a stack of N = 6 identical layers.",
+                                   "The encoder has six identical layers.")]))
+    for q, claims in CASES:
+        run(cfg, retriever, nli, q, claims)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:])
+    main()
