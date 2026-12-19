@@ -149,8 +149,12 @@ evaluation framework and every configuration option.
 
 What the hosted profile ([`configs/cloud.yaml`](configs/cloud.yaml)) changes, and why: Ollama can't run on free
 hosts, so generation goes to Groq's OpenAI-compatible API (`openai/gpt-oss-120b`, structured JSON output); the
-reranker and NLI verifier are swapped for smaller cross-encoders and PDFs are parsed with PyMuPDF instead of
-Docling so the app fits in a free instance's memory. The pipeline code is identical.
+reranker and NLI verifier are swapped for smaller models (MiniLM cross-encoder, DeBERTa-v3-base NLI) and PDFs are
+parsed with PyMuPDF instead of Docling so the app fits in a free instance's memory. Because a smaller NLI model is
+less reliable on long passages, the hosted profile also judges each claim on the cited chunk's sentence windows, lets
+only cited passages veto a claim on wording (numbers from any passage still can), and accepts a value stated in cited
+text unless NLI contradicts it. The pipeline code is identical; the "End-to-end demo check" workflow tests the hosted
+profile with the real models.
 
 ## Repository layout
 
