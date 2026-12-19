@@ -79,7 +79,7 @@ ABOUT = ("A college NLP project by Deepti Katti, Dhanishka, Pranathi and Keerthi
          '<a href="https://github.com/pranathi6093/TrustQA" target="_blank">Source code on GitHub</a>')
 
 
-def _notice(state: BootstrapState) -> None:
+def _notice(state: BootstrapState) -> bool:
     def render() -> None:
         if not os.environ.get("GROQ_API_KEY"):
             st.warning("This deployment has no GROQ_API_KEY secret, so questions cannot be answered yet.",
@@ -91,6 +91,7 @@ def _notice(state: BootstrapState) -> None:
 
     if state.done:
         render()
+        return False
     else:
         @st.fragment(run_every=5)
         def live() -> None:
@@ -100,6 +101,7 @@ def _notice(state: BootstrapState) -> None:
                 st.rerun()
 
         live()
+        return True
 
 
 base_url, boot = _backend()
