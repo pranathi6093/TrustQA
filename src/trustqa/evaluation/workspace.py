@@ -118,9 +118,9 @@ class Models:
     def llm_client(self, cfg: TrustQAConfig):
         if self.llm_client_factory is not None:
             return self.llm_client_factory(cfg)
-        from trustqa.generation.llm_client import OllamaClient
+        from trustqa.generation.llm_client import make_llm_client
 
-        return OllamaClient(cfg)
+        return make_llm_client(cfg)
 
     def pipeline(self, cfg: TrustQAConfig):
         if self.pipeline_factory is not None:
