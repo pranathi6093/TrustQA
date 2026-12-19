@@ -298,6 +298,10 @@ class APIConfig(_Section):
     page_render_dpi: int = Field(default=110, ge=36, le=200)   # source viewer default
     max_render_dpi: int = Field(default=200, ge=36, le=300)
     staging_max_age_hours: PositiveInt = 24      # unprocessed uploads older than this are removed at startup
+    # shared public deployments: uploads sent with the X-TrustQA-Owner header are visible and searchable only by
+    # that visitor, and removed after this many hours without use (see trustqa.api.owners)
+    private_uploads: bool = False
+    private_upload_ttl_hours: float = Field(default=6.0, gt=0)
 
     @model_validator(mode="after")
     def _check(self) -> "APIConfig":

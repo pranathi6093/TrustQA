@@ -22,15 +22,17 @@ Everything that loads a model or writes the index is a job, so no HTTP request b
 from __future__ import annotations
 
 import re
+import threading
 from contextlib import asynccontextmanager
 from typing import Annotated, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, Path, Query, Request, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Path, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from trustqa.api.health import health_report
 from trustqa.api.jobs import JobManager, QueueFull
+from trustqa.api.owners import OWNER_HEADER, owner_key
 from trustqa.api.models import (
     DOC_ID_PATTERN,
     JOB_ID_PATTERN,
@@ -99,6 +101,10 @@ def _status_for(e: TrustQAError) -> int:
     return 500
 
 
+# visitor token; only read when api.private_uploads is on (see trustqa.api.owners)
+OwnerHeader = Annotated[Optional[str], Header(alias=OWNER_HEADER, description="visitor token (api.private_uploads)")]
+
+
 def create_app(service: Optional[TrustQAService] = None, *, config: Optional[TrustQAConfig] = None,
                jobs: Optional[JobManager] = None, allowed_hosts: tuple[str, ...] = LOOPBACK_HOSTS,
                ollama_http=None, ram_probe=None) -> FastAPI:
@@ -108,11 +114,30 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
     jobs = jobs or JobManager(workers=cfg.limits.max_concurrent_jobs, max_queued=cfg.api.max_queued_jobs,
                               history=cfg.api.job_history)
     max_request = cfg.limits.max_upload_bytes * cfg.api.max_files_per_request + 1024 * 1024
+    private = cfg.api.private_uploads
+
+    def who(token: Optional[str]) -> Optional[str]:
+        return owner_key(token) if private else None
+
+    def job_visible(st: JobStatus, owner: Optional[str]) -> bool:
+        return not private or st.params.get("owner") in (None, owner)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         service.cleanup_staging()
+        stop = threading.Event()
+        if private:      # expired private uploads are removed every 15 minutes
+            def purge_loop() -> None:
+                while True:
+                    try:
+                        service.purge_expired_uploads()
+                    except Exception:  # noqa: BLE001 - never kills the loop; retried next round
+                        log.exception("purging expired private uploads failed")
+                    if stop.wait(900):
+                        return
+            threading.Thread(target=purge_loop, name="trustqa-purge", daemon=True).start()
         yield
+        stop.set()
         jobs.shutdown(wait=False)
 
     app = FastAPI(title="TrustQA API", version=API_VERSION, description=DESCRIPTION, openapi_tags=TAGS,
@@ -180,11 +205,14 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
                 f.file.close()
         return out
 
-    def _process(req: ProcessRequest) -> JobStatus:
+    def _process(req: ProcessRequest, owner: Optional[str] = None) -> JobStatus:
         staged = [service.staged(u) for u in req.upload_ids]          # 404/422 now, not inside the job
         params = {"files": [s.filename for s in staged], "upload_ids": req.upload_ids, "force": req.force,
                   "parser": req.parser}
-        return submit(JobKind.INGEST, lambda ctx: service.ingest(ctx, req.upload_ids, req.force, req.parser), params)
+        if owner:
+            params["owner"] = owner
+        return submit(JobKind.INGEST,
+                      lambda ctx: service.ingest(ctx, req.upload_ids, req.force, req.parser, owner=owner), params)
 
     @app.post("/documents/upload", response_model=UploadResponse, tags=["documents"], responses=ERRORS,
               summary="Upload PDFs (staging + validation)",
@@ -201,8 +229,8 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
               description="Ingests each staged upload (Phase 2: validation, registration, classification, Docling or "
                           "PyMuPDF, OCR, tables, quality) and then indexes the documents (Phase 3 chunking via the "
                           "tokenizer gate, Phase 4 index). Per-file failures are reported in the job result.")
-    def process_documents(req: ProcessRequest) -> JobStatus:
-        return _process(req)
+    def process_documents(req: ProcessRequest, x_owner: OwnerHeader = None) -> JobStatus:
+        return _process(req, who(x_owner))
 
     @app.post("/ingest", response_model=IngestResponse, status_code=202, tags=["documents"],
               responses={**ERRORS, 422: {"description": "No file was accepted", "model": IngestResponse}},
@@ -211,26 +239,29 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
                           "for the accepted files (same handlers, no separate implementation).")
     def ingest(files: Annotated[list[UploadFile], File(description="PDF files")],
                force: Annotated[bool, Form()] = False,
-               parser: Annotated[Optional[str], Form(pattern="^(docling|pymupdf)$")] = None):
+               parser: Annotated[Optional[str], Form(pattern="^(docling|pymupdf)$")] = None,
+               x_owner: OwnerHeader = None):
         up = _upload(files)
         if not up.accepted:
             return JSONResponse(status_code=422, content=IngestResponse(upload=up).model_dump(mode="json"))
         job = _process(ProcessRequest(upload_ids=[a.upload_id for a in up.accepted], force=force,
-                                      parser=parser))  # type: ignore[arg-type]
+                                      parser=parser), who(x_owner))  # type: ignore[arg-type]
         return IngestResponse(upload=up, job=job)
 
     @app.get("/documents", response_model=DocumentList, tags=["documents"], summary="List documents",
              description="Every registered document with its processing status, document-level warning count and "
                          "index state (indexed / stale / not_indexed).")
-    def list_documents() -> DocumentList:
-        return service.list_documents()
+    def list_documents(x_owner: OwnerHeader = None) -> DocumentList:
+        return service.list_documents(who(x_owner))
 
     @app.get("/documents/{doc_id}", response_model=DocumentDetail, tags=["documents"], responses=ERRORS,
              summary="Document details and extraction warnings",
              description="Document record, per-page summary (type, rotation, extraction methods, OCR engine and raw "
                          "uncalibrated OCR score), and every extraction warning at document, page, element, table and "
                          "cell level (`is_ocr_quality` marks OCR-quality warnings), plus chunk and index state.")
-    def document_detail(doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN)]) -> DocumentDetail:
+    def document_detail(doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN)], x_owner: OwnerHeader = None
+                        ) -> DocumentDetail:
+        service.check_visible(doc_id, who(x_owner))
         return service.document_detail(doc_id)
 
     @app.get("/documents/{doc_id}/pages/{page_num}/image", tags=["documents"], responses={
@@ -242,7 +273,9 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
     def page_image(doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN)],
                    page_num: Annotated[int, Path(ge=1)],
                    bbox: Annotated[list[str], Query(description="x0,y0,x1,y1 in PDF points (repeatable)")] = [],
-                   dpi: Annotated[Optional[int], Query(ge=36, le=300)] = None) -> Response:
+                   dpi: Annotated[Optional[int], Query(ge=36, le=300)] = None,
+                   x_owner: OwnerHeader = None) -> Response:
+        service.check_visible(doc_id, who(x_owner))
         boxes = []
         for b in bbox[:50]:
             if not _BBOX.match(b):
@@ -257,39 +290,45 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
               summary="Hybrid retrieval only (job)",
               description="Dense + BM25 -> RRF -> reranker. The result has the evidence records (per-stage ranks and "
                           "raw scores in `scores`) and the per-stage candidate lists.")
-    def retrieve(req: RetrieveRequest) -> JobStatus:
-        return submit(JobKind.RETRIEVE, lambda ctx: service.retrieve(ctx, req.query), {"query": req.query})
+    def retrieve(req: RetrieveRequest, x_owner: OwnerHeader = None) -> JobStatus:
+        owner = who(x_owner)
+        params = {"query": req.query, **({"owner": owner} if owner else {})}
+        return submit(JobKind.RETRIEVE, lambda ctx: service.retrieve(ctx, req.query, owner=owner), params)
 
     ask_description = ("Retrieve -> generate (D-01 local LLM, one call) -> verify independently (NLI, numbers, "
                        "citations, conflicts; no LLM). Stages: retrieval, generation, verification. The result holds "
                        "the Phase 6 `VerificationReport` (FinalAnswer + uncalibrated scores), retrieval diagnostics "
                        "and the generation summary.")
 
-    def _ask(req: AskRequest) -> JobStatus:
-        return submit(JobKind.ASK, lambda ctx: service.ask(ctx, req.question), {"question": req.question})
+    def _ask(req: AskRequest, owner: Optional[str] = None) -> JobStatus:
+        params = {"question": req.question, **({"owner": owner} if owner else {})}
+        return submit(JobKind.ASK, lambda ctx: service.ask(ctx, req.question, owner=owner), params)
 
     @app.post("/ask_trustqa", response_model=JobStatus, status_code=202, tags=["questions"], responses=ERRORS,
               summary="Ask a question (job)", description=ask_description)
-    def ask_trustqa(req: AskRequest) -> JobStatus:
-        return _ask(req)
+    def ask_trustqa(req: AskRequest, x_owner: OwnerHeader = None) -> JobStatus:
+        return _ask(req, who(x_owner))
 
     @app.post("/query", response_model=JobStatus, status_code=202, tags=["questions"], responses=ERRORS,
               summary="Ask a question (alias of /ask_trustqa)",
               description="Alias of `POST /ask_trustqa`: same handler, same request body and job result.")
-    def query(req: AskRequest) -> JobStatus:
-        return _ask(req)
+    def query(req: AskRequest, x_owner: OwnerHeader = None) -> JobStatus:
+        return _ask(req, who(x_owner))
 
     # ------------------------------------------------------------------ jobs
     @app.get("/jobs", response_model=list[JobStatus], tags=["jobs"], summary="List jobs (newest first)",
              description="Results are omitted unless `include_results=true`.")
-    def list_jobs(include_results: bool = False) -> list[JobStatus]:
-        return jobs.list(include_results)
+    def list_jobs(include_results: bool = False, x_owner: OwnerHeader = None) -> list[JobStatus]:
+        owner = who(x_owner)
+        return [j for j in jobs.list(include_results) if job_visible(j, owner)]
 
     @app.get("/jobs/{job_id}", response_model=JobStatus, tags=["jobs"], responses=ERRORS, summary="Job status",
              description="`state`: queued | running | done | failed; `stage`: current stage; `result` when done; "
                          "`error` (code, message, details) when failed.")
-    def get_job(job_id: Annotated[str, Path(pattern=JOB_ID_PATTERN)]) -> JobStatus:
+    def get_job(job_id: Annotated[str, Path(pattern=JOB_ID_PATTERN)], x_owner: OwnerHeader = None) -> JobStatus:
         st = jobs.get(job_id)
+        if st is not None and not job_visible(st, who(x_owner)):
+            st = None
         if st is None:
             raise HTTPException(status_code=404, detail={"code": "NOT_FOUND", "message": f"job {job_id} not found "
                                                          "(unknown, pruned from history, or the backend restarted)"})
