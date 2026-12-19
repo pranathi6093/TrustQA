@@ -15,7 +15,6 @@ chunking:
   child_budget_tokenizers: [cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small]
 
 limits:
-  max_upload_mb: 25
   max_pages_per_pdf: 100
   llm_timeout_s: 120
   max_loaded_models: 3           # the three small models fit together
