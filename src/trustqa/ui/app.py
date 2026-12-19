@@ -541,7 +541,31 @@ PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
             ("menu_book", "Cite", "each claim links to its PDF page"))
 
 
+SCROLL_TOP_JS = """<script>(function () {
+  // A root st.chat_input makes Streamlit pin the page to the bottom, so the welcome screen opened scrolled
+  // past the header and tabs. While the welcome screen shows and the visitor has not scrolled themselves,
+  // keep it at the top. Installed once per page; it idles when the welcome screen is gone.
+  if (window.__tqTopGuard) return;
+  window.__tqTopGuard = true;
+  var moved = false;
+  var box = function () { return document.querySelector('[data-testid="stAppScrollToBottomContainer"]'); };
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      // a click counts only on the scrollbar itself (its target is the scroll box)
+      if (document.querySelector(".tq-welcome") && (ev !== "pointerdown" || e.target === box())) moved = true;
+    }, { capture: true, passive: true });
+  });
+  setInterval(function () {
+    if (!document.querySelector(".tq-welcome")) { moved = false; return; }
+    var b = box();
+    if (b && !moved && b.scrollTop > 0) b.scrollTop = 0;
+  }, 120);
+})();</script>"""
+
+
 def _welcome() -> None:
+    with st.container(key="tq_scroll_top"):
+        st.html(SCROLL_TOP_JS, unsafe_allow_javascript=True)
     steps = "".join(f'<div class="tq-pipe-step">{C.icon(ic)}<div><div class="tq-pipe-step-title">{escape(t)}</div>'
                     f'<div class="tq-pipe-step-text">{escape(d)}</div></div></div>' for ic, t, d in PIPELINE)
     C.block(f'<div class="tq-welcome">{C.logo(48)}<div class="tq-welcome-title">What would you like to know?</div>'
@@ -580,7 +604,8 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
         if not job and not active:
             _welcome()
             _examples()
-            if docs is not None and not any(d["index_state"] == "indexed" for d in docs["documents"]):
+            if (docs is not None and not st.session_state.get("tq_loading")
+                    and not any(d["index_state"] == "indexed" for d in docs["documents"])):
                 st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
                         "backend decides.")
     if job:
@@ -1017,7 +1042,8 @@ def _explorer_run(view: V.AnswerView) -> None:
 # --------------------------------------------------------------------------- entry point
 def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], None]] = None,
          about: Optional[str] = None) -> None:
-    """``notice``: optional callable rendered under the header (the hosted demo shows its loading state).
+    """``notice``: optional callable rendered under the header (the hosted demo shows its loading state); it
+    returns True while the app is still loading, which hides the empty-library hint meanwhile.
     ``about``: optional trusted HTML for the foot of the sidebar (credits, links)."""
     st.set_page_config(page_title="TrustQA", page_icon=C.favicon(), layout="wide",
                        initial_sidebar_state="expanded")
@@ -1028,8 +1054,7 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     if "tq_health" not in st.session_state:       # the first /health fetch, before the header chip needs it
         _refresh_health(client)
     C.header("TrustQA", "Verified answers from your PDFs", C.health_chip(st.session_state.get("tq_health")))
-    if notice is not None:
-        notice()
+    st.session_state["tq_loading"] = bool(notice()) if notice is not None else False
     docs, docs_error = _fetch_docs(client)
     _sidebar(client, docs, about)
     _jobs_panel(client)
