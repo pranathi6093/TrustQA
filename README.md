@@ -4,7 +4,7 @@
 
 **Ask questions across your PDFs and get answers that are checked claim by claim against the source pages.**
 
-[![Live demo](https://img.shields.io/badge/Live_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](#live-demo)
+[![Live demo](https://img.shields.io/badge/Live_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://trust-q-a.streamlit.app/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-790%2B-2EA44F)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -24,7 +24,7 @@ questions over 5 well-known ML papers.
 
 ## Live demo
 
-**▶ [Try TrustQA live](https://trustqa.streamlit.app)**  <!-- replace with the real URL after deploying -->
+**▶ [Try TrustQA live](https://trust-q-a.streamlit.app/)**
 
 The demo comes pre-loaded with five public papers (*Attention Is All You Need*, BERT, Gemma, Llama 2,
 Mistral 7B). Good questions to try:
