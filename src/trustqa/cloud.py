@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 import tarfile
 import threading
 import time
@@ -204,8 +205,17 @@ def restore_demo_library(archive: Path, data_dir: Path) -> Optional[dict]:
     archive, data_dir = Path(archive), Path(data_dir)
     marker = data_dir / "extracted" / LIBRARY_META          # written once this data dir was restored from an archive
     if marker.exists():
-        return json.loads(marker.read_text(encoding="utf-8"))
-    if not archive.is_file() or (data_dir / "extracted" / "registry.jsonl").exists():
+        current = json.loads(marker.read_text(encoding="utf-8"))
+        shipped = _archive_meta(archive)
+        if not shipped or shipped.get("index_build_id") == current.get("index_build_id"):
+            return current
+        # a newer library ships with this version of the app (e.g. rebuilt for other models): replace the restored
+        # one. Visitors' private uploads are temporary and go with it.
+        log.info("replacing the restored demo library %s with %s", current.get("index_build_id"),
+                 shipped.get("index_build_id"))
+        for part in _PARTS:
+            shutil.rmtree(data_dir / part, ignore_errors=True)
+    elif not archive.is_file() or (data_dir / "extracted" / "registry.jsonl").exists():
         return None                                         # no archive, or a library built here: leave it alone
     with tarfile.open(archive, "r:gz") as tar:
         members = [m for m in tar.getmembers() if m.name.split("/", 1)[0] in _PARTS]
@@ -216,6 +226,14 @@ def restore_demo_library(archive: Path, data_dir: Path) -> Optional[dict]:
     log.info("restored the pre-built demo library (%d documents, built %s)", len(meta.get("documents", [])),
              meta.get("built_at"))
     return meta
+
+
+def _archive_meta(archive: Path) -> Optional[dict]:
+    if not Path(archive).is_file():
+        return None
+    with tarfile.open(archive, "r:gz") as tar:
+        f = tar.extractfile(LIBRARY_META)
+        return json.loads(f.read().decode("utf-8")) if f else None
 
 
 def _relocate_registry(data_dir: Path) -> None:
