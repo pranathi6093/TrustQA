@@ -81,6 +81,8 @@ class HFNLIModel(_HFModel):
         m = _load_local_first(AutoModelForSequenceClassification.from_pretrained, self.model_id, self.allow_download,
                               self._what, revision=self._revision_cfg, cache_dir=self.cache_dir)
         self._labels = label_map_from_config(m.config.id2label)
+        if self.device == "cpu" and getattr(m, "dtype", None) is not None and str(m.dtype) != "torch.float32":
+            m = m.float()      # some checkpoints are stored in float16, which is many times slower on a CPU
         m.to(self.device)
         return m
 
