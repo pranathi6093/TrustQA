@@ -159,9 +159,9 @@ class TrustQAService:
     @property
     def client(self):
         if self._client is None:
-            from trustqa.generation.llm_client import OllamaClient
+            from trustqa.generation.llm_client import make_llm_client
 
-            self._client = OllamaClient(self.cfg)
+            self._client = make_llm_client(self.cfg)
         return self._client
 
     def _registry(self):

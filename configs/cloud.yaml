@@ -1,0 +1,49 @@
+# TrustQA hosted demo profile (Streamlit Community Cloud), layered over configs/default.yaml.
+# deploy/streamlit_app.py sets TRUSTQA_CONFIG to this file.
+#
+# Why it differs from the evaluated configuration (default.yaml):
+#   * Free hosts cannot run Ollama, so the LLM is a hosted OpenAI-compatible API (Groq's free tier). The key is
+#     read from the GROQ_API_KEY secret and never stored here.
+#   * Free hosts have roughly 2-3 GB of RAM, so the reranker and the NLI verifier are smaller models and PDFs
+#     are parsed with PyMuPDF (+ Tesseract for scanned pages) instead of Docling.
+# The evaluation results in the README were measured with default.yaml, not with this profile.
+
+ingestion:
+  parser: pymupdf
+
+chunking:
+  child_budget_tokenizers: [cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small]
+
+limits:
+  max_upload_mb: 25
+  max_pages_per_pdf: 100
+  llm_timeout_s: 120
+  max_loaded_models: 3           # the three small models fit together
+
+models:
+  device: cpu
+  reranker:
+    model_id: cross-encoder/ms-marco-MiniLM-L6-v2
+    batch_size: 16
+  nli:
+    model_id: cross-encoder/nli-deberta-v3-small
+    batch_size: 8
+
+generation:
+  provider: openai_compatible
+  model_id: openai/gpt-oss-120b
+  model_digest: null
+  base_url: https://api.groq.com/openai/v1
+  api_key_env: GROQ_API_KEY
+  response_format: json_schema
+  extra_body:
+    reasoning_effort: low
+  max_output_tokens: 2048
+  unload_after_generation: false
+  model_ram_gb: null
+
+verification:
+  unload_retrieval_models: false   # small models: keep them warm between questions
+
+logging:
+  to_file: false

@@ -222,9 +222,12 @@ class ModelsConfig(_Section):
 
 
 class GenerationConfig(_Section):
-    """One fixed primary LLM (D-01): a local model served by Ollama. Single provider only."""
+    """The primary LLM. D-01: a local model served by Ollama (the evaluated configuration).
 
-    provider: Optional[Literal["ollama"]] = None
+    ``openai_compatible`` (added for the hosted demo) sends the same requests to any OpenAI-compatible
+    chat completions API, e.g. Groq's free tier. Its key is read from the env var named by ``api_key_env``."""
+
+    provider: Optional[Literal["ollama", "openai_compatible"]] = None
     model_id: Optional[str] = None
     model_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     base_url: str = "http://localhost:11434"
@@ -243,6 +246,10 @@ class GenerationConfig(_Section):
     include_parent_context: bool = False
     truncation_margin_tokens: int = Field(default=64, ge=0)
     use_cache: bool = True
+    # openai_compatible only: how the JSON schema is requested, and extra provider-specific body fields
+    # (e.g. {"reasoning_effort": "low"} for reasoning models). Never holds secrets.
+    response_format: Literal["json_schema", "json_object"] = "json_schema"
+    extra_body: dict[str, Any] = Field(default_factory=dict)
 
     @property
     def is_configured(self) -> bool:

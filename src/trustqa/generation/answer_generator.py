@@ -36,7 +36,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from trustqa.config import TrustQAConfig, load_config
 from trustqa.exceptions import ConfigError, GenerationError, LLMOutputError
 from trustqa.generation.claim_decomposer import ClaimDecomposer, check_answer_text, page_references
-from trustqa.generation.llm_client import PROVIDER, LLMClient, LLMResponse, OllamaClient
+from trustqa.generation.llm_client import PROVIDER, LLMClient, LLMResponse, make_llm_client
 from trustqa.generation.prompts import (
     PROMPT_VERSION,
     AnswerDraft,
@@ -139,7 +139,7 @@ class AnswerGenerator:
         if self.gen.prompt_version != PROMPT_VERSION:
             raise ConfigError(f"generation.prompt_version is {self.gen.prompt_version!r} but the prompts module is "
                               f"{PROMPT_VERSION!r}; cached responses would be keyed under the wrong prompt version")
-        self.client: LLMClient = client or OllamaClient(self.cfg)
+        self.client: LLMClient = client or make_llm_client(self.cfg)
         self.assert_current = assert_current
         self.parent_lookup = parent_lookup
         self.decomposer = ClaimDecomposer(self.gen.claim_decomposition, self.client)
@@ -180,9 +180,10 @@ class AnswerGenerator:
         tokens_out = [r.output_tokens for r in responses if r.output_tokens is not None]
         version = extra["ollama_version"]
         return GenerationMetadata(
-            provider=PROVIDER, model_id=g.model_id or "", prompt_version=g.prompt_version,
+            provider=g.provider or PROVIDER, model_id=g.model_id or "", prompt_version=g.prompt_version,
             temperature=float(g.temperature), max_output_tokens=g.max_output_tokens,
-            api_version=f"ollama {version}" if isinstance(version, str) else None, extra_params=extra,
+            api_version=(f"ollama {version}" if (g.provider or PROVIDER) == PROVIDER else version)
+            if isinstance(version, str) else None, extra_params=extra,
             input_tokens=sum(tokens_in) if tokens_in else None, output_tokens=sum(tokens_out) if tokens_out else None)
 
     def _conflicts(self, drafts: Sequence[DraftConflict], answer_id: str, ctx: EvidenceContext

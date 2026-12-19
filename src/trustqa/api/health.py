@@ -37,16 +37,16 @@ TESSERACT_CACHE_S = 300
 
 
 def ollama_status(cfg: TrustQAConfig, http: Optional[httpx.Client] = None, timeout_s: float = 3.0) -> ComponentStatus:
-    from trustqa.generation.llm_client import OllamaClient
+    from trustqa.generation.llm_client import make_llm_client
 
     g = cfg.generation
-    detail = {"base_url": g.base_url, "model_id": g.model_id, "configured_digest": g.model_digest,
+    detail = {"provider": g.provider, "base_url": g.base_url, "model_id": g.model_id, "configured_digest": g.model_digest,
               "reachable": False, "model_present": False, "installed_digest": None, "digest_matches": None,
               "server_version": None, "loaded_models": None}
     own = http is None
     http = http or httpx.Client(base_url=g.base_url, timeout=httpx.Timeout(timeout_s, connect=timeout_s))
     try:
-        client = OllamaClient(cfg, http=http, use_cache=False)
+        client = make_llm_client(cfg, http=http, use_cache=False)
         try:
             info = client.model_info()
         except ModelLoadError as e:                       # reachable, but model missing or wrong digest

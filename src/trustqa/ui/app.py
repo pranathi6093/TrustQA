@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from html import escape
-from typing import Optional
+from typing import Callable, Optional
 
 import streamlit as st
 
@@ -184,12 +184,19 @@ def _sidebar(client: TrustQAClient) -> None:
             st.caption(f"API: {client.base_url}")
             if "error" not in h:
                 od = h["ollama"]["detail"]
-                st.caption(f"Ollama {od.get('server_version') or 'version unknown'} at {od.get('base_url')}; "
-                           f"installed digest {od.get('installed_digest') or 'none'}; configured digest "
-                           f"{od.get('configured_digest') or 'none'}")
+                if _hosted_llm(od):
+                    st.caption(f"Hosted LLM {od.get('model_id')} at {od.get('base_url')}")
+                else:
+                    st.caption(f"Ollama {od.get('server_version') or 'version unknown'} at {od.get('base_url')}; "
+                               f"installed digest {od.get('installed_digest') or 'none'}; configured digest "
+                               f"{od.get('configured_digest') or 'none'}")
                 for comp in ("ollama", "index", "ram", "tesseract"):
                     if h[comp].get("message"):
                         st.caption(f"{comp}: {h[comp]['message']}")
+
+
+def _hosted_llm(detail: dict) -> bool:
+    return detail.get("provider") == "openai_compatible"
 
 
 def _health_card(h: dict) -> None:
@@ -197,7 +204,8 @@ def _health_card(h: dict) -> None:
     read it from the sidebar markdown), grouped LLM / Models / Index / Resources."""
     ok = h["status"] == "ok"
     o, od = h["ollama"], h["ollama"]["detail"]
-    llm = (f"Ollama: {'reachable' if od.get('reachable') else 'unreachable'}; model {od.get('model_id')} "
+    llm_name = "Hosted LLM" if _hosted_llm(od) else "Ollama"
+    llm = (f"{llm_name}: {'reachable' if od.get('reachable') else 'unreachable'}; model {od.get('model_id')} "
            f"{'present' if od.get('model_present') else 'missing'}"
            + (f", digest {'matches' if od.get('digest_matches') else 'DIFFERS'}"
               if od.get("digest_matches") is not None else ""))
@@ -219,10 +227,11 @@ def _health_card(h: dict) -> None:
             + C.group("Models") + "".join(models)
             + C.group("Index") + C.health_row(idx["ok"], index)
             + C.group("Resources")
-            + C.health_row(h["ram"]["ok"], f"RAM available: {ram.get('available_gb')} GB "
-                                           f"(LLM needs {ram.get('llm_model_ram_gb')} GB)")
+            + C.health_row(h["ram"]["ok"], f"RAM available: {ram.get('available_gb')} GB"
+                                           + (f" (LLM needs {ram['llm_model_ram_gb']} GB)"
+                                              if ram.get("llm_model_ram_gb") else ""))
             + C.health_row(h["tesseract"]["ok"], f"Tesseract: {h['tesseract']['detail'].get('version') or 'not found'}"))
-    failing = [name for name, comp in (("Ollama", o), *h["models"].items(), ("index", idx), ("RAM", h["ram"]),
+    failing = [name for name, comp in ((llm_name, o), *h["models"].items(), ("index", idx), ("RAM", h["ram"]),
                                        ("Tesseract", h["tesseract"])) if not comp["ok"]]
     if failing:
         st.warning("Check: " + ", ".join(f"{n} weights" if n in h["models"] else n for n in failing), icon=":material/warning:")
@@ -436,7 +445,8 @@ FAILURE_HINT = {
     "INDEX_CONSISTENCY_ERROR": "The index no longer matches the documents: open Documents, press Refresh index, "
                                "then ask again.",
     "STALE_EVIDENCE": "The index changed while the question ran: ask again.",
-    "LLM_UNAVAILABLE": "The local language model could not be reached: check that Ollama is running, then ask again.",
+    "LLM_UNAVAILABLE": "The language model could not be reached (local: check that Ollama is running; hosted: "
+                       "check the API key and rate limits), then ask again.",
     "LLM_TIMEOUT": "The local language model took too long: close other applications to free memory, then ask again.",
     "MODEL_LOAD_ERROR": "A model could not be loaded: see Technical details in the sidebar (Check health).",
     "LLM_OUTPUT_ERROR": "The language model returned an unusable answer: ask again, possibly rephrased.",
@@ -447,6 +457,7 @@ FAILURE_HINT = {
 
 WELCOME = "Each answer is checked claim by claim against your PDFs, with the cited pages one click away."
 EXAMPLES = ("How many identical layers make up the Transformer's encoder stack?",
+            "What attention variants do Gemma 2B and Mistral 7B use instead of standard multi-head attention?",
             "What MMLU score did GPT-5 get?",
             "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?")
 
@@ -455,9 +466,18 @@ def _fill_question(text: str) -> None:
     st.session_state["tq_question"] = text
 
 
+PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
+            ("edit_note", "Answer", "LLM drafts claims that cite evidence"),
+            ("fact_check", "Verify", "NLI and number checks on every claim"),
+            ("menu_book", "Cite", "each claim links to its PDF page"))
+
+
 def _welcome() -> None:
+    steps = "".join(f'<div class="tq-pipe-step">{C.icon(ic)}<div><div class="tq-pipe-step-title">{escape(t)}</div>'
+                    f'<div class="tq-pipe-step-text">{escape(d)}</div></div></div>' for ic, t, d in PIPELINE)
     C.block('<div class="tq-welcome"><div class="tq-welcome-title">Ask your documents</div>'
-            f'<div class="tq-welcome-text">{escape(WELCOME)}</div></div>')
+            f'<div class="tq-welcome-text">{escape(WELCOME)}</div>'
+            f'<div class="tq-pipe">{steps}</div></div>')
 
 
 def _examples() -> None:
@@ -879,7 +899,8 @@ def _explorer_run(view: V.AnswerView) -> None:
 
 
 # --------------------------------------------------------------------------- entry point
-def main(client: Optional[TrustQAClient] = None) -> None:
+def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], None]] = None) -> None:
+    """``notice``: optional callable rendered under the header (the hosted demo shows its loading state)."""
     st.set_page_config(page_title="TrustQA", layout="wide", initial_sidebar_state="collapsed")
     client = _client(client)
     _init_state()
@@ -890,6 +911,8 @@ def main(client: Optional[TrustQAClient] = None) -> None:
     C.header("TrustQA", "Answers from your PDFs, verified claim by claim against the sources. Scores are "
                         "uncalibrated heuristic scores, not probabilities.",
              C.health_chip(st.session_state.get("tq_health")))
+    if notice is not None:
+        notice()
     _sidebar(client)
     _jobs_panel(client)
     tab_docs, tab_ask, tab_explorer = st.tabs(["Documents", "Ask", "Evidence Explorer"])

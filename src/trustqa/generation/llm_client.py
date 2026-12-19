@@ -225,6 +225,10 @@ def available_ram_bytes() -> Optional[int]:
 
 # --------------------------------------------------------------------------- Ollama client
 class OllamaClient:
+    provider = PROVIDER
+    chat_path = "/api/chat"
+    server_name = "Ollama"
+
     def __init__(self, config: Optional[TrustQAConfig] = None, *, http: Optional[httpx.Client] = None,
                  cache: Optional[ResponseCache] = None, use_cache: Optional[bool] = None,
                  sleep: Callable[[float], None] = time.sleep,
@@ -234,8 +238,9 @@ class OllamaClient:
         g = self.cfg.generation
         if not g.is_configured:
             raise ConfigError("generation.provider and generation.model_id must be set (D-01)")
-        if g.provider != PROVIDER:
-            raise ConfigError(f"unsupported generation.provider {g.provider!r}; V1 supports only {PROVIDER!r}")
+        if g.provider != self.provider:
+            raise ConfigError(f"generation.provider is {g.provider!r}; {type(self).__name__} serves "
+                              f"{self.provider!r} (use make_llm_client)")
         self.gen = g
         self.model_id: str = g.model_id  # type: ignore[assignment]
         self.timeout_s = float(self.cfg.limits.llm_timeout_s)
@@ -344,13 +349,13 @@ class OllamaClient:
         for attempt in range(1, attempts + 1):
             retry_after: Optional[float] = None
             try:
-                r = self._http.post("/api/chat", json=body, headers=self._auth, timeout=self.timeout_s)
+                r = self._http.post(self.chat_path, json=body, headers=self._auth, timeout=self.timeout_s)
             except httpx.TimeoutException as e:
-                raise LLMTimeoutError(f"Ollama call exceeded limits.llm_timeout_s={self.timeout_s:g} s",
+                raise LLMTimeoutError(f"{self.server_name} call exceeded limits.llm_timeout_s={self.timeout_s:g} s",
                                       details={"timeout_s": self.timeout_s, "attempt": attempt}) from e
             except httpx.TransportError as e:
-                last = LLMUnavailableError(f"cannot reach Ollama at {self.gen.base_url}: {type(e).__name__}",
-                                           details={"base_url": self.gen.base_url})
+                last = LLMUnavailableError(f"cannot reach {self.server_name} at {self.gen.base_url}: "
+                                           f"{type(e).__name__}", details={"base_url": self.gen.base_url})
             else:
                 if r.status_code == 200:
                     try:
@@ -358,22 +363,16 @@ class OllamaClient:
                     except ValueError as e:
                         raise LLMOutputError("Ollama returned a non-JSON response body",
                                              details={"body_head": r.text[:300]}) from e
-                    if not isinstance(data, dict) or data.get("error"):
-                        raise LLMError("Ollama returned an error object",
-                                       details={"error": (data or {}).get("error") if isinstance(data, dict) else None})
-                    msg = data.get("message")
-                    if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
-                        raise LLMOutputError("Ollama response has no message.content",
-                                             details={"keys": sorted(data)})
+                    self._check_body(data)
                     return data, attempt
                 text = r.text[:500]
                 if r.status_code == 404:
-                    raise ModelLoadError(f"Ollama does not have model {self.model_id!r} (HTTP 404)",
+                    raise ModelLoadError(f"{self.server_name} does not have model {self.model_id!r} (HTTP 404)",
                                          details={"body": text})
                 if r.status_code not in RETRYABLE_STATUS:
-                    raise LLMError(f"Ollama /api/chat returned HTTP {r.status_code}",
+                    raise LLMError(f"{self.server_name} {self.chat_path} returned HTTP {r.status_code}",
                                    details={"status": r.status_code, "body": text})
-                last = LLMUnavailableError(f"Ollama /api/chat returned HTTP {r.status_code}",
+                last = LLMUnavailableError(f"{self.server_name} {self.chat_path} returned HTTP {r.status_code}",
                                            details={"status": r.status_code, "body": text})
                 try:
                     retry_after = float(r.headers.get("Retry-After", ""))
@@ -388,6 +387,17 @@ class OllamaClient:
         assert last is not None
         last.details["attempts"] = attempts
         raise last
+
+    def _check_body(self, data: Any) -> None:
+        if not isinstance(data, dict) or data.get("error"):
+            raise LLMError("Ollama returned an error object",
+                           details={"error": (data or {}).get("error") if isinstance(data, dict) else None})
+        msg = data.get("message")
+        if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
+            raise LLMOutputError("Ollama response has no message.content", details={"keys": sorted(data)})
+
+    def _send_body(self, body: dict) -> dict:
+        return dict(body, keep_alive=self.gen.keep_alive)
 
     # ------------------------------------------------------------------ public API
     def complete(self, request: LLMRequest) -> LLMResponse:
@@ -410,13 +420,13 @@ class OllamaClient:
 
         pre_warnings = [w for w in [self._ram_warning()] if w is not None]
         info = self.model_info()
-        send = dict(body, keep_alive=self.gen.keep_alive)
+        send = self._send_body(body)
         t0 = time.perf_counter()
         raw, attempts = self._post_chat(send)
         latency = time.perf_counter() - t0
         if self.cache is not None:
             self.cache.put(self.model_id, self.gen.prompt_version, key, {
-                "format": CACHE_FORMAT, "key": key, "provider": PROVIDER, "model_id": self.model_id,
+                "format": CACHE_FORMAT, "key": key, "provider": self.provider, "model_id": self.model_id,
                 "prompt_version": self.gen.prompt_version, "purpose": request.purpose,
                 "model_digest": info["model_digest"], "server_version": info["server_version"],
                 "created_at": datetime.now(timezone.utc).isoformat(), "latency_s": round(latency, 3),
@@ -475,8 +485,144 @@ class OllamaClient:
 
     def describe(self) -> dict:
         """Settings recorded in GenerationMetadata (no secrets)."""
-        return {"provider": PROVIDER, "model_id": self.model_id, "configured_digest": self.gen.model_digest,
+        return {"provider": self.provider, "model_id": self.model_id, "configured_digest": self.gen.model_digest,
                 "base_url": self.gen.base_url, "options": self.options, "keep_alive": self.gen.keep_alive}
 
     def close(self) -> None:
         self._http.close()
+
+
+# --------------------------------------------------------------------------- hosted OpenAI-compatible client
+class OpenAICompatibleClient(OllamaClient):
+    """The same contract as ``OllamaClient`` against an OpenAI-compatible ``/chat/completions`` API.
+
+    Added for the hosted demo (Groq's free tier by default, see ``configs/cloud.yaml``): free hosts cannot run
+    Ollama. Cache, context budget, retries and warnings are inherited unchanged. Differences:
+
+    * ``generation.base_url`` includes the version prefix (e.g. ``https://api.groq.com/openai/v1``).
+    * The key is REQUIRED and read from the env var named by ``generation.api_key_env``; it is sent as a Bearer
+      header and never logged, cached or returned.
+    * The JSON schema goes in ``response_format`` (``json_schema``, best effort, or ``json_object``).
+    * There is no model digest, no RAM check and nothing to unload.
+    """
+
+    provider = "openai_compatible"
+    chat_path = "/chat/completions"
+    server_name = "LLM API"
+
+    def __init__(self, config: Optional[TrustQAConfig] = None, *, env: Optional[Mapping[str, str]] = None,
+                 **kwargs: Any) -> None:
+        super().__init__(config, env=env, **kwargs)
+        if not self._auth:
+            name = self.gen.api_key_env
+            raise ConfigError(f"the hosted LLM needs an API key: set the environment variable {name!r}"
+                              if name else "generation.api_key_env must name the env var holding the API key",
+                              details={"api_key_env": name})
+
+    def __repr__(self) -> str:
+        return f"OpenAICompatibleClient(model_id={self.model_id!r}, base_url={self.gen.base_url!r})"
+
+    @property
+    def options(self) -> dict[str, Any]:
+        g = self.gen
+        return {"temperature": g.temperature, "seed": g.seed, "max_completion_tokens": g.max_output_tokens,
+                **g.extra_body}
+
+    def request_body(self, request: LLMRequest) -> dict[str, Any]:
+        if self.gen.response_format == "json_schema":
+            fmt: dict[str, Any] = {"type": "json_schema", "json_schema": {
+                "name": _SAFE.sub("_", request.purpose) or "output", "schema": request.json_schema, "strict": False}}
+            system = request.system
+        else:
+            fmt = {"type": "json_object"}
+            system = (request.system + "\n\nReply with one JSON object that follows this JSON schema:\n"
+                      + json.dumps(request.json_schema, sort_keys=True))
+        return {"model": self.model_id, "stream": False, "response_format": fmt, **self.options,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": request.user}]}
+
+    def _send_body(self, body: dict) -> dict:
+        return body
+
+    def _check_body(self, data: Any) -> None:
+        if not isinstance(data, dict) or data.get("error"):
+            raise LLMError("the LLM API returned an error object",
+                           details={"error": (data or {}).get("error") if isinstance(data, dict) else None})
+        choices = data.get("choices")
+        msg = choices[0].get("message") if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
+        if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
+            raise LLMOutputError("the LLM API response has no choices[0].message.content",
+                                 details={"keys": sorted(data)})
+
+    def model_info(self) -> dict:
+        """Checks the key and that the model is served (``GET /models``). No digest exists for hosted models."""
+        if self._info is None:
+            data = self._get("/models").get("data") or []
+            ids = [m.get("id") for m in data if isinstance(m, dict)]
+            if ids and self.model_id not in ids:
+                raise ModelLoadError(f"the LLM API does not serve model {self.model_id!r}",
+                                     details={"model_id": self.model_id, "installed": ids[:50]})
+            self._info = {"server_version": self.gen.base_url, "model_digest": None, "size_bytes": None,
+                          "details": {}}
+        return self._info
+
+    def _get(self, path: str) -> dict:
+        try:
+            r = self._http.get(path, headers=self._auth, timeout=30.0)
+        except httpx.TransportError as e:
+            raise LLMUnavailableError(f"cannot reach the LLM API at {self.gen.base_url}: {type(e).__name__}",
+                                      details={"base_url": self.gen.base_url}) from e
+        if r.status_code in (401, 403):
+            raise LLMUnavailableError(f"the LLM API rejected the API key (HTTP {r.status_code})",
+                                      details={"status": r.status_code})
+        if r.status_code != 200:
+            raise LLMUnavailableError(f"LLM API {path} returned HTTP {r.status_code}",
+                                      details={"status": r.status_code, "body": r.text[:300]})
+        try:
+            return r.json()
+        except ValueError as e:
+            raise LLMUnavailableError(f"LLM API {path} returned a non-JSON body") from e
+
+    def loaded_models(self) -> Optional[list[str]]:
+        return None
+
+    def _ram_warning(self) -> Optional[ExtractionWarning]:
+        return None
+
+    def _response(self, request: LLMRequest, raw: dict, key: str, *, cache_hit: bool, latency_s: Optional[float],
+                  attempts: int, est: int, digest: Optional[str], version: Optional[str]) -> LLMResponse:
+        choice = (raw.get("choices") or [{}])[0]
+        usage = raw.get("usage") or {}
+        prompt_tokens = usage.get("prompt_tokens")
+        done = choice.get("finish_reason")
+        warnings: list[ExtractionWarning] = []
+        if done == "length":
+            warnings.append(_warn(OUTPUT_TRUNCATED, "the model stopped at max_completion_tokens "
+                                  "(finish_reason=length); the output is incomplete", Severity.ERROR,
+                                  max_completion_tokens=self.gen.max_output_tokens))
+        limit = self.prompt_budget_tokens - self.gen.truncation_margin_tokens
+        if isinstance(prompt_tokens, int) and prompt_tokens >= limit:
+            warnings.append(_warn(PROMPT_POSSIBLY_TRUNCATED,
+                                  f"prompt used {prompt_tokens} tokens, within {self.gen.truncation_margin_tokens} "
+                                  f"of the {self.prompt_budget_tokens}-token budget", Severity.ERROR,
+                                  prompt_tokens=prompt_tokens, num_ctx=self.gen.num_ctx))
+        timing = raw.get("usage") or {}
+        durations = {k: round(float(timing[f]), 3) for k, f in (("prompt_eval", "prompt_time"), ("eval", "completion_time"),
+                                                               ("total", "total_time"))
+                     if isinstance(timing.get(f), (int, float))}
+        cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+        return LLMResponse(
+            purpose=request.purpose, content=(choice.get("message") or {}).get("content") or "", model_id=self.model_id,
+            model_digest=digest, server_version=version, options=self.options, prompt_tokens=prompt_tokens,
+            prompt_cached_tokens=cached, output_tokens=usage.get("completion_tokens"), done_reason=done,
+            durations_s=durations, latency_s=latency_s, cache_hit=cache_hit, cache_key=key, attempts=attempts,
+            estimated_prompt_tokens=est, warnings=warnings, raw=raw)
+
+    def unload(self) -> bool:
+        return True                                   # nothing is resident in this process
+
+
+def make_llm_client(config: Optional[TrustQAConfig] = None, **kwargs: Any) -> OllamaClient:
+    """The client for ``generation.provider``: ``OllamaClient`` (D-01) or ``OpenAICompatibleClient``."""
+    cfg = config or load_config()
+    cls = OpenAICompatibleClient if cfg.generation.provider == OpenAICompatibleClient.provider else OllamaClient
+    return cls(cfg, **kwargs)
