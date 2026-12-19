@@ -380,6 +380,8 @@ def _upload_card(client: TrustQAClient) -> None:
     with st.container(border=True, key="tq_upload_card"):
         files = st.file_uploader("Add PDFs", type=["pdf"], accept_multiple_files=True, key="tq_uploader",
                                  help="PDF files only. The server enforces the size limit and validates each file.")
+        if st.session_state.get("tq_upload_note"):
+            st.caption(st.session_state["tq_upload_note"])
         with st.expander("Processing options"):
             c1, c2 = st.columns(2)
             force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
@@ -542,24 +544,48 @@ PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
 
 
 SCROLL_TOP_JS = """<script>(function () {
-  // A root st.chat_input makes Streamlit pin the page to the bottom, so the welcome screen opened scrolled
-  // past the header and tabs. While the welcome screen shows and the visitor has not scrolled themselves,
-  // keep it at the top. Installed once per page; it idles when the welcome screen is gone.
-  if (window.__tqTopGuard) return;
-  window.__tqTopGuard = true;
-  var moved = false;
+  // A root st.chat_input turns on Streamlit's "stick to bottom" scrolling for the whole page: the welcome
+  // screen opened scrolled past the header and tabs, and the Library tab jumped and fought the visitor's
+  // scrolling. Fighting it with timers is racy, so the page's scroll box simply refuses programmatic scrolls
+  // DOWN unless a conversation is on screen in the Chat tab (where following a new answer is wanted). The
+  // visitor's own scrolling is never affected, and a tab switch starts at the top. Installed once per page.
+  if (window.__tqScrollGuard) return;
+  window.__tqScrollGuard = true;
+  var native = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
   var box = function () { return document.querySelector('[data-testid="stAppScrollToBottomContainer"]'); };
-  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      // a click counts only on the scrollbar itself (its target is the scroll box)
-      if (document.querySelector(".tq-welcome") && (ev !== "pointerdown" || e.target === box())) moved = true;
-    }, { capture: true, passive: true });
-  });
-  setInterval(function () {
-    if (!document.querySelector(".tq-welcome")) { moved = false; return; }
+  var chatConversation = function () {
+    var tab = document.querySelector('[data-testid="stTabs"] [role="tab"][aria-selected="true"]');
+    return !document.querySelector(".tq-welcome") && !!tab && tab.innerText.trim() === "Chat";
+  };
+  var guard = function () {
     var b = box();
-    if (b && !moved && b.scrollTop > 0) b.scrollTop = 0;
-  }, 120);
+    if (!b || b.__tqGuarded) return;
+    b.__tqGuarded = true;
+    Object.defineProperty(b, "scrollTop", {
+      configurable: true,
+      get: function () { return native.get.call(this); },
+      set: function (v) { if (v <= native.get.call(this) || chatConversation()) native.set.call(this, v); }
+    });
+    native.set.call(b, 0);
+  };
+  var touched = false;                         // the visitor scrolled the welcome screen themselves
+  ["wheel", "touchmove", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.isTrusted) touched = true; }, { capture: true, passive: true });
+  });
+  var tick = function () {
+    guard();                                   // the box can be re-created on a full re-render
+    var welcome = document.querySelector(".tq-welcome");
+    if (!welcome) { touched = false; return; }
+    var b = box();
+    if (b && !touched && welcome.getClientRects().length && native.get.call(b) > 0) native.set.call(b, 0);
+  };
+  tick();
+  setInterval(tick, 300);
+  document.addEventListener("click", function (e) {
+    if (e.isTrusted && e.target.closest && e.target.closest('[data-testid="stTabs"] [role="tab"]')) {
+      var b = box(); if (b) native.set.call(b, 0);
+    }
+  }, { capture: true, passive: true });
 })();</script>"""
 
 
@@ -1041,10 +1067,11 @@ def _explorer_run(view: V.AnswerView) -> None:
 
 # --------------------------------------------------------------------------- entry point
 def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], None]] = None,
-         about: Optional[str] = None) -> None:
+         about: Optional[str] = None, upload_note: Optional[str] = None) -> None:
     """``notice``: optional callable rendered under the header (the hosted demo shows its loading state); it
     returns True while the app is still loading, which hides the empty-library hint meanwhile.
-    ``about``: optional trusted HTML for the foot of the sidebar (credits, links)."""
+    ``about``: optional trusted HTML for the foot of the sidebar (credits, links).
+    ``upload_note``: optional line under the upload box (the hosted demo explains that uploads are private)."""
     st.set_page_config(page_title="TrustQA", page_icon=C.favicon(), layout="wide",
                        initial_sidebar_state="expanded")
     client = _client(client)
@@ -1054,6 +1081,7 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     if "tq_health" not in st.session_state:       # the first /health fetch, before the header chip needs it
         _refresh_health(client)
     C.header("TrustQA", "Verified answers from your PDFs", C.health_chip(st.session_state.get("tq_health")))
+    st.session_state["tq_upload_note"] = upload_note
     st.session_state["tq_loading"] = bool(notice()) if notice is not None else False
     docs, docs_error = _fetch_docs(client)
     _sidebar(client, docs, about)
