@@ -46,3 +46,7 @@ verification:
 
 logging:
   to_file: false
+
+api:
+  private_uploads: true          # a visitor's uploads are visible and searchable only by that visitor
+  private_upload_ttl_hours: 6    # and removed after 6 hours without use

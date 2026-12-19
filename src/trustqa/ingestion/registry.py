@@ -105,5 +105,14 @@ class DocumentRegistry:
         self._save()
         return new
 
+    def remove(self, doc_id: str) -> Optional[DocumentRecord]:
+        """Forget a document and delete the registry's copy of its PDF (other outputs are the caller's)."""
+        rec = self._records.pop(doc_id, None)
+        if rec is not None:
+            if self.uploads_dir is not None:
+                (self.uploads_dir / f"{doc_id}.pdf").unlink(missing_ok=True)
+            self._save()
+        return rec
+
     def _save(self) -> None:
         write_jsonl(self.path, list(self._records.values()))

@@ -35,6 +35,7 @@ from typing import BinaryIO, Optional
 
 from trustqa.api.display import OCR_QUALITY_CODES
 from trustqa.api.jobs import JobContext, error_from_exception
+from trustqa.api.owners import OwnerStore
 from trustqa.api.models import (
     DOC_ID_PATTERN,
     UPLOAD_ID_PATTERN,
@@ -123,6 +124,8 @@ class TrustQAService:
         self.staging_dir = Path(self.cfg.paths.uploads_dir) / STAGING
         self.staging_dir.mkdir(parents=True, exist_ok=True)
         self._snapshots: dict[str, tuple[datetime, object]] = {}
+        # api.private_uploads: who may see which upload (None = every document is public, the local default)
+        self.owners = OwnerStore(self.cfg.paths.extracted_dir / "owners.json") if self.cfg.api.private_uploads else None
 
     # ------------------------------------------------------------------ reads from request threads
     def read_files(self, key: str, compute):
@@ -246,8 +249,11 @@ class TrustQAService:
 
     # ------------------------------------------------------------------ jobs: ingestion / indexing
     def ingest(self, ctx: JobContext, upload_ids: list[str], force: bool = False,
-               parser: Optional[str] = None) -> IngestResult:
+               parser: Optional[str] = None, owner: Optional[str] = None) -> IngestResult:
         items: list[IngestItem] = []
+        claim = self.owners is not None and owner is not None
+        public_before = ({r.document.doc_id for r in self._registry().all()
+                          if not self.owners.is_private(r.document.doc_id)} if claim else set())
         for i, upload_id in enumerate(upload_ids, start=1):
             try:                       # resolved per file: one missing upload never fails the others
                 up = self.staged(upload_id)
@@ -276,6 +282,8 @@ class TrustQAService:
                 if self.cfg.limits.cleanup_temp_files and self.cfg.ingestion.copy_uploads:
                     shutil.rmtree(up.path.parent, ignore_errors=True)
         ok = sorted({it.doc_id for it in items if it.doc_id})
+        if claim and ok:
+            self.owners.claim(ok, owner, was_public=public_before)
         index = None
         if ok:
             ctx.stage("indexing", documents=ok)
@@ -289,13 +297,16 @@ class TrustQAService:
             return IndexResult(index=_index_summary(self.manager.refresh()))
 
     # ------------------------------------------------------------------ jobs: retrieval / questions
-    def retrieve(self, ctx: JobContext, query: str) -> RetrieveResult:
+    def _hidden(self, owner: Optional[str]) -> Optional[frozenset[str]]:
+        return self.owners.hidden_for(owner) if self.owners is not None else None
+
+    def retrieve(self, ctx: JobContext, query: str, owner: Optional[str] = None) -> RetrieveResult:
         ctx.stage("retrieval")
         with self.lock:
-            res = self.retriever.search(query)
+            res = self.retriever.search(query, exclude_docs=self._hidden(owner))
         return RetrieveResult(query=query, evidence=res.evidence, diagnostics=_diagnostics(res))
 
-    def ask(self, ctx: JobContext, question: str) -> AskResult:
+    def ask(self, ctx: JobContext, question: str, owner: Optional[str] = None) -> AskResult:
         """Same calls and order as verification.ask_trustqa_report; composed to report stages."""
         from trustqa.generation.answer_generator import generate_answer
         from trustqa.verification.answer_verifier import verify_answer_report
@@ -303,7 +314,7 @@ class TrustQAService:
         with self.lock:
             ctx.stage("retrieval")
             t = time.perf_counter()
-            res = self.retriever.search(question)
+            res = self.retriever.search(question, exclude_docs=self._hidden(owner))
             t_retrieve = time.perf_counter() - t
             ctx.stage("generation", evidence=len(res.evidence))
             generated = generate_answer(question, res.evidence, self.cfg, client=self.client, retriever=self.retriever)
@@ -335,9 +346,47 @@ class TrustQAService:
                       reasons + [f"setting changed: {s}" for s in st.settings_changed])
         return st.index_build_id, out, None
 
-    def list_documents(self) -> DocumentList:
+    def list_documents(self, owner: Optional[str] = None) -> DocumentList:
         value, as_of, busy = self.read_files("documents", self._list_documents_fresh)
-        return value.model_copy(update={"as_of": as_of, "busy": busy})
+        update: dict = {"as_of": as_of, "busy": busy}
+        if self.owners is not None:
+            self.owners.touch(owner)
+            update["documents"] = [d for d in value.documents if self.owners.visible(d.doc_id, owner)]
+        return value.model_copy(update=update)
+
+    def check_visible(self, doc_id: str, owner: Optional[str]) -> None:
+        """Another visitor's private upload is reported exactly like an unknown document."""
+        if self.owners is not None and not self.owners.visible(doc_id, owner):
+            raise NotFound(f"document {doc_id} not found", details={"doc_id": doc_id})
+
+    def purge_expired_uploads(self, max_age_s: Optional[float] = None) -> list[str]:
+        """Remove private uploads nobody has used for ``api.private_upload_ttl_hours``: index entries, registry
+        record, extraction outputs and the stored PDF. Returns the removed doc_ids."""
+        if self.owners is None:
+            return []
+        max_age_s = self.cfg.api.private_upload_ttl_hours * 3600 if max_age_s is None else max_age_s
+        expired = self.owners.expired(max_age_s)
+        if not expired:
+            return []
+        with self.lock, self.write_lock:
+            try:
+                indexed = set(self.manager.load_current().docs)
+            except TrustQAError:
+                indexed = set()
+            in_index = [d for d in expired if d in indexed]
+            if in_index:
+                self.manager.delete_documents(in_index)
+            registry = self._pipeline.registry if self._pipeline is not None else self._registry()
+            if registry.uploads_dir is None:
+                registry.uploads_dir = Path(self.cfg.paths.uploads_dir)
+            for d in expired:
+                self._check_doc_id(d)
+                registry.remove(d)
+                shutil.rmtree(self.cfg.paths.extracted_dir / d, ignore_errors=True)
+            self.owners.drop(expired)
+            self._snapshots.clear()
+        log.info("removed %d expired private upload(s)", len(expired))
+        return expired
 
     def document_detail(self, doc_id: str) -> DocumentDetail:
         self._check_doc_id(doc_id)

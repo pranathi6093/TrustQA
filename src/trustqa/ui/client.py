@@ -24,13 +24,17 @@ class APIError(Exception):
 
 class TrustQAClient:
     def __init__(self, base_url: str = "http://127.0.0.1:8000", *, http: Optional[httpx.Client] = None,
-                 timeout_s: float = 30.0) -> None:
+                 timeout_s: float = 30.0, owner: Optional[str] = None) -> None:
+        """``owner``: this visitor's token on a shared deployment (api.private_uploads); sent with every request."""
         self.base_url = base_url
         self._http = http or httpx.Client(base_url=base_url, timeout=timeout_s)
+        self._headers = {"X-TrustQA-Owner": owner} if owner else {}
 
     # ------------------------------------------------------------------ plumbing
     def _request(self, method: str, path: str, **kw) -> httpx.Response:
         try:
+            if self._headers:
+                kw["headers"] = {**self._headers, **kw.get("headers", {})}
             r = self._http.request(method, path, **kw)
         except httpx.HTTPError as e:
             raise APIError(None, "API_UNREACHABLE", f"cannot reach the TrustQA API at {self.base_url}: "
