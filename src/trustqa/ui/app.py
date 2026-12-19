@@ -1019,7 +1019,7 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
          about: Optional[str] = None) -> None:
     """``notice``: optional callable rendered under the header (the hosted demo shows its loading state).
     ``about``: optional trusted HTML for the foot of the sidebar (credits, links)."""
-    st.set_page_config(page_title="TrustQA", page_icon=str(C.ASSETS / "favicon.png"), layout="wide",
+    st.set_page_config(page_title="TrustQA", page_icon=C.favicon(), layout="wide",
                        initial_sidebar_state="expanded")
     client = _client(client)
     _init_state()

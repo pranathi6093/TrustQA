@@ -84,9 +84,15 @@ LOGO_SVG = (ASSETS / "logo.svg").read_text(encoding="utf-8")
 
 
 def logo(size: int = 28) -> str:
-    """The TrustQA mark (chat bubble with a check) as inline SVG (HTML string; decorative)."""
+    """The TrustQA "t" mark as inline SVG (HTML string; decorative). It is drawn in ``currentColor`` and the
+    stylesheet sets that to the theme's text colour, so it is near-black on light and white on dark."""
     return (f'<span class="tq-logo" aria-hidden="true">'
             + LOGO_SVG.replace('width="48" height="48"', f'width="{size}" height="{size}"') + "</span>")
+
+
+def favicon(theme: Optional[str] = None) -> str:
+    """Browser-tab icon for the theme: the mark on a light tile (light theme) or a dark tile (dark theme)."""
+    return str(ASSETS / f"favicon_{'dark' if (theme or get_theme()) == 'dark' else 'light'}.png")
 
 
 def brand() -> None:
