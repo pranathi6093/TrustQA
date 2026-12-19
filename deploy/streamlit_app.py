@@ -39,25 +39,29 @@ def _secret(name: str) -> None:
 _secret("GROQ_API_KEY")
 _secret("HF_TOKEN")
 
-from trustqa.cloud import BootstrapState, bootstrap_demo_corpus, restore_demo_library, start_backend  # noqa: E402
 from trustqa.config import load_config  # noqa: E402
 from trustqa.logging_utils import setup_logging  # noqa: E402
 
 
-def _fresh_ui_modules() -> None:
-    """Streamlit Cloud pulls new commits into a running process and re-runs only this script, so the UI
-    package can still be the old version in sys.modules. Drop it when its files changed so the new code loads."""
+def _fresh_modules(package: str, files: list[Path]) -> None:
+    """Streamlit Cloud pulls new commits into a running process and re-runs only this script, so a module can
+    still be the old version in sys.modules (missing names -> ImportError / TypeError). Drop ``package`` and its
+    submodules when their files changed so the new code loads. (The API already running in its thread keeps its
+    code until the app is rebooted.)"""
     import importlib
 
-    stamp = max((p.stat().st_mtime for p in (ROOT / "src" / "trustqa" / "ui").rglob("*") if p.is_file()), default=0.0)
-    if getattr(sys.modules.get("trustqa.ui"), "_tq_stamp", None) == stamp:
+    stamp = max((p.stat().st_mtime for p in files if p.is_file()), default=0.0)
+    if getattr(sys.modules.get(package), "_tq_stamp", None) == stamp:
         return
-    for name in [m for m in sys.modules if m == "trustqa.ui" or m.startswith("trustqa.ui.")]:
+    for name in [m for m in sys.modules if m == package or m.startswith(package + ".")]:
         del sys.modules[name]
-    importlib.import_module("trustqa.ui")._tq_stamp = stamp
+    importlib.import_module(package)._tq_stamp = stamp
 
 
-_fresh_ui_modules()
+SRC = ROOT / "src" / "trustqa"
+_fresh_modules("trustqa.cloud", [SRC / "cloud.py"])
+_fresh_modules("trustqa.ui", list((SRC / "ui").rglob("*")))
+from trustqa.cloud import BootstrapState, bootstrap_demo_corpus, restore_demo_library, start_backend  # noqa: E402
 from trustqa.ui.app import main  # noqa: E402
 from trustqa.ui.client import TrustQAClient  # noqa: E402
 
