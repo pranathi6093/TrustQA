@@ -1,0 +1,50 @@
+# Builds the hosted demo's pre-built library (deploy/demo_library.tar.gz) so the free Streamlit instance never
+# indexes on boot. Runs on demand; pushes the archive to the `demo-library` branch for a pull request.
+name: Build demo library
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: deploy/requirements.txt
+
+      - name: System packages (same as Streamlit Cloud's packages.txt)
+        run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
+
+      - name: Python packages (same as the hosted app)
+        run: pip install -r deploy/requirements.txt
+
+      - name: Build the library at the hosted app's path
+        run: |
+          sudo mkdir -p /mount/src && sudo chown "$USER" /mount/src
+          cp -r "$GITHUB_WORKSPACE" /mount/src/trustqa
+          cd /mount/src/trustqa
+          python scripts/build_demo_library.py build "$GITHUB_WORKSPACE/deploy/demo_library.tar.gz"
+
+      - name: Verify it from a fresh checkout elsewhere
+        run: |
+          git clone -q "$GITHUB_WORKSPACE" "$RUNNER_TEMP/verify"
+          cd "$RUNNER_TEMP/verify"
+          python scripts/build_demo_library.py verify "$GITHUB_WORKSPACE/deploy/demo_library.tar.gz"
+
+      - name: Push to the demo-library branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B demo-library
+          git add -f deploy/demo_library.tar.gz
+          git commit -m "Pre-built demo library"
+          git push -f origin demo-library

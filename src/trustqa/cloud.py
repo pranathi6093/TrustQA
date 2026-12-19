@@ -12,6 +12,9 @@ Progress is kept in a :class:`BootstrapState` the UI shows as a banner.
 
 from __future__ import annotations
 
+import io
+import json
+import tarfile
 import threading
 import time
 from pathlib import Path
@@ -154,3 +157,74 @@ def _warm_models(cfg: TrustQAConfig) -> None:
         if not any(Path(path).glob("*.safetensors")):     # older repos ship only PyTorch .bin weights
             snapshot_download(spec.model_id, revision=spec.revision, cache_dir=cfg.paths.model_cache_dir,
                               allow_patterns=["pytorch_model.bin"])
+
+
+# --------------------------------------------------------------------------- pre-built demo library
+# Indexing the 5 papers on a free CPU takes minutes (and got the app throttled), so a GitHub Actions job
+# (.github/workflows/demo-library.yml -> scripts/build_demo_library.py) builds the library once with exactly the
+# cloud profile's models and commits it as deploy/demo_library.tar.gz. On boot the app unpacks it instead.
+LIBRARY_META = "demo_library.json"
+_PARTS = ("extracted", "indexes", "uploads")
+
+
+def pack_demo_library(cfg: TrustQAConfig, archive: Path) -> dict:
+    """Archive the processed and indexed library (registry, extraction outputs, chunks, index, PDFs)."""
+    from trustqa.retrieval.lifecycle import IndexManager
+
+    build = IndexManager(cfg).load_current()
+    meta = {"index_build_id": build.build_id, "embedding_model_id": build.settings.embedding_model_id,
+            "embedding_revision": build.settings.embedding_revision, "documents": sorted(build.docs),
+            "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    dirs = {"extracted": cfg.paths.extracted_dir, "indexes": cfg.paths.indexes_dir, "uploads": cfg.paths.uploads_dir}
+
+    def keep(info: tarfile.TarInfo) -> Optional[tarfile.TarInfo]:
+        name = info.name.split("/", 1)[-1]
+        if name.startswith(("_staging", ".tmp-")) or name.endswith(("owners.json", ".gitkeep", LIBRARY_META)):
+            return None
+        info.uid = info.gid = 0
+        info.uname = info.gname = ""
+        return info
+
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive, "w:gz") as tar:
+        for part, d in dirs.items():
+            tar.add(d, arcname=part, filter=keep)
+        raw = json.dumps(meta, indent=2).encode("utf-8")
+        info = tarfile.TarInfo(LIBRARY_META)
+        info.size = len(raw)
+        tar.addfile(info, io.BytesIO(raw))
+    return meta
+
+
+def restore_demo_library(archive: Path, data_dir: Path) -> Optional[dict]:
+    """Unpack a pre-built library into an EMPTY data dir (``data/extracted``, ``indexes``, ``uploads``) and point
+    the registry at the PDFs' new location. Returns the library's metadata whenever this data dir holds a restored
+    library (so the caller can pin the embedder revision it was indexed with), else None."""
+    archive, data_dir = Path(archive), Path(data_dir)
+    marker = data_dir / "extracted" / LIBRARY_META          # written once this data dir was restored from an archive
+    if marker.exists():
+        return json.loads(marker.read_text(encoding="utf-8"))
+    if not archive.is_file() or (data_dir / "extracted" / "registry.jsonl").exists():
+        return None                                         # no archive, or a library built here: leave it alone
+    with tarfile.open(archive, "r:gz") as tar:
+        members = [m for m in tar.getmembers() if m.name.split("/", 1)[0] in _PARTS]
+        tar.extractall(data_dir, members=members, filter="data")
+        meta = json.loads(tar.extractfile(LIBRARY_META).read().decode("utf-8"))
+    _relocate_registry(data_dir)
+    marker.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    log.info("restored the pre-built demo library (%d documents, built %s)", len(meta.get("documents", [])),
+             meta.get("built_at"))
+    return meta
+
+
+def _relocate_registry(data_dir: Path) -> None:
+    from trustqa.io.jsonl import read_jsonl, write_jsonl
+    from trustqa.schemas.schema import DocumentRecord
+
+    path = data_dir / "extracted" / "registry.jsonl"
+    records = read_jsonl(path, model=DocumentRecord).records
+    fixed = []
+    for rec in records:
+        pdf = data_dir / "uploads" / f"{rec.document.doc_id}.pdf"
+        fixed.append(rec.model_copy(update={"source_path": str(pdf.resolve())}) if pdf.exists() else rec)
+    write_jsonl(path, fixed)
