@@ -1,4 +1,4 @@
-"""Sentence-window premises: a fact buried in a long chunk is judged on the sentences that state it."""
+"""Verification robustness for small NLI models: sentence windows, line-break hyphens, name numbers, prose cells."""
 
 from __future__ import annotations
 
@@ -57,3 +57,18 @@ def test_dehyphenate_line_breaks_but_not_compounds():
     out = dehyphenate(text, "RoBERTa uses dynamic masking.")
     assert "dynamic masking," in out and "multi-head" in out
     assert dehyphenate("self-attention layers", "The self-attention is fast.") == "self-attention layers"
+
+
+def test_model_name_numbers_are_not_quantities_and_prose_cells_are_read_as_text():
+    from verification_builders import table_ev
+    from trustqa.verification.numerical_validator import NumericalValidator
+
+    nv = NumericalValidator(config().verification)
+    ev = table_ev(["Model Details"], [["Overview Llama 2 was pretrained on 2 trillion tokens of data from public "
+                                       "sources."]], 0)
+    ok = claim("Llama 2 was pretrained on 2 trillion tokens of data.", [ev], numerical=True)
+    res = nv.check_claim(ok, [ev], nv.operands([ev]))
+    assert [q.raw for q in res.quantities] == ["2"] and res.all_matched          # only "2 trillion" is checked
+    assert any("part of a name" in t for t in res.trace)
+    bad = claim("Llama 2 was pretrained on 3 trillion tokens of data.", [ev], numerical=True)
+    assert nv.check_claim(bad, [ev], nv.operands([ev])).failed
