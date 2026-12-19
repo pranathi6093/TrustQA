@@ -48,3 +48,15 @@ def test_restore_never_overwrites_an_existing_library(built, tmp_path):
     (data / "extracted" / "registry.jsonl").write_text("", encoding="utf-8")
     assert restore_demo_library(archive, data) is None
     assert restore_demo_library(tmp_path / "missing.tar.gz", tmp_path / "empty") is None
+
+
+def test_a_newer_shipped_library_replaces_the_restored_one(built, tmp_path):
+    _, archive, meta = built
+    data = tmp_path / "live" / "data"
+    assert restore_demo_library(archive, data) == meta
+    old = dict(meta, index_build_id="IDX_old")                       # what an earlier version of the app restored
+    (data / "extracted" / LIBRARY_META).write_text(__import__("json").dumps(old), encoding="utf-8")
+    (data / "uploads" / "visitor.pdf").write_bytes(b"%PDF temp")
+    assert restore_demo_library(archive, data) == meta
+    assert not (data / "uploads" / "visitor.pdf").exists()
+    assert (data / "extracted" / "registry.jsonl").exists()
