@@ -41,6 +41,22 @@ _secret("HF_TOKEN")
 from trustqa.cloud import BootstrapState, bootstrap_demo_corpus, start_backend  # noqa: E402
 from trustqa.config import load_config  # noqa: E402
 from trustqa.logging_utils import setup_logging  # noqa: E402
+
+
+def _fresh_ui_modules() -> None:
+    """Streamlit Cloud pulls new commits into a running process and re-runs only this script, so the UI
+    package can still be the old version in sys.modules. Drop it when its files changed so the new code loads."""
+    import importlib
+
+    stamp = max((p.stat().st_mtime for p in (ROOT / "src" / "trustqa" / "ui").rglob("*") if p.is_file()), default=0.0)
+    if getattr(sys.modules.get("trustqa.ui"), "_tq_stamp", None) == stamp:
+        return
+    for name in [m for m in sys.modules if m == "trustqa.ui" or m.startswith("trustqa.ui.")]:
+        del sys.modules[name]
+    importlib.import_module("trustqa.ui")._tq_stamp = stamp
+
+
+_fresh_ui_modules()
 from trustqa.ui.app import main  # noqa: E402
 from trustqa.ui.client import TrustQAClient  # noqa: E402
 
