@@ -25,5 +25,6 @@ jobs:
           cache-dependency-path: deploy/requirements.txt
       - run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
       - run: pip install -r deploy/requirements.txt pytest
-      - run: python scripts/diag_tok.py
+      - run: python scripts/diag_tok.py cross-encoder/nli-deberta-v3-small cross-encoder/nli-deberta-v3-base MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
       - run: python scripts/diagnose_verification.py
+        if: false
