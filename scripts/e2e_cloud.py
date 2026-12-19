@@ -25,7 +25,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
 os.environ.setdefault("TRUSTQA_CONFIG", str(ROOT / "configs" / "cloud.yaml"))
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-UPLOAD_URL = "https://arxiv.org/pdf/1810.04805v2"          # BERT: not one of the 5 demo papers
+UPLOAD_URL = "https://arxiv.org/pdf/1907.11692v1"          # RoBERTa: not one of the 5 demo papers
 BLOCK = re.compile(r'<evidence id="(E\d+)"[^>]*>(.*?)</evidence>', re.S)
 
 # question -> (claims as (text, needle regex the cited evidence must contain, numerical), expected answer status)
@@ -47,16 +47,16 @@ CASES = [
     ("What MMLU score did GPT-5 get? (hallucinating LLM)",
      [("GPT-5 scored 92.3% on MMLU.", r".", True)], "not_supported"),
     # the uploaded paper
-    ("What fraction of tokens does BERT mask during pre-training?",
-     [("BERT masks 15% of all WordPiece tokens in each sequence at random.", r"15%", True)], "supported"),
-    ("What GLUE score does BERT achieve?",
-     [("BERT pushes the GLUE score to 80.5%.", r"80\.5", True)], "supported"),
-    ("What are the two pre-training tasks of BERT?",
-     [("BERT is pre-trained with a masked language model objective.", r"masked language model", False),
-      ("BERT is also pre-trained with a next sentence prediction task.", r"next sentence prediction", False)],
-     "supported"),
-    ("What fraction of tokens does BERT mask? (wrong number)",
-     [("BERT masks 40% of all WordPiece tokens in each sequence.", r"15%", True)], "not_supported"),
+    ("What masking strategy does RoBERTa use?",
+     [("RoBERTa uses dynamic masking, generating the masking pattern every time a sequence is fed to the model.",
+       r"dynamic masking", False)], "supported"),
+    ("How large is the CC-News dataset used to train RoBERTa?",
+     [("The CC-News dataset contains 76GB of data after filtering.", r"76\s?GB", True)], "supported"),
+    ("Does RoBERTa keep BERT's next sentence prediction objective?",
+     [("Removing the next sentence prediction loss matches or slightly improves downstream task performance.",
+       r"NSP loss|next sentence prediction loss", False)], "supported"),
+    ("How large is the CC-News dataset? (wrong number)",
+     [("The CC-News dataset contains 120GB of data after filtering.", r"76\s?GB", True)], "not_supported"),
 ]
 
 
@@ -106,6 +106,9 @@ def main() -> int:
     args = ap.parse_args()
     if args.nli:
         os.environ["TRUSTQA__MODELS__NLI__MODEL_ID"] = args.nli
+        if args.nli != "cross-encoder/nli-deberta-v3-small":     # same DeBERTa-v3 tokenizer: same chunk budget
+            os.environ["TRUSTQA__CHUNKING__CHILD_BUDGET_TOKENIZERS"] = (
+                f"[cross-encoder/ms-marco-MiniLM-L6-v2, cross-encoder/nli-deberta-v3-small, {args.nli}]")
     os.environ["TRUSTQA__API__PORT"] = args.port
 
     import httpx
@@ -147,12 +150,12 @@ def main() -> int:
                     headers={"User-Agent": "TrustQA-CI/1.0"}).content
     assert pdf.startswith(b"%PDF"), "upload paper did not download"
     t = time.time()
-    up = client.upload([("bert_2018.pdf", pdf)])
+    up = client.upload([("roberta_2019.pdf", pdf)])
     job = wait(client, client.process([a["upload_id"] for a in up["accepted"]], parser=cfg.ingestion.parser))
     print(f"upload processed: {job['state']} in {time.time() - t:.0f} s", job.get("error") or "")
     docs = {d["filename"]: d["index_state"] for d in client.documents()["documents"]}
     print("documents:", docs)
-    assert docs.get("bert_2018.pdf") == "indexed", docs
+    assert docs.get("roberta_2019.pdf") == "indexed", docs
 
     failures = []
     for question, claims, expected in CASES:
