@@ -1,7 +1,6 @@
 # TrustQA Streamlit settings (read when `streamlit run` starts from the repository root).
 [server]
-address = "127.0.0.1"        # loopback only
-port = 8501
+# address is not pinned here so hosted deploys can bind; scripts/run_ui.py passes 127.0.0.1 locally
 maxUploadSize = 50           # MB; keep equal to limits.max_upload_mb (the API enforces the limit again)
 headless = true
 
