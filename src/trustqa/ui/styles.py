@@ -299,6 +299,22 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 /* uniform cards */
 .st-key-tq_upload_card { border-radius: 14px !important; }
 [data-testid="stExpander"] summary p { font-size: 0.9rem !important; }
+/* top alignment (wide screens): the app's header row shares the 60px strip of Streamlit's own toolbar, and the
+   sidebar brand sits on the same line as the collapse button, so nothing floats an inch below the top */
+@media (min-width: 900px) {
+  [data-testid="stHeader"] { background: transparent !important; }
+  [data-testid="stHeader"], [data-testid="stHeader"] * { pointer-events: none !important; }
+  [data-testid="stHeader"] button, [data-testid="stHeader"] button *, [data-testid="stHeader"] a, [data-testid="stHeader"] a *,
+  [data-testid="stToolbarActionButton"], [data-testid="stToolbarActionButton"] * { pointer-events: auto !important; }
+  .stMainBlockContainer, [data-testid="stMainBlockContainer"] { padding-top: 0.55rem !important; }
+  .st-key-tq_header { min-height: 44px; }
+  /* leave room for the ⋮ menu, and on Streamlit Cloud for Share / star / edit / GitHub */
+  .st-key-tq_header { padding-right: 1.5rem; }
+  .stApp:has([data-testid="stToolbarActionButton"]) .st-key-tq_header { padding-right: 11rem; }
+  [data-testid="stSidebarHeader"] { margin-bottom: -60px; pointer-events: none; position: relative; z-index: 2; }
+  [data-testid="stSidebarHeader"] button { pointer-events: auto; }
+  [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-top: 16px !important; }
+}
 /* chrome: Streamlit's Deploy button is not part of this app */
 [data-testid="stAppDeployButton"] { display: none !important; }
 /* tab overflow arrows: the native fade is hard-wired to the dark background */
@@ -333,6 +349,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 LIGHT_CSS = """
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"] {
   background: var(--tq-bg) !important; color: var(--tq-text) !important; }
+@media (min-width: 900px) { .stApp [data-testid="stHeader"] { background: transparent !important; } }
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] { background: var(--tq-surface-1) !important; color: var(--tq-text) !important; }
 [data-testid="stSidebar"] { border-right: 1px solid var(--tq-border); }
 [data-testid="stToolbar"], [data-testid="stToolbar"] button, [data-testid="stSidebar"] button svg { color: var(--tq-text-muted) !important; }
