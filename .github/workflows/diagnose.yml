@@ -1,21 +1,23 @@
-# Runs one question through the demo's real retrieval and verification models with a scripted answer (no LLM key)
-# and prints the full verification report. For debugging verdicts seen on the hosted demo.
+# End-to-end check of the hosted demo profile with the real models (scripts/e2e_cloud.py): the 4 UI example
+# questions and a freshly uploaded PDF, through the real API. Only the LLM is scripted (no key in CI).
 name: Diagnose verification
 
 on:
   workflow_dispatch:
     inputs:
-      question:
-        required: true
-        default: "How many identical layers make up the Transformer's encoder stack?"
-      claim:
-        required: true
-        default: "The Transformer's encoder stack is composed of six identical layers."
+      nli:
+        description: "NLI model id (empty = configs/cloud.yaml)"
+        required: false
+        default: ""
 
 jobs:
-  diagnose:
+  e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        nli: ["cross-encoder/nli-deberta-v3-small", "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +27,4 @@ jobs:
           cache-dependency-path: deploy/requirements.txt
       - run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
       - run: pip install -r deploy/requirements.txt pytest
-      - run: PYTHONPATH=src python scripts/diag_tok.py cross-encoder/nli-deberta-v3-small cross-encoder/nli-deberta-v3-base MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
-      - run: python scripts/diagnose_verification.py
-        if: false
+      - run: python scripts/e2e_cloud.py --nli "${{ inputs.nli || matrix.nli }}"

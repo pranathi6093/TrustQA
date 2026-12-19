@@ -43,6 +43,7 @@ generation:
 
 verification:
   unload_retrieval_models: false   # small models: keep them warm between questions
+  sentence_windows: 4              # also judge the 4 sentence windows of each chunk closest to the claim
 
 logging:
   to_file: false

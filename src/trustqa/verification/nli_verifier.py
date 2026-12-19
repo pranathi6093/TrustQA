@@ -166,7 +166,7 @@ class NLIJob:
     hypothesis: str
     evidence_ids: list[str]
     premise: str
-    strategy: str = "single"          # single | concatenated
+    strategy: str = "single"          # single | window | concatenated
 
 
 @dataclass
