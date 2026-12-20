@@ -1,0 +1,46 @@
+name: Tests
+
+# Runs the unit and integration test suite on every push to main and every pull request.
+# Tests that need large Hugging Face model downloads or a running Ollama server are skipped here
+# (markers requires_models / requires_ollama); they are run locally on the full stack.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: deploy/requirements.txt
+
+      - name: Install Tesseract OCR
+        run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
+
+      - name: Install dependencies
+        run: |
+          pip install -r deploy/requirements.txt
+          pip install "pytest>=8.0" "docling-core>=2.100"
+          pip install --no-deps -e .
+
+      - name: Run tests
+        run: python -m pytest -q -m "not requires_models and not requires_ollama" -p no:cacheprovider
