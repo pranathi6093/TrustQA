@@ -218,7 +218,7 @@ def main() -> int:
     jq = client.ask("How many electric vans does Greenleaf operate?")
     up3 = client.upload([("greenleaf_copy.pdf", report)])
     j3 = client.process([a["upload_id"] for a in up3["accepted"]], parser=cfg.ingestion.parser)
-    states = [wait(client, j)["state"] for j in (j2, jq, j3)]
+    states = [wait(c, j)["state"] for c, j in ((other, j2), (client, jq), (client, j3))]
     print("concurrent visitors:", states)
     assert states == ["done", "done", "done"], states
     rss.mark("two visitors uploading and asking at once")
@@ -233,6 +233,7 @@ def main() -> int:
         job = wait(client, client.ask(q))
         took = time.time() - t
         print(f"\n### {question}  [{took:.1f} s]")
+        rss.mark(f"question {question[:40]!r}")
         if job["state"] != "done":
             print("   JOB FAILED", job.get("error"))
             failures.append(question)
