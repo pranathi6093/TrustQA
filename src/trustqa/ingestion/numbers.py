@@ -30,6 +30,7 @@ _FOOTNOTE_TAIL = re.compile(r"(\*+|[¹²³⁴⁵⁶⁷⁸⁹⁰]+|\([a-z]\)|\[[0
 _CONFUSABLE = set("OoIlSBZ|")
 _EN_THOUSANDS = re.compile(r"^\d{1,3}(,\d{3})+(\.\d+)?$")
 _DE_THOUSANDS = re.compile(r"^\d{1,3}(\.\d{3})+(,\d+)?$")
+_IN_THOUSANDS = re.compile(r"^\d{1,2}(,\d{2})+,\d{3}(\.\d+)?$")    # Indian grouping: 1,00,000 / 12,34,567
 _PLAIN_INT = re.compile(r"^\d+$")
 _DOT_DECIMAL = re.compile(r"^\d*\.\d+$")
 _COMMA_DECIMAL = re.compile(r"^\d*,\d+$")
@@ -62,6 +63,8 @@ def _interpretations(core: str) -> dict[str, float]:
             out = {"en": float(flat), "de": float(flat)}
         return out
     if _EN_THOUSANDS.match(core):
+        out["en"] = float(core.replace(",", ""))
+    elif _IN_THOUSANDS.match(core):
         out["en"] = float(core.replace(",", ""))
     if _DE_THOUSANDS.match(core):
         out["de"] = float(core.replace(".", "").replace(",", "."))
