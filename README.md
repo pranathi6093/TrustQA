@@ -45,7 +45,7 @@ Mistral 7B). Good questions to try:
 | What MMLU score did GPT-5 get? | Abstention: the papers don't say, so TrustQA refuses to guess |
 
 > The free demo runs a lighter profile (Groq-hosted LLM, smaller verifier models) on a small CPU, so answers
-> take 20–60 s and can differ slightly from the evaluated configuration below.
+> take 20–60 s. The [results](#results) below were measured on exactly this profile.
 
 ## How it works
 
@@ -122,27 +122,43 @@ local stack instead. Run them with `pip install -e .[dev] && pytest -m "not requ
 
 ## Results
 
-Evaluated on **50 questions** written by the team over the 5 papers and verified against the PDFs, covering
-factual, table/numerical, multi-document, conflicting and unanswerable questions (run `eval2`, local
-configuration: Qwen3-4B via Ollama, BGE reranker, DeBERTa-v3-large NLI; 95% bootstrap CIs in brackets).
+Measured on **the live demo's own setup** (`configs/cloud.yaml`: PyMuPDF parsing, MiniLM reranker,
+DeBERTa-v3-base NLI verifier, `gpt-oss-120b` on Groq) with the team's **50 questions** over the 5 papers:
+40 that the papers answer, 6 unanswerable or false-premise questions, and 4 where the papers disagree.
+Run `live1`, December 2026, through the [Live accuracy evaluation](.github/workflows/eval-live.yml) workflow.
+Every answer was compared by hand with the team's gold answer; all 50 answers are in
+[answers.md](https://github.com/pranathi6093/TrustQA/blob/eval-results/data/eval/runs/live1/evaluation/answers.md).
 
-| What we measured | TrustQA | Baseline / ablation |
+| Out of 50 questions | TrustQA (live) | Same pipeline, verification off |
 | --- | --- | --- |
-| Retrieval recall@5 (hybrid + rerank) | **0.81** [0.70, 0.92] | basic dense RAG: 0.66 · BM25 only: 0.83 · dense only: 0.80 · no reranker: 0.75 |
-| Retrieval MRR | **0.70** | |
-| Contradiction detection recall | **1.00** (every planted conflict found) | precision 0.24: also flags spurious conflicts |
-| Conflict interpretation accuracy | **1.00** (n = 4) | |
-| Abstention accuracy | 0.46 | without verification: 0.84 |
-| Numerical accuracy of delivered answers | 0.29 | same answers without verification: 0.71 |
-| Mean time per question (CPU laptop) | 168 s | basic RAG: 37 s |
+| Answered correctly | **20** | 25 |
+| Correctly declined, or flagged that the papers disagree | **9** | 7 |
+| Partly answered | 0 | 2 |
+| Declined although the papers have the answer | 16 | 6 |
+| **Wrong answers** | **5 (10%)** | 10 (20%) |
+| Correct when it answers | **80%** (20 of 25) | 69% (27 of 39) |
 
-**What we learned.** Hybrid retrieval with reranking beat the basic dense-RAG baseline by 15 points of
-recall, although BM25 alone did as well on these keyword-heavy papers. The verifier did exactly what
-it was designed for on conflicts (100% recall) and refused to answer the unanswerable "GPT-5" question, but it
-is **too conservative**: strict NLI thresholds and number-binding rules withheld many answers that were
-actually correct, which is why numerical accuracy drops from 0.71 to 0.29 once verification is on. Calibrating
-those thresholds is the clear next step. Full numbers, ablations and known issues are in
-[PROJECT_STATE.md §7.11](PROJECT_STATE.md) and the six worked demonstrations are in
+| Automatic metrics (95% bootstrap CI) | TrustQA (live) | Verification off |
+| --- | --- | --- |
+| Retrieval recall@5 / MRR | 0.78 [0.66, 0.87] / 0.76 | same retrieval |
+| Citation precision (cited page is a gold page) | **0.72** [0.56, 0.85] | 0.63 [0.52, 0.74] |
+| Citation recall | 0.78 [0.60, 0.92] | 0.72 [0.58, 0.84] |
+| Time per question (GitHub Actions CPU) | 19.6 s (retrieval 1.7, LLM 12.5, verification 5.3) | |
+
+**What we learned.** Verification halves the wrong answers (10 to 5) and makes the citations more precise,
+and TrustQA refused 5 of the 6 trick questions (GPT-5's MMLU score, "why is BERT decoder-only?"). The
+price is caution: it declined 16 questions the papers do answer, 5 of which the unverified pipeline got right,
+and most of the rest come from retrieval missing the right passage (recall@5 0.78). The wrong answers that
+got through are instructive: two repeat a figure the paper itself rounds or miscalculates (BERT's
+"128,000 tokens" per batch is really 131,072), one wrongly says Llama 2 7B uses grouped-query attention, and
+one accepts a false premise about Llama 2 34B. Loosening the verifier for well-cited answers and improving
+recall are the clear next steps.
+
+*Limitations:* 50 questions is a pilot, the gold answers had a single annotation pass (AI-drafted, checked by
+the team), and the run uses one LLM sample per question. The framework's stricter automatic proxy (token F1)
+is in [report.md](https://github.com/pranathi6093/TrustQA/blob/eval-results/data/eval/runs/live1/evaluation/report.md).
+An earlier run of the heavier local configuration (Qwen3-4B on Ollama, Docling, DeBERTa-v3-large) and its
+ablations are in [PROJECT_STATE.md §7.11](PROJECT_STATE.md); the six worked demonstrations are in
 [docs/demos.md](docs/demos.md).
 
 ## Tech stack
