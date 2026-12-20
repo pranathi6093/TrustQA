@@ -39,11 +39,12 @@ QUESTIONS = "tq_questions"     # {job_id: question text} of submitted questions
 PENDING = "tq_pending_question"  # a suggestion card's question, submitted on the next run
 STREAMED = "tq_streamed"       # answer ids already revealed with the typing effect
 LANDING_URL = "https://pranathi6093.github.io/TrustQA/"   # the "How it works" landing page (GitHub Pages, site/)
+PANEL_SOURCES = "tq_panel_sources"  # a plain answer's numbered sources, listed in the source panel
 EXPLORER = "tq_show_explorer"  # System status toggle: show the technical Library and Evidence tabs
 CHAT_UPLOAD = "tq_chat_upload"  # the PDF(s) attached in the chat box: {"job_id", "files", "question", "state", ...}
 PENDING_FILES = "tq_pending_files"  # files attached in the chat box, uploaded at the top of the next run
 ATTACH = "tq_attach"           # {ask job_id: [file dicts]}: questions asked together with an attached PDF
-NEW_DOCS = "tq_new_docs"       # doc_ids added from the chat this session (marked "New" in the sidebar)
+NEW_DOCS = "tq_new_docs"       # doc_ids added from the chat this session
 JOB_LABEL = {"ingest": "Processing", "index": "Index refresh", "ask": "Question", "retrieve": "Retrieval"}
 # Pipeline stages the backend reports per job kind (api/jobs.py), in order, for the step indicator.
 JOB_STEPS = {"ingest": (("processing", "Processing"), ("indexing", "Indexing")),
@@ -336,10 +337,9 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
         C.block('<div class="tq-side-label">Your PDFs</div>'
                 + ('<div class="tq-muted tq-side-hint">PDFs you attach in the chat appear here. Only you can see '
                    'them.</div>' if not mine else ""))
-        new = st.session_state[NEW_DOCS]
         for d in mine:
             with st.container(horizontal=True, gap=None, vertical_alignment="center", key=f"tq_mine_{d['doc_id']}"):
-                _side_doc(d, new=d["doc_id"] in new)
+                _side_doc(d, mine=True)
                 if d.get("private"):
                     with st.popover("", icon=":material/delete:", help="Delete this PDF",
                                     key=f"tq_del_pop_{d['doc_id']}"):
@@ -348,7 +348,7 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
                         st.button("Delete", key=f"tq_del_{d['doc_id']}", type="primary", icon=":material/delete:",
                                   on_click=_delete_doc, args=(client, d["doc_id"]))
         if samples:
-            C.block(f'<div class="tq-side-label">Sample papers · {len(samples)}</div>')
+            C.block(f'<div class="tq-side-label"><span>Sample papers</span><span>{len(samples)}</span></div>')
             for d in samples:
                 _side_doc(d)
         if st.session_state.get("tq_delete_note"):
@@ -356,7 +356,12 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
         if "tq_health" not in st.session_state:
             _refresh_health(client)
         h = st.session_state["tq_health"]
-        with st.expander("System status", icon=":material/monitor_heart:"):
+        foot = st.container(key="tq_side_foot")          # pinned to the bottom of the sidebar by CSS
+        foot.markdown(f'<div class="tq-block"><a class="tq-side-link" href="{LANDING_URL}" target="_blank" rel="noopener">'
+                      f'{C.icon("auto_awesome")}How TrustQA works</a></div>', unsafe_allow_html=True)
+        healthy = "error" not in h and h.get("status") == "ok"
+        with foot.container(key="tq_health_ok" if healthy else "tq_health_warn"), \
+                st.expander("All systems running" if healthy else "System status", icon=":material/fiber_manual_record:"):
             if "error" in h:
                 st.error(f"API unavailable: {h['error']}")
                 st.info("Start the backend in a second terminal: `.venv\\Scripts\\python.exe scripts\\run_api.py`, "
@@ -383,15 +388,13 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
                 for comp in ("ollama", "index", "ram", "tesseract"):
                     if h[comp].get("message"):
                         st.caption(f"{comp}: {h[comp]['message']}")
-        C.block(f'<a class="tq-side-link" href="{LANDING_URL}" target="_blank" rel="noopener">'
-                f'{C.icon("auto_awesome")}How TrustQA works</a>')
         if about:
             C.block(f'<div class="tq-side-about">{about}</div>')
 
 
-def _side_doc(d: dict, new: bool = False) -> None:
+def _side_doc(d: dict, mine: bool = False) -> None:
     ready = d["index_state"] == "indexed"
-    with st.container(key=f"tq_{'newdoc' if new else 'doc'}_{d['doc_id']}"):   # CSS adds a "New" tag
+    with st.container(key=f"tq_{'mydoc' if mine else 'doc'}_{d['doc_id']}"):
         st.button(V.doc_title(d), key=f"tq_sdoc_{d['doc_id']}", type="tertiary",
                   width="stretch", icon=":material/description:" if ready else ":material/hourglass_top:",
                   help=V.doc_summary(d).rstrip(".") + ". Click to read it." if ready else "Still being processed.",
@@ -799,19 +802,23 @@ def _welcome() -> None:
 
 
 def _examples() -> None:
+    """Four equal cards in two rows (each row is its own pair of columns, so the rows line up)."""
+    picks = [(n, text, hint, ico) for n, (text, hint, ico) in enumerate(zip(EXAMPLES, EXAMPLE_HINTS, EXAMPLE_ICONS), 1)
+             if hint != "Sources that disagree"]                 # four cards: upload + three examples
     with st.container(key="tq_examples"):
-        cols = st.columns(2)
-        # the first card opens the chat box's file picker (a click handler in SCROLL_TOP_JS, so the browser
-        # treats it as the visitor's own click)
-        cols[0].markdown(f'<div class="tq-block"><div class="tq-upload-card" role="button" tabindex="0">'
-                         f'{C.icon("upload_file")}<div><b>Upload your own PDF</b><span>Click here or the paperclip, then '
-                         'ask about it</span></div></div></div>', unsafe_allow_html=True)
-        pos = 0
-        for n, (text, hint, ico) in enumerate(zip(EXAMPLES, EXAMPLE_HINTS, EXAMPLE_ICONS), 1):
-            if hint == "Sources that disagree":            # four cards: upload + three examples
-                continue
-            pos += 1
-            cols[pos % 2].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
+        for row in range(2):
+            cols = st.columns(2)
+            for c in range(2):
+                k = row * 2 + c
+                if k == 0:
+                    # opens the chat box's file picker (a click handler in SCROLL_TOP_JS, so the browser treats
+                    # it as the visitor's own click)
+                    cols[c].markdown(f'<div class="tq-block"><div class="tq-upload-card" role="button" tabindex="0">'
+                                     f'{C.icon("upload_file")}<div><b>Upload your own PDF</b><span>Click the paperclip below, '
+                                     'then ask about it</span></div></div></div>', unsafe_allow_html=True)
+                    continue
+                n, text, hint, ico = picks[k - 1]
+                cols[c].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
                                args=(text,), width="stretch", icon=ico)
 
 
@@ -875,8 +882,22 @@ def _file_chip(f: dict, note: Optional[str] = None) -> str:
             f'<small>{escape(" · ".join(b for b in bits if b))}</small></span></div>')
 
 
-UPLOAD_STEPS = (("upload", "Uploaded"), ("processing", "Reading pages and tables"),
-                ("indexing", "Making it searchable"), ("answer", "Answering your question, checked claim by claim"))
+FILE_ASK_STEPS = ("Reading your PDF", "Finding the answer", "Checking it against the pages")
+
+
+def _steps(job_id: str, labels: list[str], pos: int, note: str = "") -> None:
+    """The quiet step list (no card, no moving bar). Steps only ever move forward: the furthest step reached
+    for this job is remembered, so a late or unknown stage never makes a finished step look unfinished."""
+    seen = st.session_state.setdefault("tq_step_pos", {})
+    pos = max(pos, seen.get(job_id, -1))
+    seen[job_id] = pos
+    rows = []
+    for i, label in enumerate(labels):
+        state = "done" if i < pos else ("current" if i == pos else "todo")
+        mark = C.icon("check") if state == "done" else ('<span class="tq-spin"></span>' if state == "current" else "")
+        rows.append(f'<div class="tq-think-row {state}"><span class="tq-think-mark">{mark}</span>{escape(label)}</div>')
+    C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(22)}</div><div class="tq-think">'
+            + "".join(rows) + (f'<div class="tq-think-note">{escape(note)}</div>' if note else "") + "</div></div>")
 
 
 def _upload_turn(cu: dict) -> None:
@@ -889,27 +910,14 @@ def _upload_turn(cu: dict) -> None:
 
         def render() -> None:
             job = st.session_state[STATUS].get(job_id, {})
-            stage = job.get("stage")
-            steps = UPLOAD_STEPS if cu.get("question") else UPLOAD_STEPS[:3]
-            order = [n for n, _ in steps]
-            pos = order.index(stage) if stage in order else 1
-            rows = []
-            for i, (_, label) in enumerate(steps):
-                state = "done" if i < pos else ("current" if i == pos else "todo")
-                mark = (C.icon("check") if state == "done" else
-                        '<span class="tq-spin"></span>' if state == "current" else C.icon("radio_button_unchecked"))
-                if i == 0:
-                    label = f"Uploaded {names}"
-                rows.append(f'<div class="tq-think-row {state}"><span class="tq-think-mark">{mark}</span>'
-                            f'{escape(label)}</div>')
-            title = ("Waiting for the server (another upload is being read)" if job.get("state") == "queued"
-                     else "Making your PDF searchable" if stage == "indexing" else "Reading your PDF")
-            note = ("Your question will be answered as soon as the PDF is ready." if cu.get("question")
-                    else "You can ask about it as soon as it's ready.")
-            C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(16)}</div><div class="tq-proc">'
-                    f'<div class="tq-proc-title"><span class="tq-spin"></span>{escape(title)}</div>'
-                    f'<div class="tq-proc-bar"><b></b></div>{"".join(rows)}'
-                    f'<div class="tq-proc-note">{escape(note)} This usually takes under a minute.</div></div></div>')
+            if cu.get("question"):
+                labels, pos = [f"Uploaded {names}", *FILE_ASK_STEPS], 1
+            else:
+                labels = [f"Uploaded {names}", "Reading your PDF", "Making it searchable"]
+                pos = 2 if job.get("stage") == "indexing" else 1
+            note = ("Waiting for another upload to finish first." if job.get("state") == "queued"
+                    else "Usually under a minute.")
+            _steps(job_id, labels, pos, note)
 
         st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(render)()
         return
@@ -933,22 +941,23 @@ def _upload_turn(cu: dict) -> None:
 
 
 def _ask_progress(job_id: str) -> None:
-    _user_bubble(st.session_state[QUESTIONS].get(job_id, ""), st.session_state[ATTACH].get(job_id))
+    files = st.session_state[ATTACH].get(job_id)
+    _user_bubble(st.session_state[QUESTIONS].get(job_id, ""), files)
 
     def render() -> None:
         job = st.session_state[STATUS].get(job_id, {})
         stage = job.get("stage")
-        names = [n for n, _ in ASK_STEPS]
-        pos = names.index(stage) if stage in names else (-1 if job.get("state") == "queued" else 0)
-        rows = []
-        for i, (_, label) in enumerate(ASK_STEPS):
-            state = "done" if i < pos else ("current" if i == pos else "todo")
-            mark = C.icon("check") if state == "done" else ('<span class="tq-spin"></span>' if state == "current" else "")
-            rows.append(f'<div class="tq-think-row {state}"><span class="tq-think-mark">{mark}</span>{escape(label)}</div>')
-        queued = (f'<div class="tq-muted">Queued (position {job.get("queue_position") or "?"}); one job runs at a '
-                  "time.</div>" if job.get("state") == "queued" else "")
-        C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(22)}</div><div class="tq-think">'
-                + "".join(rows) + queued + "</div></div>")
+        queued = job.get("state") == "queued"
+        if files:          # the PDF attached with this question is already read: one list from upload to answer
+            names = ", ".join(f["name"] for f in files)
+            labels = [f"Uploaded {names}", *FILE_ASK_STEPS]
+            pos = 3 if stage == "verification" else 2
+        else:
+            labels = [label for _, label in ASK_STEPS]
+            names_ = [n for n, _ in ASK_STEPS]
+            pos = names_.index(stage) if stage in names_ else (-1 if queued else 0)
+        note = (f"Queued (position {job.get('queue_position') or '?'}); one job runs at a time." if queued else "")
+        _steps(job_id, labels, pos, note)
 
     st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(render)()
 
@@ -991,59 +1000,95 @@ def _answer(view: V.AnswerView, docs: Optional[dict] = None) -> None:
 
     with st.container(key="tq_answer_card"):
         C.block(f'<div class="tq-avatar tq-avatar-abs">{C.logo(16)}</div>')
-        if files:
-            pages = sum(int(f.get("pages") or 0) for f in files)
-            C.block(f'<div class="tq-added">{C.icon("check_circle")}Read '
-                    + (f"{pages} page{'' if pages == 1 else 's'} and added " if pages else "and added ")
-                    + f'{escape(", ".join(f["name"] for f in files))} to your PDFs</div>')
-        # the verdict comes first, so a partially supported answer is never read as fully supported
-        if disagree:
-            C.verdict_pill(status, tone="warn", label="Sources disagree", meta="More than one value found")
-        elif not_covered:
-            C.verdict_pill(status, tone="neutral", label="Not in your documents", icon_name="search")
-        else:
-            meta = f"{len(valid)} source{'' if len(valid) == 1 else 's'}" if numbered else ""
-            C.verdict_pill(status, meta=meta)
-        if disagree:
-            _disagreement(disagree)
-        elif not_covered:
-            _not_covered(view, docs)
-        elif abstained:
-            # an abstained answer is never presented as an answer: the model's draft is shown only as unverified
-            C.block(f'<div class="tq-note-amber">{escape(V.abstention_message(fa.get("abstention_reason"), True))}'
-                    '</div>')
-            if text:
-                C.block('<div class="tq-label">Unverified draft · not confirmed by the documents</div>'
-                        f'<div class="tq-answer tq-draft">{escape(text)}</div>')
-        elif text:
+        # a plain answer reads answer-first: the text, then a small verdict tag and "Check sources", which opens
+        # the highlighted page in the side panel in one click (the panel lists every source and the full check)
+        plain = bool(text) and not disagree and not not_covered and not abstained
+        st.session_state[PANEL_SOURCES] = numbered if plain and numbered else None
+        if plain:
             chips = "".join(f'<span class="tq-cite">{n}</span>' for n in valid)
             _reveal(fa.get("answer_id") or fa["question"], f'<div class="tq-answer">{escape(text)}{chips}</div>',
                     text.split())
-        else:
-            st.markdown("_(no answer text)_")
-
-        sel = st.session_state.get(VIEWER) or {}
-        if numbered and not disagree:
-            if abstained:
-                C.block('<div class="tq-label">Pages the draft cited</div>')
-            with st.container(horizontal=True, gap="small", key="tq_sources"):
-                for n, cit in numbered:
-                    ok = (cit.get("validation") or {}).get("is_valid")
-                    st.button(f"{n} · {_short_label(view, cit['evidence_id'])}" + ("" if ok else " · not supporting"),
-                              key=f"tq_cit_{'ok' if ok else 'bad'}_{cit['citation_id']}", on_click=_select,
-                              type="primary" if sel.get("citation_id") == cit["citation_id"] else "secondary",
-                              icon=":material/check_circle:" if ok else ":material/do_not_disturb_on:",
-                              help="Open the page, with the supporting sentence highlighted" if ok
-                              else "This page does not confirm the claim: open it to see why",
-                              args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
+            _verdict_row(status, numbered, number_of)
+        if not plain:
+            # the verdict comes first, so a partially supported answer is never read as fully supported
+            if disagree:
+                C.verdict_pill(status, tone="warn", label="Sources disagree", meta="More than one value found")
+            elif not_covered:
+                C.verdict_pill(status, tone="neutral", label="Not in your documents", icon_name="search")
+            else:
+                meta = f"{len(valid)} source{'' if len(valid) == 1 else 's'}" if numbered else ""
+                C.verdict_pill(status, meta=meta)
+            if disagree:
+                _disagreement(disagree)
+            elif not_covered:
+                _not_covered(view, docs)
+            elif abstained:
+                # an abstained answer is never presented as an answer: the model's draft is shown only as unverified
+                C.block(f'<div class="tq-note-amber">{escape(V.abstention_message(fa.get("abstention_reason"), True))}'
+                        '</div>')
+                if text:
+                    C.block('<div class="tq-label">Unverified draft · not confirmed by the documents</div>'
+                            f'<div class="tq-answer tq-draft">{escape(text)}</div>')
+            elif not text:
+                st.markdown("_(no answer text)_")
+            if numbered and not disagree:
+                if abstained:
+                    C.block('<div class="tq-label">Pages the draft cited</div>')
+                _source_buttons(view, numbered)
 
     warnings = fa.get("warnings") or []
     for w in warnings:
         if w.get("severity") == "error":                  # error-severity warnings are never hidden
             st.error(f"{w['code']}: {w.get('message')}")
-    if not_covered:
+    if not_covered or (plain and numbered):              # a plain answer's full check sits in the source panel
         return
     _proof(view, claims, number_of, disagree, text)
+
+
+def _source_buttons(view: V.AnswerView, numbered: list[tuple[int, dict]]) -> None:
+    """One button per source ("1 · paper p.4"); the open one is highlighted."""
+    sel = st.session_state.get(VIEWER) or {}
+    with st.container(horizontal=True, gap="small", key="tq_sources"):
+        for n, cit in numbered:
+            ok = (cit.get("validation") or {}).get("is_valid")
+            st.button(f"{n} · {_short_label(view, cit['evidence_id'])}" + ("" if ok else " · not supporting"),
+                      key=f"tq_cit_{'ok' if ok else 'bad'}_{cit['citation_id']}", on_click=_select,
+                      type="primary" if sel.get("citation_id") == cit["citation_id"] else "secondary",
+                      icon=":material/check_circle:" if ok else ":material/do_not_disturb_on:",
+                      help="Open the page, with the supporting sentence highlighted" if ok
+                      else "This page does not confirm the claim: open it to see why",
+                      args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
+
+
+def _verdict_row(status: Optional[str], numbered: list[tuple[int, dict]], number_of: dict) -> None:
+    """Under a plain answer: a small verdict tag and "Check sources" (opens the first source's highlighted page
+    in the side panel; "Hide sources" closes it again)."""
+    tone = V.status_tone(status)
+    label = "Verified" if tone == "ok" else V.status_label(status)
+    ico = {"ok": "check_circle", "warn": "warning", "bad": "cancel"}.get(tone, "help")
+    sel = st.session_state.get(VIEWER) or {}
+    is_open = sel.get("citation_id") in number_of
+    first = next((cit for _, cit in numbered if (cit.get("validation") or {}).get("is_valid")),
+                 numbered[0][1] if numbered else None)
+    with st.container(horizontal=True, vertical_alignment="center", gap="small", key="tq_vrow"):
+        C.block(f'<span class="tq-vtag tq-{tone}">{C.icon(ico)}{escape(label)}'
+                f' <span class="tq-raw">{escape(status or "unknown")}</span></span>')
+        if first is not None:
+            if is_open:
+                st.button("Hide sources", key="tq_check_sources", type="tertiary", icon=":material/expand_less:",
+                          on_click=_close_viewer)
+            else:
+                st.button(f"Check sources · {len(numbered)}", key="tq_check_sources", type="tertiary",
+                          icon=":material/chevron_right:", help="Open the page, with the sentence highlighted",
+                          on_click=_select, args=(first["evidence_id"], first.get("page_num"), first["citation_id"]))
+
+
+def _panel_proof(view: V.AnswerView) -> None:
+    """The full check of a plain answer, at the bottom of its source panel."""
+    claims = view.claims()
+    numbered = st.session_state.get(PANEL_SOURCES) or []
+    number_of = {cit["citation_id"]: n for n, cit in numbered}
+    _proof(view, claims, number_of, None, view.fa.get("answer_text") or "")
 
 
 def _not_covered(view: V.AnswerView, docs: Optional[dict]) -> None:
@@ -1076,7 +1121,7 @@ def _proof(view: V.AnswerView, claims: list[dict], number_of: dict, disagree: Op
     ocr_rows = V.ocr_quality_rows(list(view.evidence.values()))
     notes = (view.result.get("generation") or {}).get("uncertainty_notes") or []
     with st.container(key="tq_proof"):
-        with st.expander(f"Show the proof · {supported} of {len(claims)} claims supported",
+        with st.expander(f"See the full check · {supported} of {len(claims)} claims supported",
                          icon=":material/verified_user:"):
             names = ["Claims"] + (["Conflicts"] if fa.get("conflicts") else []) + ["Scores and warnings"]
             tabs = dict(zip(names, st.tabs(names)))
@@ -1275,7 +1320,12 @@ def _viewer(client: TrustQAClient, view: V.AnswerView, key: str, docs: Optional[
                           on_click=_step_page, args=(page_key, t["pages"], current, 1))
             st.button("", key="tq_viewer_close" if key == "ask" else f"tq_viewer_close_{key}", type="tertiary",
                       icon=":material/close:", help="Close the source panel", on_click=_close_viewer)
+        panel_sources = st.session_state.get(PANEL_SOURCES) if key == "ask" else None
+        if panel_sources and len(panel_sources) > 1:
+            _source_buttons(view, panel_sources)
         _viewer_body(client, view, key, ev, t, cit, sel.get("quote"))
+    if panel_sources:
+        _panel_proof(view)
 
 
 def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str, ev: dict, t: dict,

@@ -51,6 +51,14 @@ def _frames(at: AppTest) -> list:
     return [df.value for df in at.dataframe]
 
 
+def _sources(at: AppTest) -> AppTest:
+    """Click "Check sources" under a plain answer: the side panel opens on the first source, with every source
+    and the full check."""
+    at.button(key="tq_check_sources").click().run()
+    assert not at.exception, at.exception
+    return at
+
+
 def _ask(api: MockAPI) -> AppTest:
     at = _start(api)
     at.chat_input(key="tq_question").set_value("What do the reports say?").run()   # submit -> job queued
@@ -112,7 +120,11 @@ def test_multiple_pdf_upload_and_processing_status():
 def test_answer_status_claims_and_honest_scores():
     at = _ask(MockAPI())
     text = _text(at)
-    assert "PARTIALLY_SUPPORTED" in text and "Claim-level verification" in text
+    assert "PARTIALLY_SUPPORTED" in text and "Claim-level verification" not in text      # answer first, quietly
+    assert "Read " not in text and "Check sources · 3" in text
+    at = _sources(at)
+    text = _text(at)
+    assert "Hide sources" in text and "Claim-level verification" in text
     assert "(uncalibrated score)" in text and "not probabilities" in text
     assert "Calibrated confidence: not available" in text
     assert "%" not in "\n".join(c.value for c in at.caption if "score" in c.value)   # never a percentage
@@ -133,6 +145,10 @@ def test_answer_status_claims_and_honest_scores():
 def test_citation_navigation_and_source_viewer_with_and_without_bbox():
     api = MockAPI()
     at = _ask(api)
+    assert not [b for b in at.button if b.key and b.key.startswith("tq_cit_")]      # sources wait behind one link
+    n = len(api.calls)
+    at = _sources(at)
+    assert [r for r in api.calls[n:] if r.url.path.endswith("/image")]             # one click opens the page
     cit_buttons = [b for b in at.button if b.key and b.key.startswith("tq_cit_")]
     assert len(cit_buttons) == 3
     table_btn = next(b for b in cit_buttons if "table_heavy.pdf" in b.label)
@@ -188,12 +204,12 @@ def test_suggestion_cards_ask_and_new_question_clears_the_chat():
     at.run()
     assert not at.exception, at.exception
     assert len(api.requests("POST", "/ask_trustqa")) == 1
-    assert "Claim-level verification" in _text(at)
+    assert "Check sources" in _text(at)
     assert any(b.key == "tq_hist_0" for b in at.sidebar.button)        # the question is listed under Recent
     at.button(key="tq_new_btn").click().run()
-    assert "Trust the answer." in _text(at) and "Claim-level verification" not in _text(at)
+    assert "Trust the answer." in _text(at) and "Check sources" not in _text(at)
     at.button(key="tq_hist_0").click().run()                        # and can be shown again
-    assert "Claim-level verification" in _text(at)
+    assert "Check sources" in _text(at)
 
 
 def test_failed_question_shows_stage_and_error():
@@ -245,14 +261,15 @@ def test_a_pdf_attached_in_the_chat_is_processed_then_the_question_is_answered()
     at.run()
     assert not at.exception, at.exception
     assert len(api.requests("POST", "/documents/upload")) == 1 and len(api.requests("POST", "/documents/process")) == 1
-    assert "Reading your PDF" in _text(at) and "a.pdf" in _text(at)
+    text = _text(at)
+    assert "Reading your PDF" in text and "a.pdf" in text and "Finding the answer" in text   # one list, in order
     at.run()                                                     # processing done -> the question is asked
     assert len(api.requests("POST", "/ask_trustqa")) == 1
     at.run()
     at.run()
     assert not at.exception, at.exception
     text = _text(at)
-    assert "added a.pdf to your PDFs" in text and "Claim-level verification" in text
+    assert "a.pdf" in text and "Check sources" in text and "added a.pdf" not in text   # the answer, not a receipt
 
 
 def test_a_pdf_attached_without_a_question_is_just_added():
