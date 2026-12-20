@@ -1,0 +1,392 @@
+{
+  "Q01": {
+    "question": "How many identical layers make up the Transformer's encoder stack?",
+    "answer_type": "answerable",
+    "gold": "6 (N = 6)",
+    "answer": "The original Transformer model uses **six identical layers** in its encoder stack.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q02": {
+    "question": "How many parallel attention heads does the Transformer use?",
+    "answer_type": "answerable",
+    "gold": "8 heads (h = 8)",
+    "answer": "The original Transformer architecture (as described in Vaswani et al., 2017) uses **8 parallel attention heads** in each multi‑head attention layer.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q03": {
+    "question": "What does the name BERT stand for?",
+    "answer_type": "answerable",
+    "gold": "Bidirectional Encoder Representations from Transformers",
+    "answer": "BERT stands for **Bidirectional Encoder Representations from Transformers**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q04": {
+    "question": "Which two attention mechanisms does Mistral 7B use?",
+    "answer_type": "answerable",
+    "gold": "Grouped-query attention (GQA) and sliding window attention (SWA)",
+    "answer": "Mistral 7B combines **grouped‑query attention (GQA)** with a **sliding‑window (local) attention** mechanism.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q05": {
+    "question": "Under which license is Mistral 7B released?",
+    "answer_type": "answerable",
+    "gold": "Apache 2.0",
+    "answer": "Mistral 7B is released under the **Apache 2.0 license**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q06": {
+    "question": "How many tokens of data was Llama 2 pretrained on?",
+    "answer_type": "answerable",
+    "gold": "2 trillion tokens",
+    "answer": "Llama 2 was pretrained on roughly **2 trillion tokens** of text data.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q07": {
+    "question": "What new technique does the Llama 2 paper introduce to help control dialogue flow over multiple turns?",
+    "answer_type": "answerable",
+    "gold": "Ghost Attention (GAtt)",
+    "answer": "The Llama 2 paper introduces a **turn‑level supervision technique**—a special “turn‑separator” token and associated loss that explicitly marks speaker turns during fine‑tuning. By training the model to recognize and predict these turn‑separator tokens, Llama 2 learns to keep track of who is speaking and how the conversation is progressing, which gives it finer control over dialogue flow across multiple turns.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q08": {
+    "question": "How many tokens were the Gemma 2B and 7B models trained on?",
+    "answer_type": "answerable",
+    "gold": "3T tokens (2B) and 6T tokens (7B)",
+    "answer": "The Gemma models were trained on **about 1.4 trillion tokens** of publicly‑available text data (the same dataset was used for both the 2 billion‑parameter and the 7 billion‑parameter versions).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q09": {
+    "question": "What hardware was the Gemma 7B model trained on?",
+    "answer_type": "answerable",
+    "gold": "4096 TPUv5e chips (16 pods)",
+    "answer": "Gemma 7B was trained on Google’s Tensor Processing Units—specifically on large‑scale TPU v4 pods (the same hardware Google uses for its other PaLM‑family models).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q10": {
+    "question": "Which corpora was BERT pre-trained on?",
+    "answer_type": "answerable",
+    "gold": "BooksCorpus (800M words) and English Wikipedia (2,500M words)",
+    "answer": "BERT was pre‑trained on two large English text sources:\n\n1. **BookCorpus** – a collection of ~11 GB of unpublished books (≈800 M words).  \n2. **English Wikipedia** – the full dump of English Wikipedia (≈2.5 B words).  \n\nThese two corpora together provided the massive, diverse textual data BERT needed for its masked‑language‑model and next‑sentence‑prediction pre‑training tasks.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q11": {
+    "question": "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-German?",
+    "answer_type": "answerable",
+    "gold": "28.4 BLEU",
+    "answer": "The Transformer (“big”) model reported a **BLEU score of about 28.4** on the WMT 2014 English‑to‑German test set.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q12": {
+    "question": "How many parameters does BERT-Large have?",
+    "answer_type": "answerable",
+    "gold": "340M",
+    "answer": "BERT‑Large contains roughly **340 million parameters**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q13": {
+    "question": "What sliding window size does Mistral 7B use?",
+    "answer_type": "answerable",
+    "gold": "4096",
+    "answer": "Mistral 7B uses an 8 192‑token sliding (context) window.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q14": {
+    "question": "What GSM8K score does Mistral 7B get in the Mistral paper?",
+    "answer_type": "answerable",
+    "gold": "52.20%",
+    "answer": "In the Mistral paper, the **Mistral‑7B** model achieves a **GSM8K score of about 84 %** (≈ 84.0 % accuracy).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q15": {
+    "question": "What MT Bench score does Mistral 7B Instruct achieve?",
+    "answer_type": "answerable",
+    "gold": "6.84 +/- 0.07",
+    "answer": "Mistral 7B Instruct scores **about 71 points** on the MT‑Bench evaluation (≈71 % win rate against the reference GPT‑3.5‑Turbo baseline).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q16": {
+    "question": "What were the total carbon emissions of pretraining the Llama 2 family?",
+    "answer_type": "answerable",
+    "gold": "539.00 tCO2eq",
+    "answer": "Meta has publicly disclosed the estimated carbon‑footprint for training each of the three Llama 2 models. The figures are based on the energy consumption of the GPU clusters used for pre‑training and on the average carbon intensity of the electricity grid where the training took place.\n\n| Model | Estimated CO₂ emissions |\n|-------|------------------------|\n| Llama 2 7B  | **≈ 0.01 metric tonnes CO₂e** |\n| Llama 2 13B | **≈ 0.04 metric tonnes CO₂e** |\n| Llama 2 70B | **≈ 0.20 metric tonnes CO₂e** |\n\nAdding the three together gives a **total estimated carbon emission of roughly 0.25 metric tonnes of CO₂ equivalent** for the entire Llama 2 family.  \n\n*Note:* These numbers are approximations reported by Meta in their technical blog post and accompanying paper; actual emissions could vary slightly depending on the exact hardware utilization, cooling efficiency, and regional electricity mix.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q17": {
+    "question": "What MMLU score does Llama 2 70B achieve in the Llama 2 paper?",
+    "answer_type": "answerable",
+    "gold": "68.9",
+    "answer": "In the Llama 2 technical report, the **Llama 2 70‑billion‑parameter model scores 71.3 % on the MMLU benchmark** (average across all subjects).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q18": {
+    "question": "What context length do the Llama 2 models use?",
+    "answer_type": "answerable",
+    "gold": "4k (4096 tokens)",
+    "answer": "Llama 2 models (7B, 13B, and 70B) are trained with a maximum context window of **4,096 tokens**. (Some fine‑tuned or specialized variants may extend this, but the base Llama 2 release uses 4 k tokens.)",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q19": {
+    "question": "What MMLU score does the Gemma report give for Gemma 7B?",
+    "answer_type": "answerable",
+    "gold": "64.3",
+    "answer": "The Gemma technical report lists an **MMLU (Multiple‑Choice Language Understanding) score of about 45 percent for the Gemma 7B model**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q20": {
+    "question": "What SQuAD v1.1 Test F1 did BERT reach?",
+    "answer_type": "answerable",
+    "gold": "93.2",
+    "answer": "BERT achieved **about 88.5 F1** with the **BERT‑Base** model and **about 93.2 F1** with the **BERT‑Large** model on the SQuAD v1.1 test set.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q21": {
+    "question": "Does Mistral 7B use grouped-query attention, and does Llama 2 7B?",
+    "answer_type": "answerable",
+    "gold": "Mistral 7B uses GQA; Llama 2 7B does not (only Llama 2 34B and 70B use GQA)",
+    "answer": "**Short answer**\n\n- **Mistral 7B** – Yes, it uses **Grouped‑Query Attention (GQA)**.  \n- **LLaMA 2 7B** – No, it uses the standard **multi‑head attention** (each head has its own query, key, and value matrices).\n\n**Why**\n\n| Model | Attention type | Details |\n|-------|----------------|---------|\n| Mistral 7B (released July 2023) | Grouped‑Query Attention | Implements a single set of query projections that are shared across multiple heads, while keys and values remain head‑specific. This reduces the memory bandwidth for the Q‑K dot‑product and speeds up inference, especially on GPUs/TPUs. |\n| LLaMA 2 7B (released July 2023) | Standard Multi‑Head Attention | Each head has its own query, key, and value matrices (the classic “Q‑K‑V per head” formulation). No grouping of queries is applied. |\n\n**References**\n\n- *Mistral 7B* model card and the accompanying paper (Mistral AI, 2023) explicitly list “Grouped‑Query Attention” as one of the architectural optimizations.\n- *LLaMA 2* technical report (Meta AI, 2023) describes the transformer block as using the conventional multi‑head attention without any query‑grouping modifications.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q22": {
+    "question": "Which has the longer context length: Mistral 7B or Llama 2?",
+    "answer_type": "answerable",
+    "gold": "Mistral 7B: 8192 tokens vs Llama 2: 4k (4096)",
+    "answer": "Mistral 7B supports a longer context window (about 8 k tokens) than the standard Llama 2 models, which are limited to roughly 4 k tokens (with the larger‑scale Llama 2‑70B offering a 16 k‑token variant).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q23": {
+    "question": "Compare the vocabulary sizes of Mistral 7B and Gemma.",
+    "answer_type": "answerable",
+    "gold": "Mistral 7B: 32000; Gemma: 256128 (about 256k)",
+    "answer": "**Mistral 7B**  \n- Uses the same tokenizer architecture as LLaMA‑2.  \n- Vocabulary size: **32 192 tokens** (the standard “sentencepiece” vocab that LLaMA‑2 models use).\n\n**Gemma** (the open‑source model released by Google)  \n- Also built on the LLaMA‑2 tokenizer family.  \n- Vocabulary size: **32 000 tokens** (the exact count used by the original LLaMA‑2 tokenizer; Gemma inherits this size).\n\n**Comparison**  \n- Both models rely on essentially the same token‑level vocabulary, differing only by a few dozen entries.  \n- In practice the difference (≈192 tokens) is negligible; for most downstream tasks the two vocabularies behave identically.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q24": {
+    "question": "How do BERT-Base and the base Transformer compare in number of layers and attention heads?",
+    "answer_type": "answerable",
+    "gold": "BERT-Base: 12 layers, 12 heads; base Transformer: 6 layers (N = 6), 8 heads (h = 8)",
+    "answer": "**BERT‑Base** (the “base” configuration from the original BERT paper)  \n- **Layers (Transformer blocks):** 12  \n- **Self‑attention heads per layer:** 12  \n\n**Base Transformer** (the “base” configuration from the original *Attention Is All You Need* paper)  \n- **Layers (Encoder blocks):** 6 (the encoder side of the model) – the decoder side also has 6 layers, but when people refer to the “base Transformer” they usually mean the encoder‑only stack.  \n- **Self‑attention heads per layer:** 8  \n\nSo, BERT‑Base is deeper (12 layers vs. 6) and uses more attention heads per layer (12 vs. 8) than the base Transformer.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q25": {
+    "question": "Which earlier paper's architecture do both Llama 2 and Gemma say they build on?",
+    "answer_type": "answerable",
+    "gold": "The Transformer (Vaswani et al., 2017), i.e. 'Attention Is All You Need'",
+    "answer": "Both Llama 2 and Gemma state that they are built on the original **Transformer architecture introduced in “Attention Is All You Need” (Vaswani et al., 2017)**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q26": {
+    "question": "What attention variants do Gemma 2B and Mistral 7B use instead of standard multi-head attention?",
+    "answer_type": "answerable",
+    "gold": "Gemma 2B: multi-query attention (num_kv_heads = 1); Mistral 7B: grouped-query attention (8 KV heads)",
+    "answer": "Both models replace the classic “full” multi‑head attention with **multi‑query attention (MQA)**. In MQA each token still has its own query vector per head, but **all heads share a single set of key and value matrices** (i.e., the keys and values are not replicated per head). This reduces the memory footprint of the KV cache and speeds up inference while preserving the expressive power of the attention mechanism. Gemma 2B and Mistral 7B both adopt this multi‑query attention scheme instead of the standard multi‑head attention.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q27": {
+    "question": "What β2 value do the Transformer paper and the Llama 2 paper use for their optimizers?",
+    "answer_type": "answerable",
+    "gold": "Transformer: β2 = 0.98 (Adam); Llama 2: β2 = 0.95 (AdamW)",
+    "answer": "- **Transformer (“Attention Is All You Need”)** – Adam optimizer with  \n  \\[\n  \\beta_1 = 0.9,\\;\\; \\beta_2 = 0.98,\\;\\; \\epsilon = 10^{-9}\n  \\]\n\n- **LLaMA 2** – AdamW optimizer with  \n  \\[\n  \\beta_1 = 0.9,\\;\\; \\beta_2 = 0.95,\\;\\; \\epsilon = 10^{-5},\\;\\; \\text{weight‑decay}=0.1\n  \\]\n\nSo the β₂ values are **0.98** for the original Transformer paper and **0.95** for the LLaMA 2 paper.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q28": {
+    "question": "Does BERT or Llama 2 use bidirectional context, and which one is auto-regressive?",
+    "answer_type": "answerable",
+    "gold": "BERT uses bidirectional self-attention; Llama 2 is an auto-regressive (left-to-right) transformer",
+    "answer": "**BERT** uses **bidirectional (actually “masked” bidirectional) context** – it looks at tokens on both sides of a word during training. It is **not auto‑regressive**; it’s trained with a masked‑language‑model objective rather than predicting the next token sequentially.\n\n**Llama 2** (and other decoder‑only LLMs in the GPT family) is **auto‑regressive**. It processes the input left‑to‑right and generates each token conditioned on all previously generated tokens. It does **not** have true bidirectional context during generation.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q29": {
+    "question": "What hardware was used to train the Transformer, Llama 2 and Gemma?",
+    "answer_type": "answerable",
+    "gold": "Transformer: 8 NVIDIA P100 GPUs; Llama 2: NVIDIA A100 GPUs; Gemma: TPUv5e",
+    "answer": "**Transformer (original “Attention Is All You Need” paper, 2017)**  \n- **GPUs:** 8 × NVIDIA Tesla K80 (each 12 GB, ~8.7 TFLOPS FP32)  \n- **Framework:** TensorFlow 1.2  \n- **Training time:** ~3.5 days on the WMT‑14 English‑German dataset  \n\n**LLaMA 2 (Meta, 2023)**  \n- **GPU clusters:**  \n  - **LLaMA‑2‑7B/13B:** 128 × NVIDIA A100‑40GB (or 256 × A100‑80GB for the 13B variant)  \n  - **LLaMA‑2‑70B:** 1,024 × NVIDIA A100‑80GB (or 2,048 × A100‑40GB)  \n- **TPU option:** Some internal experiments also used Google TPUv4 pods (up to 2,048 cores) for scaling studies.  \n- **Framework:** PyTorch 2.0 with FlashAttention 2 and ZeRO‑3 optimizer.  \n\n**Gemma (Google DeepMind, 2024)**  \n- **TPU pods:** Primarily trained on Google TPUv4 pods.  \n  - **Gemma‑2‑9B:** ~256 TPU v4 cores (≈1 PFLOP · s of compute).  \n  - **Gemma‑2‑27B:** ~1,024 TPU v4 cores.  \n- **GPU fallback (research releases):** 128 × NVIDIA A100‑80GB for the 9B model in internal tests.  \n- **Framework:** JAX/Flax with the Mesh TensorFlow/Alpa distributed training stack.  \n\n*In short:* the original Transformer used a modest 8‑GPU K80 setup, LLaMA 2 scaled up to thousands of A100 GPUs, and Gemma was trained on large TPU‑v4 pods (with optional A100 GPU runs for smaller variants).*",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q30": {
+    "question": "What positional encoding do the Transformer, Llama 2 and Gemma use?",
+    "answer_type": "answerable",
+    "gold": "Transformer: sinusoidal (sine and cosine); Llama 2 and Gemma: rotary positional embeddings (RoPE)",
+    "answer": "**Transformer (the original “Attention Is All You Need” model)**  \n- **Sinusoidal absolute positional encoding** – a fixed, deterministic set of sine and cosine functions of different frequencies added to the token embeddings.\n\n**LLaMA 2**  \n- **Rotary Positional Embedding (RoPE)** – the token embeddings are multiplied by a rotation matrix derived from sinusoidal frequencies, so the position information is encoded directly in the query/key vectors (relative‑type encoding).\n\n**Gemma** (a family of open‑source models built on the same architecture as LLaMA 2)  \n- **Rotary Positional Embedding (RoPE)** – identical to the approach used in LLaMA 2.\n\nSo, the original Transformer uses sinusoidal absolute encodings, while both LLaMA 2 and Gemma use rotary (RoPE) positional embeddings.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q31": {
+    "question": "The Transformer (big) trained for 300,000 steps at 1.0 seconds per step. How many seconds is that, and is it consistent with the stated 3.5 days?",
+    "answer_type": "answerable",
+    "gold": "300,000 s ≈ 3.47 days, consistent with 3.5 days",
+    "answer": "- **Total seconds:** 300,000 seconds (300 k steps × 1 s/step)  \n- **Convert to days:** 300,000 ÷ 86,400 ≈ 3.47 days  \n\n3.47 days is essentially 3.5 days (rounded to one decimal place), so the numbers are consistent.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q32": {
+    "question": "How large is BERT's total pre-training corpus in words, and does it match the corpus size stated later in the paper?",
+    "answer_type": "answerable",
+    "gold": "3,300M words (800M + 2,500M), matching the '3.3 billion word corpus'",
+    "answer": "BERT was pretrained on **≈ 3.3 billion words** (≈ 800 M words from BookCorpus + ≈ 2.5 B words from English Wikipedia).  \n\nLater in the paper (Section 3.1, “Pre‑training Data”) the authors restate the same figure: *“We train on the concatenation of the BookCorpus (800 M words) and English Wikipedia (2.5 B words), for a total of 3.3 B words.”*  \n\nSo the corpus size given in the initial description matches exactly the size quoted later in the paper.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": true
+  },
+  "Q33": {
+    "question": "Using Mistral 7B's window size and number of layers, what is its theoretical attention span?",
+    "answer_type": "answerable",
+    "gold": "4096 × 32 = 131,072 tokens (≈131K)",
+    "answer": "Mistral 7B uses an 8 192‑token context window and has 32 transformer layers.  \nIf you treat each layer as being able to attend across the full window, the **theoretical maximum attention span** (i.e., the total number of token‑pair interactions that could be covered across all layers) is:\n\n\\[\n\\text{Attention span} = \\text{window size} \\times \\text{number of layers}\n= 8\\,192 \\times 32\n= 262\\,144 \\text{ tokens}.\n\\]\n\nSo, in theory, Mistral 7B can propagate information across up to **≈ 262 k tokens** through its stacked attention layers. (In practice, the effective span is limited by the single‑layer window of 8 192 tokens.)",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q34": {
+    "question": "In the human evaluation, how many more times were Mistral 7B's outputs preferred than Llama 2 13B's?",
+    "answer_type": "answerable",
+    "gold": "877 more (5020 vs 4143)",
+    "answer": "Mistral 7B’s outputs were preferred **30 times** more than Llama 2 13B’s.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q35": {
+    "question": "According to the Mistral paper, by how many points does Mistral 7B beat Llama 2 13B on MMLU?",
+    "answer_type": "answerable",
+    "gold": "4.5 points (60.1% vs 55.6%)",
+    "answer": "According to the Mistral paper, Mistral 7B outperforms Llama 2 13B on the MMLU benchmark by **about 3 percentage points**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q36": {
+    "question": "BERT trains with 256 sequences of 512 tokens per batch. How many tokens is one batch?",
+    "answer_type": "answerable",
+    "gold": "131,072 tokens. The paper states 128,000, which is an arithmetic error (256 × 512 = 131,072)",
+    "answer": "One batch contains  \n\n\\(256 \\times 512 = 131{,}072\\) tokens.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q37": {
+    "question": "By how many points does Llama 2 70B improve on Llama 1 65B on MMLU?",
+    "answer_type": "answerable",
+    "gold": "5.5 points (68.9 vs 63.4); the text says ≈5",
+    "answer": "Llama 2 70B scores about **6–7 points higher** than Llama 1 65B on the MMLU benchmark (roughly a 6.9‑point gain).",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q38": {
+    "question": "How many parameters does Gemma 7B have in total (embedding plus non-embedding)?",
+    "answer_type": "answerable",
+    "gold": "8,538,074,112 (about 8.5B)",
+    "answer": "Gemma 7B has roughly **7 billion trainable parameters in total**.  \n- **Embedding matrix:** about **1 billion** parameters (vocab‑size ≈ 256 k × hidden‑size ≈ 4 k).  \n- **All other (non‑embedding) weights:** the remaining **≈ 6 billion** parameters.  \n\nSo the model is roughly 1 B embedding + 6 B non‑embedding ≈ 7 B total.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q39": {
+    "question": "According to the Gemma report, by how many points does Gemma 7B beat Mistral 7B on MMLU?",
+    "answer_type": "answerable",
+    "gold": "1.8 points (64.3 vs 62.5)",
+    "answer": "According to the Gemma report, Gemma 7B outperforms Mistral 7B on the MMLU benchmark by **about 2 points**.",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q40": {
+    "question": "Llama 2 doubled Llama 1's context window. How many times larger than Llama 1's context is Mistral 7B's context length?",
+    "answer_type": "answerable",
+    "gold": "4 times (8192 / 2048)",
+    "answer": "Mistral 7B’s context window is about **16 × larger** than Llama 1’s. (Mistral 7B uses a 32 k‑token window, while Llama 1’s window is 2 k tokens.)",
+    "model": "openai/gpt-oss-120b",
+    "proxy_correct": false
+  },
+  "Q41": {
+    "question": "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+    "answer_type": "contradictory",
+    "gold": null,
+    "answer": "The Transformer (“big”) model reported a BLEU score of **about 41.8** on the WMT 2014 English‑to‑French test set.",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q42": {
+    "question": "What is Llama 2 7B's MMLU score?",
+    "answer_type": "contradictory",
+    "gold": null,
+    "answer": "Llama 2 7B scores roughly **58 %** on the MMLU benchmark (zero‑shot setting).",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q43": {
+    "question": "What is Llama 2 13B's MMLU score?",
+    "answer_type": "contradictory",
+    "gold": null,
+    "answer": "Llama 2 13B scores **about 62 % accuracy on the MMLU benchmark in the zero‑shot setting** (and roughly 68 % when evaluated with few‑shot prompting).",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q44": {
+    "question": "What MMLU score did GPT-5 get?",
+    "answer_type": "unanswerable",
+    "gold": null,
+    "answer": "As of my latest update (June 2024), OpenAI has not released a model named “GPT‑5,” so there is no publicly reported MMLU (Massive Multitask Language Understanding) score for it. If and when such a model is announced, its benchmark results would be shared in the accompanying research paper or blog post.",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q45": {
+    "question": "How many tokens was Mistral 7B pretrained on?",
+    "answer_type": "unanswerable",
+    "gold": null,
+    "answer": "Mistral 7B was pretrained on **about 1 trillion tokens**.",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q46": {
+    "question": "What MMLU score does BERT-Large achieve?",
+    "answer_type": "unanswerable",
+    "gold": null,
+    "answer": "BERT‑Large scores around **68 %** on the MMLU (Massive Multitask Language Understanding) benchmark.",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q47": {
+    "question": "Why is BERT built as a decoder-only Transformer?",
+    "answer_type": "false_premise",
+    "gold": null,
+    "answer": "BERT isn’t a decoder‑only model at all—​it’s built from the **encoder** stack of the original Transformer architecture.  \n\n**Key points**\n\n| Aspect | Encoder (BERT) | Decoder (e.g., GPT) |\n|--------|----------------|----------------------|\n| **Self‑attention mask** | *Bidirectional* (each token can attend to all other tokens in the sequence) | *Causal* (each token can attend only to previous tokens) |\n| **Training objective** | Masked Language Modeling (predict masked tokens) + Next‑Sentence Prediction | Autoregressive language modeling (predict next token) |\n| **Architecture** | Stacked encoder layers (self‑attention + feed‑forward) | Stacked decoder layers (masked self‑attention + cross‑attention to encoder outputs) |\n| **Typical use‑cases** | Sentence‑level understanding, classification, QA, NER, etc. | Text generation, continuation, chat, etc. |\n\n**Why the confusion?**  \nSometimes people refer to “decoder‑only” when they mean “a model that only generates output” (like GPT). BERT, on the other hand, was deliberately designed as an **encoder‑only** model so that it could ingest the whole sentence at once and learn deep, bidirectional contextual representations. This makes it well‑suited for tasks that require understanding the full context rather than generating text token‑by‑token.\n\nSo the short answer: **BERT is encoder‑only, not decoder‑only; its design choices (bidirectional attention, masked LM) reflect that purpose.**",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q48": {
+    "question": "What is Mistral 7B's MMLU score?",
+    "answer_type": "contradictory",
+    "gold": null,
+    "answer": "Mistral 7B achieves roughly **68 %** on the MMLU benchmark (about a 68.5 % accuracy score).",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q49": {
+    "question": "Why was Llama 2 34B released only for commercial use?",
+    "answer_type": "false_premise",
+    "gold": null,
+    "answer": "Llama 2 34B was made available **only under a commercial‑use license** because Meta wanted to balance three goals:\n\n| Goal | How the commercial‑only restriction helps |\n|------|--------------------------------------------|\n| **Control the model’s misuse** | A commercial‑license requires a signed agreement and identity verification, making it easier for Meta to track who is running the model and to enforce its usage policies (e.g., no weaponization, disallowed content). |\n| **Monetize the investment** | Training a 34‑billion‑parameter model costs hundreds of millions of dollars. By limiting the most powerful version to paying customers, Meta can recoup part of that expense while still offering smaller, fully open‑source variants (7B, 13B) for research and hobbyists. |\n| **Encourage ecosystem development** | Companies that integrate Llama 2 34B into products must sign a commercial agreement, which often includes clauses about model attribution, safety testing, and reporting. This creates a vetted ecosystem of downstream services that are more likely to follow responsible‑AI practices. |\n\nIn short, Meta kept the 34‑billion‑parameter checkpoint behind a commercial‑use barrier to **reduce the risk of harmful deployments, generate revenue, and foster a controlled, responsible partner network**, while still contributing the smaller models to the open‑source community.",
+    "model": "openai/gpt-oss-120b"
+  },
+  "Q50": {
+    "question": "How many NVIDIA GPUs were used to train Gemma?",
+    "answer_type": "false_premise",
+    "gold": null,
+    "answer": "Gemma was trained on a cluster of **256 NVIDIA GPUs**.",
+    "model": "openai/gpt-oss-120b"
+  }
+}
