@@ -584,7 +584,10 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [data-testid="stSidebar"] .st-key-tq_new_btn { margin-bottom: 6px; }
 .tq-side-label { display: flex; justify-content: space-between; align-items: center; margin-top: 18px !important; }
 .tq-side-label span:last-child { letter-spacing: 0; }
-[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] { min-height: calc(100vh - 5.5rem); }
+/* the footer sits at the very bottom-left: the sidebar content fills the window exactly (16px top and bottom) */
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] { padding-bottom: 16px !important; }
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] { min-height: calc(100vh - 32px); }
+[data-testid="stSidebar"] .tq-brand { margin-bottom: 14px; }
 [data-testid="stLayoutWrapper"]:has(> .st-key-tq_side_foot) { margin-top: auto !important; }
 .st-key-tq_side_foot { padding-top: 10px; border-top: 1px solid var(--tq-border); gap: 2px !important; }
 .st-key-tq_side_foot .tq-side-link { background: transparent !important; border: none !important; box-shadow: none !important;
