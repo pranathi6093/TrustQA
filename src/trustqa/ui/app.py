@@ -576,11 +576,6 @@ FOOTNOTE = ("Every claim is checked against the source pages. Scores are uncalib
 ASK_STEPS = (("retrieval", "Searching your documents"), ("generation", "Drafting the answer"),
              ("verification", "Checking every claim"))
 
-PIPELINE = (("search", "Retrieve", "hybrid BM25 + dense search, reranked"),
-            ("edit_note", "Answer", "LLM drafts claims that cite evidence"),
-            ("fact_check", "Verify", "NLI and number checks on every claim"),
-            ("menu_book", "Cite", "each claim links to its PDF page"))
-
 
 SCROLL_TOP_JS = """<script>(function () {
   // A root st.chat_input turns on Streamlit's "stick to bottom" scrolling for the whole page: the welcome
@@ -631,11 +626,10 @@ SCROLL_TOP_JS = """<script>(function () {
 def _welcome() -> None:
     with st.container(key="tq_scroll_top"):
         st.html(SCROLL_TOP_JS, unsafe_allow_javascript=True)
-    steps = "".join(f'<div class="tq-pipe-step">{C.icon(ic)}<div><div class="tq-pipe-step-title">{escape(t)}</div>'
-                    f'<div class="tq-pipe-step-text">{escape(d)}</div></div></div>' for ic, t, d in PIPELINE)
     C.block(f'<div class="tq-welcome">{C.logo(48)}<div class="tq-welcome-title">What would you like to know?</div>'
             f'<div class="tq-welcome-text">{escape(WELCOME)}</div>'
-            f'<div class="tq-pipe">{steps}</div></div>')
+            '<div class="tq-welcome-hint">Try an example below, or upload your own PDF in the <b>Library</b> tab.'
+            '</div></div>')
 
 
 def _examples() -> None:
@@ -644,20 +638,6 @@ def _examples() -> None:
         for n, (text, hint) in enumerate(zip(EXAMPLES, EXAMPLE_HINTS), 1):
             cols[(n - 1) % 2].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
                                      args=(text,), width="stretch")
-
-
-def _papers(docs: Optional[dict]) -> None:
-    """The papers a visitor can ask about, each with a one-line summary; a click opens it to read."""
-    ds = [d for d in (docs or {}).get("documents") or [] if d.get("index_state") == "indexed"]
-    if not ds:
-        return
-    with st.container(key="tq_papers"):
-        C.block('<div class="tq-side-label tq-papers-label">Papers in the library · click one to read it</div>')
-        cols = st.columns(2)
-        for n, d in enumerate(ds):
-            cols[n % 2].button(f"**{V.doc_title(d)}**  \n{V.doc_summary(d)}", key=f"tq_paper_{d['doc_id']}",
-                               on_click=_open_doc, args=(d["doc_id"],), width="stretch",
-                               icon=":material/menu_book:")
 
 
 def _chat_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
@@ -683,7 +663,6 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
         if not job and not active:
             _welcome()
             _examples()
-            _papers(docs)
             if (docs is not None and not st.session_state.get("tq_loading")
                     and not any(d["index_state"] == "indexed" for d in docs["documents"])):
                 st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
