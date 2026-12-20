@@ -1,0 +1,112 @@
+# Measures the hosted demo's accuracy: the team's 50 evaluation questions (data/eval/dataset.yaml) through the
+# complete pipeline with configs/cloud.yaml, i.e. the same parser, models and LLM (Groq) as
+# https://trust-q-a.streamlit.app. Needs the GROQ_API_KEY repository secret.
+#
+# Resumable: results go to the `eval-results` branch after every run, and a re-run with the same run id picks up
+# where the last one stopped (useful when Groq's free daily token limit is reached).
+name: Live accuracy evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id (re-use one to resume it)"
+        required: false
+        default: "live1"
+      limit:
+        description: "Only the first N questions (empty = all 50)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eval-live
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TRUSTQA_CONFIG: configs/cloud.yaml
+      TRUSTQA__LIMITS__LLM_MAX_RETRIES: "8"
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      RUN_ID: ${{ inputs.run_id || 'live1' }}
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - name: Check the Groq key is set
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::error::Add the GROQ_API_KEY repository secret (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: deploy/requirements.txt
+
+      - run: sudo apt-get update && xargs -a packages.txt sudo apt-get install -y
+      - run: pip install -r deploy/requirements.txt
+
+      - name: Restore earlier results of this run id
+        run: |
+          if git fetch -q origin eval-results 2>/dev/null && git cat-file -e "FETCH_HEAD:data/eval/runs/$RUN_ID" 2>/dev/null; then
+            git archive FETCH_HEAD "data/eval/runs/$RUN_ID" | tar -x
+            echo "resuming $RUN_ID"
+          fi
+
+      - name: Download the 5 papers (the same files the live app loads)
+        run: |
+          mkdir -p data/eval/documents
+          python - <<'EOF'
+          import sys, urllib.request
+          sys.path.insert(0, "src")
+          from trustqa.cloud import DEMO_PAPERS
+          for name, url in DEMO_PAPERS:
+              req = urllib.request.Request(url, headers={"User-Agent": "trustqa-eval"})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  open(f"data/eval/documents/{name}", "wb").write(r.read())
+              print("downloaded", name)
+          EOF
+          sha256sum data/eval/documents/*.pdf
+
+      - name: Run the 50 questions
+        id: run
+        continue-on-error: true
+        run: |
+          python scripts/run_eval.py run --run-id "$RUN_ID" --variants live_demo live_demo_no_verification \
+            ${{ inputs.limit && format('--limit {0}', inputs.limit) || '' }} --retry-errors
+
+      - name: Score them
+        if: always()
+        run: |
+          python scripts/run_eval.py status --run-id "$RUN_ID"
+          python scripts/run_eval.py evaluate --run-id "$RUN_ID" --variants live_demo live_demo_no_verification
+          python scripts/eval_summary.py "data/eval/runs/$RUN_ID" --answers "data/eval/runs/$RUN_ID/evaluation/answers.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the results to the eval-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r "data/eval/runs/$RUN_ID" "$RUNNER_TEMP/run"
+          if git fetch -q origin eval-results 2>/dev/null; then git checkout -q -B eval-results FETCH_HEAD
+          else git checkout -q --orphan eval-results && git rm -rq --cached . ; fi
+          rm -rf "data/eval/runs/$RUN_ID" && mkdir -p data/eval/runs && cp -r "$RUNNER_TEMP/run" "data/eval/runs/$RUN_ID"
+          git add -f "data/eval/runs/$RUN_ID"
+          git commit -qm "Live evaluation results: $RUN_ID" || echo "nothing new"
+          git push -q origin eval-results
+
+      - name: Fail if questions are still missing
+        if: steps.run.outcome != 'success'
+        run: |
+          echo "::warning::Some questions did not finish (often Groq's daily limit). Re-run with the same run id to resume."
+          exit 1
