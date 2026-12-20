@@ -289,16 +289,17 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
 </section>
 
 <section class="c" id="numbers"><div class="sh reveal"><span class="eyebrow">Measured, not promised</span><h2>The numbers behind it.</h2><p>Evaluated on 50 questions written by the team and checked by hand against five well-known ML papers.</p>
- <span class="ph-note"><svg class="i" style="width:14px;height:14px"><use href="#pen"/></svg>From our first evaluation (local setup). Being re-measured on the live version.</span></div>
+ <span class="ph-note"><svg class="i" style="width:14px;height:14px"><use href="#pen"/></svg>Measured on the live app's exact setup, December 2026. Every answer checked by hand.</span></div>
  <div class="nums">
-  <div class="num reveal"><b class="a">0.81</b><span>Retrieval recall@5: the right passage is in the top five</span><small>basic RAG: 0.66</small></div>
-  <div class="num reveal"><b>100%</b><span>Planted contradictions between sources that were caught</span><small>conflict recall 1.00</small></div>
-  <div class="num reveal"><b>0.70</b><span>Mean reciprocal rank: how high the right passage ranks</span><small>retrieval MRR</small></div>
-  <div class="num reveal"><b>50</b><span>Questions checked by hand against the source pages</span><small>5 papers</small></div>
+  <div class="num reveal"><b class="a">80%</b><span>Of the answers it gives are correct</span><small>20 of 25 · 69% without verification</small></div>
+  <div class="num reveal"><b>2×</b><span>Fewer wrong answers than the same AI without verification</span><small>5 vs 10 of 50 questions</small></div>
+  <div class="num reveal"><b>5 of 6</b><span>Trick and unanswerable questions it refused to guess on</span><small>e.g. GPT-5's MMLU score</small></div>
+  <div class="num reveal"><b>0.72</b><span>Citation precision: the cited page holds the answer</span><small>0.63 without verification</small></div>
  </div>
- <div class="barchart reveal" id="chart"><span style="color:var(--muted)">Recall@5</span><span></span><span></span>
-  <span>TrustQA hybrid search + rerank</span><div class="t"><b data-w="81" style="background:var(--grad)"></b></div><span class="v">0.81</span>
-  <span style="color:var(--muted)">Basic RAG baseline</span><div class="t"><b data-w="66" style="background:#4A4B53"></b></div><span class="v" style="color:var(--muted)">0.66</span></div>
+ <div class="barchart reveal" id="chart"><span style="color:var(--muted)">Wrong answers out of 50</span><span></span><span></span>
+  <span>TrustQA (with verification)</span><div class="t"><b data-w="25" style="background:var(--grad)"></b></div><span class="v">5</span>
+  <span style="color:var(--muted)">Same AI, verification off</span><div class="t"><b data-w="50" style="background:#4A4B53"></b></div><span class="v" style="color:var(--muted)">10</span></div>
+ <p class="reveal" style="margin-top:18px;color:var(--faint);font-size:13px">The honest part: it is cautious, and declined 16 questions the papers do answer. 50 questions, single-pass gold answers. <a href="https://github.com/pranathi6093/TrustQA#results" style="color:inherit;text-decoration:underline">Full results</a></p>
 </section>
 
 <section class="c" id="trick"><div class="sh reveal"><span class="eyebrow">Try to trick it</span><h2>Go on, try to make it lie.</h2><p>These questions trip up ordinary chatbots. Open the live app and ask one.</p></div>

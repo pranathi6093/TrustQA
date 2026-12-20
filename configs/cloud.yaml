@@ -8,7 +8,7 @@
 #     are parsed with PyMuPDF (+ Tesseract for scanned pages) instead of Docling.
 #   * With a smaller NLI model, claims are also judged on the cited chunk's sentence windows, only cited passages
 #     can veto a claim on wording, and a value stated in cited text counts unless NLI contradicts it.
-# The evaluation results in the README were measured with default.yaml, not with this profile.
+# The README's results were measured on this profile (run live1, .github/workflows/eval-live.yml).
 
 ingestion:
   parser: pymupdf
