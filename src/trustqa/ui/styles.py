@@ -526,7 +526,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [data-testid="stChatUploadedFiles"], [data-testid="stChatInput"] [data-testid*="UploadedFile"] { padding: 4px 4px 2px !important; }
 [data-testid="stChatInput"] [data-testid="stChatUploadedFile"] { border-radius: 14px !important; background: var(--tq-surface-2) !important;
   border: 1px solid var(--tq-border-strong) !important; }
-[data-testid="stBottomBlockContainer"]::after { content: "Attach a PDF with the paperclip (up to 50 MB), or ask about the sample papers.";
+[data-testid="stBottomBlockContainer"]::after { content: "Attach a PDF with the paperclip (up to 50 MB and 100 pages), or ask about the sample papers.";
   display: block; text-align: center; font-size: 0.72rem; color: var(--tq-text-muted); opacity: .75; margin-top: 8px; }
 /* "Upload your own PDF" card (same look as the example cards; a click opens the paperclip's file picker) */
 .tq-upload-card { display: flex; gap: 12px; align-items: flex-start; box-sizing: border-box; height: 5.6rem; padding: 14px 16px; border-radius: 14px;

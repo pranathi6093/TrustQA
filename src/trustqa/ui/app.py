@@ -15,6 +15,7 @@ source region is highlighted only from recorded bounding boxes.
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 from datetime import datetime, timezone
 from html import escape
@@ -968,11 +969,25 @@ def _upload_turn(cu: dict) -> None:
     reasons += [(it.get("error") or {}).get("message") for it in cu.get("items") or [] if it.get("outcome") == "failed"]
     if cu.get("error") and cu["error"].get("message"):
         reasons.append(cu["error"]["message"])
-    reason = next((r for r in reasons if r), "The file could not be read.")
+    reason, too_big = _friendly_reason(next((r for r in reasons if r), "The file could not be read."))
+    hint = "" if too_big else " Try another PDF, or check that the file opens in a PDF viewer."
     C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(16)}</div><div class="tq-proc tq-proc-bad">'
             f'<div class="tq-proc-title">{C.icon("error")}Couldn\'t add {escape(names)}</div>'
-            f'<div class="tq-proc-note">{escape(reason)} Try another PDF, or check that the file opens in a PDF '
-            'viewer.</div></div></div>')
+            f'<div class="tq-proc-note">{escape(reason)}{hint}</div></div></div>')
+
+
+def _friendly_reason(msg: str) -> tuple[str, bool]:
+    """A size or page-limit rejection in plain words (the API's message names config keys). Returns the text and
+    whether it was a limit."""
+    m = re.match(r"(.+?) has (\d+) pages; limit is (\d+)", msg)
+    if m:
+        return (f"{m[1]} has {m[2]} pages, and TrustQA takes PDFs of up to {m[3]} pages. Try a shorter PDF, or "
+                "split this one into parts.", True)
+    m = re.match(r"(.+?) is ([\d.]+) MB; limit is (\d+) MB", msg)
+    if m:
+        return (f"{m[1]} is {m[2]} MB, and TrustQA takes PDFs of up to {m[3]} MB. Try a smaller PDF, or split "
+                "this one into parts.", True)
+    return msg, False
 
 
 def _ask_progress(job_id: str) -> None:

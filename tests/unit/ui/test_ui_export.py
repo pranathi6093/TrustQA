@@ -49,3 +49,15 @@ def test_the_answer_offers_markdown_and_pdf_downloads():
     assert not at.exception, at.exception
     keys = {el.proto.id for el in at.get("download_button")}
     assert any("tq_export_md" in k for k in keys) and any("tq_export_pdf" in k for k in keys)
+
+
+def test_upload_limit_rejections_are_explained_in_plain_words():
+    from trustqa.ui.app import _friendly_reason
+
+    text, limit = _friendly_reason("big.pdf has 140 pages; limit is 100 (raise limits.max_pages_per_pdf to process "
+                                   "it; pages are never dropped silently)")
+    assert limit and text.startswith("big.pdf has 140 pages, and TrustQA takes PDFs of up to 100 pages.")
+    assert "limits." not in text
+    text, limit = _friendly_reason("big.pdf is 61.2 MB; limit is 50 MB (raise limits.max_upload_mb to process it)")
+    assert limit and "up to 50 MB" in text and "limits." not in text
+    assert _friendly_reason("x.pdf is not a PDF (no %PDF- header)") == ("x.pdf is not a PDF (no %PDF- header)", False)
