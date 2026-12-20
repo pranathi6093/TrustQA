@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from trustqa.memory import release_memory
+
 from trustqa.api.models import JobError, JobKind, JobState, JobStatus, StageEvent
 from trustqa.exceptions import TrustQAError
 from trustqa.logging_utils import get_logger
@@ -188,3 +190,4 @@ class JobManager:
                 with self._lock:
                     job.finished_at = _now()
                     self._prune()
+                release_memory()          # give a finished job's peak memory back to the OS

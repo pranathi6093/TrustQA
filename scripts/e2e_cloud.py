@@ -114,6 +114,29 @@ class ScriptedLLM:
         return True
 
 
+class RSS:
+    """Samples this process's resident memory (the whole app on Streamlit Cloud is one process)."""
+
+    def __init__(self) -> None:
+        self.peak, self.phase_peak = 0, 0
+        threading.Thread(target=self._run, daemon=True).start()
+
+    @staticmethod
+    def now() -> int:
+        with open("/proc/self/status") as f:
+            return next(int(line.split()[1]) // 1024 for line in f if line.startswith("VmRSS"))
+
+    def _run(self) -> None:
+        while True:
+            v = self.now()
+            self.peak, self.phase_peak = max(self.peak, v), max(self.phase_peak, v)
+            time.sleep(0.1)
+
+    def mark(self, label: str) -> None:
+        print(f"MEMORY {label}: now {self.now()} MB, phase peak {self.phase_peak} MB, overall peak {self.peak} MB")
+        self.phase_peak = 0
+
+
 def wait(client, job: dict, timeout: float = 900.0) -> dict:
     t0 = time.time()
     while job["state"] not in ("done", "failed"):
@@ -151,12 +174,14 @@ def main() -> int:
     meta = restore_demo_library(ROOT / "deploy" / "demo_library.tar.gz", data)
     if meta:
         os.environ["TRUSTQA__MODELS__EMBEDDING__REVISION"] = meta["embedding_revision"]
+    rss = RSS()
     cfg = load_config(load_dotenv_file=False)
     setup_logging("WARNING", log_dir=None)
     print("NLI model:", cfg.models.nli.model_id, "| windows:", cfg.verification.sentence_windows)
     t = time.time()
     _warm_models(cfg)
     print(f"models warmed in {time.time() - t:.0f} s")
+    rss.mark("started")
 
     llm = ScriptedLLM()
     service = TrustQAService(cfg, llm_client=llm)
@@ -184,6 +209,19 @@ def main() -> int:
     print(f"upload processed: {job['state']} in {time.time() - t:.0f} s", job.get("error") or "")
     docs = {d["filename"]: d["index_state"] for d in client.documents()["documents"]}
     print("documents:", docs)
+    rss.mark("3 uploads processed")
+    # two visitors at once (a friend's laptop): each uploads a PDF and asks while the other's upload processes
+    other = TrustQAClient(base, timeout_s=600.0, owner="ci-visitor-2")
+    up2 = other.upload([("sunrise_cafe_handbook.pdf", cafe)])
+    j2 = other.process([a["upload_id"] for a in up2["accepted"]], parser=cfg.ingestion.parser)
+    llm.current = []
+    jq = client.ask("How many electric vans does Greenleaf operate?")
+    up3 = client.upload([("greenleaf_copy.pdf", report)])
+    j3 = client.process([a["upload_id"] for a in up3["accepted"]], parser=cfg.ingestion.parser)
+    states = [wait(c, j)["state"] for c, j in ((other, j2), (client, jq), (client, j3))]
+    print("concurrent visitors:", states)
+    assert states == ["done", "done", "done"], states
+    rss.mark("two visitors uploading and asking at once")
     assert docs.get("roberta_2019.pdf") == "indexed" and docs.get("sunrise_cafe_handbook.pdf") == "indexed" \
         and docs.get("greenleaf_annual_report_2025.pdf") == "indexed", docs
 
@@ -195,6 +233,7 @@ def main() -> int:
         job = wait(client, client.ask(q))
         took = time.time() - t
         print(f"\n### {question}  [{took:.1f} s]")
+        rss.mark(f"question {question[:40]!r}")
         if job["state"] != "done":
             print("   JOB FAILED", job.get("error"))
             failures.append(question)
@@ -245,6 +284,7 @@ def main() -> int:
         print("   RESULT:", "PASS" if ok else "FAIL", f"(expected {expected})")
         if not ok:
             failures.append(question)
+    rss.mark("all questions")
     print("\nnli:", json.dumps(rep.get("nli"), default=str))
     print(f"\n{len(CASES) - len(failures)}/{len(CASES)} passed", failures)
     print("supporting sentence not found on the cited page:", viewer_fail or "none")
