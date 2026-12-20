@@ -14,9 +14,9 @@
 
 <br>
 
-<img src="docs/media/demo.gif" alt="TrustQA demo: a verified answer with its source page, a question about a freshly uploaded PDF, and a refusal when the answer isn't in the documents" width="900">
+<img src="docs/media/demo.gif" alt="TrustQA demo: a verified answer with its source page, a question about a freshly uploaded PDF, and a refusal when the answer isn't in the documents" width="1000">
 
-<sub>One minute in the live app: a cited answer with its source page, a question about an uploaded PDF, and a refusal to guess. Waiting time is sped up 3×.</sub>
+<sub>Thirty seconds in the live app: a cited answer with its source page, a question about an uploaded PDF, and a refusal to guess. Waiting for the model is cut short; real answers take 10 to 30 seconds.</sub>
 
 </div>
 
