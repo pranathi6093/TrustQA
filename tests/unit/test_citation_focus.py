@@ -44,3 +44,11 @@ def test_quote_is_highlighted_line_by_line_on_the_pdf_page():
     boxes = quote_line_boxes(page, "The encoder is composed of a stack of N = 6 identical layers.")
     assert len(boxes) >= 2 and all(72 <= b[0] < b[2] <= 300 for b in boxes)
     assert quote_line_boxes(page, "Nothing like this is on the page at all.") == []
+
+
+def test_quote_is_narrowed_to_the_sentence_the_answer_comes_from():
+    from trustqa.verification.answer_verifier import narrow_quote
+
+    w = ("CC-NEWS, which we collected from the CommonCrawl News dataset (Nagel, 2016). The data contains 63 million "
+         "English news articles (76GB after filtering).")
+    assert narrow_quote(w, "The CC-News dataset contains 76GB of data after filtering.").startswith("The data contains")

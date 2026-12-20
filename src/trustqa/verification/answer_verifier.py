@@ -104,6 +104,24 @@ def dehyphenate(text: str, claim: str) -> str:
     return _HYPHEN.sub(join, text or "")
 
 
+def narrow_quote(window: str, claim: str) -> str:
+    """For display: the shortest run of consecutive sentences in ``window`` that holds every number of the claim
+    and at least 60% of the claim words the window holds (the window itself when no shorter run does). The NLI
+    decision is made on the whole window; this only keeps the highlight to the sentence the answer comes from."""
+    units = _units(window)
+    if len(units) <= 1:
+        return window
+    words, nums = content_words(claim), set(_NUM.findall(claim))
+    need_w = max(1, -(-3 * len(words & content_words(window)) // 5))      # 60% of the window's claim words
+    need_n = nums & set(_NUM.findall(window))
+    for size in range(1, len(units)):
+        cands = [" ".join(units[i:i + size]) for i in range(len(units) - size + 1)]
+        ok = [w for w in cands if need_n <= set(_NUM.findall(w)) and len(words & content_words(w)) >= need_w]
+        if ok:
+            return max(ok, key=lambda w: (len(words & content_words(w)), -len(w)))
+    return window
+
+
 def _units(text: str) -> list[str]:
     """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
     out: list[str] = []
@@ -348,8 +366,9 @@ class AnswerVerifier:
         wins = [o for o in outcomes if o.job.strategy == "window" and o.job.evidence_ids == [ev.evidence_id]
                 and o.p(NLILabel.ENTAILMENT) >= thr]
         if wins:
-            # the shortest window that entails: just the sentence(s) the answer comes from
-            return min(wins, key=lambda o: (len(o.job.premise), -o.p(NLILabel.ENTAILMENT))).job.premise
+            # the shortest window that entails, narrowed to the sentence(s) the answer comes from
+            best = min(wins, key=lambda o: (len(o.job.premise), -o.p(NLILabel.ENTAILMENT))).job.premise
+            return narrow_quote(best, c.text)
         text = dehyphenate(ev.content.text_representation, c.text)
         best = premise_windows(text, c.text, 1)
         return best[0] if best else None
