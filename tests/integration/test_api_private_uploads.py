@@ -110,3 +110,27 @@ def test_owner_store_round_trip(tmp_path):
     assert again.visible("DOC_1", a) and not again.visible("DOC_1", owner_key("bob-token"))
     assert again.hidden_for(None) == frozenset({"DOC_1"}) and again.hidden_for(a) == frozenset()
     assert owner_key("") is None and owner_key("alice-token") != "alice-token"
+
+
+def test_a_visitor_can_delete_only_their_own_upload(env, tmp_path):
+    public = _process(env, F.digital(tmp_path / "public.pdf"))
+    private = _process(env, F.table_heavy(tmp_path / "alice.pdf"), ALICE)
+    docs = {d["filename"]: d for d in env.client.get("/documents", headers=ALICE).json()["documents"]}
+    assert docs["alice.pdf"]["private"] and not docs["public.pdf"]["private"]
+
+    assert env.client.delete(f"/documents/{private}", headers=BOB).status_code == 404     # not Bob's
+    assert env.client.delete(f"/documents/{public}", headers=ALICE).status_code == 404    # public stays
+    r = env.client.delete(f"/documents/{private}", headers=ALICE)
+    assert r.status_code == 200 and r.json()["removed_from_disk"] is True
+    assert _names(env, ALICE) == {"public.pdf"}
+    assert private not in env.service.manager.load_current().docs
+    assert not (env.cfg.paths.uploads_dir / f"{private}.pdf").exists()
+
+
+def test_owner_store_release_keeps_a_shared_upload(tmp_path):
+    s = OwnerStore(tmp_path / "owners.json")
+    a, b = owner_key("alice-token"), owner_key("bob-token")
+    s.claim(["DOC_1"], a)
+    s.claim(["DOC_1"], b)
+    assert s.release("DOC_1", a) is False and s.visible("DOC_1", b) and not s.visible("DOC_1", a)
+    assert s.release("DOC_1", b) is True
