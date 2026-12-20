@@ -262,7 +262,9 @@ def test_a_pdf_attached_in_the_chat_is_processed_then_the_question_is_answered()
     assert not at.exception, at.exception
     assert len(api.requests("POST", "/documents/upload")) == 1 and len(api.requests("POST", "/documents/process")) == 1
     text = _text(at)
-    assert "Reading your PDF" in text and "a.pdf" in text and "Finding the answer" in text   # one list, in order
+    assert "Uploading a.pdf" in text and "Finding the answer" in text   # drawn before the upload, one list in order
+    at.run()                                                     # the job is polled: reading
+    assert "Reading your PDF" in _text(at)
     at.run()                                                     # processing done -> the question is asked
     assert len(api.requests("POST", "/ask_trustqa")) == 1
     at.run()

@@ -626,8 +626,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .tq-leaving .tq-qbubble-row, .tq-leaving .tq-nc, .tq-leaving [class*="st-key-tq_split_"] [data-testid="stColumn"]:nth-child(2) {
   opacity: 0 !important; transform: translateY(-6px); pointer-events: none; }
 @keyframes tq-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-[data-testid="stMainBlockContainer"] [data-testid="stElementContainer"] {
-  animation: tq-in 300ms ease-out both; }
+[data-testid="stMainBlockContainer"] [data-testid="stElementContainer"]:has(.tq-think) { animation: tq-in 300ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
 

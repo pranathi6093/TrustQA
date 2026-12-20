@@ -176,17 +176,22 @@ def _queue_typed() -> None:
                                                                             else None) or [])
     q = (text or "").strip()
     if files:
-        data = [(f.name, f.getvalue()) for f in files]
-        st.session_state[PENDING_FILES] = {"files": data, "question": q}
-        # shown straight away ("Uploading …"); the upload itself runs after the page is drawn (see main)
-        st.session_state[RESULTS].pop("ask", None)
-        st.session_state[VIEWER] = None
-        st.session_state[READER] = None
-        st.session_state[CHAT_UPLOAD] = {"job_id": None, "files": [{"name": n, "pages": None, "size": len(b)}
-                                                                   for n, b in data],
-                                         "question": q, "state": "sending", "rejected": [], "error": None}
+        st.session_state[PENDING_FILES] = {"files": [(f.name, f.getvalue()) for f in files], "question": q}
+        _mark_sending(st.session_state[PENDING_FILES])
     elif q:
         st.session_state[PENDING] = q
+
+
+def _mark_sending(pending: dict) -> None:
+    """PDFs attached in the chat box are shown straight away ("Uploading …"); the upload itself runs after the
+    page is drawn (see ``main``)."""
+    st.session_state[RESULTS].pop("ask", None)
+    st.session_state[VIEWER] = None
+    st.session_state[READER] = None
+    st.session_state[CHAT_UPLOAD] = {"job_id": None, "files": [{"name": n, "pages": None, "size": len(b)}
+                                                               for n, b in pending["files"]],
+                                     "question": pending.get("question") or "", "state": "sending",
+                                     "rejected": [], "error": None}
 
 
 def _track(job: dict) -> None:
@@ -303,16 +308,20 @@ def _jobs_panel(client: TrustQAClient) -> None:
     # tree, so the browser does not remount the tabs (which jumped back to "Documents" when a job started
     # or finished).
     with st.container():
-        if not st.session_state[ACTIVE]:
+        # a PDF being sent from the chat box has no job yet: the timer starts anyway (and ticks faster), so the
+        # job it gets at the end of this run is picked up without an extra full rerun
+        sending = (st.session_state.get(CHAT_UPLOAD) or {}).get("state") == "sending"
+        if not st.session_state[ACTIVE] and not sending:
             return
 
         def panel() -> None:
             changed = _poll(client)
-            if changed and not st.session_state.get(FULL_RUN):
+            if not st.session_state.get(FULL_RUN) and (changed or (sending and st.session_state[ACTIVE])):
                 st.rerun()                             # timer run of the fragment: re-render everything
             _show_active_jobs()
 
-        st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(panel)()
+        every = min(0.5, st.session_state.get("tq_poll", 2.0)) if sending else st.session_state.get("tq_poll", 2.0)
+        st.fragment(run_every=every)(panel)()
 
 
 # --------------------------------------------------------------------------- sidebar: health
@@ -796,24 +805,24 @@ SCROLL_TOP_JS = """<script>(function () {
   }, true);
   // Smooth hand-over from one screen to the next: the moment the visitor sends a question (Enter, the send
   // button or an example card) the current screen fades out in the browser, without waiting for the server.
-  // The class comes off as soon as the server sends the first piece of the new screen (any change inside the
-  // main area other than the chat box), or after a few seconds whatever happens.
+  // The class comes off only once the old screen is really gone (every faded piece has left the page) or the
+  // new turn's steps are on screen, so an unrelated redraw (the header, the health chip) never brings the old
+  // screen back for a moment. A 2.5 s fallback makes sure nothing stays hidden.
+  var OLD = ".tq-welcome, .st-key-tq_examples, .tq-qbubble, .tq-answer, .tq-nc";
   var leave = function () {
     var root = document.documentElement;
-    var main = document.querySelector('[data-testid="stMainBlockContainer"]');
-    if (root.classList.contains("tq-leaving") || !main) return;
+    if (root.classList.contains("tq-leaving")) return;
+    var old = Array.prototype.slice.call(document.querySelectorAll(OLD));
+    var thinkBefore = document.querySelector(".tq-think");
     root.classList.add("tq-leaving");
-    var done = function () { root.classList.remove("tq-leaving"); obs.disconnect(); clearTimeout(fallback); };
-    var obs = new MutationObserver(function (records) {
-      for (var i = 0; i < records.length; i++) {
-        var t = records[i].target; var el = t.nodeType === 1 ? t : t.parentElement;
-        if (el && !el.closest('[data-testid="stBottom"], [data-testid="stChatInput"], [data-testid="stBottomBlockContainer"]')) {
-          setTimeout(done, 60); return;
-        }
+    var t0 = Date.now();
+    var iv = setInterval(function () {
+      var gone = old.every(function (n) { return !n.isConnected; });
+      var think = document.querySelector(".tq-think");
+      if (gone || (think && think !== thinkBefore) || Date.now() - t0 > 2500) {
+        root.classList.remove("tq-leaving"); clearInterval(iv);
       }
-    });
-    var fallback = setTimeout(done, 2000);
-    setTimeout(function () { obs.observe(main, { childList: true, subtree: true, characterData: true }); }, 30);
+    }, 40);
   };
   var hasInput = function () {
     var ci = document.querySelector('[data-testid="stChatInput"]');
@@ -956,14 +965,15 @@ def _upload_turn(cu: dict) -> None:
     either the automatic answer (a new ask job takes over) or a short "added" / "could not add" note."""
     _user_bubble(cu.get("question") or "", cu["files"])
     names = ", ".join(f["name"] for f in cu["files"]) or "your PDF"
-    if cu["state"] == "sending":
-        rest = list(FILE_ASK_STEPS) if cu.get("question") else ["Reading your PDF", "Making it searchable"]
-        _steps("sending", [f"Uploading {names}", *rest], 0, "Usually under a minute.")
-        return
-    if cu["state"] == "running":
-        job_id = cu["job_id"]
-
+    if cu["state"] in ("sending", "running"):
+        # one live element from "Uploading" to "Reading": the same fragment draws both, so the list never
+        # re-mounts (and never fades in a second time) when the upload turns into a processing job
         def render() -> None:
+            if cu["state"] == "sending":
+                rest = list(FILE_ASK_STEPS) if cu.get("question") else ["Reading your PDF", "Making it searchable"]
+                _steps("sending", [f"Uploading {names}", *rest], 0, "Usually under a minute.")
+                return
+            job_id = cu["job_id"]
             job = st.session_state[STATUS].get(job_id, {})
             if cu.get("question"):
                 labels, pos = [f"Uploaded {names}", *FILE_ASK_STEPS], 1
@@ -1011,7 +1021,7 @@ def _ask_progress(job_id: str) -> None:
             labels = [label for _, label in ASK_STEPS]
             names_ = [n for n, _ in ASK_STEPS]
             pos = names_.index(stage) if stage in names_ else (-1 if queued else 0)
-        note = (f"Queued (position {job.get('queue_position') or '?'}); one job runs at a time." if queued else "")
+        note = "Starting…" if queued else ""
         _steps(job_id, labels, pos, note)
 
     st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(render)()
@@ -1595,6 +1605,8 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     pending = st.session_state.pop(PENDING, None)
     if pending:                                  # before the jobs panel, so it starts polling this job now
         _submit(client, pending)
+    if st.session_state.get(PENDING_FILES) and (st.session_state.get(CHAT_UPLOAD) or {}).get("state") != "sending":
+        _mark_sending(st.session_state[PENDING_FILES])
     _sidebar(client, docs, about)
     _jobs_panel(client)
     if st.session_state.get(EXPLORER):           # advanced: the technical Library and Evidence views
@@ -1613,7 +1625,8 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     pending_files = st.session_state.pop(PENDING_FILES, None)
     if pending_files:            # after drawing: the visitor already sees their file, question and "Uploading …"
         _send_files(client, pending_files)
-        st.rerun()
+        if (st.session_state.get(CHAT_UPLOAD) or {}).get("state") != "running":
+            st.rerun()                           # rejected or failed: show that now (no job to wait for)
 
 
 if __name__ == "__main__":
