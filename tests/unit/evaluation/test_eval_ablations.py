@@ -64,7 +64,9 @@ def test_parsing_and_corpus_ablations_change_only_the_workspace():
     assert WORKSPACES[VARIANTS["corpus_consistent"].workspace].transform == "exclude_documents"
     for v in VARIANTS.values():
         if v.kind in ("verify_replay", "derived"):
-            assert v.workspace == "docling" and v.base == BASE and v.llm_calls_per_question == 0
+            assert v.llm_calls_per_question == 0
+            assert (v.base, v.workspace) == (("live_demo", "docling") if v.name.startswith("live_demo")
+                                             else (BASE, "docling"))
 
 
 def test_verification_only_ablations_reuse_cached_generation():
