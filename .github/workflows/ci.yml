@@ -39,7 +39,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r deploy/requirements.txt
-          pip install "pytest>=8.0" "docling-core>=2.100"
+          pip install "pytest>=8.0" docling==2.145.0 docling-core==2.105.0 --extra-index-url https://download.pytorch.org/whl/cpu
           pip install --no-deps -e .
 
       - name: Run tests
