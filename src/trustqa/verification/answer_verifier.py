@@ -371,7 +371,7 @@ class AnswerVerifier:
             return narrow_quote(best, c.text)
         text = dehyphenate(ev.content.text_representation, c.text)
         best = premise_windows(text, c.text, 1)
-        return best[0] if best else None
+        return narrow_quote(best[0], c.text) if best else None
 
     @staticmethod
     def _number_contradiction(outcomes, eid: str, raw: str) -> Optional[float]:
