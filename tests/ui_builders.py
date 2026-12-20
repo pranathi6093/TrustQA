@@ -141,6 +141,8 @@ class MockAPI:
             return httpx.Response(200, json=HEALTH)
         if path == "/documents" and m == "GET":
             return httpx.Response(200, json=DOCUMENTS)
+        if re.fullmatch(r"/documents/DOC_[0-9a-f]{16}", path) and m == "DELETE":
+            return httpx.Response(200, json={"doc_id": path.split("/")[-1], "removed_from_disk": True})
         if re.fullmatch(r"/documents/DOC_[0-9a-f]{16}", path):
             return httpx.Response(200, json=DETAIL)
         if path.endswith("/image"):
