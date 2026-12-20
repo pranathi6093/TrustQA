@@ -302,6 +302,33 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [class*="st-key-tq_example_"] button > div, [class*="st-key-tq_hist_"] button > div { width: 100%; justify-content: flex-start !important; }
 [class*="st-key-tq_example_"] button [data-testid="stMarkdownContainer"], [class*="st-key-tq_hist_"] button [data-testid="stMarkdownContainer"] { width: 100%; text-align: left !important; }
 [class*="st-key-tq_example_"] button p, [class*="st-key-tq_hist_"] button p { text-align: left !important; }
+/* Streamlit's own "running" indicator (cycling icon + Stop) is hidden: TrustQA shows its own progress steps */
+[data-testid="stStatusWidget"] { display: none !important; }
+/* sidebar documents open the reader */
+.st-key-tq_papers { margin-top: 18px; }
+.tq-papers-label { margin: 0 0 6px !important; }
+[class*="st-key-tq_paper_"] button { border-radius: 12px !important; min-height: 3.6rem !important; padding: 8px 14px !important;
+  justify-content: flex-start !important; background: transparent !important; }
+[class*="st-key-tq_paper_"] button:hover { border-color: var(--tq-accent) !important; background: var(--tq-surface-2) !important; }
+[class*="st-key-tq_paper_"] button > div { width: 100%; justify-content: flex-start !important; }
+[class*="st-key-tq_paper_"] button [data-testid="stMarkdownContainer"] { width: 100%; text-align: left !important; }
+[class*="st-key-tq_paper_"] button p { font-size: 0.8125rem !important; text-align: left !important; line-height: 1.4; color: var(--tq-text-muted); }
+[class*="st-key-tq_paper_"] button strong { color: var(--tq-text); font-weight: 600; }
+[class*="st-key-tq_paper_"] [data-testid="stIconMaterial"] { color: var(--tq-accent); }
+[class*="st-key-tq_sdoc_"] button > div { width: 100%; justify-content: flex-start !important; }
+[class*="st-key-tq_sdoc_"] button { justify-content: flex-start !important; min-height: 1.9rem !important; padding: 2px 4px !important; }
+[class*="st-key-tq_sdoc_"] button p { font-size: 0.8125rem !important; text-align: left !important; }
+[class*="st-key-tq_sdoc_"] [data-testid="stIconMaterial"] { color: var(--tq-ok); }
+/* calm conflict card */
+.tq-note-amber { border-left: 3px solid #e0a100; background: rgba(224,161,0,0.09); padding: 9px 12px; border-radius: 6px;
+  font-size: 0.9rem; line-height: 1.5; color: var(--tq-text); margin: 4px 0 8px; }
+.tq-conflict-row { font-size: 0.95rem; color: var(--tq-text); display: flex; flex-direction: column; gap: 2px; }
+.tq-conflict-value { font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.tq-conflict-text { font-style: italic; }
+.tq-conflict-where { font-size: 0.8125rem; color: var(--tq-text-muted); }
+[class*="st-key-tq_disagree_"]:not([class*="st-key-tq_disagree_view_"]) > [data-testid="stElementContainer"]:first-child { flex: 1 1 auto; min-width: 0; }
+[class*="st-key-tq_disagree_"]:not([class*="st-key-tq_disagree_view_"]) { flex-wrap: nowrap !important; padding: 8px 12px; border: 1px solid var(--tq-border, rgba(128,128,128,0.25)); border-radius: 10px; }
+.tq-reader-summary { color: var(--tq-text-muted); font-size: 0.85rem; line-height: 1.45; margin: 0 0 6px; }
 /* uniform cards */
 .st-key-tq_upload_card { border-radius: 14px !important; }
 [data-testid="stExpander"] summary p { font-size: 0.9rem !important; }

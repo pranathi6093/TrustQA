@@ -32,5 +32,5 @@ def test_abstention_message_never_presents_a_draft_as_an_answer():
     from trustqa.ui.views import abstention_message
 
     assert "unverified" in abstention_message("0 of 1 claims supported", True)
-    assert "don't contain an answer" in abstention_message(None, False)
-    assert "sources disagree" in abstention_message("1 unresolved conflict(s)", True)
+    assert "isn't covered in your documents" in abstention_message(None, False)
+    assert "different answers" in abstention_message("1 unresolved conflict(s)", True)
