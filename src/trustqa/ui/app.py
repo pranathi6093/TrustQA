@@ -176,7 +176,15 @@ def _queue_typed() -> None:
                                                                             else None) or [])
     q = (text or "").strip()
     if files:
-        st.session_state[PENDING_FILES] = {"files": [(f.name, f.getvalue()) for f in files], "question": q}
+        data = [(f.name, f.getvalue()) for f in files]
+        st.session_state[PENDING_FILES] = {"files": data, "question": q}
+        # shown straight away ("Uploading …"); the upload itself runs after the page is drawn (see main)
+        st.session_state[RESULTS].pop("ask", None)
+        st.session_state[VIEWER] = None
+        st.session_state[READER] = None
+        st.session_state[CHAT_UPLOAD] = {"job_id": None, "files": [{"name": n, "pages": None, "size": len(b)}
+                                                                   for n, b in data],
+                                         "question": q, "state": "sending", "rejected": [], "error": None}
     elif q:
         st.session_state[PENDING] = q
 
@@ -713,7 +721,7 @@ def _document_detail(client: TrustQAClient, doc_id: str) -> None:
 # --------------------------------------------------------------------------- ask tab
 # Plain guidance shown NEXT TO (never instead of) the technical error of a failed question.
 FAILURE_HINT = {
-    "INDEX_ERROR": "Open the Library tab and add your PDFs or refresh the index, then ask again.",
+    "INDEX_ERROR": "Attach your PDFs with the paperclip below, then ask again.",
     "INDEX_CONSISTENCY_ERROR": "The index no longer matches the documents: in the Library tab, open Index and "
                                "diagnostics, press Refresh index, then ask again.",
     "STALE_EVIDENCE": "The index changed while the question ran: ask again.",
@@ -873,12 +881,19 @@ def _user_bubble(text: str, files: Optional[list] = None) -> None:
             + (f'<div class="tq-qbubble">{escape(text)}</div>' if text else "") + "</div>")
 
 
+PDF_ICON = ('<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true">'
+            '<path d="M4 0h15l11 11v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#E2353A"/>'
+            '<path d="M19 0v7a4 4 0 0 0 4 4h7z" fill="#F7A6A8"/>'
+            '<text x="15" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" '
+            'font-size="8.5" letter-spacing=".3" fill="#fff">PDF</text></svg>')
+
+
 def _file_chip(f: dict, note: Optional[str] = None) -> str:
     size = f.get("size")
     bits = [f"{f['pages']} page{'' if f['pages'] == 1 else 's'}" if f.get("pages") else None,
             (f"{size / 1048576:.1f} MB" if size >= 1048576 else f"{max(1, round(size / 1024))} KB") if size else None,
             note]
-    return (f'<div class="tq-fchip"><span class="tq-fchip-ico">PDF</span><span><b>{escape(f["name"])}</b>'
+    return (f'<div class="tq-fchip"><span class="tq-fchip-ico">{PDF_ICON}</span><span><b>{escape(f["name"])}</b>'
             f'<small>{escape(" · ".join(b for b in bits if b))}</small></span></div>')
 
 
@@ -905,6 +920,10 @@ def _upload_turn(cu: dict) -> None:
     either the automatic answer (a new ask job takes over) or a short "added" / "could not add" note."""
     _user_bubble(cu.get("question") or "", cu["files"])
     names = ", ".join(f["name"] for f in cu["files"]) or "your PDF"
+    if cu["state"] == "sending":
+        rest = list(FILE_ASK_STEPS) if cu.get("question") else ["Reading your PDF", "Making it searchable"]
+        _steps("sending", [f"Uploading {names}", *rest], 0, "Usually under a minute.")
+        return
     if cu["state"] == "running":
         job_id = cu["job_id"]
 
@@ -1106,7 +1125,7 @@ def _not_covered(view: V.AnswerView, docs: Optional[dict]) -> None:
         chips.append(f"Closest match: {V.doc_title(top['document'])}" + (f", p. {page}" if page else ""))
     C.block('<div class="tq-nc"><div class="tq-nc-title">I couldn\'t find this in your documents.</div>'
             '<div class="tq-nc-text">TrustQA only answers from your PDFs, so rather than guess, it\'s telling you '
-            'the answer isn\'t there. Try rephrasing, or add a PDF that covers it in the Library tab.</div>'
+            'the answer isn\'t there. Try rephrasing, or attach a PDF that covers it with the paperclip below.</div>'
             + ('<div class="tq-nc-chips">' + "".join(f"<span>{escape(c)}</span>" for c in chips) + "</div>"
                if chips else "") + "</div>")
 
@@ -1540,9 +1559,6 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     pending = st.session_state.pop(PENDING, None)
     if pending:                                  # before the jobs panel, so it starts polling this job now
         _submit(client, pending)
-    pending_files = st.session_state.pop(PENDING_FILES, None)
-    if pending_files:
-        _send_files(client, pending_files)
     _sidebar(client, docs, about)
     _jobs_panel(client)
     if st.session_state.get(EXPLORER):           # advanced: the technical Library and Evidence views
@@ -1558,6 +1574,10 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     st.chat_input("Ask anything, or attach a PDF…", key="tq_question", on_submit=_queue_typed,
                   accept_file="multiple", file_type=["pdf"])
     st.session_state[FULL_RUN] = False
+    pending_files = st.session_state.pop(PENDING_FILES, None)
+    if pending_files:            # after drawing: the visitor already sees their file, question and "Uploading …"
+        _send_files(client, pending_files)
+        st.rerun()
 
 
 if __name__ == "__main__":
