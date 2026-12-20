@@ -504,12 +504,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 @media (max-width: 720px) { .tq-welcome-title { font-size: 1.9rem; } .st-key-tq_answer_card .tq-answer { font-size: 1.12rem; } }
 /* ---------- upload in the chat (2026-12-20) ---------- */
 /* the chat box: a pill with the paperclip on the left and a round send button on the right */
-[data-testid="stChatInput"] { border-radius: 26px !important; padding: 6px 6px 6px 6px !important; background: var(--tq-surface-1) !important;
+[data-testid="stChatInput"] { border-radius: 26px !important; padding: 0 !important; background: var(--tq-surface-1) !important;
   border: 1px solid var(--tq-border-strong) !important; box-shadow: 0 24px 60px -24px rgba(0,0,0,.9) !important;
   transition: border-color 160ms, box-shadow 160ms; }
 [data-testid="stChatInput"]:focus-within { border-color: color-mix(in srgb, var(--tq-accent) 55%, transparent) !important;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--tq-accent) 10%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--tq-accent) 35%, transparent) !important; }
-[data-testid="stChatInput"] textarea { font-size: 1rem !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+[data-testid="stChatInput"] > div { padding: 7px 7px 7px 8px !important; }
+[data-testid="stChatInput"] textarea { font-size: 0.97rem !important; padding-top: 9px !important; padding-bottom: 9px !important; min-height: 40px !important; }
 [data-testid="stChatInputSubmitButton"] { width: 40px !important; height: 40px !important; min-width: 40px; border-radius: 999px !important; }
 [data-testid="stChatInputSubmitButton"]:disabled { background: color-mix(in srgb, var(--tq-text) 8%, transparent) !important; box-shadow: none !important; opacity: .7; }
 [data-testid="stChatInputSubmitButton"]:disabled svg { color: var(--tq-text-muted) !important; }
@@ -525,16 +526,21 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [data-testid="stChatUploadedFiles"], [data-testid="stChatInput"] [data-testid*="UploadedFile"] { padding: 4px 4px 2px !important; }
 [data-testid="stChatInput"] [data-testid="stChatUploadedFile"] { border-radius: 14px !important; background: var(--tq-surface-2) !important;
   border: 1px solid var(--tq-border-strong) !important; }
-[data-testid="stBottomBlockContainer"]::after { content: "Attach a PDF with the paperclip, or ask about the sample papers. Every answer is checked against the page.";
+[data-testid="stBottomBlockContainer"]::after { content: "Attach a PDF with the paperclip (up to 50 MB), or ask about the sample papers.";
   display: block; text-align: center; font-size: 0.72rem; color: var(--tq-text-muted); opacity: .75; margin-top: 8px; }
 /* "Upload your own PDF" card (same look as the example cards; a click opens the paperclip's file picker) */
-.tq-upload-card { display: flex; gap: 12px; align-items: flex-start; min-height: 4.6rem; padding: 14px 16px; border-radius: 14px; cursor: pointer;
-  border: 1px dashed color-mix(in srgb, var(--tq-accent) 55%, transparent); background: color-mix(in srgb, var(--tq-accent) 6%, var(--tq-surface-1));
-  transition: border-color 160ms, transform 160ms, background-color 160ms; margin-bottom: 0.5rem; }
-.tq-upload-card:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--tq-accent) 10%, var(--tq-surface-1)); }
+.tq-upload-card { display: flex; gap: 12px; align-items: flex-start; box-sizing: border-box; height: 5.6rem; padding: 14px 16px; border-radius: 14px;
+  cursor: pointer; border: 1px solid var(--tq-border); background: var(--tq-surface-1); transition: border-color 160ms, transform 160ms; }
+.tq-upload-card:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--tq-accent) 60%, transparent); }
+.st-key-tq_examples [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
+[class*="st-key-tq_example_"] button { box-sizing: border-box; height: 5.6rem !important; min-height: 5.6rem !important; align-items: flex-start !important; }
+[class*="st-key-tq_example_"] button p { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+[class*="st-key-tq_example_"] button > div { align-items: flex-start !important; height: 100%; }
+[class*="st-key-tq_example_"] button span[data-has-shortcut] { display: flex !important; align-items: flex-start !important; gap: 12px !important; }
+[class*="st-key-tq_example_"] button [data-testid="stIconMaterial"] { margin-top: 1px !important; }
 .tq-upload-card .tq-ico { color: var(--tq-accent); font-size: 1.15rem; margin-top: 1px; }
 .tq-upload-card b { display: block; font-size: 0.875rem; font-weight: 600; color: var(--tq-text); }
-.tq-upload-card div span { font-size: 0.8125rem; color: var(--tq-text-muted); line-height: 1.45; }
+.tq-upload-card div span { display: block; font-size: 0.8125rem; color: var(--tq-text-muted); line-height: 1.45; }
 /* the visitor's turn: attached files above the question */
 .tq-qbubble-row { flex-direction: column; align-items: flex-end; gap: 8px; }
 .tq-fchip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--tq-surface-2); max-width: 80%; }
@@ -565,9 +571,48 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [class*="st-key-tq_del_pop_"] button:hover { opacity: 1; color: var(--tq-bad) !important; }
 [class*="st-key-tq_del_pop_"] button [data-testid="stIconMaterial"] { color: inherit !important; font-size: 1rem; }
 [class*="st-key-tq_del_pop_"] button svg[class*="Chevron"], [class*="st-key-tq_del_pop_"] button > div > div:last-child:empty { display: none; }
-[class*="st-key-tq_newdoc_"] button p::after { content: "New"; margin-left: 8px; font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
-  color: var(--tq-accent-text); background: linear-gradient(135deg, var(--tq-accent), var(--tq-accent-2)); vertical-align: 1px; }
-[class*="st-key-tq_newdoc_"] [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; }
+[class*="st-key-tq_mydoc_"] [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; }
+/* sidebar to match the mockup: compact rows, grey icons, count on the right, footer pinned to the bottom */
+[data-testid="stSidebar"] .tq-brand-sub { display: none; }
+[class*="st-key-tq_doc_"] button, [class*="st-key-tq_mydoc_"] button, [class*="st-key-tq_hist_"] button {
+  min-height: 2.15rem !important; padding: 4px 10px !important; border-radius: 9px !important; }
+[class*="st-key-tq_doc_"] button:hover, [class*="st-key-tq_mydoc_"] button:hover, [class*="st-key-tq_hist_"] button:hover {
+  background: var(--tq-surface-2) !important; }
+[class*="st-key-tq_doc_"] [data-testid="stIconMaterial"] { color: var(--tq-text-muted) !important; }
+[class*="st-key-tq_doc_"] button p, [class*="st-key-tq_mydoc_"] button p, [class*="st-key-tq_hist_"] button p { font-size: 0.9rem !important; }
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] { gap: 2px; }
+[data-testid="stSidebar"] .st-key-tq_new_btn { margin-bottom: 6px; }
+.tq-side-label { display: flex; justify-content: space-between; align-items: center; margin-top: 18px !important; }
+.tq-side-label span:last-child { letter-spacing: 0; }
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] { min-height: calc(100vh - 5.5rem); }
+[data-testid="stLayoutWrapper"]:has(> .st-key-tq_side_foot) { margin-top: auto !important; }
+.st-key-tq_side_foot { padding-top: 10px; border-top: 1px solid var(--tq-border); gap: 2px !important; }
+.st-key-tq_side_foot .tq-side-link { background: transparent !important; border: none !important; box-shadow: none !important;
+  padding: 6px 10px !important; color: var(--tq-text-muted) !important; font-size: 0.9rem; }
+.st-key-tq_side_foot .tq-side-link:hover { color: var(--tq-text) !important; }
+.st-key-tq_side_foot [data-testid="stExpander"] details { border: none !important; background: transparent !important; box-shadow: none !important; }
+.st-key-tq_side_foot [data-testid="stExpander"] summary { padding: 6px 10px !important; font-size: 0.9rem; color: var(--tq-text-muted) !important; }
+.st-key-tq_side_foot [data-testid="stExpander"] summary [data-testid="stIconMaterial"] { font-size: 0.7rem !important; }
+[data-testid="stSidebar"] .st-key-tq_health_ok summary [data-testid="stIconMaterial"] { color: var(--tq-ok) !important; }
+[data-testid="stSidebar"] .st-key-tq_health_warn summary [data-testid="stIconMaterial"] { color: var(--tq-warn) !important; }
+/* answer first: a small verdict tag and "Check sources" under the answer */
+.st-key-tq_vrow { margin-top: -10px; gap: 16px !important; }
+.st-key-tq_vrow .tq-block, .st-key-tq_vrow [data-testid="stMarkdownContainer"] p { margin: 0 !important; }
+.st-key-tq_vrow [data-testid="stElementContainer"] { margin: 0 !important; }
+.st-key-tq_check_sources button span[data-has-shortcut] { display: inline-flex !important; flex-direction: row-reverse; align-items: center; gap: 2px; }
+.st-key-tq_sources button { min-height: 2rem !important; padding: 2px 10px !important; }
+.st-key-tq_sources button p { font-size: 0.8rem !important; }
+.st-key-tq_vrow > div { width: auto !important; flex: 0 0 auto !important; }
+.tq-vtag { display: inline-flex; align-items: center; gap: 5px; font-size: 0.8125rem; font-weight: 550; color: var(--tq-tone, var(--tq-ok)); }
+.tq-vtag.tq-ok { color: var(--tq-ok); } .tq-vtag.tq-warn { color: var(--tq-warn); } .tq-vtag.tq-bad { color: var(--tq-bad); }
+.tq-vtag.tq-neutral { color: var(--tq-text-muted); }
+.tq-vtag .tq-ico { font-size: 1rem; }
+.tq-vtag .tq-raw { display: none; }
+.st-key-tq_check_sources button { min-height: 1.8rem !important; padding: 0 4px !important; color: var(--tq-accent) !important; }
+.st-key-tq_check_sources button p { font-size: 0.8125rem !important; font-weight: 600; color: var(--tq-accent) !important; }
+.st-key-tq_check_sources button [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; font-size: 1rem; }
+.st-key-tq_check_sources button:hover p { text-decoration: underline; }
+.tq-think-note { margin-top: 6px; font-size: 0.8rem; color: var(--tq-text-muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
 
