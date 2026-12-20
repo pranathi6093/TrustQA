@@ -272,22 +272,22 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
  <p class="demo-note">Recorded on the free live demo. Waiting for the model is cut short; real answers take 10 to 30 seconds.</p>
 </section>
 
-<section class="c" id="proof"><div class="sh reveal"><span class="eyebrow">The difference</span><h2>Same question. One of them makes it up.</h2><p>Plain chatbots fill gaps with confident guesses. TrustQA cites the page, or refuses.</p></div>
+<section class="c" id="proof"><div class="sh reveal"><span class="eyebrow">The difference</span><h2>Same AI, same question. One of them makes it up.</h2><p>We asked the same model all 50 questions, once as a plain chatbot and once through TrustQA. These are its real answers.</p></div>
  <div class="cmp">
-  <div class="card bad reveal"><div class="ch"><span class="who"><svg class="i"><use href="#spark"/></svg></span>A typical AI chatbot<span class="pill bad"><svg class="i" style="width:12px;height:12px"><use href="#x"/></svg>Made up</span></div>
-   <div class="qq">Q · Was the customer satisfaction score 92?</div>
-   <div class="bub">Yes, Greenleaf reported a <s>customer satisfaction score of 92</s> in 2025, <s>up from 88</s> the year before, reflecting its investment in service.</div>
-   <div class="qq">Q · What was the profit in 2025?</div>
-   <div class="bub">Greenleaf's net profit in 2025 was <s>$4.2 million</s>, driven by lower fuel costs.</div>
-   <div class="note"><svg class="i" style="width:14px;height:14px"><use href="#x"/></svg>No source. Invented numbers. No way to check.</div></div>
+  <div class="card bad reveal"><div class="ch"><span class="who"><svg class="i"><use href="#spark"/></svg></span>Plain chatbot<span class="pill bad"><svg class="i" style="width:12px;height:12px"><use href="#x"/></svg>Made up</span></div>
+   <div class="qq">Q · How many NVIDIA GPUs were used to train Gemma?</div>
+   <div class="bub">Gemma was trained on a cluster of <s>256 NVIDIA GPUs</s>.</div>
+   <div class="qq">Q · What were the total carbon emissions of pretraining Llama 2?</div>
+   <div class="bub">A total estimated carbon emission of roughly <s>0.25 metric tonnes</s> of CO₂ equivalent.</div>
+   <div class="note"><svg class="i" style="width:14px;height:14px"><use href="#x"/></svg>Wrong on 26 of 50 questions. Never says “I don't know”.</div></div>
   <div class="card good reveal"><div class="ch"><span class="who"><svg class="logo"><use href="#logo"/></svg></span>TrustQA<span class="pill ok"><svg class="i" style="width:12px;height:12px"><use href="#check"/></svg>Checked</span></div>
-   <div class="qq">Q · Was the customer satisfaction score 92?</div>
-   <div class="bub">No. The 2025 score was <b>87 out of 100</b>, not 92, from a survey of 9,500 customers.<span class="cite">1</span></div>
-   <div class="qq">Q · What was the profit in 2025?</div>
-   <div class="bub">I couldn't find this in your documents. TrustQA only answers from your PDFs, so it won't guess a number.</div>
-   <div class="note" style="color:var(--green)"><svg class="i" style="width:14px;height:14px"><use href="#check"/></svg>Cited to page 55. Refuses when the answer isn't there.</div></div>
+   <div class="qq">Q · How many NVIDIA GPUs were used to train Gemma?</div>
+   <div class="bub">This isn't covered in your documents. TrustQA only answers from the PDFs in your library.</div>
+   <div class="qq">Q · What were the total carbon emissions of pretraining Llama 2?</div>
+   <div class="bub">The total carbon emissions of pretraining the Llama 2 family were estimated to be <b>539 tCO2eq</b>.<span class="cite">1</span></div>
+   <div class="note" style="color:var(--green)"><svg class="i" style="width:14px;height:14px"><use href="#check"/></svg>Wrong on 5 of 50. Cited to page 7. Declines when it can't check.</div></div>
  </div>
- <p class="cmp-foot">Illustrative example based on a sample annual report used to test TrustQA.</p>
+ <p class="cmp-foot">Real answers from the same model (gpt-oss-120b) on the team's 50-question test, December 2026. Gemma was trained on TPUs. <a href="https://github.com/pranathi6093/TrustQA/blob/main/docs/plain_vs_trustqa.md" style="color:inherit;text-decoration:underline">See all 50</a></p>
 </section>
 
 <section class="c" id="how"><div class="sh reveal"><span class="eyebrow">How it works</span><h2>From PDF to proven answer<br>in five steps.</h2><p>Scroll down and follow the line.</p></div>
@@ -314,8 +314,9 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
   <div class="num reveal"><b>0.72</b><span>Citation precision: the cited page holds the answer</span><small>0.63 without verification</small></div>
  </div>
  <div class="barchart reveal" id="chart"><span style="color:var(--muted)">Wrong answers out of 50</span><span></span><span></span>
-  <span>TrustQA (with verification)</span><div class="t"><b data-w="25" style="background:var(--grad)"></b></div><span class="v">5</span>
-  <span style="color:var(--muted)">Same AI, verification off</span><div class="t"><b data-w="50" style="background:#4A4B53"></b></div><span class="v" style="color:var(--muted)">10</span></div>
+  <span>TrustQA</span><div class="t"><b data-w="19" style="background:var(--grad)"></b></div><span class="v">5</span>
+  <span style="color:var(--muted)">TrustQA, verification off</span><div class="t"><b data-w="38" style="background:#4A4B53"></b></div><span class="v" style="color:var(--muted)">10</span>
+  <span style="color:var(--muted)">Plain chatbot, same AI</span><div class="t"><b data-w="100" style="background:#4A4B53"></b></div><span class="v" style="color:var(--muted)">26</span></div>
  <p class="reveal" style="margin-top:18px;color:var(--faint);font-size:13px">The honest part: it is cautious, and declined 16 questions the papers do answer. 50 questions, single-pass gold answers. <a href="https://github.com/pranathi6093/TrustQA#results" style="color:inherit;text-decoration:underline">Full results</a></p>
 </section>
 
