@@ -1,0 +1,375 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q28",
+ "question": "Does BERT or Llama 2 use bidirectional context, and which one is auto-regressive?",
+ "category": "multi_document",
+ "tags": [
+  "team:multi_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.822,
+  "generation": 12.481,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T11:57:22+00:00"
+ },
+ "view": {
+  "question_id": "Q28",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_59e86bed4e854a64_5d334be43a93",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       72.0,
+       367.8402404785156,
+       167.63177490234375,
+       382.1864318847656
+      ],
+      [
+       71.54199981689453,
+       394.90191650390625,
+       541.7412719726562,
+       448.5005187988281
+      ],
+      [
+       72.0,
+       464.2906494140625,
+       170.0518798828125,
+       474.2532653808594
+      ],
+      [
+       71.70099639892578,
+       483.81689453125,
+       540.0042114257812,
+       537.41650390625
+      ],
+      [
+       71.50199890136719,
+       543.8419189453125,
+       539.9966430664062,
+       564.7135009765625
+      ],
+      [
+       72.0,
+       580.503662109375,
+       168.896240234375,
+       590.4662475585938
+      ],
+      [
+       71.50199890136719,
+       600.0299072265625,
+       540.0040283203125,
+       664.5385131835938
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_59e86bed4e854a64_caae59367764",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     1,
+     2
+    ],
+    "bboxes": {
+     "1": [
+      [
+       307.27593994140625,
+       632.7496337890625,
+       525.545166015625,
+       765.6016845703125
+      ]
+     ],
+     "2": [
+      [
+       72.0,
+       65.49368286132812,
+       290.2693176269531,
+       184.7968292236328
+      ],
+      [
+       307.2760009765625,
+       65.49386596679688,
+       525.5452270507812,
+       211.89503479003906
+      ],
+      [
+       74.11000061035156,
+       194.37173461914062,
+       290.2691955566406,
+       313.67486572265625
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_59e86bed4e854a64_84038e6b7c7c",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": {
+     "77": [
+      [
+       127.6237564086914,
+       128.5933074951172,
+       487.7791748046875,
+       593.7752075195312
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_59e86bed4e854a64_f8977b1119db",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     47
+    ],
+    "bboxes": {
+     "47": [
+      [
+       71.69100189208984,
+       225.44593811035156,
+       541.7434692382812,
+       311.7715148925781
+      ],
+      [
+       71.54199981689453,
+       324.9299011230469,
+       541.2470092773438,
+       400.3475341796875
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_59e86bed4e854a64_bdd3e79ceb8e",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       220.8509979248047,
+       86.62200927734375,
+       376.69384765625,
+       100.96820831298828
+      ],
+      [
+       107.78799438476562,
+       130.8321533203125,
+       492.7443542480469,
+       170.3608856201172
+      ],
+      [
+       158.89096069335938,
+       224.32415771484375,
+       203.37625122070312,
+       236.27935791015625
+      ],
+      [
+       89.00794982910156,
+       245.81947326660156,
+       273.2627868652344,
+       423.1550598144531
+      ],
+      [
+       307.27593994140625,
+       225.22647094726562,
+       525.5454711914062,
+       425.82366943359375
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "BERT uses bidirectional context, while Llama 2 is an auto‑regressive model.",
+  "answer_delivered": "BERT uses bidirectional context, while Llama 2 is an auto‑regressive model.",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+    "text": "BERT uses bidirectional context.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_59e86bed4e854a64_caae59367764",
+     "EV_59e86bed4e854a64_bdd3e79ceb8e"
+    ]
+   },
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+    "text": "Llama 2 is an auto‑regressive language model.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_59e86bed4e854a64_84038e6b7c7c"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+    "evidence_id": "EV_59e86bed4e854a64_caae59367764",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     1,
+     2
+    ],
+    "bboxes": [
+     [
+      307.27593994140625,
+      632.7496337890625,
+      525.545166015625,
+      765.6016845703125
+     ],
+     [
+      72.0,
+      65.49368286132812,
+      290.2693176269531,
+      184.7968292236328
+     ],
+     [
+      307.2760009765625,
+      65.49386596679688,
+      525.5452270507812,
+      211.89503479003906
+     ],
+     [
+      74.11000061035156,
+      194.37173461914062,
+      290.2691955566406,
+      313.67486572265625
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+    "evidence_id": "EV_59e86bed4e854a64_bdd3e79ceb8e",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": [
+     [
+      220.8509979248047,
+      86.62200927734375,
+      376.69384765625,
+      100.96820831298828
+     ],
+     [
+      107.78799438476562,
+      130.8321533203125,
+      492.7443542480469,
+      170.3608856201172
+     ],
+     [
+      158.89096069335938,
+      224.32415771484375,
+      203.37625122070312,
+      236.27935791015625
+     ],
+     [
+      89.00794982910156,
+      245.81947326660156,
+      273.2627868652344,
+      423.1550598144531
+     ],
+     [
+      307.27593994140625,
+      225.22647094726562,
+      525.5454711914062,
+      425.82366943359375
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+    "evidence_id": "EV_59e86bed4e854a64_84038e6b7c7c",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": [
+     [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.822,
+   "generation": 12.481,
+   "verification": 8.67,
+   "total_this_attempt": 22.983
+  },
+  "input_tokens": 3131,
+  "output_tokens": 216,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

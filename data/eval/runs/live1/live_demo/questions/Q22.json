@@ -1,0 +1,1950 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q22",
+ "question": "Which has the longer context length: Mistral 7B or Llama 2?",
+ "category": "multi_document",
+ "tags": [
+  "team:multi_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.632,
+  "generation": 13.507,
+  "verification": 0.006,
+  "total_this_attempt": 15.153
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:54:56+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.76
+ ],
+ "query_id": "Q_e999eb505b7e4f87",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_e999eb505b7e4f87_f8977b1119db",
+   "query_id": "Q_e999eb505b7e4f87",
+   "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 47,
+     "bbox": [
+      71.69100189208984,
+      225.44593811035156,
+      541.7434692382812,
+      311.7715148925781
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P47_E3",
+     "char_start": 0,
+     "char_end": 810
+    },
+    {
+     "page_num": 47,
+     "bbox": [
+      71.54199981689453,
+      324.9299011230469,
+      541.2470092773438,
+      400.3475341796875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P47_E4",
+     "char_start": 812,
+     "char_end": 1546
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Context Length. We expand the context window for Llama 2 from 2048 tokens to 4096 tokens. The longer context window enables models to process more information, which is particularly useful for supporting longer histories in chat applications, various summarization tasks, and understanding longer documents. Table 16 compares the performance of 2k and 4k context pretraining on long-context benchmarks. Both models are trained for 150B tokens, keeping the same architecture and hyperparameters as a baseline, varying only the context length. We observe improvement on SCROLLS (Shaham et al., 2022), where the average input length is 3.5k, and no performance degradation on SQUAD (Rajpurkar et al., 2018). Table 17 shows that the longer context model retains strong performance on various general-purpose tasks.\n\nGrouped-Query Attention. A standard practice for autoregressive decoding is to cache the key (K) and value (V) pairs for the previous tokens in the sequence, speeding up attention computation. With increasing context windows or batch sizes, however, the memory costs associated with the KV cache size in multi-head attention (MHA) models grow significantly. For larger models, where KV cache size becomes a bottleneck, key and value projections can be shared across multiple heads without much degradation of performance (Chowdhery et al., 2022). Either the original multi-query format with a single KV projection (MQA, Shazeer, 2019) or a grouped-query attention variant with 8 KV projections (GQA, Ainslie et al., 2023) can be used.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P47_C231",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P47_C230",
+     "DOC_1df284ce95f78300_P47_C233"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P47_E3",
+     "DOC_1df284ce95f78300_P47_E4"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 15,
+    "dense_score": 0.6386798620223999,
+    "bm25_rank": 1,
+    "bm25_score": 19.252651802676006,
+    "rrf_rank": 5,
+    "rrf_score": 0.029726775956284153,
+    "rerank_rank": 1,
+    "rerank_score": 4.902932167053223,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:58.455587Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_e999eb505b7e4f87_9b31b319d415",
+   "query_id": "Q_e999eb505b7e4f87",
+   "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 56,
+     "bbox": [
+      71.58200073242188,
+      207.46791076660156,
+      541.2484741210938,
+      293.7945251464844
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P56_E2",
+     "char_start": 0,
+     "char_end": 799
+    },
+    {
+     "page_num": 56,
+     "bbox": [
+      71.58200073242188,
+      300.21990966796875,
+      539.9993896484375,
+      332.0005187988281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P56_E3",
+     "char_start": 801,
+     "char_end": 1058
+    },
+    {
+     "page_num": 56,
+     "bbox": [
+      71.50199890136719,
+      338.4269104003906,
+      540.0040283203125,
+      381.11651611328125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P56_E4",
+     "char_start": 1060,
+     "char_end": 1403
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "For open-source models, we collect generations using a context length of 1000 tokens and allow the model to generate up to 1000 tokens. Even though Llama 2-Chat models are capable of handling up to 4000 tokens, we limit the context and generation length to 1000 tokens to provide a fair comparison with the open-source models. Limiting the generation length to 1000 tokens may adversely affect the Llama 2-Chat models. Any prompts that are longer than 1000 tokens are filtered out for evaluations with open sourced models. For MPT models, we use the mpt-7b-chat model. For Falcon models, we use the Falcon-40B-Instruct model which is a chat/instruct model. For Vicuna models, we use vicuna-13b-delta-v1.1 and vicuna-33b-delta-v1.3 models from lmsys. All model weights were obtained from HuggingFace.\n\nSince closed-source models have longer context lengths, we change the context length and generation length to 2000 tokens for these models. To evaluate with closed source models, we collect another set of generations with 2000 context and generation length.\n\nWhile collecting generations, we append a system prompt prior to the prompt for evaluation. The system prompt for each model is shown in Table 31. Since ChatGPT, PaLM, and Falcon do not provide a system prompt, we use the same system prompt as Llama 2-Chat model. Generations from different models on an example prompt can be seen in Table 34.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P56_C302",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P56_C301",
+     "DOC_1df284ce95f78300_P56_C305"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P56_E2",
+     "DOC_1df284ce95f78300_P56_E3",
+     "DOC_1df284ce95f78300_P56_E4"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": null,
+    "dense_score": null,
+    "bm25_rank": 2,
+    "bm25_score": 19.23647708547861,
+    "rrf_rank": 14,
+    "rrf_score": 0.016129032258064516,
+    "rerank_rank": 2,
+    "rerank_score": 3.827582836151123,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:58.455755Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_e999eb505b7e4f87_663f56fa999f",
+   "query_id": "Q_e999eb505b7e4f87",
+   "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      283.75799560546875,
+      338.20916748046875,
+      328.2432861328125,
+      350.16436767578125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P1_E4",
+     "char_start": 0,
+     "char_end": 8
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      143.3669891357422,
+      365.8153076171875,
+      469.38153076171875,
+      485.19207763671875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P1_E5",
+     "char_start": 10,
+     "char_end": 821
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "Abstract\n\nWe introduce Mistral 7B, a 7–billion-parameter language model engineered for superior performance and efficiency. Mistral 7B outperforms the best open 13B model (Llama 2) across all evaluated benchmarks, and the best released 34B model (Llama 1) in reasoning, mathematics, and code generation. Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost. We also provide a model fine-tuned to follow instructions, Mistral 7B – Instruct, that surpasses Llama 2 13B – chat model both on human and automated benchmarks. Our models are released under the Apache 2.0 license. Code: https://github.com/mistralai/mistral-src Webpage: https://mistral.ai/news/announcing-mistral-7b/",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "Abstract",
+    "section_path": [
+     "Mistral 7B",
+     "Abstract"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P1_C2",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P1_C1",
+     "DOC_dfbac4e7035344b3_P1_C5"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P1_E4",
+     "DOC_dfbac4e7035344b3_P1_E5"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 18,
+    "dense_score": 0.6365672945976257,
+    "bm25_rank": 4,
+    "bm25_score": 15.613677542373132,
+    "rrf_rank": 10,
+    "rrf_score": 0.02844551282051282,
+    "rerank_rank": 3,
+    "rerank_score": 3.7341294288635254,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:58.455930Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_e999eb505b7e4f87_e0c67be33bae",
+   "query_id": "Q_e999eb505b7e4f87",
+   "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      313.65045166015625,
+      497.3959655761719,
+      320.68792724609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E10",
+     "char_start": 0,
+     "char_end": 93
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      107.7040023803711,
+      327.9936218261719,
+      504.00439453125,
+      347.0571594238281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E11",
+     "char_start": 95,
+     "char_end": 300
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      107.64099884033203,
+      380.94842529296875,
+      505.74432373046875,
+      445.6194763183594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E12",
+     "char_start": 302,
+     "char_end": 870
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      451.9317932128906,
+      504.663330078125,
+      483.830078125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E13",
+     "char_start": 872,
+     "char_end": 1115
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Mistral 7B Pretrained 60.1% 81.3% 75.3% 83.0% 80.0% 55.5% 28.8% 69.9% 30.5% 47.5% 13.1% 52.2%\n\nTable 2: Comparison of Mistral 7B with Llama. Mistral 7B outperforms Llama 2 13B on all metrics, and approaches the code performance of Code-Llama 7B without sacrificing performance on non-code benchmarks.\n\nSize and Efficiency. We computed “equivalent model sizes” of the Llama 2 family, aiming to understand Mistral 7B models’ efficiency in the cost-performance spectrum (see Figure 5). When evaluated on reasoning, comprehension, and STEM reasoning (specifically MMLU), Mistral 7B mirrored performance that one might expect from a Llama 2 model with more than 3x its size. On the Knowledge benchmarks, Mistral 7B’s performance achieves a lower compression rate of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Results",
+    "section_path": [
+     "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+     "3 Results"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C21",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P4_C20",
+     "DOC_dfbac4e7035344b3_P4_C24"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P4_E10",
+     "DOC_dfbac4e7035344b3_P4_E11",
+     "DOC_dfbac4e7035344b3_P4_E12",
+     "DOC_dfbac4e7035344b3_P4_E13"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.7595413327217102,
+    "bm25_rank": 5,
+    "bm25_score": 14.700235922270757,
+    "rrf_rank": 1,
+    "rrf_score": 0.03125763125763126,
+    "rerank_rank": 4,
+    "rerank_score": 3.187368154525757,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:58.456185Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_e999eb505b7e4f87_5a016eb1e126",
+   "query_id": "Q_e999eb505b7e4f87",
+   "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41195678710938,
+      425.0829162597656,
+      540.1961059570312,
+      479.91851806640625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+     "char_start": 0,
+     "char_end": 416
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41199493408203,
+      496.0888977050781,
+      540.0007934570312,
+      516.9605102539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+     "char_start": 418,
+     "char_end": 584
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.50199890136719,
+      532.9909057617188,
+      541.249267578125,
+      609.7625122070312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+     "char_start": 586,
+     "char_end": 1292
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.54199981689453,
+      616.1889038085938,
+      540.3876342773438,
+      647.969482421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+     "char_start": 1294,
+     "char_end": 1554
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      85.68099975585938,
+      678.931884765625,
+      444.6431884765625,
+      711.7095947265625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+     "char_start": 1556,
+     "char_end": 1735
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      87.18699645996094,
+      711.4088745117188,
+      282.9259948730469,
+      722.3895874023438
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+     "char_start": 1737,
+     "char_end": 1779
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "1 Introduction",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "1 Introduction"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P4_C16",
+     "DOC_1df284ce95f78300_P5_C19"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P4_E20",
+     "DOC_1df284ce95f78300_P4_E21",
+     "DOC_1df284ce95f78300_P4_E22",
+     "DOC_1df284ce95f78300_P4_E23",
+     "DOC_1df284ce95f78300_P4_E24",
+     "DOC_1df284ce95f78300_P4_E25"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 17,
+    "dense_score": 0.6379286646842957,
+    "bm25_rank": 10,
+    "bm25_score": 13.439361789332755,
+    "rrf_rank": 13,
+    "rrf_score": 0.027272727272727275,
+    "rerank_rank": 5,
+    "rerank_score": 3.1162595748901367,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:58.456406Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 1,
+    "score": 0.7935878038406372
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 2,
+    "score": 0.7638887166976929
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 3,
+    "score": 0.7595413327217102
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 4,
+    "score": 0.747641921043396
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 5,
+    "score": 0.7273686528205872
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 6,
+    "score": 0.7100666165351868
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 7,
+    "score": 0.7052799463272095
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rank": 8,
+    "score": 0.6936997771263123
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 9,
+    "score": 0.6869022846221924
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 10,
+    "score": 0.6840027570724487
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rank": 11,
+    "score": 0.6593790650367737
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 12,
+    "score": 0.6563780307769775
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 13,
+    "score": 0.655349612236023
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 14,
+    "score": 0.6483495831489563
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rank": 15,
+    "score": 0.6386798620223999
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C29",
+    "rank": 16,
+    "score": 0.6381030082702637
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 17,
+    "score": 0.6379286646842957
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 18,
+    "score": 0.6365672945976257
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C103",
+    "rank": 19,
+    "score": 0.6316707134246826
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 20,
+    "score": 0.6311923265457153
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rank": 1,
+    "score": 19.252651802676006
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+    "rank": 2,
+    "score": 19.23647708547861
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rank": 3,
+    "score": 15.847814085426538
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 4,
+    "score": 15.613677542373132
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 5,
+    "score": 14.700235922270757
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 6,
+    "score": 14.357595069328298
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 7,
+    "score": 14.150679016374022
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rank": 8,
+    "score": 14.052986388056269
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 9,
+    "score": 13.568069745919056
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 10,
+    "score": 13.439361789332755
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 11,
+    "score": 13.08006763151639
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P5_C39",
+    "rank": 12,
+    "score": 12.708024006746328
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 13,
+    "score": 12.708011695622334
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 14,
+    "score": 12.563140902571028
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 15,
+    "score": 11.823738164321565
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 16,
+    "score": 11.79374969153675
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 17,
+    "score": 11.739545101467163
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C10",
+    "rank": 18,
+    "score": 11.643633910070879
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 19,
+    "score": 11.289531819286063
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 20,
+    "score": 10.864028256254105
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rrf_rank": 1,
+    "rrf_score": 0.03125763125763126,
+    "ranks": {
+     "bm25": 5,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rrf_rank": 2,
+    "rrf_score": 0.030117753623188408,
+    "ranks": {
+     "bm25": 9,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rrf_rank": 3,
+    "rrf_score": 0.029850746268656716,
+    "ranks": {
+     "bm25": 7,
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rrf_rank": 4,
+    "rrf_score": 0.029827662395050816,
+    "ranks": {
+     "bm25": 13,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rrf_rank": 5,
+    "rrf_score": 0.029726775956284153,
+    "ranks": {
+     "bm25": 1,
+     "dense": 15
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rrf_rank": 6,
+    "rrf_score": 0.029726775956284153,
+    "ranks": {
+     "bm25": 15,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rrf_rank": 7,
+    "rrf_score": 0.029437229437229435,
+    "ranks": {
+     "bm25": 6,
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rrf_rank": 8,
+    "rrf_score": 0.029411764705882353,
+    "ranks": {
+     "bm25": 8,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rrf_rank": 9,
+    "rrf_score": 0.029236022193768675,
+    "ranks": {
+     "bm25": 11,
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rrf_rank": 10,
+    "rrf_score": 0.02844551282051282,
+    "ranks": {
+     "bm25": 4,
+     "dense": 18
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rrf_rank": 11,
+    "rrf_score": 0.028371628371628373,
+    "ranks": {
+     "bm25": 17,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rrf_rank": 12,
+    "rrf_score": 0.028006267136701922,
+    "ranks": {
+     "bm25": 14,
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rrf_rank": 13,
+    "rrf_score": 0.027272727272727275,
+    "ranks": {
+     "bm25": 10,
+     "dense": 17
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+    "rrf_rank": 14,
+    "rrf_score": 0.016129032258064516,
+    "ranks": {
+     "bm25": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rrf_rank": 15,
+    "rrf_score": 0.015873015873015872,
+    "ranks": {
+     "bm25": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rrf_rank": 16,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rrf_rank": 17,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P5_C39",
+    "rrf_rank": 18,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "bm25": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rrf_rank": 19,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "dense": 13
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rrf_rank": 20,
+    "rrf_score": 0.013513513513513514,
+    "ranks": {
+     "dense": 14
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rank": 1,
+    "score": 4.902932167053223
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+    "rank": 2,
+    "score": 3.827582836151123
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 3,
+    "score": 3.7341294288635254
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 4,
+    "score": 3.187368154525757
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 5,
+    "score": 3.1162595748901367
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 6,
+    "score": 2.857527494430542
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rank": 7,
+    "score": 2.6516993045806885
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 8,
+    "score": 2.114668130874634
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 9,
+    "score": 1.8438591957092285
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 10,
+    "score": 1.6204782724380493
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 11,
+    "score": 1.5804585218429565
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 12,
+    "score": 1.4104670286178589
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 13,
+    "score": 1.2919574975967407
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 14,
+    "score": 1.1699302196502686
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rank": 15,
+    "score": 0.866580605506897
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 16,
+    "score": -0.025917429476976395
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 17,
+    "score": -2.141408920288086
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P5_C39",
+    "rank": 18,
+    "score": -2.984811305999756
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rank": 19,
+    "score": -3.0278377532958984
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 20,
+    "score": -4.044647216796875
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0223,
+   "bm25": 0.0022,
+   "rrf": 0.0001,
+   "rerank": 1.6021,
+   "total": 1.6322
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_a753216bd1484606",
+  "query_id": "Q_e999eb505b7e4f87",
+  "question": "Which has the longer context length: Mistral 7B or Llama 2?",
+  "answer_text": "The provided evidence does not contain information about the context length of Mistral 7B, so it cannot determine which model has the longer context length.",
+  "status": "INSUFFICIENT_EVIDENCE",
+  "model_reported_status": "insufficient_evidence",
+  "status_mismatch": false,
+  "claims": [],
+  "conflicts": [],
+  "uncertainty_notes": [
+   "Missing context length information for Mistral 7B."
+  ],
+  "evidence_ids": [
+   "EV_e999eb505b7e4f87_f8977b1119db",
+   "EV_e999eb505b7e4f87_9b31b319d415",
+   "EV_e999eb505b7e4f87_663f56fa999f",
+   "EV_e999eb505b7e4f87_e0c67be33bae",
+   "EV_e999eb505b7e4f87_5a016eb1e126"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_e999eb505b7e4f87_f8977b1119db",
+   "E2": "EV_e999eb505b7e4f87_9b31b319d415",
+   "E3": "EV_e999eb505b7e4f87_663f56fa999f",
+   "E4": "EV_e999eb505b7e4f87_e0c67be33bae",
+   "E5": "EV_e999eb505b7e4f87_5a016eb1e126"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {
+   "EV_e999eb505b7e4f87_e0c67be33bae": [
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "mean OCR word confidence 0.68 < 0.7",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {
+      "mean_confidence": 0.6817
+     }
+    }
+   ]
+  },
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "034bd52122f470014e4a0dd1b16eb579ffbe5ac0b381958e090398de0423ae8c",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2950,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 156,
+      "estimated_prompt_tokens": 3969,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.07,
+       "eval": 0.227,
+       "total": 0.296
+      },
+      "latency_s": 13.504,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2950,
+   "output_tokens": 156,
+   "generated_at": "2026-12-20T11:55:11.965460Z"
+  },
+  "timings_s": {
+   "llm_answer": 13.506,
+   "generation_total": 13.506
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_a753216bd1484606",
+   "query_id": "Q_e999eb505b7e4f87",
+   "question": "Which has the longer context length: Mistral 7B or Llama 2?",
+   "answer_text": "The provided evidence does not contain information about the context length of Mistral 7B, so it cannot determine which model has the longer context length.",
+   "overall_status": "INSUFFICIENT_EVIDENCE",
+   "abstained": true,
+   "abstention_reason": "the generator produced no claims (no answer in the evidence)",
+   "claims": [],
+   "verifications": [],
+   "citations": [],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_e999eb505b7e4f87_f8977b1119db",
+     "query_id": "Q_e999eb505b7e4f87",
+     "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 47,
+       "bbox": [
+        71.69100189208984,
+        225.44593811035156,
+        541.7434692382812,
+        311.7715148925781
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P47_E3",
+       "char_start": 0,
+       "char_end": 810
+      },
+      {
+       "page_num": 47,
+       "bbox": [
+        71.54199981689453,
+        324.9299011230469,
+        541.2470092773438,
+        400.3475341796875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P47_E4",
+       "char_start": 812,
+       "char_end": 1546
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Context Length. We expand the context window for Llama 2 from 2048 tokens to 4096 tokens. The longer context window enables models to process more information, which is particularly useful for supporting longer histories in chat applications, various summarization tasks, and understanding longer documents. Table 16 compares the performance of 2k and 4k context pretraining on long-context benchmarks. Both models are trained for 150B tokens, keeping the same architecture and hyperparameters as a baseline, varying only the context length. We observe improvement on SCROLLS (Shaham et al., 2022), where the average input length is 3.5k, and no performance degradation on SQUAD (Rajpurkar et al., 2018). Table 17 shows that the longer context model retains strong performance on various general-purpose tasks.\n\nGrouped-Query Attention. A standard practice for autoregressive decoding is to cache the key (K) and value (V) pairs for the previous tokens in the sequence, speeding up attention computation. With increasing context windows or batch sizes, however, the memory costs associated with the KV cache size in multi-head attention (MHA) models grow significantly. For larger models, where KV cache size becomes a bottleneck, key and value projections can be shared across multiple heads without much degradation of performance (Chowdhery et al., 2022). Either the original multi-query format with a single KV projection (MQA, Shazeer, 2019) or a grouped-query attention variant with 8 KV projections (GQA, Ainslie et al., 2023) can be used.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P47_C231",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P47_C230",
+       "DOC_1df284ce95f78300_P47_C233"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P47_E3",
+       "DOC_1df284ce95f78300_P47_E4"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 15,
+      "dense_score": 0.6386798620223999,
+      "bm25_rank": 1,
+      "bm25_score": 19.252651802676006,
+      "rrf_rank": 5,
+      "rrf_score": 0.029726775956284153,
+      "rerank_rank": 1,
+      "rerank_score": 4.902932167053223,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:58.455587Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_e999eb505b7e4f87_9b31b319d415",
+     "query_id": "Q_e999eb505b7e4f87",
+     "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 56,
+       "bbox": [
+        71.58200073242188,
+        207.46791076660156,
+        541.2484741210938,
+        293.7945251464844
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P56_E2",
+       "char_start": 0,
+       "char_end": 799
+      },
+      {
+       "page_num": 56,
+       "bbox": [
+        71.58200073242188,
+        300.21990966796875,
+        539.9993896484375,
+        332.0005187988281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P56_E3",
+       "char_start": 801,
+       "char_end": 1058
+      },
+      {
+       "page_num": 56,
+       "bbox": [
+        71.50199890136719,
+        338.4269104003906,
+        540.0040283203125,
+        381.11651611328125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P56_E4",
+       "char_start": 1060,
+       "char_end": 1403
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "For open-source models, we collect generations using a context length of 1000 tokens and allow the model to generate up to 1000 tokens. Even though Llama 2-Chat models are capable of handling up to 4000 tokens, we limit the context and generation length to 1000 tokens to provide a fair comparison with the open-source models. Limiting the generation length to 1000 tokens may adversely affect the Llama 2-Chat models. Any prompts that are longer than 1000 tokens are filtered out for evaluations with open sourced models. For MPT models, we use the mpt-7b-chat model. For Falcon models, we use the Falcon-40B-Instruct model which is a chat/instruct model. For Vicuna models, we use vicuna-13b-delta-v1.1 and vicuna-33b-delta-v1.3 models from lmsys. All model weights were obtained from HuggingFace.\n\nSince closed-source models have longer context lengths, we change the context length and generation length to 2000 tokens for these models. To evaluate with closed source models, we collect another set of generations with 2000 context and generation length.\n\nWhile collecting generations, we append a system prompt prior to the prompt for evaluation. The system prompt for each model is shown in Table 31. Since ChatGPT, PaLM, and Falcon do not provide a system prompt, we use the same system prompt as Llama 2-Chat model. Generations from different models on an example prompt can be seen in Table 34.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P56_C302",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P56_C301",
+       "DOC_1df284ce95f78300_P56_C305"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P56_E2",
+       "DOC_1df284ce95f78300_P56_E3",
+       "DOC_1df284ce95f78300_P56_E4"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": null,
+      "dense_score": null,
+      "bm25_rank": 2,
+      "bm25_score": 19.23647708547861,
+      "rrf_rank": 14,
+      "rrf_score": 0.016129032258064516,
+      "rerank_rank": 2,
+      "rerank_score": 3.827582836151123,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:58.455755Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_e999eb505b7e4f87_663f56fa999f",
+     "query_id": "Q_e999eb505b7e4f87",
+     "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        283.75799560546875,
+        338.20916748046875,
+        328.2432861328125,
+        350.16436767578125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P1_E4",
+       "char_start": 0,
+       "char_end": 8
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        143.3669891357422,
+        365.8153076171875,
+        469.38153076171875,
+        485.19207763671875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P1_E5",
+       "char_start": 10,
+       "char_end": 821
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "Abstract\n\nWe introduce Mistral 7B, a 7–billion-parameter language model engineered for superior performance and efficiency. Mistral 7B outperforms the best open 13B model (Llama 2) across all evaluated benchmarks, and the best released 34B model (Llama 1) in reasoning, mathematics, and code generation. Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost. We also provide a model fine-tuned to follow instructions, Mistral 7B – Instruct, that surpasses Llama 2 13B – chat model both on human and automated benchmarks. Our models are released under the Apache 2.0 license. Code: https://github.com/mistralai/mistral-src Webpage: https://mistral.ai/news/announcing-mistral-7b/",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "Abstract",
+      "section_path": [
+       "Mistral 7B",
+       "Abstract"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P1_C2",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P1_C1",
+       "DOC_dfbac4e7035344b3_P1_C5"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P1_E4",
+       "DOC_dfbac4e7035344b3_P1_E5"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 18,
+      "dense_score": 0.6365672945976257,
+      "bm25_rank": 4,
+      "bm25_score": 15.613677542373132,
+      "rrf_rank": 10,
+      "rrf_score": 0.02844551282051282,
+      "rerank_rank": 3,
+      "rerank_score": 3.7341294288635254,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:58.455930Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_e999eb505b7e4f87_e0c67be33bae",
+     "query_id": "Q_e999eb505b7e4f87",
+     "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        313.65045166015625,
+        497.3959655761719,
+        320.68792724609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E10",
+       "char_start": 0,
+       "char_end": 93
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        107.7040023803711,
+        327.9936218261719,
+        504.00439453125,
+        347.0571594238281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E11",
+       "char_start": 95,
+       "char_end": 300
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        107.64099884033203,
+        380.94842529296875,
+        505.74432373046875,
+        445.6194763183594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E12",
+       "char_start": 302,
+       "char_end": 870
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        451.9317932128906,
+        504.663330078125,
+        483.830078125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E13",
+       "char_start": 872,
+       "char_end": 1115
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Mistral 7B Pretrained 60.1% 81.3% 75.3% 83.0% 80.0% 55.5% 28.8% 69.9% 30.5% 47.5% 13.1% 52.2%\n\nTable 2: Comparison of Mistral 7B with Llama. Mistral 7B outperforms Llama 2 13B on all metrics, and approaches the code performance of Code-Llama 7B without sacrificing performance on non-code benchmarks.\n\nSize and Efficiency. We computed “equivalent model sizes” of the Llama 2 family, aiming to understand Mistral 7B models’ efficiency in the cost-performance spectrum (see Figure 5). When evaluated on reasoning, comprehension, and STEM reasoning (specifically MMLU), Mistral 7B mirrored performance that one might expect from a Llama 2 model with more than 3x its size. On the Knowledge benchmarks, Mistral 7B’s performance achieves a lower compression rate of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Results",
+      "section_path": [
+       "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+       "3 Results"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C21",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P4_C20",
+       "DOC_dfbac4e7035344b3_P4_C24"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P4_E10",
+       "DOC_dfbac4e7035344b3_P4_E11",
+       "DOC_dfbac4e7035344b3_P4_E12",
+       "DOC_dfbac4e7035344b3_P4_E13"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.7595413327217102,
+      "bm25_rank": 5,
+      "bm25_score": 14.700235922270757,
+      "rrf_rank": 1,
+      "rrf_score": 0.03125763125763126,
+      "rerank_rank": 4,
+      "rerank_score": 3.187368154525757,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:58.456185Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_e999eb505b7e4f87_5a016eb1e126",
+     "query_id": "Q_e999eb505b7e4f87",
+     "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41195678710938,
+        425.0829162597656,
+        540.1961059570312,
+        479.91851806640625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+       "char_start": 0,
+       "char_end": 416
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41199493408203,
+        496.0888977050781,
+        540.0007934570312,
+        516.9605102539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+       "char_start": 418,
+       "char_end": 584
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.50199890136719,
+        532.9909057617188,
+        541.249267578125,
+        609.7625122070312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+       "char_start": 586,
+       "char_end": 1292
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.54199981689453,
+        616.1889038085938,
+        540.3876342773438,
+        647.969482421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+       "char_start": 1294,
+       "char_end": 1554
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        85.68099975585938,
+        678.931884765625,
+        444.6431884765625,
+        711.7095947265625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+       "char_start": 1556,
+       "char_end": 1735
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        87.18699645996094,
+        711.4088745117188,
+        282.9259948730469,
+        722.3895874023438
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+       "char_start": 1737,
+       "char_end": 1779
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "1 Introduction",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "1 Introduction"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P4_C16",
+       "DOC_1df284ce95f78300_P5_C19"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P4_E20",
+       "DOC_1df284ce95f78300_P4_E21",
+       "DOC_1df284ce95f78300_P4_E22",
+       "DOC_1df284ce95f78300_P4_E23",
+       "DOC_1df284ce95f78300_P4_E24",
+       "DOC_1df284ce95f78300_P4_E25"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 17,
+      "dense_score": 0.6379286646842957,
+      "bm25_rank": 10,
+      "bm25_score": 13.439361789332755,
+      "rrf_rank": 13,
+      "rrf_score": 0.027272727272727275,
+      "rerank_rank": 5,
+      "rerank_score": 3.1162595748901367,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:58.456406Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "034bd52122f470014e4a0dd1b16eb579ffbe5ac0b381958e090398de0423ae8c",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2950,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 156,
+       "estimated_prompt_tokens": 3969,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.07,
+        "eval": 0.227,
+        "total": 0.296
+       },
+       "latency_s": 13.504,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2950,
+    "output_tokens": 156,
+    "generated_at": "2026-12-20T11:55:11.965460Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 13.506,
+    "generation_total": 13.506,
+    "verify_claims": 0.0,
+    "verification_total": 0.005,
+    "retrieval": 1.632
+   },
+   "created_at": "2026-12-20T11:55:11.973818Z"
+  },
+  "claims": [],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": null,
+   "revision": null,
+   "id2label": {},
+   "max_length": null,
+   "pairs": 0,
+   "truncated_pairs": 0,
+   "cpu_seconds": 0.0,
+   "wall_seconds": 0.0,
+   "cpu_seconds_per_claim": 0.0
+  },
+  "timings_s": {
+   "claims": 0.0,
+   "verification_total": 0.005
+  }
+ },
+ "finished_at": "2026-12-20T11:55:11+00:00"
+}

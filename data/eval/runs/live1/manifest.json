@@ -1,0 +1,178 @@
+{
+ "schema": "trustqa-eval-run-1.0",
+ "run_id": "live1",
+ "created_at": "2026-12-20T11:44:51+00:00",
+ "git": {
+  "commit": "b40c430751255a81b30c9c9a59697d7eef03176f",
+  "branch": "main",
+  "dirty": false,
+  "changed_files": []
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "processor": "",
+  "packages": {
+   "torch": "2.15.0+cpu",
+   "transformers": "5.22.1",
+   "sentence-transformers": "6.2.0",
+   "faiss-cpu": "1.15.1",
+   "rank-bm25": "0.2.2",
+   "docling": null,
+   "docling-core": null,
+   "pymupdf": "2.1",
+   "pytesseract": "0.3.13",
+   "numpy": "2.5.4",
+   "pydantic": "2.14.2",
+   "httpx": "0.28.1"
+  },
+  "tesseract": "5.5.0"
+ },
+ "dataset": {
+  "gold_path": "/home/runner/work/TrustQA/TrustQA/data/eval/gold/questions.jsonl",
+  "gold_sha256": "ae3c729292634c70b8777ed9ed10cf8b3749d42448084b2a880a09f77d187f74",
+  "documents_dir": "/home/runner/work/TrustQA/TrustQA/data/eval/documents",
+  "synthetic": false,
+  "documents": {
+   "attention_2017.pdf": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+   "bert_2018.pdf": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+   "gemma_2024.pdf": "d8f89e0a7e62c57e035d391b3174d8307a73f72ee84f6494ba58aa8fe7e38383",
+   "llama2_2023.pdf": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+   "mistral_7b_2023.pdf": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+  },
+  "conflicting_documents": [
+   "mistral_7b_2023.pdf"
+  ],
+  "degrade_documents": [
+   "attention_2017.pdf"
+  ],
+  "questions": 50
+ },
+ "note": "the gold file is referenced by path and SHA-256 only; it is never copied into run outputs",
+ "variants": {
+  "live_demo": {
+   "kind": "full",
+   "title": "Hosted demo profile (configs/cloud.yaml)",
+   "workspace": "pymupdf",
+   "base": null,
+   "overrides": {},
+   "numbers": true,
+   "derive": null,
+   "config_sha256": "d4a6504a5156f33a7aeea436d8a573d877a9b3656dc3f00ab7662d12523215a1",
+   "models": {
+    "llm": {
+     "provider": "openai_compatible",
+     "model_id": "openai/gpt-oss-120b",
+     "configured_digest": null,
+     "prompt_version": "v2"
+    },
+    "embedder": {
+     "model_id": "BAAI/bge-small-en-v1.5",
+     "revision": null,
+     "batch_size": 32,
+     "half_embeddings": false,
+     "normalize_embeddings": true,
+     "query_prompt": "Represent this sentence for searching relevant passages: "
+    },
+    "reranker": {
+     "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+     "revision": null,
+     "batch_size": 16,
+     "half_embeddings": false
+    },
+    "nli": {
+     "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+     "revision": null,
+     "batch_size": 2,
+     "half_embeddings": true
+    }
+   }
+  },
+  "live_demo_no_verification": {
+   "kind": "derived",
+   "title": "Hosted demo profile without verification",
+   "workspace": "pymupdf",
+   "base": "live_demo",
+   "overrides": {},
+   "numbers": true,
+   "derive": "no_verification",
+   "config_sha256": "d4a6504a5156f33a7aeea436d8a573d877a9b3656dc3f00ab7662d12523215a1",
+   "models": {
+    "llm": {
+     "provider": "openai_compatible",
+     "model_id": "openai/gpt-oss-120b",
+     "configured_digest": null,
+     "prompt_version": "v2"
+    },
+    "embedder": {
+     "model_id": "BAAI/bge-small-en-v1.5",
+     "revision": null,
+     "batch_size": 32,
+     "half_embeddings": false,
+     "normalize_embeddings": true,
+     "query_prompt": "Represent this sentence for searching relevant passages: "
+    },
+    "reranker": {
+     "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+     "revision": null,
+     "batch_size": 16,
+     "half_embeddings": false
+    },
+    "nli": {
+     "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+     "revision": null,
+     "batch_size": 2,
+     "half_embeddings": true
+    }
+   }
+  }
+ },
+ "workspaces": {
+  "pymupdf": {
+   "path": "/home/runner/work/TrustQA/TrustQA/data/eval/workspaces/pymupdf-f4f2bbd018c5",
+   "fingerprint": "f4f2bbd018c5",
+   "index_build_id": "IDX_9bcc45eb5e0941f4"
+  }
+ },
+ "invocations": [
+  {
+   "at": "2026-12-20T11:44:51+00:00",
+   "argv": [
+    "scripts/run_eval.py",
+    "run",
+    "--run-id",
+    "live1",
+    "--variants",
+    "live_demo",
+    "live_demo_no_verification",
+    "--retry-errors"
+   ],
+   "variants": [
+    "live_demo",
+    "live_demo_no_verification"
+   ],
+   "until": "verification",
+   "question_ids": [],
+   "categories": [],
+   "default_subsets": false,
+   "limit": null,
+   "git_commit": "b40c430751255a81b30c9c9a59697d7eef03176f",
+   "finished_at": "2026-12-20T12:04:36+00:00",
+   "summary": {
+    "live_demo": {
+     "questions": 50,
+     "done": 50,
+     "skipped": 0,
+     "errors": 0
+    },
+    "live_demo_no_verification": {
+     "questions": 50,
+     "done": 50,
+     "skipped": 0,
+     "errors": 0
+    }
+   }
+  }
+ ]
+}

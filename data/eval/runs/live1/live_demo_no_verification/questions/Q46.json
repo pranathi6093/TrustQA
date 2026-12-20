@@ -1,0 +1,245 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q46",
+ "question": "What MMLU score does BERT-Large achieve?",
+ "category": "insufficient_evidence",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.602,
+  "generation": 23.669,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:03:30+00:00"
+ },
+ "view": {
+  "question_id": "Q46",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_efbc3dd902634ee5_c000d15e310d",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       89.00794982910156,
+       429.2594299316406,
+       273.2563171386719,
+       546.8179321289062
+      ],
+      [
+       71.99995422363281,
+       557.10302734375,
+       154.81362915039062,
+       569.0582275390625
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_efbc3dd902634ee5_e3b18658705f",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     16
+    ],
+    "bboxes": {
+     "16": [
+      [
+       307.2760009765625,
+       65.49368286132812,
+       525.5452270507812,
+       198.34584045410156
+      ],
+      [
+       80.65499877929688,
+       199.57467651367188,
+       290.2734069824219,
+       291.77880859375
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_efbc3dd902634ee5_0532ef221837",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     6
+    ],
+    "bboxes": {
+     "6": [
+      [
+       307.2760009765625,
+       420.5776672363281,
+       525.5452270507812,
+       526.331787109375
+      ],
+      [
+       71.99993133544922,
+       400.9557800292969,
+       290.2693176269531,
+       629.2669677734375
+      ],
+      [
+       71.99993133544922,
+       642.7742919921875,
+       154.7345428466797,
+       653.683349609375
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_efbc3dd902634ee5_6991d936b36b",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       307.2760009765625,
+       463.241943359375,
+       525.5452270507812,
+       487.7000427246094
+      ],
+      [
+       72.00000762939453,
+       478.9012145996094,
+       183.0982666015625,
+       489.8103332519531
+      ],
+      [
+       307.2760009765625,
+       498.4353332519531,
+       362.73785400390625,
+       509.3444519042969
+      ],
+      [
+       307.2760009765625,
+       516.010986328125,
+       525.5452270507812,
+       581.1170654296875
+      ],
+      [
+       72.00000762939453,
+       496.996826171875,
+       290.2693176269531,
+       670.4959106445312
+      ],
+      [
+       307.2760009765625,
+       583.7570190429688,
+       525.5490112304688,
+       716.6090087890625
+      ],
+      [
+       307.2760009765625,
+       723.8236694335938,
+       525.5449829101562,
+       754.2573852539062
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_efbc3dd902634ee5_b44f99bc2147",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       304.7279968261719,
+       565.208740234375,
+       534.6437377929688,
+       684.5118408203125
+      ],
+      [
+       62.05699920654297,
+       666.8276977539062,
+       291.9032287597656,
+       759.0328369140625
+      ],
+      [
+       305.1099853515625,
+       693.9267578125,
+       534.6437377929688,
+       759.0328369140625
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The provided evidence does not contain the MMLU score achieved by BERT-Large.",
+  "answer_delivered": "",
+  "abstained": true,
+  "claims": [],
+  "citations": [],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.602,
+   "generation": 23.669,
+   "verification": 0.005,
+   "total_this_attempt": 25.283
+  },
+  "input_tokens": 2469,
+  "output_tokens": 126,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

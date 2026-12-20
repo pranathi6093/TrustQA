@@ -1,0 +1,3010 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q41",
+ "question": "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+ "category": "conflicting",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.69,
+  "generation": 16.783,
+  "verification": 10.383,
+  "total_this_attempt": 28.866
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:01:20+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.76
+ ],
+ "query_id": "Q_f500006320f94501",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f500006320f94501_6bfc7599e76b",
+   "query_id": "Q_f500006320f94501",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      371.2861633300781,
+      163.12542724609375,
+      383.2413635253906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E3",
+     "char_start": 0,
+     "char_end": 9
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      397.26751708984375,
+      219.07301330566406,
+      407.2301025390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E4",
+     "char_start": 11,
+     "char_end": 34
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      418.3014221191406,
+      504.6652526855469,
+      482.73406982421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E5",
+     "char_start": 36,
+     "char_end": 551
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      488.9289245605469,
+      505.2453308105469,
+      533.113525390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E6",
+     "char_start": 553,
+     "char_end": 890
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.64099884033203,
+      538.2002563476562,
+      504.0042724609375,
+      591.8740234375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E7",
+     "char_start": 892,
+     "char_end": 1348
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      598.3764038085938,
+      503.99761962890625,
+      640.9900512695312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E8",
+     "char_start": 1350,
+     "char_end": 1708
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      657.62548828125,
+      203.9398193359375,
+      667.5880737304688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E9",
+     "char_start": 1710,
+     "char_end": 1730
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      678.5130615234375,
+      504.0009460449219,
+      699.4800415039062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E10",
+     "char_start": 1732,
+     "char_end": 1922
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "6 Results\n\n6.1 Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.\n\n6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "6 Results",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "6 Results"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P8_C35",
+     "DOC_bdfaa68d8984f0dc_P8_C38"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P8_E3",
+     "DOC_bdfaa68d8984f0dc_P8_E4",
+     "DOC_bdfaa68d8984f0dc_P8_E5",
+     "DOC_bdfaa68d8984f0dc_P8_E6",
+     "DOC_bdfaa68d8984f0dc_P8_E7",
+     "DOC_bdfaa68d8984f0dc_P8_E8",
+     "DOC_bdfaa68d8984f0dc_P8_E9",
+     "DOC_bdfaa68d8984f0dc_P8_E10"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.8015574216842651,
+    "bm25_rank": 1,
+    "bm25_score": 36.39303454166135,
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "rerank_rank": 1,
+    "rerank_score": 8.72891616821289,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:01:21.839474Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f500006320f94501_b079c229a9b0",
+   "query_id": "Q_f500006320f94501",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      299.91412353515625,
+      170.22682189941406,
+      311.86932373046875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E3",
+     "char_start": 0,
+     "char_end": 10
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.69100189208984,
+      326.0394287109375,
+      337.4783935546875,
+      336.0020446777344
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E4",
+     "char_start": 12,
+     "char_end": 70
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      352.72747802734375,
+      249.52862548828125,
+      362.6900634765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E5",
+     "char_start": 72,
+     "char_end": 102
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      373.64630126953125,
+      505.654541015625,
+      449.1390686035156
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E6",
+     "char_start": 104,
+     "char_end": 694
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      465.863525390625,
+      233.04055786132812,
+      475.82611083984375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E7",
+     "char_start": 696,
+     "char_end": 721
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      486.7832946777344,
+      504.0014953613281,
+      540.45703125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E8",
+     "char_start": 723,
+     "char_end": 1121
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      557.1824951171875,
+      174.1317596435547,
+      567.1450805664062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E9",
+     "char_start": 1123,
+     "char_end": 1136
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      576.5763549804688,
+      504.0029296875,
+      599.0480346679688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E10",
+     "char_start": 1138,
+     "char_end": 1291
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      162.89199829101562,
+      617.2303466796875,
+      219.3430633544922,
+      629.20849609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E11",
+     "char_start": 1293,
+     "char_end": 1306
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      202.8040008544922,
+      617.3783569335938,
+      504.6673278808594,
+      631.9703979492188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E12",
+     "char_start": 1308,
+     "char_end": 1366
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.69100189208984,
+      642.7139282226562,
+      505.243896484375,
+      674.7250366210938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E13",
+     "char_start": 1368,
+     "char_end": 1588
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.99999237060547,
+      691.4505004882812,
+      193.50897216796875,
+      701.4130859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E14",
+     "char_start": 1590,
+     "char_end": 1608
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199005126953,
+      712.4444580078125,
+      331.9892578125,
+      722.4070434570312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E15",
+     "char_start": 1610,
+     "char_end": 1666
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      71.19947814941406,
+      504.00311279296875,
+      92.07107543945312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E0",
+     "char_start": 1668,
+     "char_end": 1860
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "5 Training\n\nThis section describes the training regime for our models.\n\n5.1 Training Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-target vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.\n\n5.2 Hardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).\n\n5.3 Optimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning rate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5) (3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.\n\n5.4 Regularization\n\nWe employ three types of regularization during training:\n\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "5 Training",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "5 Training"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P7_C30",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P7_C29",
+     "DOC_bdfaa68d8984f0dc_P8_C33"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P7_E3",
+     "DOC_bdfaa68d8984f0dc_P7_E4",
+     "DOC_bdfaa68d8984f0dc_P7_E5",
+     "DOC_bdfaa68d8984f0dc_P7_E6",
+     "DOC_bdfaa68d8984f0dc_P7_E7",
+     "DOC_bdfaa68d8984f0dc_P7_E8",
+     "DOC_bdfaa68d8984f0dc_P7_E9",
+     "DOC_bdfaa68d8984f0dc_P7_E10",
+     "DOC_bdfaa68d8984f0dc_P7_E11",
+     "DOC_bdfaa68d8984f0dc_P7_E12",
+     "DOC_bdfaa68d8984f0dc_P7_E13",
+     "DOC_bdfaa68d8984f0dc_P7_E14",
+     "DOC_bdfaa68d8984f0dc_P7_E15",
+     "DOC_bdfaa68d8984f0dc_P8_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.6778298020362854,
+    "bm25_rank": 2,
+    "bm25_score": 29.393692383282715,
+    "rrf_rank": 2,
+    "rrf_score": 0.03225806451612903,
+    "rerank_rank": 2,
+    "rerank_score": 5.228794097900391,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:01:21.839923Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f500006320f94501_7c0cd3c1ebda",
+   "query_id": "Q_f500006320f94501",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      10.940000534057617,
+      213.91998291015625,
+      37.619998931884766,
+      555.0
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E15",
+     "char_start": 0,
+     "char_end": 37
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      143.5570068359375,
+      413.33428955078125,
+      469.78717041015625,
+      576.0990600585938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E16",
+     "char_start": 39,
+     "char_end": 1178
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      108.0,
+      597.296875,
+      504.31378173828125,
+      687.722412109375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E17",
+     "char_start": 1180,
+     "char_end": 2085
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023\n\nThe dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P1_C8",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P1_C7",
+     "DOC_bdfaa68d8984f0dc_P1_C10"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P1_E15",
+     "DOC_bdfaa68d8984f0dc_P1_E16",
+     "DOC_bdfaa68d8984f0dc_P1_E17"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 4,
+    "dense_score": 0.6607056260108948,
+    "bm25_rank": 4,
+    "bm25_score": 27.433975041526683,
+    "rrf_rank": 5,
+    "rrf_score": 0.03125,
+    "rerank_rank": 3,
+    "rerank_score": 3.956843376159668,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:01:21.840080Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f500006320f94501_44c5c87809fb",
+   "query_id": "Q_f500006320f94501",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      364.8211669921875,
+      183.06671142578125,
+      376.7763671875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+     "char_start": 0,
+     "char_end": 12
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      389.0989074707031,
+      503.99725341796875,
+      420.8870849609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+     "char_start": 14,
+     "char_end": 241
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      427.23828125,
+      503.99761962890625,
+      470.0030822753906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+     "char_start": 243,
+     "char_end": 586
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.53199768066406,
+      476.443603515625,
+      505.6082458496094,
+      519.0997924804688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+     "char_start": 588,
+     "char_end": 991
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.69100189208984,
+      525.46923828125,
+      505.0701599121094,
+      546.6641235351562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+     "char_start": 993,
+     "char_end": 1104
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      558.951416015625,
+      504.00262451171875,
+      579.9900512695312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+     "char_start": 1106,
+     "char_end": 1234
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "7 Conclusion",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "7 Conclusion"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P10_C47",
+     "DOC_bdfaa68d8984f0dc_P10_C51"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P10_E4",
+     "DOC_bdfaa68d8984f0dc_P10_E5",
+     "DOC_bdfaa68d8984f0dc_P10_E6",
+     "DOC_bdfaa68d8984f0dc_P10_E7",
+     "DOC_bdfaa68d8984f0dc_P10_E8",
+     "DOC_bdfaa68d8984f0dc_P10_E9"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 5,
+    "dense_score": 0.634864866733551,
+    "bm25_rank": 3,
+    "bm25_score": 27.57310005271565,
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "rerank_rank": 4,
+    "rerank_score": 3.4914498329162598,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:01:21.840295Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f500006320f94501_42fffd557f8b",
+   "query_id": "Q_f500006320f94501",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 8,
+     "bbox": [
+      120.65299987792969,
+      711.6576538085938,
+      453.5562438964844,
+      722.1663818359375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E11",
+     "char_start": 0,
+     "char_end": 89
+    },
+    {
+     "page_num": 9,
+     "bbox": [
+      107.69100189208984,
+      71.26016235351562,
+      504.0033264160156,
+      113.88906860351562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P9_E0",
+     "char_start": 91,
+     "char_end": 414
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n\nTable 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "6 Results",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "6 Results"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P8_C37",
+     "DOC_bdfaa68d8984f0dc_P9_C40"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P8_E11",
+     "DOC_bdfaa68d8984f0dc_P9_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 6,
+    "dense_score": 0.6287502646446228,
+    "bm25_rank": 14,
+    "bm25_score": 8.878874357744774,
+    "rrf_rank": 7,
+    "rrf_score": 0.028665028665028666,
+    "rerank_rank": 5,
+    "rerank_score": -2.522447109222412,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:01:21.840417Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 1,
+    "score": 0.8015574216842651
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 2,
+    "score": 0.6778298020362854
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rank": 3,
+    "score": 0.6629970073699951
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 4,
+    "score": 0.6607056260108948
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 5,
+    "score": 0.634864866733551
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 6,
+    "score": 0.6287502646446228
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rank": 7,
+    "score": 0.628463089466095
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C43",
+    "rank": 8,
+    "score": 0.6272498965263367
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rank": 9,
+    "score": 0.6060273051261902
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 10,
+    "score": 0.5998886823654175
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C13",
+    "rank": 11,
+    "score": 0.5976727604866028
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 12,
+    "score": 0.5955424308776855
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 13,
+    "score": 0.5944555401802063
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P44_C224",
+    "rank": 14,
+    "score": 0.5918805003166199
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 15,
+    "score": 0.5876403450965881
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 16,
+    "score": 0.5858873724937439
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C22",
+    "rank": 17,
+    "score": 0.585868239402771
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C28",
+    "rank": 18,
+    "score": 0.5856178402900696
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 19,
+    "score": 0.5849957466125488
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rank": 20,
+    "score": 0.5824064016342163
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 1,
+    "score": 36.39303454166135
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 2,
+    "score": 29.393692383282715
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 3,
+    "score": 27.57310005271565
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 4,
+    "score": 27.433975041526683
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rank": 5,
+    "score": 13.25698612442523
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 6,
+    "score": 11.230311072340688
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C111",
+    "rank": 7,
+    "score": 10.850622299294805
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C42",
+    "rank": 8,
+    "score": 10.161576549821477
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C43",
+    "rank": 9,
+    "score": 10.00842321243051
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P32_C158",
+    "rank": 10,
+    "score": 9.928696650143086
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P69_C371",
+    "rank": 11,
+    "score": 9.867190324701188
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 12,
+    "score": 9.233433926331166
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C45",
+    "rank": 13,
+    "score": 8.900673014095176
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 14,
+    "score": 8.878874357744774
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P58_C318",
+    "rank": 15,
+    "score": 8.778672853706443
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C35",
+    "rank": 16,
+    "score": 8.765975910999051
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P63_C344",
+    "rank": 17,
+    "score": 8.625212158369745
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C17",
+    "rank": 18,
+    "score": 8.587034002527352
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rank": 19,
+    "score": 8.40796757841623
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C40",
+    "rank": 20,
+    "score": 8.363817026430297
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "ranks": {
+     "bm25": 1,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rrf_rank": 2,
+    "rrf_score": 0.03225806451612903,
+    "ranks": {
+     "bm25": 2,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "ranks": {
+     "bm25": 3,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rrf_rank": 4,
+    "rrf_score": 0.03125763125763126,
+    "ranks": {
+     "bm25": 5,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rrf_rank": 5,
+    "rrf_score": 0.03125,
+    "ranks": {
+     "bm25": 4,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C43",
+    "rrf_rank": 6,
+    "rrf_score": 0.02919863597612958,
+    "ranks": {
+     "bm25": 9,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rrf_rank": 7,
+    "rrf_score": 0.028665028665028666,
+    "ranks": {
+     "bm25": 14,
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rrf_rank": 8,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "bm25": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C111",
+    "rrf_rank": 9,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "bm25": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rrf_rank": 10,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C42",
+    "rrf_rank": 11,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rrf_rank": 12,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P32_C158",
+    "rrf_rank": 13,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rrf_rank": 14,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P69_C371",
+    "rrf_rank": 15,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C13",
+    "rrf_rank": 16,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rrf_rank": 17,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "bm25": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rrf_rank": 18,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rrf_rank": 19,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "dense": 13
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C45",
+    "rrf_rank": 20,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "bm25": 13
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 1,
+    "score": 8.72891616821289
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 2,
+    "score": 5.228794097900391
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 3,
+    "score": 3.956843376159668
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 4,
+    "score": 3.4914498329162598
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 5,
+    "score": -2.522447109222412
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rank": 6,
+    "score": -2.54844331741333
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C42",
+    "rank": 7,
+    "score": -3.716914176940918
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C43",
+    "rank": 8,
+    "score": -3.7237467765808105
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rank": 9,
+    "score": -4.257587909698486
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rank": 10,
+    "score": -5.4972333908081055
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C45",
+    "rank": 11,
+    "score": -6.894833564758301
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C13",
+    "rank": 12,
+    "score": -7.372828483581543
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 13,
+    "score": -7.44740104675293
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P32_C158",
+    "rank": 14,
+    "score": -8.905731201171875
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 15,
+    "score": -9.605003356933594
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 16,
+    "score": -10.197843551635742
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P69_C371",
+    "rank": 17,
+    "score": -10.45321273803711
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 18,
+    "score": -10.822305679321289
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 19,
+    "score": -10.986076354980469
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C111",
+    "rank": 20,
+    "score": -11.331494331359863
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0286,
+   "bm25": 0.0024,
+   "rrf": 0.0001,
+   "rerank": 1.6527,
+   "total": 1.6896
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_175b2ecab2d7491a",
+  "query_id": "Q_f500006320f94501",
+  "question": "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+  "answer_text": "The provided evidence gives two different BLEU scores for the Transformer (big) on the WMT 2014 English-to-French task.",
+  "status": "CONFLICTING_EVIDENCE",
+  "model_reported_status": "conflicting_evidence",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_175b2ecab2d7491a_CL0",
+    "answer_id": "ANS_175b2ecab2d7491a",
+    "claim_index": 0,
+    "text": "Transformer (big) achieves a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+    "cited_evidence_ids": [
+     "EV_f500006320f94501_6bfc7599e76b"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_175b2ecab2d7491a_CL1",
+    "answer_id": "ANS_175b2ecab2d7491a",
+    "claim_index": 1,
+    "text": "Transformer achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
+    "cited_evidence_ids": [
+     "EV_f500006320f94501_7c0cd3c1ebda"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [
+   {
+    "conflict_id": "ANS_175b2ecab2d7491a_CF0",
+    "evidence_ids": [
+     "EV_f500006320f94501_6bfc7599e76b",
+     "EV_f500006320f94501_7c0cd3c1ebda"
+    ],
+    "attribute": "BLEU score on WMT 2014 English-to-French",
+    "values": [
+     "41.0",
+     "41.8"
+    ],
+    "periods": [],
+    "units": [],
+    "is_resolved": false,
+    "resolution": null
+   }
+  ],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_f500006320f94501_6bfc7599e76b",
+   "EV_f500006320f94501_b079c229a9b0",
+   "EV_f500006320f94501_7c0cd3c1ebda",
+   "EV_f500006320f94501_44c5c87809fb",
+   "EV_f500006320f94501_42fffd557f8b"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_f500006320f94501_6bfc7599e76b",
+   "E2": "EV_f500006320f94501_b079c229a9b0",
+   "E3": "EV_f500006320f94501_7c0cd3c1ebda",
+   "E4": "EV_f500006320f94501_44c5c87809fb",
+   "E5": "EV_f500006320f94501_42fffd557f8b"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "9473ec4e0821f8e30bcff3e2744a078f3cd50adaef8f7a7fb34935f81f30022e",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2926,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 406,
+      "estimated_prompt_tokens": 4241,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.059,
+       "eval": 0.572,
+       "total": 0.63
+      },
+      "latency_s": 16.778,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2926,
+   "output_tokens": 406,
+   "generated_at": "2026-12-20T12:01:38.625538Z"
+  },
+  "timings_s": {
+   "llm_answer": 16.78,
+   "generation_total": 16.782
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_175b2ecab2d7491a",
+   "query_id": "Q_f500006320f94501",
+   "question": "What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French?",
+   "answer_text": "The provided evidence gives two different BLEU scores for the Transformer (big) on the WMT 2014 English-to-French task.",
+   "overall_status": "INSUFFICIENT_EVIDENCE",
+   "abstained": true,
+   "abstention_reason": "no claim is supported by the evidence; 3 unresolved conflict(s)",
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_175b2ecab2d7491a_CL0",
+     "answer_id": "ANS_175b2ecab2d7491a",
+     "claim_index": 0,
+     "text": "Transformer (big) achieves a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+     "cited_evidence_ids": [
+      "EV_f500006320f94501_6bfc7599e76b"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_175b2ecab2d7491a_CL1",
+     "answer_id": "ANS_175b2ecab2d7491a",
+     "claim_index": 1,
+     "text": "Transformer achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
+     "cited_evidence_ids": [
+      "EV_f500006320f94501_7c0cd3c1ebda"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_175b2ecab2d7491a_CL0",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [
+      "EV_f500006320f94501_6bfc7599e76b"
+     ],
+     "contradicting_evidence_ids": [
+      "EV_f500006320f94501_7c0cd3c1ebda"
+     ],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7504861820018264,
+        "neutral": 0.16501039158452235,
+        "contradiction": 0.08450342641365123
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9781269814340868,
+        "neutral": 0.0169154981322736,
+        "contradiction": 0.004957520433639592
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9929118376453124,
+        "neutral": 0.0048997666988562895,
+        "contradiction": 0.0021883956558312444
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9437415283408994,
+        "neutral": 0.04031377523085484,
+        "contradiction": 0.015944696428245798
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5753167153736877,
+        "neutral": 0.41979416344736553,
+        "contradiction": 0.004889121178946769
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_b079c229a9b0"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.026446228338910787,
+        "neutral": 0.9620807663672065,
+        "contradiction": 0.011473005293882723
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.0006659724619375339,
+        "neutral": 0.005026350165201953,
+        "contradiction": 0.9943076773728605
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.007891723779561002,
+        "neutral": 0.987800465595809,
+        "contradiction": 0.004307810624629954
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_42fffd557f8b"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.003059819154182506,
+        "neutral": 0.5338068685255587,
+        "contradiction": 0.4631333123202588
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 41.0,
+         "raw_text": "41.0",
+         "unit": null,
+         "evidence_id": "EV_f500006320f94501_6bfc7599e76b",
+         "page_num": 8,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": "2014"
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 41.0,
+       "computed_unit": null,
+       "claimed_value": 41.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.05,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_175b2ecab2d7491a_CL0_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_f500006320f94501_6bfc7599e76b: entailment=0.750, neutral=0.165, contradiction=0.085",
+      "NLI window EV_f500006320f94501_6bfc7599e76b: entailment=0.978, neutral=0.017, contradiction=0.005",
+      "NLI window EV_f500006320f94501_6bfc7599e76b: entailment=0.993, neutral=0.005, contradiction=0.002",
+      "NLI window EV_f500006320f94501_6bfc7599e76b: entailment=0.944, neutral=0.040, contradiction=0.016",
+      "NLI window EV_f500006320f94501_6bfc7599e76b: entailment=0.575, neutral=0.420, contradiction=0.005",
+      "NLI single EV_f500006320f94501_b079c229a9b0: entailment=0.026, neutral=0.962, contradiction=0.011",
+      "NLI single EV_f500006320f94501_7c0cd3c1ebda: entailment=0.001, neutral=0.005, contradiction=0.994",
+      "NLI single EV_f500006320f94501_44c5c87809fb: entailment=0.008, neutral=0.988, contradiction=0.004",
+      "NLI single EV_f500006320f94501_42fffd557f8b: entailment=0.003, neutral=0.534, contradiction=0.463",
+      "numbers: '41.0': matched",
+      "EV_f500006320f94501_7c0cd3c1ebda: NLI P(contradiction)=0.994 from evidence the answer did not cite; ignored (verification.uncited_nli_conflicts=false: only numbers can make an uncited passage a conflict)",
+      "UNRESOLVED same-document conflict (numbers: claimed '41.0'; evidence states '41.8'); no detectable period/unit/definition/scope/population/version difference. Source A (supports): attention_2017.pdf p.8 (EV_f500006320f94501_6bfc7599e76b): '41.0'; source B (contradicts): attention_2017.pdf p.1 (EV_f500006320f94501_7c0cd3c1ebda): '41.8'",
+      "supporting AND contradicting evidence: unresolved conflict, not SUPPORTED",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_175b2ecab2d7491a_CL1",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [
+      "EV_f500006320f94501_7c0cd3c1ebda"
+     ],
+     "contradicting_evidence_ids": [
+      "EV_f500006320f94501_6bfc7599e76b"
+     ],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_6bfc7599e76b"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.046647217222447614,
+        "neutral": 0.07817485079112171,
+        "contradiction": 0.8751779319864307
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_b079c229a9b0"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.04758174992172839,
+        "neutral": 0.9361027423649747,
+        "contradiction": 0.016315507713296897
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.08025110453180145,
+        "neutral": 0.030649184952309838,
+        "contradiction": 0.8890997105158887
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.924162031297555,
+        "neutral": 0.02681695500057848,
+        "contradiction": 0.04902101370186644
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.22761879897541695,
+        "neutral": 0.6874481900560387,
+        "contradiction": 0.08493301096854433
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9961732802776805,
+        "neutral": 0.0028855054356262304,
+        "contradiction": 0.0009412142866932595
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_7c0cd3c1ebda"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9950805565379045,
+        "neutral": 0.003690393050910861,
+        "contradiction": 0.0012290504111845896
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.022478455321738738,
+        "neutral": 0.9738296712235507,
+        "contradiction": 0.0036918734547106095
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f500006320f94501_42fffd557f8b"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.0027532462921211363,
+        "neutral": 0.4401669123272444,
+        "contradiction": 0.5570798413806345
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 41.8,
+         "raw_text": "41.8",
+         "unit": null,
+         "evidence_id": "EV_f500006320f94501_7c0cd3c1ebda",
+         "page_num": 1,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": "2014"
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 41.8,
+       "computed_unit": null,
+       "claimed_value": 41.8,
+       "claimed_unit": null,
+       "abs_tolerance": 0.05,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_175b2ecab2d7491a_CL1_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_f500006320f94501_6bfc7599e76b: entailment=0.047, neutral=0.078, contradiction=0.875",
+      "NLI single EV_f500006320f94501_b079c229a9b0: entailment=0.048, neutral=0.936, contradiction=0.016",
+      "NLI single EV_f500006320f94501_7c0cd3c1ebda: entailment=0.080, neutral=0.031, contradiction=0.889",
+      "NLI window EV_f500006320f94501_7c0cd3c1ebda: entailment=0.924, neutral=0.027, contradiction=0.049",
+      "NLI window EV_f500006320f94501_7c0cd3c1ebda: entailment=0.228, neutral=0.687, contradiction=0.085",
+      "NLI window EV_f500006320f94501_7c0cd3c1ebda: entailment=0.996, neutral=0.003, contradiction=0.001",
+      "NLI window EV_f500006320f94501_7c0cd3c1ebda: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI single EV_f500006320f94501_44c5c87809fb: entailment=0.022, neutral=0.974, contradiction=0.004",
+      "NLI single EV_f500006320f94501_42fffd557f8b: entailment=0.003, neutral=0.440, contradiction=0.557",
+      "numbers: '41.8': matched",
+      "EV_f500006320f94501_6bfc7599e76b: NLI P(contradiction)=0.875 from evidence the answer did not cite; ignored (verification.uncited_nli_conflicts=false: only numbers can make an uncited passage a conflict)",
+      "UNRESOLVED same-document conflict (numbers: claimed '41.8'; evidence states '41.0'); no detectable period/unit/definition/scope/population/version difference. Source A (supports): attention_2017.pdf p.1 (EV_f500006320f94501_7c0cd3c1ebda): '41.8'; source B (contradicts): attention_2017.pdf p.8 (EV_f500006320f94501_6bfc7599e76b): '41.0'",
+      "supporting AND contradicting evidence: unresolved conflict, not SUPPORTED",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_175b2ecab2d7491a_CL0_CIT0",
+     "claim_id": "ANS_175b2ecab2d7491a_CL0",
+     "evidence_id": "EV_f500006320f94501_6bfc7599e76b",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      488.9289245605469,
+      505.2453308105469,
+      533.113525390625
+     ],
+     "quoted_span": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T12:01:49.004075Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_175b2ecab2d7491a_CL1_CIT0",
+     "claim_id": "ANS_175b2ecab2d7491a_CL1",
+     "evidence_id": "EV_f500006320f94501_7c0cd3c1ebda",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 1,
+     "bbox": [
+      143.5570068359375,
+      413.33428955078125,
+      469.78717041015625,
+      576.0990600585938
+     ],
+     "quoted_span": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T12:01:49.010699Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f500006320f94501_6bfc7599e76b",
+     "query_id": "Q_f500006320f94501",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        371.2861633300781,
+        163.12542724609375,
+        383.2413635253906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E3",
+       "char_start": 0,
+       "char_end": 9
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        397.26751708984375,
+        219.07301330566406,
+        407.2301025390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E4",
+       "char_start": 11,
+       "char_end": 34
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        418.3014221191406,
+        504.6652526855469,
+        482.73406982421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E5",
+       "char_start": 36,
+       "char_end": 551
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        488.9289245605469,
+        505.2453308105469,
+        533.113525390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E6",
+       "char_start": 553,
+       "char_end": 890
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.64099884033203,
+        538.2002563476562,
+        504.0042724609375,
+        591.8740234375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E7",
+       "char_start": 892,
+       "char_end": 1348
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        598.3764038085938,
+        503.99761962890625,
+        640.9900512695312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E8",
+       "char_start": 1350,
+       "char_end": 1708
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        657.62548828125,
+        203.9398193359375,
+        667.5880737304688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E9",
+       "char_start": 1710,
+       "char_end": 1730
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        678.5130615234375,
+        504.0009460449219,
+        699.4800415039062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E10",
+       "char_start": 1732,
+       "char_end": 1922
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "6 Results\n\n6.1 Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.\n\n6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "6 Results",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "6 Results"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P8_C35",
+       "DOC_bdfaa68d8984f0dc_P8_C38"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P8_E3",
+       "DOC_bdfaa68d8984f0dc_P8_E4",
+       "DOC_bdfaa68d8984f0dc_P8_E5",
+       "DOC_bdfaa68d8984f0dc_P8_E6",
+       "DOC_bdfaa68d8984f0dc_P8_E7",
+       "DOC_bdfaa68d8984f0dc_P8_E8",
+       "DOC_bdfaa68d8984f0dc_P8_E9",
+       "DOC_bdfaa68d8984f0dc_P8_E10"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.8015574216842651,
+      "bm25_rank": 1,
+      "bm25_score": 36.39303454166135,
+      "rrf_rank": 1,
+      "rrf_score": 0.03278688524590164,
+      "rerank_rank": 1,
+      "rerank_score": 8.72891616821289,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:01:21.839474Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f500006320f94501_b079c229a9b0",
+     "query_id": "Q_f500006320f94501",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        299.91412353515625,
+        170.22682189941406,
+        311.86932373046875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E3",
+       "char_start": 0,
+       "char_end": 10
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.69100189208984,
+        326.0394287109375,
+        337.4783935546875,
+        336.0020446777344
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E4",
+       "char_start": 12,
+       "char_end": 70
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        352.72747802734375,
+        249.52862548828125,
+        362.6900634765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E5",
+       "char_start": 72,
+       "char_end": 102
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        373.64630126953125,
+        505.654541015625,
+        449.1390686035156
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E6",
+       "char_start": 104,
+       "char_end": 694
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        465.863525390625,
+        233.04055786132812,
+        475.82611083984375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E7",
+       "char_start": 696,
+       "char_end": 721
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        486.7832946777344,
+        504.0014953613281,
+        540.45703125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E8",
+       "char_start": 723,
+       "char_end": 1121
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        557.1824951171875,
+        174.1317596435547,
+        567.1450805664062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E9",
+       "char_start": 1123,
+       "char_end": 1136
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        576.5763549804688,
+        504.0029296875,
+        599.0480346679688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E10",
+       "char_start": 1138,
+       "char_end": 1291
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        162.89199829101562,
+        617.2303466796875,
+        219.3430633544922,
+        629.20849609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E11",
+       "char_start": 1293,
+       "char_end": 1306
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        202.8040008544922,
+        617.3783569335938,
+        504.6673278808594,
+        631.9703979492188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E12",
+       "char_start": 1308,
+       "char_end": 1366
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.69100189208984,
+        642.7139282226562,
+        505.243896484375,
+        674.7250366210938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E13",
+       "char_start": 1368,
+       "char_end": 1588
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.99999237060547,
+        691.4505004882812,
+        193.50897216796875,
+        701.4130859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E14",
+       "char_start": 1590,
+       "char_end": 1608
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199005126953,
+        712.4444580078125,
+        331.9892578125,
+        722.4070434570312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E15",
+       "char_start": 1610,
+       "char_end": 1666
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        71.19947814941406,
+        504.00311279296875,
+        92.07107543945312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E0",
+       "char_start": 1668,
+       "char_end": 1860
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "5 Training\n\nThis section describes the training regime for our models.\n\n5.1 Training Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-target vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.\n\n5.2 Hardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).\n\n5.3 Optimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning rate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5) (3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.\n\n5.4 Regularization\n\nWe employ three types of regularization during training:\n\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "5 Training",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "5 Training"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P7_C30",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P7_C29",
+       "DOC_bdfaa68d8984f0dc_P8_C33"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P7_E3",
+       "DOC_bdfaa68d8984f0dc_P7_E4",
+       "DOC_bdfaa68d8984f0dc_P7_E5",
+       "DOC_bdfaa68d8984f0dc_P7_E6",
+       "DOC_bdfaa68d8984f0dc_P7_E7",
+       "DOC_bdfaa68d8984f0dc_P7_E8",
+       "DOC_bdfaa68d8984f0dc_P7_E9",
+       "DOC_bdfaa68d8984f0dc_P7_E10",
+       "DOC_bdfaa68d8984f0dc_P7_E11",
+       "DOC_bdfaa68d8984f0dc_P7_E12",
+       "DOC_bdfaa68d8984f0dc_P7_E13",
+       "DOC_bdfaa68d8984f0dc_P7_E14",
+       "DOC_bdfaa68d8984f0dc_P7_E15",
+       "DOC_bdfaa68d8984f0dc_P8_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.6778298020362854,
+      "bm25_rank": 2,
+      "bm25_score": 29.393692383282715,
+      "rrf_rank": 2,
+      "rrf_score": 0.03225806451612903,
+      "rerank_rank": 2,
+      "rerank_score": 5.228794097900391,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:01:21.839923Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f500006320f94501_7c0cd3c1ebda",
+     "query_id": "Q_f500006320f94501",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        10.940000534057617,
+        213.91998291015625,
+        37.619998931884766,
+        555.0
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E15",
+       "char_start": 0,
+       "char_end": 37
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        143.5570068359375,
+        413.33428955078125,
+        469.78717041015625,
+        576.0990600585938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E16",
+       "char_start": 39,
+       "char_end": 1178
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        108.0,
+        597.296875,
+        504.31378173828125,
+        687.722412109375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P1_E17",
+       "char_start": 1180,
+       "char_end": 2085
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023\n\nThe dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P1_C8",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P1_C7",
+       "DOC_bdfaa68d8984f0dc_P1_C10"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P1_E15",
+       "DOC_bdfaa68d8984f0dc_P1_E16",
+       "DOC_bdfaa68d8984f0dc_P1_E17"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 4,
+      "dense_score": 0.6607056260108948,
+      "bm25_rank": 4,
+      "bm25_score": 27.433975041526683,
+      "rrf_rank": 5,
+      "rrf_score": 0.03125,
+      "rerank_rank": 3,
+      "rerank_score": 3.956843376159668,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:01:21.840080Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f500006320f94501_44c5c87809fb",
+     "query_id": "Q_f500006320f94501",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        364.8211669921875,
+        183.06671142578125,
+        376.7763671875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+       "char_start": 0,
+       "char_end": 12
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        389.0989074707031,
+        503.99725341796875,
+        420.8870849609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+       "char_start": 14,
+       "char_end": 241
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        427.23828125,
+        503.99761962890625,
+        470.0030822753906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+       "char_start": 243,
+       "char_end": 586
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.53199768066406,
+        476.443603515625,
+        505.6082458496094,
+        519.0997924804688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+       "char_start": 588,
+       "char_end": 991
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.69100189208984,
+        525.46923828125,
+        505.0701599121094,
+        546.6641235351562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+       "char_start": 993,
+       "char_end": 1104
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        558.951416015625,
+        504.00262451171875,
+        579.9900512695312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+       "char_start": 1106,
+       "char_end": 1234
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "7 Conclusion",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "7 Conclusion"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P10_C47",
+       "DOC_bdfaa68d8984f0dc_P10_C51"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P10_E4",
+       "DOC_bdfaa68d8984f0dc_P10_E5",
+       "DOC_bdfaa68d8984f0dc_P10_E6",
+       "DOC_bdfaa68d8984f0dc_P10_E7",
+       "DOC_bdfaa68d8984f0dc_P10_E8",
+       "DOC_bdfaa68d8984f0dc_P10_E9"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 5,
+      "dense_score": 0.634864866733551,
+      "bm25_rank": 3,
+      "bm25_score": 27.57310005271565,
+      "rrf_rank": 3,
+      "rrf_score": 0.03125763125763126,
+      "rerank_rank": 4,
+      "rerank_score": 3.4914498329162598,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:01:21.840295Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f500006320f94501_42fffd557f8b",
+     "query_id": "Q_f500006320f94501",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 8,
+       "bbox": [
+        120.65299987792969,
+        711.6576538085938,
+        453.5562438964844,
+        722.1663818359375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E11",
+       "char_start": 0,
+       "char_end": 89
+      },
+      {
+       "page_num": 9,
+       "bbox": [
+        107.69100189208984,
+        71.26016235351562,
+        504.0033264160156,
+        113.88906860351562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P9_E0",
+       "char_start": 91,
+       "char_end": 414
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n\nTable 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "6 Results",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "6 Results"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P8_C37",
+       "DOC_bdfaa68d8984f0dc_P9_C40"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P8_E11",
+       "DOC_bdfaa68d8984f0dc_P9_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 6,
+      "dense_score": 0.6287502646446228,
+      "bm25_rank": 14,
+      "bm25_score": 8.878874357744774,
+      "rrf_rank": 7,
+      "rrf_score": 0.028665028665028666,
+      "rerank_rank": 5,
+      "rerank_score": -2.522447109222412,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:01:21.840417Z"
+    }
+   ],
+   "conflicts": [
+    {
+     "conflict_id": "ANS_175b2ecab2d7491a_CF0",
+     "evidence_ids": [
+      "EV_f500006320f94501_6bfc7599e76b",
+      "EV_f500006320f94501_7c0cd3c1ebda"
+     ],
+     "attribute": "BLEU score on WMT 2014 English-to-French",
+     "values": [
+      "41.0",
+      "41.8"
+     ],
+     "periods": [],
+     "units": [],
+     "is_resolved": false,
+     "resolution": null
+    },
+    {
+     "conflict_id": "ANS_175b2ecab2d7491a_CF1",
+     "evidence_ids": [
+      "EV_f500006320f94501_6bfc7599e76b",
+      "EV_f500006320f94501_7c0cd3c1ebda"
+     ],
+     "attribute": "Transformer (big) achieves a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+     "values": [
+      "41.0",
+      "41.8"
+     ],
+     "periods": [],
+     "units": [],
+     "is_resolved": false,
+     "resolution": null
+    },
+    {
+     "conflict_id": "ANS_175b2ecab2d7491a_CF2",
+     "evidence_ids": [
+      "EV_f500006320f94501_7c0cd3c1ebda",
+      "EV_f500006320f94501_6bfc7599e76b"
+     ],
+     "attribute": "Transformer achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
+     "values": [
+      "41.8",
+      "41.0"
+     ],
+     "periods": [],
+     "units": [],
+     "is_resolved": false,
+     "resolution": null
+    }
+   ],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "9473ec4e0821f8e30bcff3e2744a078f3cd50adaef8f7a7fb34935f81f30022e",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2926,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 406,
+       "estimated_prompt_tokens": 4241,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.059,
+        "eval": 0.572,
+        "total": 0.63
+       },
+       "latency_s": 16.778,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2926,
+    "output_tokens": 406,
+    "generated_at": "2026-12-20T12:01:38.625538Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 16.78,
+    "generation_total": 16.782,
+    "verify_nli": 10.36,
+    "verify_claims": 0.015,
+    "verification_total": 10.382,
+    "retrieval": 1.69
+   },
+   "created_at": "2026-12-20T12:01:49.011031Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_175b2ecab2d7491a_CL0",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 10.307,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_175b2ecab2d7491a_CL1",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 10.307,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 18,
+   "truncated_pairs": 0,
+   "cpu_seconds": 20.613,
+   "wall_seconds": 10.35,
+   "cpu_seconds_per_claim": 10.307
+  },
+  "timings_s": {
+   "nli": 10.36,
+   "claims": 0.015,
+   "verification_total": 10.382
+  }
+ },
+ "finished_at": "2026-12-20T12:01:49+00:00"
+}

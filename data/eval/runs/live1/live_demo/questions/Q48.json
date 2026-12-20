@@ -1,0 +1,4384 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q48",
+ "question": "What is Mistral 7B's MMLU score?",
+ "category": "conflicting",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.584,
+  "generation": 19.099,
+  "verification": 3.031,
+  "total_this_attempt": 23.728
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:03:42+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.78
+ ],
+ "query_id": "Q_617ccbd5432a40d0",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_617ccbd5432a40d0_e0c67be33bae",
+   "query_id": "Q_617ccbd5432a40d0",
+   "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      313.65045166015625,
+      497.3959655761719,
+      320.68792724609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E10",
+     "char_start": 0,
+     "char_end": 93
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      107.7040023803711,
+      327.9936218261719,
+      504.00439453125,
+      347.0571594238281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E11",
+     "char_start": 95,
+     "char_end": 300
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      107.64099884033203,
+      380.94842529296875,
+      505.74432373046875,
+      445.6194763183594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E12",
+     "char_start": 302,
+     "char_end": 870
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      451.9317932128906,
+      504.663330078125,
+      483.830078125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E13",
+     "char_start": 872,
+     "char_end": 1115
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Mistral 7B Pretrained 60.1% 81.3% 75.3% 83.0% 80.0% 55.5% 28.8% 69.9% 30.5% 47.5% 13.1% 52.2%\n\nTable 2: Comparison of Mistral 7B with Llama. Mistral 7B outperforms Llama 2 13B on all metrics, and approaches the code performance of Code-Llama 7B without sacrificing performance on non-code benchmarks.\n\nSize and Efficiency. We computed “equivalent model sizes” of the Llama 2 family, aiming to understand Mistral 7B models’ efficiency in the cost-performance spectrum (see Figure 5). When evaluated on reasoning, comprehension, and STEM reasoning (specifically MMLU), Mistral 7B mirrored performance that one might expect from a Llama 2 model with more than 3x its size. On the Knowledge benchmarks, Mistral 7B’s performance achieves a lower compression rate of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Results",
+    "section_path": [
+     "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+     "3 Results"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C21",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P4_C20",
+     "DOC_dfbac4e7035344b3_P4_C24"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P4_E10",
+     "DOC_dfbac4e7035344b3_P4_E11",
+     "DOC_dfbac4e7035344b3_P4_E12",
+     "DOC_dfbac4e7035344b3_P4_E13"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 4,
+    "dense_score": 0.6943908929824829,
+    "bm25_rank": 1,
+    "bm25_score": 13.838425279221806,
+    "rrf_rank": 1,
+    "rrf_score": 0.032018442622950824,
+    "rerank_rank": 1,
+    "rerank_score": 5.5305585861206055,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:03:44.198978Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_617ccbd5432a40d0_dbf9b7ff84a0",
+   "query_id": "Q_617ccbd5432a40d0",
+   "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+   "document": {
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "file_hash": "d8f89e0a7e62c57e035d391b3174d8307a73f72ee84f6494ba58aa8fe7e38383"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      100.32198333740234,
+      90.41493225097656,
+      252.20762634277344,
+      220.1612091064453
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "EMPTY_COLUMN_HEADER",
+       "message": "columns without header text: [0]",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {}
+      },
+      {
+       "code": "MISSING_UNIT",
+       "message": "numeric column 1 ('Mistral') has no explicit unit",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "column": 1
+       }
+      },
+      {
+       "code": "MISSING_UNIT",
+       "message": "numeric column 2 ('Gemma') has no explicit unit",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "column": 2
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "cell (1,1) raw='7B'",
+       "severity": "warning",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "candidates": null
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "cell (1,2) raw='7B'",
+       "severity": "warning",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "candidates": null
+       }
+      }
+     ],
+     "source_element_id": null,
+     "char_start": null,
+     "char_end": null
+    }
+   ],
+   "content": {
+    "type": "table",
+    "text_representation": "| | Mistral | Gemma |\n|---|---|---|\n| Benchmark | 7B | 7B |\n| ARC-c | 60.0 | 61.9 |\n| HellaSwag | 83.3 | 82.2 |\n| MMLU TruthfulQA Winogrande GSM8K | 64.2 42.2 78.4 37.8 | 64.6 44.8 79.0 50.9 |\n| Average | 61.0 | 63.8 |",
+    "structured_data": {
+     "table_id": "DOC_d8f89e0a7e62c57e_P7_T0",
+     "n_rows": 5,
+     "n_cols": 3,
+     "header_rows": [
+      [
+       "",
+       "Mistral",
+       "Gemma"
+      ]
+     ],
+     "headers": [
+      "",
+      "Mistral",
+      "Gemma"
+     ],
+     "rows": [
+      [
+       "Benchmark",
+       "7B",
+       "7B"
+      ],
+      [
+       "ARC-c",
+       "60.0",
+       "61.9"
+      ],
+      [
+       "HellaSwag",
+       "83.3",
+       "82.2"
+      ],
+      [
+       "MMLU TruthfulQA Winogrande GSM8K",
+       "64.2 42.2 78.4 37.8",
+       "64.6 44.8 79.0 50.9"
+      ],
+      [
+       "Average",
+       "61.0",
+       "63.8"
+      ]
+     ],
+     "cells": [
+      {
+       "row": 0,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        90.41493225097656,
+        164.335693359375,
+        100.04693603515625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 0,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Mistral",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        90.41493225097656,
+        209.37850952148438,
+        100.04693603515625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 0,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Gemma",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        90.41493225097656,
+        252.20762634277344,
+        100.04693603515625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 1,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Benchmark",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        100.04693603515625,
+        164.335693359375,
+        118.20703125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 1,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "7B",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        100.04693603515625,
+        209.37850952148438,
+        118.20703125
+       ],
+       "warnings": [
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "cell (1,1) raw='7B'",
+         "severity": "warning",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "candidates": null
+         }
+        }
+       ]
+      },
+      {
+       "row": 1,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "7B",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        100.04693603515625,
+        252.20762634277344,
+        118.20703125
+       ],
+       "warnings": [
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "cell (1,2) raw='7B'",
+         "severity": "warning",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "candidates": null
+         }
+        }
+       ]
+      },
+      {
+       "row": 2,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "ARC-c",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        118.20703125,
+        164.335693359375,
+        134.06405639648438
+       ],
+       "warnings": []
+      },
+      {
+       "row": 2,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "60.0",
+       "is_header": false,
+       "parsed_value": 60.0,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        118.20703125,
+        209.37850952148438,
+        134.06405639648438
+       ],
+       "warnings": []
+      },
+      {
+       "row": 2,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "61.9",
+       "is_header": false,
+       "parsed_value": 61.9,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        118.20703125,
+        252.20762634277344,
+        134.06405639648438
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "HellaSwag",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        134.06405639648438,
+        164.335693359375,
+        148.63357543945312
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "83.3",
+       "is_header": false,
+       "parsed_value": 83.3,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        134.06405639648438,
+        209.37850952148438,
+        148.63357543945312
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "82.2",
+       "is_header": false,
+       "parsed_value": 82.2,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        134.06405639648438,
+        252.20762634277344,
+        148.63357543945312
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "MMLU TruthfulQA Winogrande GSM8K",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        148.63357543945312,
+        164.335693359375,
+        204.97503662109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "64.2 42.2 78.4 37.8",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        148.63357543945312,
+        209.37850952148438,
+        204.97503662109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "64.6 44.8 79.0 50.9",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        148.63357543945312,
+        252.20762634277344,
+        204.97503662109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Average",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        204.97503662109375,
+        164.335693359375,
+        220.1612091064453
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 1,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "61.0",
+       "is_header": false,
+       "parsed_value": 61.0,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        164.335693359375,
+        204.97503662109375,
+        209.37850952148438,
+        220.1612091064453
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 2,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "63.8",
+       "is_header": false,
+       "parsed_value": 63.8,
+       "unit": null,
+       "page_num": 7,
+       "bbox": [
+        209.37850952148438,
+        204.97503662109375,
+        252.20762634277344,
+        220.1612091064453
+       ],
+       "warnings": []
+      }
+     ],
+     "column_units": [
+      null,
+      null,
+      null
+     ],
+     "caption": null,
+     "footnotes": [],
+     "page_nums": [
+      7
+     ],
+     "is_multipage": false,
+     "continuation_of": null
+    },
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "Evaluation",
+    "section_path": [
+     "Gemma: Open Models Based on Gemini Research and Technology",
+     "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024",
+     "Evaluation"
+    ],
+    "parent_chunk_id": "DOC_d8f89e0a7e62c57e_P7_C47",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_d8f89e0a7e62c57e_P6_C46",
+     "DOC_d8f89e0a7e62c57e_P7_C50"
+    ],
+    "source_element_ids": [],
+    "table_ids": [
+     "DOC_d8f89e0a7e62c57e_P7_T0"
+    ],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.7133476734161377,
+    "bm25_rank": 4,
+    "bm25_score": 12.497590154539823,
+    "rrf_rank": 4,
+    "rrf_score": 0.031754032258064516,
+    "rerank_rank": 2,
+    "rerank_score": 5.272151947021484,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:03:44.199709Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_617ccbd5432a40d0_5c69b1563be2",
+   "query_id": "Q_617ccbd5432a40d0",
+   "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 5,
+     "bbox": [
+      317.03999999999996,
+      217.68,
+      319.92,
+      222.0
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.8,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E21",
+     "char_start": 0,
+     "char_end": 1
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      178.32000000000002,
+      227.28,
+      184.56,
+      231.6
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.61,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.61",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E22",
+     "char_start": 3,
+     "char_end": 6
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      317.03999999999996,
+      233.76,
+      323.28,
+      238.07999999999998
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.69,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.69",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E23",
+     "char_start": 8,
+     "char_end": 11
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      220.32,
+      234.23999999999998,
+      260.4,
+      247.2
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.6557,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {
+        "tokens": [
+         {
+          "text": "1",
+          "conf": 54.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {
+        "tokens": [
+         "13B"
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.66",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E24",
+     "char_start": 13,
+     "char_end": 49
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      381.6,
+      236.16,
+      421.44,
+      247.68
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.584,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {
+        "tokens": [
+         {
+          "text": "1Effective",
+          "conf": 0.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {
+        "tokens": [
+         "21B"
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.58",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E25",
+     "char_start": 51,
+     "char_end": 82
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      178.08,
+      240.72,
+      184.32000000000002,
+      244.79999999999998
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.57,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {
+        "tokens": [
+         {
+          "text": "5",
+          "conf": 39.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.57",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 5,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E26",
+     "char_start": 84,
+     "char_end": 87
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      190.8,
+      250.07999999999998,
+      286.56,
+      261.84000000000003
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9586,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E27",
+     "char_start": 89,
+     "char_end": 128
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      329.52,
+      250.07999999999998,
+      439.20000000000005,
+      261.84000000000003
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9587,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E28",
+     "char_start": 130,
+     "char_end": 172
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      270.94598388671875,
+      504.2022705078125,
+      309.8753967285156
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P5_E29",
+     "char_start": 174,
+     "char_end": 527
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "a\n\nu o\n\na o\n\n1 1 Effective LLaMA tsize 13B (1.9x)\n\n1Effective LLaMA {size 21B (3x)\n\n5 u\n\n7 13 34 Model size (billion parameters)\n\n7 13 34 70 Model size (billion parameters)\n\nFigure 5: Results on MMLU, commonsense reasoning, world knowledge and reading comprehension for Mistral 7B and Llama 2 (7B/13B/70B). Mistral 7B largely outperforms Llama 2 13B on all evaluations, except on knowledge benchmarks, where it is on par (this is likely due to its limited parameter count, which limits the amount of knowledge it can compress).",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "4 Instruction Finetuning",
+    "section_path": [
+     "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+     "4 Instruction Finetuning"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C23",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P4_C24",
+     "DOC_dfbac4e7035344b3_P5_C27"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P5_E21",
+     "DOC_dfbac4e7035344b3_P5_E22",
+     "DOC_dfbac4e7035344b3_P5_E23",
+     "DOC_dfbac4e7035344b3_P5_E24",
+     "DOC_dfbac4e7035344b3_P5_E25",
+     "DOC_dfbac4e7035344b3_P5_E26",
+     "DOC_dfbac4e7035344b3_P5_E27",
+     "DOC_dfbac4e7035344b3_P5_E28",
+     "DOC_dfbac4e7035344b3_P5_E29"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 14,
+    "dense_score": 0.6190690994262695,
+    "bm25_rank": 3,
+    "bm25_score": 12.63490144287464,
+    "rrf_rank": 6,
+    "rrf_score": 0.029386529386529386,
+    "rerank_rank": 3,
+    "rerank_score": 4.544809818267822,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:03:44.200207Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_617ccbd5432a40d0_d98274c88ca5",
+   "query_id": "Q_617ccbd5432a40d0",
+   "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      111.36,
+      84.0,
+      455.76,
+      192.95999999999998
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.6565,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "tokens": [
+         {
+          "text": "60",
+          "conf": 30.0
+         },
+         {
+          "text": "3",
+          "conf": 44.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "tokens": [
+         "7B",
+         "13B",
+         "7B",
+         "34B",
+         "7B",
+         "34B"
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.66",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E1",
+     "char_start": 0,
+     "char_end": 144
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      121.92,
+      151.92000000000002,
+      326.88,
+      169.92000000000002
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.4933,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.49",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E2",
+     "char_start": 146,
+     "char_end": 153
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      341.04,
+      191.28,
+      364.32,
+      195.83999999999997
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.96,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E3",
+     "char_start": 155,
+     "char_end": 163
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      177.6,
+      192.0,
+      208.56,
+      197.76
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.96,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E4",
+     "char_start": 165,
+     "char_end": 174
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      220.07999999999998,
+      192.0,
+      298.56,
+      197.76
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.955,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E5",
+     "char_start": 176,
+     "char_end": 199
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      206.52064514160156,
+      504.6728210449219,
+      245.525390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E6",
+     "char_start": 201,
+     "char_end": 576
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      266.2181701660156,
+      499.6279602050781,
+      273.19195556640625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E7",
+     "char_start": 578,
+     "char_end": 668
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      279.3931579589844,
+      496.8172607421875,
+      294.3369445800781
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E8",
+     "char_start": 670,
+     "char_end": 856
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      300.4754638671875,
+      496.8139343261719,
+      307.512939453125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "mean OCR word confidence 0.68 < 0.7",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {
+        "mean_confidence": 0.6817
+       }
+      }
+     ],
+     "source_element_id": "DOC_dfbac4e7035344b3_P4_E9",
+     "char_start": 858,
+     "char_end": 952
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "| Mistral 7B LLaMA 2 13B @m LLaMA2 7B LLaMA 1 34B bea @m@m LLaMA2 7B LLaMA 1 34B 70 40 Al s bel = wr 60 = & w > >30 © © 350 3 U UV < Wwe < 10 30\n\n° N is}\n\nAGI Eval\n\nKnowledge\n\nReasoning Comprehension\n\nFigure 4: Performance of Mistral 7B and different Llama models on a wide range of benchmarks. All models were re-evaluated on all metrics with our evaluation pipeline for accurate comparison. Mistral 7B significantly outperforms Llama 2 7B and Llama 2 13B on all benchmarks. It is also vastly superior to Llama 1 34B in mathematics, code generation, and reasoning benchmarks.\n\nModel Modality MMLU HellaSwag WinoG PIQA Arc-e Arc-c NQ TriviaQA HumanEval MBPP MATH GSM8K\n\nLLaMA 2 7B Pretrained 44.4% 77.1% 69.5% 77.9% 68.7% 43.2% 24.7% 63.8% 11.6% 26.1% 3.9% 16.0% LLaMA 2 13B Pretrained 55.6% 80.7% 72.9% 80.8% 75.2% 48.8% 29.0% 69.6% 18.9% 35.4% 6.0% 34.3%\n\nCode-Llama 7B Finetuned 36.9% 62.9% 62.3% 72.8% 59.4% 34.5% 11.0% 34.9% 31.1% 52.5% 5.2% 20.8%",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Results",
+    "section_path": [
+     "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+     "3 Results"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P3_C18",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P3_C19",
+     "DOC_dfbac4e7035344b3_P4_C22"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P4_E1",
+     "DOC_dfbac4e7035344b3_P4_E2",
+     "DOC_dfbac4e7035344b3_P4_E3",
+     "DOC_dfbac4e7035344b3_P4_E4",
+     "DOC_dfbac4e7035344b3_P4_E5",
+     "DOC_dfbac4e7035344b3_P4_E6",
+     "DOC_dfbac4e7035344b3_P4_E7",
+     "DOC_dfbac4e7035344b3_P4_E8",
+     "DOC_dfbac4e7035344b3_P4_E9"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.7087672352790833,
+    "bm25_rank": 2,
+    "bm25_score": 13.601669831265303,
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "rerank_rank": 4,
+    "rerank_score": 3.8693044185638428,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:03:44.200729Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_617ccbd5432a40d0_e19abca29e34",
+   "query_id": "Q_617ccbd5432a40d0",
+   "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+   "document": {
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "file_hash": "d8f89e0a7e62c57e035d391b3174d8307a73f72ee84f6494ba58aa8fe7e38383"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      61.64501953125,
+      786.04052734375,
+      529.2017211914062,
+      805.4320068359375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P1_E15",
+     "char_start": 0,
+     "char_end": 169
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      175.22384643554688,
+      96.56793212890625,
+      468.6796875,
+      105.55953216552734
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E1",
+     "char_start": 171,
+     "char_end": 221
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      86.68082427978516,
+      151.36611938476562,
+      95.67242431640625,
+      240.7696075439453
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E6",
+     "char_start": 223,
+     "char_end": 243
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      137.94223022460938,
+      270.8551025390625,
+      473.13275146484375,
+      279.8466796875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E8",
+     "char_start": 245,
+     "char_end": 295
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      62.36199951171875,
+      300.8152770996094,
+      534.6535034179688,
+      352.6228332519531
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E9",
+     "char_start": 297,
+     "char_end": 601
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      62.36199951171875,
+      376.6627197265625,
+      291.8955078125,
+      468.8678283691406
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E10",
+     "char_start": 603,
+     "char_end": 913
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "1See Contributions and Acknowledgments section for full author list. Please send correspondence to gemma-1-report@google.com. © 2024 Google DeepMind. All rights reserved\n\nLLaMA 2 (7B) LLaMA 2 (13B) Mistral (7B) Gemma (7B)\n\nPerformance by Score\n\nQuestion Answering Reasoning Math / Science Coding\n\nFigure 1 | Language understanding and generation performance of Gemma 7B across different capa-bilities compared to similarly sized open models. We group together standard academic benchmark evaluations by capability and average the respective scores; see Table 6 for a detailed breakdown of performance.\n\nbeen conducted, testing cannot cover all appli-cations and scenarios in which Gemma may be used. With this in mind, all Gemma users should conduct rigorous safety testing specific to their use case before deployment or use. More details on our approach to safety can be found in section Responsible Deployment.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024",
+    "section_path": [
+     "Gemma: Open Models Based on Gemini Research and Technology",
+     "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024"
+    ],
+    "parent_chunk_id": "DOC_d8f89e0a7e62c57e_P1_C6",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_d8f89e0a7e62c57e_P1_C7",
+     "DOC_d8f89e0a7e62c57e_P2_C10"
+    ],
+    "source_element_ids": [
+     "DOC_d8f89e0a7e62c57e_P1_E15",
+     "DOC_d8f89e0a7e62c57e_P2_E1",
+     "DOC_d8f89e0a7e62c57e_P2_E6",
+     "DOC_d8f89e0a7e62c57e_P2_E8",
+     "DOC_d8f89e0a7e62c57e_P2_E9",
+     "DOC_d8f89e0a7e62c57e_P2_E10"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 11,
+    "dense_score": 0.6317868232727051,
+    "bm25_rank": 16,
+    "bm25_score": 8.451604200786813,
+    "rrf_rank": 9,
+    "rrf_score": 0.027242401779095628,
+    "rerank_rank": 5,
+    "rerank_score": 3.4688096046447754,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:03:44.200969Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 1,
+    "score": 0.715011477470398
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+    "rank": 2,
+    "score": 0.7133476734161377
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 3,
+    "score": 0.7087672352790833
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 4,
+    "score": 0.6943908929824829
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rank": 5,
+    "score": 0.6871097087860107
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C101",
+    "rank": 6,
+    "score": 0.66568922996521
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 7,
+    "score": 0.6560676097869873
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 8,
+    "score": 0.6543577909469604
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P8_C53",
+    "rank": 9,
+    "score": 0.6499816179275513
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 10,
+    "score": 0.6448767781257629
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 11,
+    "score": 0.6317868232727051
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 12,
+    "score": 0.6293410062789917
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P76_C429",
+    "rank": 13,
+    "score": 0.6201147437095642
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 14,
+    "score": 0.6190690994262695
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rank": 15,
+    "score": 0.6129881739616394
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P5_C39",
+    "rank": 16,
+    "score": 0.6108957529067993
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rank": 17,
+    "score": 0.6086737513542175
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 18,
+    "score": 0.6074617505073547
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rank": 19,
+    "score": 0.6037719249725342
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C243",
+    "rank": 20,
+    "score": 0.6028227210044861
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 1,
+    "score": 13.838425279221806
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 2,
+    "score": 13.601669831265303
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 3,
+    "score": 12.63490144287464
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+    "rank": 4,
+    "score": 12.497590154539823
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 5,
+    "score": 11.274549500946677
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 6,
+    "score": 10.811096111286968
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 7,
+    "score": 10.533681970696042
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C37",
+    "rank": 8,
+    "score": 9.99022526806725
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P63_C348",
+    "rank": 9,
+    "score": 9.797757447742022
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 10,
+    "score": 9.784242445276286
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P6_C42",
+    "rank": 11,
+    "score": 9.727989817868895
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 12,
+    "score": 9.450920209554122
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P61_C331",
+    "rank": 13,
+    "score": 9.346510729222928
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 14,
+    "score": 8.673395007038526
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rank": 15,
+    "score": 8.609599366081511
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 16,
+    "score": 8.451604200786813
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C33",
+    "rank": 17,
+    "score": 8.399282570699937
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 18,
+    "score": 8.201522426657103
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 19,
+    "score": 7.702540674233408
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C39",
+    "rank": 20,
+    "score": 7.522513341398355
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rrf_rank": 1,
+    "rrf_score": 0.032018442622950824,
+    "ranks": {
+     "bm25": 1,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "ranks": {
+     "bm25": 2,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rrf_rank": 3,
+    "rrf_score": 0.03177805800756621,
+    "ranks": {
+     "bm25": 5,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+    "rrf_rank": 4,
+    "rrf_score": 0.031754032258064516,
+    "ranks": {
+     "bm25": 4,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rrf_rank": 5,
+    "rrf_score": 0.029437229437229435,
+    "ranks": {
+     "bm25": 6,
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rrf_rank": 6,
+    "rrf_score": 0.029386529386529386,
+    "ranks": {
+     "bm25": 3,
+     "dense": 14
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rrf_rank": 7,
+    "rrf_score": 0.028991596638655463,
+    "ranks": {
+     "bm25": 10,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rrf_rank": 8,
+    "rrf_score": 0.028814262023217248,
+    "ranks": {
+     "bm25": 12,
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rrf_rank": 9,
+    "rrf_score": 0.027242401779095628,
+    "ranks": {
+     "bm25": 16,
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rrf_rank": 10,
+    "rrf_score": 0.026547116736990152,
+    "ranks": {
+     "bm25": 19,
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rrf_rank": 11,
+    "rrf_score": 0.02632034632034632,
+    "ranks": {
+     "bm25": 15,
+     "dense": 17
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rrf_rank": 12,
+    "rrf_score": 0.02564102564102564,
+    "ranks": {
+     "bm25": 18,
+     "dense": 18
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rrf_rank": 13,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C101",
+    "rrf_rank": 14,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rrf_rank": 15,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "bm25": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C37",
+    "rrf_rank": 16,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P63_C348",
+    "rrf_rank": 17,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "bm25": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P8_C53",
+    "rrf_rank": 18,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P6_C42",
+    "rrf_rank": 19,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P61_C331",
+    "rrf_rank": 20,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "bm25": 13
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 1,
+    "score": 5.5305585861206055
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+    "rank": 2,
+    "score": 5.272151947021484
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 3,
+    "score": 4.544809818267822
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 4,
+    "score": 3.8693044185638428
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+    "rank": 5,
+    "score": 3.4688096046447754
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C31",
+    "rank": 6,
+    "score": 3.348062753677368
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 7,
+    "score": 3.0935630798339844
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P8_C53",
+    "rank": 8,
+    "score": 2.921771287918091
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C8",
+    "rank": 9,
+    "score": 2.6599481105804443
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P6_C42",
+    "rank": 10,
+    "score": 2.5419421195983887
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C101",
+    "rank": 11,
+    "score": 2.228534698486328
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 12,
+    "score": 1.920224666595459
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C7",
+    "rank": 13,
+    "score": 1.640356183052063
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P7_C40",
+    "rank": 14,
+    "score": 0.3163643777370453
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C37",
+    "rank": 15,
+    "score": 0.22209115326404572
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C1",
+    "rank": 16,
+    "score": -0.11321444064378738
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 17,
+    "score": -3.872429370880127
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P63_C348",
+    "rank": 18,
+    "score": -9.829225540161133
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 19,
+    "score": -10.664482116699219
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P61_C331",
+    "rank": 20,
+    "score": -11.013751983642578
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0255,
+   "bm25": 0.0017,
+   "rrf": 0.0001,
+   "rerank": 1.5489,
+   "total": 1.583
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_4cbb7732b8d74e0f",
+  "query_id": "Q_617ccbd5432a40d0",
+  "question": "What is Mistral 7B's MMLU score?",
+  "answer_text": "Mistral 7B achieves an MMLU score of 64.2%.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+    "answer_id": "ANS_4cbb7732b8d74e0f",
+    "claim_index": 0,
+    "text": "Mistral 7B's MMLU score is 64.2%.",
+    "cited_evidence_ids": [
+     "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [
+   "The table in E2 has a missing unit for the numeric values."
+  ],
+  "evidence_ids": [
+   "EV_617ccbd5432a40d0_e0c67be33bae",
+   "EV_617ccbd5432a40d0_dbf9b7ff84a0",
+   "EV_617ccbd5432a40d0_5c69b1563be2",
+   "EV_617ccbd5432a40d0_d98274c88ca5",
+   "EV_617ccbd5432a40d0_e19abca29e34"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_617ccbd5432a40d0_e0c67be33bae",
+   "E2": "EV_617ccbd5432a40d0_dbf9b7ff84a0",
+   "E3": "EV_617ccbd5432a40d0_5c69b1563be2",
+   "E4": "EV_617ccbd5432a40d0_d98274c88ca5",
+   "E5": "EV_617ccbd5432a40d0_e19abca29e34"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {
+   "EV_617ccbd5432a40d0_e0c67be33bae": [
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "mean OCR word confidence 0.68 < 0.7",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {
+      "mean_confidence": 0.6817
+     }
+    }
+   ],
+   "EV_617ccbd5432a40d0_dbf9b7ff84a0": [
+    {
+     "code": "EMPTY_COLUMN_HEADER",
+     "message": "columns without header text: [0]",
+     "severity": "info",
+     "component": "tables",
+     "page_num": 7,
+     "details": {}
+    },
+    {
+     "code": "MISSING_UNIT",
+     "message": "numeric column 1 ('Mistral') has no explicit unit",
+     "severity": "info",
+     "component": "tables",
+     "page_num": 7,
+     "details": {
+      "column": 1
+     }
+    },
+    {
+     "code": "MISSING_UNIT",
+     "message": "numeric column 2 ('Gemma') has no explicit unit",
+     "severity": "info",
+     "component": "tables",
+     "page_num": 7,
+     "details": {
+      "column": 2
+     }
+    },
+    {
+     "code": "OCR_SUSPECT_NUMBER",
+     "message": "cell (1,1) raw='7B'",
+     "severity": "warning",
+     "component": "tables",
+     "page_num": 7,
+     "details": {
+      "candidates": null
+     }
+    },
+    {
+     "code": "OCR_SUSPECT_NUMBER",
+     "message": "cell (1,2) raw='7B'",
+     "severity": "warning",
+     "component": "tables",
+     "page_num": 7,
+     "details": {
+      "candidates": null
+     }
+    }
+   ],
+   "EV_617ccbd5432a40d0_5c69b1563be2": [
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.61",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.69",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {}
+    },
+    {
+     "code": "OCR_UNCERTAIN_NUMBER",
+     "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {
+      "tokens": [
+       {
+        "text": "1",
+        "conf": 54.0
+       }
+      ]
+     }
+    },
+    {
+     "code": "OCR_SUSPECT_NUMBER",
+     "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {
+      "tokens": [
+       "13B"
+      ]
+     }
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.66",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.58",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.57",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 5,
+     "details": {}
+    }
+   ],
+   "EV_617ccbd5432a40d0_d98274c88ca5": [
+    {
+     "code": "OCR_UNCERTAIN_NUMBER",
+     "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {
+      "tokens": [
+       {
+        "text": "60",
+        "conf": 30.0
+       },
+       {
+        "text": "3",
+        "conf": 44.0
+       }
+      ]
+     }
+    },
+    {
+     "code": "OCR_SUSPECT_NUMBER",
+     "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {
+      "tokens": [
+       "7B",
+       "13B",
+       "7B",
+       "34B",
+       "7B",
+       "34B"
+      ]
+     }
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.66",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "mean OCR word confidence 0.68 < 0.7",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {
+      "mean_confidence": 0.6817
+     }
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.49",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {}
+    }
+   ]
+  },
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 3 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 3
+    }
+   },
+   {
+    "code": "NUMBER_NOT_VERBATIM",
+    "message": "claim ANS_4cbb7732b8d74e0f_CL0: '64.2%' does not occur verbatim in its cited evidence",
+    "severity": "warning",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "location": "claim",
+     "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+     "token": "64.2%",
+     "cited": [
+      "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+     ]
+    }
+   },
+   {
+    "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+    "message": "claim ANS_4cbb7732b8d74e0f_CL0 cites evidence with extraction warnings: EMPTY_COLUMN_HEADER, MISSING_UNIT, OCR_SUSPECT_NUMBER",
+    "severity": "info",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+     "codes": [
+      "EMPTY_COLUMN_HEADER",
+      "MISSING_UNIT",
+      "OCR_SUSPECT_NUMBER"
+     ]
+    }
+   },
+   {
+    "code": "NUMBER_NOT_VERBATIM",
+    "message": "answer text: '64.2%' does not occur verbatim in the evidence cited by the claims",
+    "severity": "warning",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "location": "answer",
+     "claim_id": null,
+     "token": "64.2%",
+     "cited": [
+      "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+     ]
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "f02a3fb6a7415b81c8d0d6d785cedc0cd1b2e3293138dc0eb680b0d3ba122b08",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2985,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 229,
+      "estimated_prompt_tokens": 3455,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.054,
+       "eval": 0.332,
+       "total": 0.385
+      },
+      "latency_s": 19.096,
+      "attempts": 3,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2985,
+   "output_tokens": 229,
+   "generated_at": "2026-12-20T12:04:03.303064Z"
+  },
+  "timings_s": {
+   "llm_answer": 19.097,
+   "generation_total": 19.098
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_4cbb7732b8d74e0f",
+   "query_id": "Q_617ccbd5432a40d0",
+   "question": "What is Mistral 7B's MMLU score?",
+   "answer_text": "Mistral 7B achieves an MMLU score of 64.2%.",
+   "overall_status": "INSUFFICIENT_EVIDENCE",
+   "abstained": true,
+   "abstention_reason": "no claim is supported by the evidence",
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+     "answer_id": "ANS_4cbb7732b8d74e0f",
+     "claim_index": 0,
+     "text": "Mistral 7B's MMLU score is 64.2%.",
+     "cited_evidence_ids": [
+      "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_e0c67be33bae"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.024366104247332748,
+        "neutral": 0.954318925473789,
+        "contradiction": 0.021314970278878242
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8317005843826204,
+        "neutral": 0.0899843735232715,
+        "contradiction": 0.07831504209410807
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5513912768001126,
+        "neutral": 0.30214931381638727,
+        "contradiction": 0.1464594093835002
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5179232877802359,
+        "neutral": 0.28686099817065897,
+        "contradiction": 0.19521571404910515
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5701062083244324,
+        "neutral": 0.2404993176460266,
+        "contradiction": 0.18939447402954102
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.006962752476278425,
+        "neutral": 0.9901731602322851,
+        "contradiction": 0.002864087291436533
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_5c69b1563be2"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0030572728555842126,
+        "neutral": 0.979654485701571,
+        "contradiction": 0.01728824144284484
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_d98274c88ca5"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.19027744517143735,
+        "neutral": 0.35496286086682766,
+        "contradiction": 0.454759693961735
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_617ccbd5432a40d0_e19abca29e34"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0026428945731629483,
+        "neutral": 0.995981402193816,
+        "contradiction": 0.0013757032330210385
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_4cbb7732b8d74e0f_CL0_CIT0"
+     ],
+     "quality_warnings": [
+      {
+       "code": "EMPTY_COLUMN_HEADER",
+       "message": "columns without header text: [0]",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {}
+      },
+      {
+       "code": "MISSING_UNIT",
+       "message": "numeric column 1 ('Mistral') has no explicit unit",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "column": 1
+       }
+      },
+      {
+       "code": "MISSING_UNIT",
+       "message": "numeric column 2 ('Gemma') has no explicit unit",
+       "severity": "info",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "column": 2
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "cell (1,1) raw='7B'",
+       "severity": "warning",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "candidates": null
+       }
+      },
+      {
+       "code": "OCR_SUSPECT_NUMBER",
+       "message": "cell (1,2) raw='7B'",
+       "severity": "warning",
+       "component": "tables",
+       "page_num": 7,
+       "details": {
+        "candidates": null
+       }
+      }
+     ],
+     "decision_trace": [
+      "NLI single EV_617ccbd5432a40d0_e0c67be33bae: entailment=0.024, neutral=0.954, contradiction=0.021",
+      "NLI single EV_617ccbd5432a40d0_dbf9b7ff84a0: entailment=0.832, neutral=0.090, contradiction=0.078",
+      "NLI window EV_617ccbd5432a40d0_dbf9b7ff84a0: entailment=0.551, neutral=0.302, contradiction=0.146",
+      "NLI window EV_617ccbd5432a40d0_dbf9b7ff84a0: entailment=0.518, neutral=0.287, contradiction=0.195",
+      "NLI window EV_617ccbd5432a40d0_dbf9b7ff84a0: entailment=0.570, neutral=0.240, contradiction=0.189",
+      "NLI window EV_617ccbd5432a40d0_dbf9b7ff84a0: entailment=0.007, neutral=0.990, contradiction=0.003",
+      "NLI single EV_617ccbd5432a40d0_5c69b1563be2: entailment=0.003, neutral=0.980, contradiction=0.017",
+      "NLI single EV_617ccbd5432a40d0_d98274c88ca5: entailment=0.190, neutral=0.355, contradiction=0.455",
+      "NLI single EV_617ccbd5432a40d0_e19abca29e34: entailment=0.003, neutral=0.996, contradiction=0.001",
+      "numbers: '64.2%': unbound",
+      "numbers not all verified: '64.2%': unbound",
+      "Phase 5 flags on ['64.2%'] not resolved: claim cannot be SUPPORTED",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': ['EMPTY_COLUMN_HEADER', 'MISSING_UNIT', 'OCR_SUSPECT_NUMBER'], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_4cbb7732b8d74e0f_CL0_CIT0",
+     "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+     "evidence_id": "EV_617ccbd5432a40d0_dbf9b7ff84a0",
+     "doc_id": "DOC_d8f89e0a7e62c57e",
+     "page_num": 7,
+     "bbox": [
+      100.32198333740234,
+      90.41493225097656,
+      252.20762634277344,
+      220.1612091064453
+     ],
+     "quoted_span": "MMLU TruthfulQA Winogrande GSM8K | 64.2 42.2 78.4 37.8 | 64.6 44.8 79.0 50.9",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T12:04:06.337560Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_617ccbd5432a40d0_e0c67be33bae",
+     "query_id": "Q_617ccbd5432a40d0",
+     "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        313.65045166015625,
+        497.3959655761719,
+        320.68792724609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E10",
+       "char_start": 0,
+       "char_end": 93
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        107.7040023803711,
+        327.9936218261719,
+        504.00439453125,
+        347.0571594238281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E11",
+       "char_start": 95,
+       "char_end": 300
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        107.64099884033203,
+        380.94842529296875,
+        505.74432373046875,
+        445.6194763183594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E12",
+       "char_start": 302,
+       "char_end": 870
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        451.9317932128906,
+        504.663330078125,
+        483.830078125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E13",
+       "char_start": 872,
+       "char_end": 1115
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Mistral 7B Pretrained 60.1% 81.3% 75.3% 83.0% 80.0% 55.5% 28.8% 69.9% 30.5% 47.5% 13.1% 52.2%\n\nTable 2: Comparison of Mistral 7B with Llama. Mistral 7B outperforms Llama 2 13B on all metrics, and approaches the code performance of Code-Llama 7B without sacrificing performance on non-code benchmarks.\n\nSize and Efficiency. We computed “equivalent model sizes” of the Llama 2 family, aiming to understand Mistral 7B models’ efficiency in the cost-performance spectrum (see Figure 5). When evaluated on reasoning, comprehension, and STEM reasoning (specifically MMLU), Mistral 7B mirrored performance that one might expect from a Llama 2 model with more than 3x its size. On the Knowledge benchmarks, Mistral 7B’s performance achieves a lower compression rate of 1.9x, which is likely due to its limited parameter count that restricts the amount of knowledge it can store.\n\nEvaluation Differences. On some benchmarks, there are some differences between our evaluation protocol and the one reported in the Llama 2 paper: 1) on MBPP, we use the hand-verified subset 2) on TriviaQA, we do not provide Wikipedia contexts.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Results",
+      "section_path": [
+       "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+       "3 Results"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C21",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P4_C20",
+       "DOC_dfbac4e7035344b3_P4_C24"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P4_E10",
+       "DOC_dfbac4e7035344b3_P4_E11",
+       "DOC_dfbac4e7035344b3_P4_E12",
+       "DOC_dfbac4e7035344b3_P4_E13"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 4,
+      "dense_score": 0.6943908929824829,
+      "bm25_rank": 1,
+      "bm25_score": 13.838425279221806,
+      "rrf_rank": 1,
+      "rrf_score": 0.032018442622950824,
+      "rerank_rank": 1,
+      "rerank_score": 5.5305585861206055,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:03:44.198978Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_617ccbd5432a40d0_dbf9b7ff84a0",
+     "query_id": "Q_617ccbd5432a40d0",
+     "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C48",
+     "document": {
+      "doc_id": "DOC_d8f89e0a7e62c57e",
+      "filename": "gemma_2024.pdf",
+      "file_hash": "d8f89e0a7e62c57e035d391b3174d8307a73f72ee84f6494ba58aa8fe7e38383"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        100.32198333740234,
+        90.41493225097656,
+        252.20762634277344,
+        220.1612091064453
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "EMPTY_COLUMN_HEADER",
+         "message": "columns without header text: [0]",
+         "severity": "info",
+         "component": "tables",
+         "page_num": 7,
+         "details": {}
+        },
+        {
+         "code": "MISSING_UNIT",
+         "message": "numeric column 1 ('Mistral') has no explicit unit",
+         "severity": "info",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "column": 1
+         }
+        },
+        {
+         "code": "MISSING_UNIT",
+         "message": "numeric column 2 ('Gemma') has no explicit unit",
+         "severity": "info",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "column": 2
+         }
+        },
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "cell (1,1) raw='7B'",
+         "severity": "warning",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "candidates": null
+         }
+        },
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "cell (1,2) raw='7B'",
+         "severity": "warning",
+         "component": "tables",
+         "page_num": 7,
+         "details": {
+          "candidates": null
+         }
+        }
+       ],
+       "source_element_id": null,
+       "char_start": null,
+       "char_end": null
+      }
+     ],
+     "content": {
+      "type": "table",
+      "text_representation": "| | Mistral | Gemma |\n|---|---|---|\n| Benchmark | 7B | 7B |\n| ARC-c | 60.0 | 61.9 |\n| HellaSwag | 83.3 | 82.2 |\n| MMLU TruthfulQA Winogrande GSM8K | 64.2 42.2 78.4 37.8 | 64.6 44.8 79.0 50.9 |\n| Average | 61.0 | 63.8 |",
+      "structured_data": {
+       "table_id": "DOC_d8f89e0a7e62c57e_P7_T0",
+       "n_rows": 5,
+       "n_cols": 3,
+       "header_rows": [
+        [
+         "",
+         "Mistral",
+         "Gemma"
+        ]
+       ],
+       "headers": [
+        "",
+        "Mistral",
+        "Gemma"
+       ],
+       "rows": [
+        [
+         "Benchmark",
+         "7B",
+         "7B"
+        ],
+        [
+         "ARC-c",
+         "60.0",
+         "61.9"
+        ],
+        [
+         "HellaSwag",
+         "83.3",
+         "82.2"
+        ],
+        [
+         "MMLU TruthfulQA Winogrande GSM8K",
+         "64.2 42.2 78.4 37.8",
+         "64.6 44.8 79.0 50.9"
+        ],
+        [
+         "Average",
+         "61.0",
+         "63.8"
+        ]
+       ],
+       "cells": [
+        {
+         "row": 0,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          90.41493225097656,
+          164.335693359375,
+          100.04693603515625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 0,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Mistral",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          90.41493225097656,
+          209.37850952148438,
+          100.04693603515625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 0,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Gemma",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          90.41493225097656,
+          252.20762634277344,
+          100.04693603515625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 1,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Benchmark",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          100.04693603515625,
+          164.335693359375,
+          118.20703125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 1,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "7B",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          100.04693603515625,
+          209.37850952148438,
+          118.20703125
+         ],
+         "warnings": [
+          {
+           "code": "OCR_SUSPECT_NUMBER",
+           "message": "cell (1,1) raw='7B'",
+           "severity": "warning",
+           "component": "tables",
+           "page_num": 7,
+           "details": {
+            "candidates": null
+           }
+          }
+         ]
+        },
+        {
+         "row": 1,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "7B",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          100.04693603515625,
+          252.20762634277344,
+          118.20703125
+         ],
+         "warnings": [
+          {
+           "code": "OCR_SUSPECT_NUMBER",
+           "message": "cell (1,2) raw='7B'",
+           "severity": "warning",
+           "component": "tables",
+           "page_num": 7,
+           "details": {
+            "candidates": null
+           }
+          }
+         ]
+        },
+        {
+         "row": 2,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "ARC-c",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          118.20703125,
+          164.335693359375,
+          134.06405639648438
+         ],
+         "warnings": []
+        },
+        {
+         "row": 2,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "60.0",
+         "is_header": false,
+         "parsed_value": 60.0,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          118.20703125,
+          209.37850952148438,
+          134.06405639648438
+         ],
+         "warnings": []
+        },
+        {
+         "row": 2,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "61.9",
+         "is_header": false,
+         "parsed_value": 61.9,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          118.20703125,
+          252.20762634277344,
+          134.06405639648438
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "HellaSwag",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          134.06405639648438,
+          164.335693359375,
+          148.63357543945312
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "83.3",
+         "is_header": false,
+         "parsed_value": 83.3,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          134.06405639648438,
+          209.37850952148438,
+          148.63357543945312
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "82.2",
+         "is_header": false,
+         "parsed_value": 82.2,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          134.06405639648438,
+          252.20762634277344,
+          148.63357543945312
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "MMLU TruthfulQA Winogrande GSM8K",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          148.63357543945312,
+          164.335693359375,
+          204.97503662109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "64.2 42.2 78.4 37.8",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          148.63357543945312,
+          209.37850952148438,
+          204.97503662109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "64.6 44.8 79.0 50.9",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          148.63357543945312,
+          252.20762634277344,
+          204.97503662109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Average",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          100.32198333740234,
+          204.97503662109375,
+          164.335693359375,
+          220.1612091064453
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 1,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "61.0",
+         "is_header": false,
+         "parsed_value": 61.0,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          164.335693359375,
+          204.97503662109375,
+          209.37850952148438,
+          220.1612091064453
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 2,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "63.8",
+         "is_header": false,
+         "parsed_value": 63.8,
+         "unit": null,
+         "page_num": 7,
+         "bbox": [
+          209.37850952148438,
+          204.97503662109375,
+          252.20762634277344,
+          220.1612091064453
+         ],
+         "warnings": []
+        }
+       ],
+       "column_units": [
+        null,
+        null,
+        null
+       ],
+       "caption": null,
+       "footnotes": [],
+       "page_nums": [
+        7
+       ],
+       "is_multipage": false,
+       "continuation_of": null
+      },
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "Evaluation",
+      "section_path": [
+       "Gemma: Open Models Based on Gemini Research and Technology",
+       "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024",
+       "Evaluation"
+      ],
+      "parent_chunk_id": "DOC_d8f89e0a7e62c57e_P7_C47",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_d8f89e0a7e62c57e_P6_C46",
+       "DOC_d8f89e0a7e62c57e_P7_C50"
+      ],
+      "source_element_ids": [],
+      "table_ids": [
+       "DOC_d8f89e0a7e62c57e_P7_T0"
+      ],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.7133476734161377,
+      "bm25_rank": 4,
+      "bm25_score": 12.497590154539823,
+      "rrf_rank": 4,
+      "rrf_score": 0.031754032258064516,
+      "rerank_rank": 2,
+      "rerank_score": 5.272151947021484,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:03:44.199709Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_617ccbd5432a40d0_5c69b1563be2",
+     "query_id": "Q_617ccbd5432a40d0",
+     "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 5,
+       "bbox": [
+        317.03999999999996,
+        217.68,
+        319.92,
+        222.0
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.8,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E21",
+       "char_start": 0,
+       "char_end": 1
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        178.32000000000002,
+        227.28,
+        184.56,
+        231.6
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.61,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.61",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E22",
+       "char_start": 3,
+       "char_end": 6
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        317.03999999999996,
+        233.76,
+        323.28,
+        238.07999999999998
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.69,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.69",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E23",
+       "char_start": 8,
+       "char_end": 11
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        220.32,
+        234.23999999999998,
+        260.4,
+        247.2
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.6557,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "OCR_UNCERTAIN_NUMBER",
+         "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {
+          "tokens": [
+           {
+            "text": "1",
+            "conf": 54.0
+           }
+          ]
+         }
+        },
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {
+          "tokens": [
+           "13B"
+          ]
+         }
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.66",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E24",
+       "char_start": 13,
+       "char_end": 49
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        381.6,
+        236.16,
+        421.44,
+        247.68
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.584,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "OCR_UNCERTAIN_NUMBER",
+         "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {
+          "tokens": [
+           {
+            "text": "1Effective",
+            "conf": 0.0
+           }
+          ]
+         }
+        },
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {
+          "tokens": [
+           "21B"
+          ]
+         }
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.58",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E25",
+       "char_start": 51,
+       "char_end": 82
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        178.08,
+        240.72,
+        184.32000000000002,
+        244.79999999999998
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.57,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "OCR_UNCERTAIN_NUMBER",
+         "message": "1 numeric token(s) below confidence 60.0; values kept as recognised",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {
+          "tokens": [
+           {
+            "text": "5",
+            "conf": 39.0
+           }
+          ]
+         }
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.57",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 5,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E26",
+       "char_start": 84,
+       "char_end": 87
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        190.8,
+        250.07999999999998,
+        286.56,
+        261.84000000000003
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9586,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E27",
+       "char_start": 89,
+       "char_end": 128
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        329.52,
+        250.07999999999998,
+        439.20000000000005,
+        261.84000000000003
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9587,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E28",
+       "char_start": 130,
+       "char_end": 172
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        270.94598388671875,
+        504.2022705078125,
+        309.8753967285156
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P5_E29",
+       "char_start": 174,
+       "char_end": 527
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "a\n\nu o\n\na o\n\n1 1 Effective LLaMA tsize 13B (1.9x)\n\n1Effective LLaMA {size 21B (3x)\n\n5 u\n\n7 13 34 Model size (billion parameters)\n\n7 13 34 70 Model size (billion parameters)\n\nFigure 5: Results on MMLU, commonsense reasoning, world knowledge and reading comprehension for Mistral 7B and Llama 2 (7B/13B/70B). Mistral 7B largely outperforms Llama 2 13B on all evaluations, except on knowledge benchmarks, where it is on par (this is likely due to its limited parameter count, which limits the amount of knowledge it can compress).",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "4 Instruction Finetuning",
+      "section_path": [
+       "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+       "4 Instruction Finetuning"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P4_C23",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P4_C24",
+       "DOC_dfbac4e7035344b3_P5_C27"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P5_E21",
+       "DOC_dfbac4e7035344b3_P5_E22",
+       "DOC_dfbac4e7035344b3_P5_E23",
+       "DOC_dfbac4e7035344b3_P5_E24",
+       "DOC_dfbac4e7035344b3_P5_E25",
+       "DOC_dfbac4e7035344b3_P5_E26",
+       "DOC_dfbac4e7035344b3_P5_E27",
+       "DOC_dfbac4e7035344b3_P5_E28",
+       "DOC_dfbac4e7035344b3_P5_E29"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 14,
+      "dense_score": 0.6190690994262695,
+      "bm25_rank": 3,
+      "bm25_score": 12.63490144287464,
+      "rrf_rank": 6,
+      "rrf_score": 0.029386529386529386,
+      "rerank_rank": 3,
+      "rerank_score": 4.544809818267822,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:03:44.200207Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_617ccbd5432a40d0_d98274c88ca5",
+     "query_id": "Q_617ccbd5432a40d0",
+     "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        111.36,
+        84.0,
+        455.76,
+        192.95999999999998
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.6565,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "OCR_UNCERTAIN_NUMBER",
+         "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "tokens": [
+           {
+            "text": "60",
+            "conf": 30.0
+           },
+           {
+            "text": "3",
+            "conf": 44.0
+           }
+          ]
+         }
+        },
+        {
+         "code": "OCR_SUSPECT_NUMBER",
+         "message": "numeric token(s) mix digits with OCR-confusable letters; not corrected",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "tokens": [
+           "7B",
+           "13B",
+           "7B",
+           "34B",
+           "7B",
+           "34B"
+          ]
+         }
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.66",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {}
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E1",
+       "char_start": 0,
+       "char_end": 144
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        121.92,
+        151.92000000000002,
+        326.88,
+        169.92000000000002
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.4933,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.49",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {}
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E2",
+       "char_start": 146,
+       "char_end": 153
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        341.04,
+        191.28,
+        364.32,
+        195.83999999999997
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.96,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E3",
+       "char_start": 155,
+       "char_end": 163
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        177.6,
+        192.0,
+        208.56,
+        197.76
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.96,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E4",
+       "char_start": 165,
+       "char_end": 174
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        220.07999999999998,
+        192.0,
+        298.56,
+        197.76
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.955,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E5",
+       "char_start": 176,
+       "char_end": 199
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        206.52064514160156,
+        504.6728210449219,
+        245.525390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E6",
+       "char_start": 201,
+       "char_end": 576
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        266.2181701660156,
+        499.6279602050781,
+        273.19195556640625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E7",
+       "char_start": 578,
+       "char_end": 668
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        279.3931579589844,
+        496.8172607421875,
+        294.3369445800781
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E8",
+       "char_start": 670,
+       "char_end": 856
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        300.4754638671875,
+        496.8139343261719,
+        307.512939453125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "mean OCR word confidence 0.68 < 0.7",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {
+          "mean_confidence": 0.6817
+         }
+        }
+       ],
+       "source_element_id": "DOC_dfbac4e7035344b3_P4_E9",
+       "char_start": 858,
+       "char_end": 952
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "| Mistral 7B LLaMA 2 13B @m LLaMA2 7B LLaMA 1 34B bea @m@m LLaMA2 7B LLaMA 1 34B 70 40 Al s bel = wr 60 = & w > >30 © © 350 3 U UV < Wwe < 10 30\n\n° N is}\n\nAGI Eval\n\nKnowledge\n\nReasoning Comprehension\n\nFigure 4: Performance of Mistral 7B and different Llama models on a wide range of benchmarks. All models were re-evaluated on all metrics with our evaluation pipeline for accurate comparison. Mistral 7B significantly outperforms Llama 2 7B and Llama 2 13B on all benchmarks. It is also vastly superior to Llama 1 34B in mathematics, code generation, and reasoning benchmarks.\n\nModel Modality MMLU HellaSwag WinoG PIQA Arc-e Arc-c NQ TriviaQA HumanEval MBPP MATH GSM8K\n\nLLaMA 2 7B Pretrained 44.4% 77.1% 69.5% 77.9% 68.7% 43.2% 24.7% 63.8% 11.6% 26.1% 3.9% 16.0% LLaMA 2 13B Pretrained 55.6% 80.7% 72.9% 80.8% 75.2% 48.8% 29.0% 69.6% 18.9% 35.4% 6.0% 34.3%\n\nCode-Llama 7B Finetuned 36.9% 62.9% 62.3% 72.8% 59.4% 34.5% 11.0% 34.9% 31.1% 52.5% 5.2% 20.8%",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Results",
+      "section_path": [
+       "arXiv:2310.06825v1 [cs.CL] 10 Oct 2023",
+       "3 Results"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P3_C18",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P3_C19",
+       "DOC_dfbac4e7035344b3_P4_C22"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P4_E1",
+       "DOC_dfbac4e7035344b3_P4_E2",
+       "DOC_dfbac4e7035344b3_P4_E3",
+       "DOC_dfbac4e7035344b3_P4_E4",
+       "DOC_dfbac4e7035344b3_P4_E5",
+       "DOC_dfbac4e7035344b3_P4_E6",
+       "DOC_dfbac4e7035344b3_P4_E7",
+       "DOC_dfbac4e7035344b3_P4_E8",
+       "DOC_dfbac4e7035344b3_P4_E9"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.7087672352790833,
+      "bm25_rank": 2,
+      "bm25_score": 13.601669831265303,
+      "rrf_rank": 2,
+      "rrf_score": 0.03200204813108039,
+      "rerank_rank": 4,
+      "rerank_score": 3.8693044185638428,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:03:44.200729Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_617ccbd5432a40d0_e19abca29e34",
+     "query_id": "Q_617ccbd5432a40d0",
+     "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C8",
+     "document": {
+      "doc_id": "DOC_d8f89e0a7e62c57e",
+      "filename": "gemma_2024.pdf",
+      "file_hash": "d8f89e0a7e62c57e035d391b3174d8307a73f72ee84f6494ba58aa8fe7e38383"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        61.64501953125,
+        786.04052734375,
+        529.2017211914062,
+        805.4320068359375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P1_E15",
+       "char_start": 0,
+       "char_end": 169
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        175.22384643554688,
+        96.56793212890625,
+        468.6796875,
+        105.55953216552734
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E1",
+       "char_start": 171,
+       "char_end": 221
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        86.68082427978516,
+        151.36611938476562,
+        95.67242431640625,
+        240.7696075439453
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E6",
+       "char_start": 223,
+       "char_end": 243
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        137.94223022460938,
+        270.8551025390625,
+        473.13275146484375,
+        279.8466796875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E8",
+       "char_start": 245,
+       "char_end": 295
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        62.36199951171875,
+        300.8152770996094,
+        534.6535034179688,
+        352.6228332519531
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E9",
+       "char_start": 297,
+       "char_end": 601
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        62.36199951171875,
+        376.6627197265625,
+        291.8955078125,
+        468.8678283691406
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_d8f89e0a7e62c57e_P2_E10",
+       "char_start": 603,
+       "char_end": 913
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "1See Contributions and Acknowledgments section for full author list. Please send correspondence to gemma-1-report@google.com. © 2024 Google DeepMind. All rights reserved\n\nLLaMA 2 (7B) LLaMA 2 (13B) Mistral (7B) Gemma (7B)\n\nPerformance by Score\n\nQuestion Answering Reasoning Math / Science Coding\n\nFigure 1 | Language understanding and generation performance of Gemma 7B across different capa-bilities compared to similarly sized open models. We group together standard academic benchmark evaluations by capability and average the respective scores; see Table 6 for a detailed breakdown of performance.\n\nbeen conducted, testing cannot cover all appli-cations and scenarios in which Gemma may be used. With this in mind, all Gemma users should conduct rigorous safety testing specific to their use case before deployment or use. More details on our approach to safety can be found in section Responsible Deployment.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024",
+      "section_path": [
+       "Gemma: Open Models Based on Gemini Research and Technology",
+       "arXiv:2403.08295v4 [cs.CL] 16 Apr 2024"
+      ],
+      "parent_chunk_id": "DOC_d8f89e0a7e62c57e_P1_C6",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_d8f89e0a7e62c57e_P1_C7",
+       "DOC_d8f89e0a7e62c57e_P2_C10"
+      ],
+      "source_element_ids": [
+       "DOC_d8f89e0a7e62c57e_P1_E15",
+       "DOC_d8f89e0a7e62c57e_P2_E1",
+       "DOC_d8f89e0a7e62c57e_P2_E6",
+       "DOC_d8f89e0a7e62c57e_P2_E8",
+       "DOC_d8f89e0a7e62c57e_P2_E9",
+       "DOC_d8f89e0a7e62c57e_P2_E10"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 11,
+      "dense_score": 0.6317868232727051,
+      "bm25_rank": 16,
+      "bm25_score": 8.451604200786813,
+      "rrf_rank": 9,
+      "rrf_score": 0.027242401779095628,
+      "rerank_rank": 5,
+      "rerank_score": 3.4688096046447754,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:03:44.200969Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 3 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 3
+     }
+    },
+    {
+     "code": "NUMBER_NOT_VERBATIM",
+     "message": "claim ANS_4cbb7732b8d74e0f_CL0: '64.2%' does not occur verbatim in its cited evidence",
+     "severity": "warning",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "location": "claim",
+      "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+      "token": "64.2%",
+      "cited": [
+       "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+      ]
+     }
+    },
+    {
+     "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+     "message": "claim ANS_4cbb7732b8d74e0f_CL0 cites evidence with extraction warnings: EMPTY_COLUMN_HEADER, MISSING_UNIT, OCR_SUSPECT_NUMBER",
+     "severity": "info",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+      "codes": [
+       "EMPTY_COLUMN_HEADER",
+       "MISSING_UNIT",
+       "OCR_SUSPECT_NUMBER"
+      ]
+     }
+    },
+    {
+     "code": "NUMBER_NOT_VERBATIM",
+     "message": "answer text: '64.2%' does not occur verbatim in the evidence cited by the claims",
+     "severity": "warning",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "location": "answer",
+      "claim_id": null,
+      "token": "64.2%",
+      "cited": [
+       "EV_617ccbd5432a40d0_dbf9b7ff84a0"
+      ]
+     }
+    },
+    {
+     "code": "ANSWER_TEXT_FLAGGED",
+     "message": "the answer text has 1 number/unit flag(s) from Phase 5; claims are verified individually, the answer text is shown as generated",
+     "severity": "info",
+     "component": "verification",
+     "page_num": null,
+     "details": {}
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "f02a3fb6a7415b81c8d0d6d785cedc0cd1b2e3293138dc0eb680b0d3ba122b08",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2985,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 229,
+       "estimated_prompt_tokens": 3455,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.054,
+        "eval": 0.332,
+        "total": 0.385
+       },
+       "latency_s": 19.096,
+       "attempts": 3,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2985,
+    "output_tokens": 229,
+    "generated_at": "2026-12-20T12:04:03.303064Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 19.097,
+    "generation_total": 19.098,
+    "verify_nli": 3.018,
+    "verify_claims": 0.006,
+    "verification_total": 3.029,
+    "retrieval": 1.584
+   },
+   "created_at": "2026-12-20T12:04:06.337741Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_4cbb7732b8d74e0f_CL0",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [
+      "EMPTY_COLUMN_HEADER",
+      "MISSING_UNIT",
+      "OCR_SUSPECT_NUMBER"
+     ],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 6.026,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 9,
+   "truncated_pairs": 0,
+   "cpu_seconds": 6.026,
+   "wall_seconds": 3.014,
+   "cpu_seconds_per_claim": 6.026
+  },
+  "timings_s": {
+   "nli": 3.018,
+   "claims": 0.006,
+   "verification_total": 3.029
+  }
+ },
+ "finished_at": "2026-12-20T12:04:06+00:00"
+}

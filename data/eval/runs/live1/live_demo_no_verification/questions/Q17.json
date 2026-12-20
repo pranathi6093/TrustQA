@@ -1,0 +1,308 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q17",
+ "question": "What MMLU score does Llama 2 70B achieve in the Llama 2 paper?",
+ "category": "table_numerical",
+ "tags": [
+  "team:numerical_table"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.702,
+  "generation": 18.426,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T11:53:38+00:00"
+ },
+ "view": {
+  "question_id": "Q17",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_fb75efd1d287432e_499e81f9ca3b",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     19
+    ],
+    "bboxes": {
+     "19": [
+      [
+       72.0,
+       289.2369079589844,
+       539.9964599609375,
+       310.1085205078125
+      ],
+      [
+       71.69100189208984,
+       333.305908203125,
+       539.9994506835938,
+       365.0875244140625
+      ],
+      [
+       72.0,
+       378.222900390625,
+       540.0042724609375,
+       442.73052978515625
+      ],
+      [
+       71.50199890136719,
+       449.15692138671875,
+       540.2892456054688,
+       524.573486328125
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_fb75efd1d287432e_af256c570195",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     3,
+     4
+    ],
+    "bboxes": {
+     "3": [
+      [
+       71.50199890136719,
+       602.9389038085938,
+       541.7444458007812,
+       721.9924926757812
+      ]
+     ],
+     "4": [
+      [
+       109.91999999999999,
+       115.19999999999999,
+       118.8,
+       226.32
+      ],
+      [
+       144.48,
+       255.6,
+       165.12,
+       266.15999999999997
+      ],
+      [
+       180.0,
+       255.6,
+       202.56,
+       266.15999999999997
+      ],
+      [
+       215.76,
+       255.6,
+       238.56,
+       266.15999999999997
+      ],
+      [
+       252.0,
+       255.6,
+       274.8,
+       266.15999999999997
+      ],
+      [
+       289.68,
+       255.6,
+       309.36,
+       266.15999999999997
+      ],
+      [
+       324.71999999999997,
+       255.6,
+       346.08,
+       266.15999999999997
+      ],
+      [
+       360.23999999999995,
+       255.6,
+       382.79999999999995,
+       266.15999999999997
+      ],
+      [
+       392.64,
+       255.6,
+       423.11999999999995,
+       266.15999999999997
+      ],
+      [
+       436.79999999999995,
+       255.6,
+       492.47999999999996,
+       266.15999999999997
+      ],
+      [
+       71.70099639892578,
+       289.9266357421875,
+       541.6680297851562,
+       364.6535339355469
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_fb75efd1d287432e_1a43bf5ba8af",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     8
+    ],
+    "bboxes": {
+     "8": [
+      [
+       71.6709976196289,
+       239.88864135742188,
+       540.0029907226562,
+       249.8512420654297
+      ],
+      [
+       97.30500030517578,
+       279.95489501953125,
+       540.0043334960938,
+       311.73651123046875
+      ],
+      [
+       71.61100006103516,
+       322.4579162597656,
+       541.7396240234375,
+       376.0565185546875
+      ],
+      [
+       72.0,
+       382.48291015625,
+       541.2406616210938,
+       436.0815124511719
+      ],
+      [
+       71.50199890136719,
+       442.5079040527344,
+       452.0733642578125,
+       452.47052001953125
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_fb75efd1d287432e_91def77745ca",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     31
+    ],
+    "bboxes": {
+     "31": [
+      [
+       72.0,
+       358.22991943359375,
+       541.6636962890625,
+       411.8285217285156
+      ],
+      [
+       71.69100189208984,
+       424.96490478515625,
+       541.7449951171875,
+       511.29052734375
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_fb75efd1d287432e_e0c67be33bae",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       108.0,
+       313.65045166015625,
+       497.3959655761719,
+       320.68792724609375
+      ],
+      [
+       107.7040023803711,
+       327.9936218261719,
+       504.00439453125,
+       347.0571594238281
+      ],
+      [
+       107.64099884033203,
+       380.94842529296875,
+       505.74432373046875,
+       445.6194763183594
+      ],
+      [
+       108.0,
+       451.9317932128906,
+       504.663330078125,
+       483.830078125
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The provided evidence does not contain the specific MMLU score achieved by Llama 2 70B in the Llama 2 paper.",
+  "answer_delivered": "",
+  "abstained": true,
+  "claims": [],
+  "citations": [],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.702,
+   "generation": 18.426,
+   "verification": 0.007,
+   "total_this_attempt": 20.144
+  },
+  "input_tokens": 3264,
+  "output_tokens": 132,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

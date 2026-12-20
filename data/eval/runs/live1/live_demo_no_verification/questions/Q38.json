@@ -1,0 +1,301 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q38",
+ "question": "How many parameters does Gemma 7B have in total (embedding plus non-embedding)?",
+ "category": "other",
+ "tags": [
+  "team:multi_hop"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.664,
+  "generation": 10.794,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:00:48+00:00"
+ },
+ "view": {
+  "question_id": "Q38",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_7d0c8317c1f54a47_8f9695121cbb",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     3
+    ],
+    "bboxes": {
+     "3": [
+      [
+       80.96399688720703,
+       90.41493225097656,
+       271.5657653808594,
+       146.4076690673828
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_7d0c8317c1f54a47_407e474302b2",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     2
+    ],
+    "bboxes": {
+     "2": [
+      [
+       62.36199951171875,
+       653.7799682617188,
+       177.39633178710938,
+       666.7313842773438
+      ],
+      [
+       305.1099853515625,
+       660.0537109375,
+       534.6469116210938,
+       725.1598510742188
+      ],
+      [
+       62.03499984741211,
+       680.377685546875,
+       291.90399169921875,
+       759.0328369140625
+      ],
+      [
+       304.7279968261719,
+       734.57373046875,
+       534.65283203125,
+       759.0328369140625
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_7d0c8317c1f54a47_fa2693967b1a",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     2
+    ],
+    "bboxes": {
+     "2": [
+      [
+       304.7820129394531,
+       505.4322814941406,
+       456.88763427734375,
+       516.5928344726562
+      ],
+      [
+       305.1100158691406,
+       551.6597290039062,
+       469.0518798828125,
+       562.56884765625
+      ],
+      [
+       61.9370002746582,
+       478.28173828125,
+       291.89599609375,
+       624.6828002929688
+      ],
+      [
+       304.6839904785156,
+       571.9837646484375,
+       534.6529541015625,
+       650.6388549804688
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_7d0c8317c1f54a47_567b77fcf5de",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       62.04800033569336,
+       141.50282287597656,
+       202.4706268310547,
+       152.6044464111328
+      ],
+      [
+       61.505001068115234,
+       173.33078002929688,
+       532.9163818359375,
+       226.2595672607422
+      ],
+      [
+       62.36199951171875,
+       230.71578979492188,
+       533.1267700195312,
+       283.6389465332031
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_7d0c8317c1f54a47_d16286618c49",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     17
+    ],
+    "bboxes": {
+     "17": [
+      [
+       184.9609832763672,
+       207.25502014160156,
+       410.3149719238281,
+       288.54290771484375
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "Gemma 7B has a total of 8,538,074,112 parameters, comprising 786,825,216 embedding parameters and 7,751,248,896 non-embedding parameters.",
+  "answer_delivered": "Gemma 7B has a total of 8,538,074,112 parameters, comprising 786,825,216 embedding parameters and 7,751,248,896 non-embedding parameters.",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL0",
+    "text": "Gemma 7B has 786,825,216 embedding parameters.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_7d0c8317c1f54a47_8f9695121cbb"
+    ]
+   },
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL1",
+    "text": "Gemma 7B has 7,751,248,896 non-embedding parameters.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_7d0c8317c1f54a47_8f9695121cbb"
+    ]
+   },
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL2",
+    "text": "The total number of parameters for Gemma 7B is 8,538,074,112.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_7d0c8317c1f54a47_8f9695121cbb"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL0",
+    "evidence_id": "EV_7d0c8317c1f54a47_8f9695121cbb",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     3
+    ],
+    "bboxes": [
+     [
+      80.96399688720703,
+      90.41493225097656,
+      271.5657653808594,
+      146.4076690673828
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL1",
+    "evidence_id": "EV_7d0c8317c1f54a47_8f9695121cbb",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     3
+    ],
+    "bboxes": [
+     [
+      80.96399688720703,
+      90.41493225097656,
+      271.5657653808594,
+      146.4076690673828
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_d56934f0c95c4eb4_CL2",
+    "evidence_id": "EV_7d0c8317c1f54a47_8f9695121cbb",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     3
+    ],
+    "bboxes": [
+     [
+      80.96399688720703,
+      90.41493225097656,
+      271.5657653808594,
+      146.4076690673828
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.664,
+   "generation": 10.794,
+   "verification": 6.222,
+   "total_this_attempt": 18.692
+  },
+  "input_tokens": 2157,
+  "output_tokens": 489,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

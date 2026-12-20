@@ -1,0 +1,2847 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q16",
+ "question": "What were the total carbon emissions of pretraining the Llama 2 family?",
+ "category": "table_numerical",
+ "tags": [
+  "team:numerical_table"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.592,
+  "generation": 11.585,
+  "verification": 5.21,
+  "total_this_attempt": 18.396
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:52:59+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.79
+ ],
+ "query_id": "Q_a1cf391725a94542",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+   "query_id": "Q_a1cf391725a94542",
+   "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      71.50199890136719,
+      162.74989318847656,
+      541.7417602539062,
+      205.43954467773438
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P7_E0",
+     "char_start": 0,
+     "char_end": 392
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      228.5589141845703,
+      540.0040283203125,
+      249.43051147460938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P7_E1",
+     "char_start": 394,
+     "char_end": 509
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      71.50199890136719,
+      262.54791259765625,
+      541.7427978515625,
+      348.87451171875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P7_E2",
+     "char_start": 511,
+     "char_end": 1353
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      71.50199890136719,
+      355.2998962402344,
+      541.7467041015625,
+      408.8995361328125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P7_E3",
+     "char_start": 1355,
+     "char_end": 1830
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      424.04864501953125,
+      265.9222412109375,
+      434.0112609863281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P7_E4",
+     "char_start": 1832,
+     "char_end": 1871
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Table 2: CO2 emissions during pretraining. Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency. 100% of the emissions are directly offset by Meta’s sustainability program, and because we are openly releasing these models, the pretraining costs do not need to be incurred by others.\n\ncan scale almost as well as expensive Infiniband up to 2000 GPUs, which makes pretraining even more democratizable.\n\nCarbon Footprint of Pretraining. Following preceding research (Bender et al., 2021a; Patterson et al., 2021; Wu et al., 2022; Dodge et al., 2022) and using power consumption estimates of GPU devices and carbon efficiency, we aim to calculate the carbon emissions resulting from the pretraining of Llama 2 models. The actual power usage of a GPU is dependent on its utilization and is likely to vary from the Thermal Design Power (TDP) that we employ as an estimation for GPU power. It is important to note that our calculations do not account for further power demands, such as those from interconnect or non-GPU server power consumption, nor from datacenter cooling systems. Additionally, the carbon output related to the production of AI hardware, like GPUs, could add to the overall carbon footprint as suggested by Gupta et al. (2022b,a).\n\nTable 2 summarizes the carbon emission for pretraining the Llama 2 family of models. A cumulative of 3.3M GPU hours of computation was performed on hardware of type A100-80GB (TDP of 400W or 350W). We estimate the total emissions for training to be 539 tCO2eq, of which 100% were directly offset by Meta’s sustainability program.∗∗Our open release strategy also means that these pretraining costs will not need to be incurred by other companies, saving more global resources.\n\n2.3 Llama 2 Pretrained Model Evaluation",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "2 Pretraining",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "2 Pretraining"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P7_C27",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P7_C26",
+     "DOC_1df284ce95f78300_P7_C29"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P7_E0",
+     "DOC_1df284ce95f78300_P7_E1",
+     "DOC_1df284ce95f78300_P7_E2",
+     "DOC_1df284ce95f78300_P7_E3",
+     "DOC_1df284ce95f78300_P7_E4"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.7352216243743896,
+    "bm25_rank": 1,
+    "bm25_score": 31.098767469986186,
+    "rrf_rank": 2,
+    "rrf_score": 0.03252247488101534,
+    "rerank_rank": 1,
+    "rerank_score": 5.3840436935424805,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:53:01.444189Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_a1cf391725a94542_63869483f737",
+   "query_id": "Q_a1cf391725a94542",
+   "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 77,
+     "bbox": [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": null,
+     "char_start": null,
+     "char_end": null
+    }
+   ],
+   "content": {
+    "type": "table",
+    "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 18-28 of 28]\n| Model Details |\n|---|\n| Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc-tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute. |\n| Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program. |\n| Training Data (Sections 2.1 and 3) |\n| Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available |\n| sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining |\n| nor the fine-tuning datasets include Meta user data. |\n| Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is |\n| more recent, up to July 2023. |\n| Evaluation Results |\n| See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4). |\n| Ethical Considerations and Limitations (Section 5.2) |",
+    "structured_data": {
+     "table_id": "DOC_1df284ce95f78300_P77_T0",
+     "n_rows": 11,
+     "n_cols": 1,
+     "header_rows": [
+      [
+       "Model Details"
+      ]
+     ],
+     "headers": [
+      "Model Details"
+     ],
+     "rows": [
+      [
+       "Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc- tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute."
+      ],
+      [
+       "Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program."
+      ],
+      [
+       "Training Data (Sections 2.1 and 3)"
+      ],
+      [
+       "Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available"
+      ],
+      [
+       "sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining"
+      ],
+      [
+       "nor the fine-tuning datasets include Meta user data."
+      ],
+      [
+       "Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is"
+      ],
+      [
+       "more recent, up to July 2023."
+      ],
+      [
+       "Evaluation Results"
+      ],
+      [
+       "See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4)."
+      ],
+      [
+       "Ethical Considerations and Limitations (Section 5.2)"
+      ]
+     ],
+     "cells": [
+      {
+       "row": 0,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Details",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        138.7113037109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 1,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc- tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        419.83770751953125,
+        487.7791748046875,
+        450.5802917480469
+       ],
+       "warnings": []
+      },
+      {
+       "row": 2,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        450.5802917480469,
+        487.7791748046875,
+        481.32373046875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Training Data (Sections 2.1 and 3)",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        481.32373046875,
+        487.7791748046875,
+        494.62579345703125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        494.62579345703125,
+        487.7791748046875,
+        506.0526123046875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        506.0526123046875,
+        487.7791748046875,
+        523.943359375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 6,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "nor the fine-tuning datasets include Meta user data.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        523.943359375,
+        487.7791748046875,
+        534.3145751953125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 7,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        534.3145751953125,
+        487.7791748046875,
+        545.5943603515625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 8,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "more recent, up to July 2023.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        545.5943603515625,
+        487.7791748046875,
+        556.1126708984375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 9,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Evaluation Results",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        556.1126708984375,
+        487.7791748046875,
+        569.4146728515625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 10,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4).",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        569.4146728515625,
+        487.7791748046875,
+        582.7158813476562
+       ],
+       "warnings": []
+      },
+      {
+       "row": 11,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Ethical Considerations and Limitations (Section 5.2)",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        582.7158813476562,
+        487.7791748046875,
+        593.7752075195312
+       ],
+       "warnings": []
+      }
+     ],
+     "column_units": [
+      null
+     ],
+     "caption": null,
+     "footnotes": [],
+     "page_nums": [
+      77
+     ],
+     "is_multipage": false,
+     "continuation_of": null
+    },
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P77_C431",
+     "DOC_1df284ce95f78300_P77_C434"
+    ],
+    "source_element_ids": [],
+    "table_ids": [
+     "DOC_1df284ce95f78300_P77_T0"
+    ],
+    "evidence_ids": [],
+    "table_row_range": [
+     17,
+     28
+    ]
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.7517156600952148,
+    "bm25_rank": 2,
+    "bm25_score": 24.303850157506684,
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "rerank_rank": 2,
+    "rerank_score": 4.156034469604492,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:53:01.444682Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_a1cf391725a94542_26c08d7e300e",
+   "query_id": "Q_a1cf391725a94542",
+   "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 6,
+     "bbox": [
+      71.50199890136719,
+      510.700927734375,
+      541.7446899414062,
+      531.5724487304688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P6_E27",
+     "char_start": 0,
+     "char_end": 207
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      71.58200073242188,
+      557.2769165039062,
+      541.2456665039062,
+      599.9664916992188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P6_E28",
+     "char_start": 209,
+     "char_end": 556
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      72.0,
+      616.6056518554688,
+      281.0152587890625,
+      626.5682373046875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P6_E29",
+     "char_start": 558,
+     "char_end": 600
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      72.0,
+      635.6658935546875,
+      541.3626708984375,
+      721.9924926757812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P6_E30",
+     "char_start": 602,
+     "char_end": 1437
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Figure 5: Training Loss for Llama 2 models. We compare the training loss of the Llama 2 family of models. We observe that after pretraining on 2T Tokens, the models still did not show any sign of saturation.\n\nTokenizer. We use the same tokenizer as Llama 1; it employs a bytepair encoding (BPE) algorithm (Sennrich et al., 2016) using the implementation from SentencePiece (Kudo and Richardson, 2018). As with Llama 1, we split all numbers into individual digits and use bytes to decompose unknown UTF-8 characters. The total vocabulary size is 32k tokens.\n\n2.2.1 Training Hardware & Carbon Footprint\n\nTraining Hardware. We pretrained our models on Meta’s Research Super Cluster (RSC) (Lee and Sengupta, 2022) as well as internal production clusters. Both clusters use NVIDIA A100s. There are two key differences between the two clusters, with the first being the type of interconnect available: RSC uses NVIDIA Quantum InfiniBand while our production cluster is equipped with a RoCE (RDMA over converged Ethernet) solution based on commodity ethernet Switches. Both of these solutions interconnect 200 Gbps end-points. The second difference is the per-GPU power consumption cap — RSC uses 400W while our production cluster uses 350W. With this two-cluster setup, we were able to compare the suitability of these different types of interconnect for large scale training. RoCE (which is a more affordable, commercial interconnect network)",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "2 Pretraining",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "2 Pretraining"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P6_C23",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P5_C22",
+     "DOC_1df284ce95f78300_P7_C26"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P6_E27",
+     "DOC_1df284ce95f78300_P6_E28",
+     "DOC_1df284ce95f78300_P6_E29",
+     "DOC_1df284ce95f78300_P6_E30"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 9,
+    "dense_score": 0.6421396732330322,
+    "bm25_rank": 3,
+    "bm25_score": 18.266650004868172,
+    "rrf_rank": 5,
+    "rrf_score": 0.03036576949620428,
+    "rerank_rank": 3,
+    "rerank_score": 1.9757040739059448,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:53:01.444876Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_a1cf391725a94542_5d334be43a93",
+   "query_id": "Q_a1cf391725a94542",
+   "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      367.8402404785156,
+      167.63177490234375,
+      382.1864318847656
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E1",
+     "char_start": 0,
+     "char_end": 13
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.54199981689453,
+      394.90191650390625,
+      541.7412719726562,
+      448.5005187988281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E2",
+     "char_start": 15,
+     "char_end": 548
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      464.2906494140625,
+      170.0518798828125,
+      474.2532653808594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E3",
+     "char_start": 550,
+     "char_end": 570
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.70099639892578,
+      483.81689453125,
+      540.0042114257812,
+      537.41650390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E4",
+     "char_start": 572,
+     "char_end": 1038
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.50199890136719,
+      543.8419189453125,
+      539.9966430664062,
+      564.7135009765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E5",
+     "char_start": 1040,
+     "char_end": 1228
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      580.503662109375,
+      168.896240234375,
+      590.4662475585938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E6",
+     "char_start": 1230,
+     "char_end": 1250
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.50199890136719,
+      600.0299072265625,
+      540.0040283203125,
+      664.5385131835938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E7",
+     "char_start": 1252,
+     "char_end": 1813
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "2 Pretraining\n\nTo create the new family of Llama 2 models, we began with the pretraining approach described in Touvron et al. (2023), using an optimized auto-regressive transformer, but made several changes to improve performance. Specifically, we performed more robust data cleaning, updated our data mixes, trained on 40% more total tokens, doubled the context length, and used grouped-query attention (GQA) to improve inference scalability for our larger models. Table 1 compares the attributes of the new Llama 2 models with the Llama 1 models.\n\n2.1 Pretraining Data\n\nOur training corpus includes a new mix of data from publicly available sources, which does not include data from Meta’s products or services. We made an effort to remove data from certain sites known to contain a high volume of personal information about private individuals. We trained on 2 trillion tokens of data as this provides a good performance–cost trade-off, up-sampling the most factual sources in an effort to increase knowledge and dampen hallucinations.\n\nWe performed a variety of pretraining data investigations so that users can better understand the potential capabilities and limitations of our models; results can be found in Section 4.1.\n\n2.2 Training Details\n\nWe adopt most of the pretraining setting and model architecture from Llama 1. We use the standard transformer architecture (Vaswani et al., 2017), apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019), use the SwiGLU activation function (Shazeer, 2020), and rotary positional embeddings (RoPE, Su et al. 2022). The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA). We detail in Appendix Section A.2.1 each of these differences with ablation experiments to demonstrate their importance.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "2 Pretraining",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "2 Pretraining"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P5_C20",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P5_C19",
+     "DOC_1df284ce95f78300_P5_C22"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P5_E1",
+     "DOC_1df284ce95f78300_P5_E2",
+     "DOC_1df284ce95f78300_P5_E3",
+     "DOC_1df284ce95f78300_P5_E4",
+     "DOC_1df284ce95f78300_P5_E5",
+     "DOC_1df284ce95f78300_P5_E6",
+     "DOC_1df284ce95f78300_P5_E7"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.7064734697341919,
+    "bm25_rank": 5,
+    "bm25_score": 15.096217808085374,
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "rerank_rank": 4,
+    "rerank_score": 0.8329229950904846,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:53:01.445122Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_a1cf391725a94542_ed821640ac1a",
+   "query_id": "Q_a1cf391725a94542",
+   "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 36,
+     "bbox": [
+      72.0,
+      609.4322509765625,
+      168.4208221435547,
+      623.7784423828125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P36_E7",
+     "char_start": 0,
+     "char_end": 12
+    },
+    {
+     "page_num": 36,
+     "bbox": [
+      71.58200073242188,
+      635.6658935546875,
+      541.2499389648438,
+      721.9924926757812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P36_E8",
+     "char_start": 14,
+     "char_end": 853
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "7 Conclusion\n\nIn this study, we have introduced Llama 2, a new family of pretrained and fine-tuned models with scales of 7 billion to 70 billion parameters. These models have demonstrated their competitiveness with existing open-source chat models, as well as competency that is equivalent to some proprietary models on evaluation sets we examined, although they still lag behind other models like GPT-4. We meticulously elaborated on the methods and techniques applied in achieving our models, with a heavy emphasis on their alignment with the principles of helpfulness and safety. To contribute more significantly to society and foster the pace of research, we have responsibly opened access to Llama 2 and Llama 2-Chat. As part of our ongoing commitment to transparency and safety, we plan to make further improvements to Llama 2-Chat in future work.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "7 Conclusion",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "7 Conclusion"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P36_C176",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P36_C175",
+     "DOC_1df284ce95f78300_P37_C179"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P36_E7",
+     "DOC_1df284ce95f78300_P36_E8"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 8,
+    "dense_score": 0.6429688930511475,
+    "bm25_rank": 19,
+    "bm25_score": 9.20285678693747,
+    "rrf_rank": 8,
+    "rrf_score": 0.027364110201042444,
+    "rerank_rank": 5,
+    "rerank_score": 0.819308876991272,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:53:01.445249Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+    "rank": 1,
+    "score": 0.7517156600952148
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+    "rank": 2,
+    "score": 0.7352216243743896
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 3,
+    "score": 0.7064734697341919
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C26",
+    "rank": 4,
+    "score": 0.695389449596405
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 5,
+    "score": 0.6883121728897095
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C110",
+    "rank": 6,
+    "score": 0.6527177095413208
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 7,
+    "score": 0.6467362642288208
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 8,
+    "score": 0.6429688930511475
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 9,
+    "score": 0.6421396732330322
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 10,
+    "score": 0.6408860087394714
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rank": 11,
+    "score": 0.6397353410720825
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rank": 12,
+    "score": 0.6378142833709717
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 13,
+    "score": 0.634986400604248
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P2_C11",
+    "rank": 14,
+    "score": 0.6338350176811218
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C230",
+    "rank": 15,
+    "score": 0.6330927610397339
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rank": 16,
+    "score": 0.6324732303619385
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 17,
+    "score": 0.6319884061813354
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+    "rank": 18,
+    "score": 0.6300991177558899
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P31_C149",
+    "rank": 19,
+    "score": 0.627027153968811
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C246",
+    "rank": 20,
+    "score": 0.6238037347793579
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+    "rank": 1,
+    "score": 31.098767469986186
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+    "rank": 2,
+    "score": 24.303850157506684
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 3,
+    "score": 18.266650004868172
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rank": 4,
+    "score": 18.08609247103496
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 5,
+    "score": 15.096217808085374
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C23",
+    "rank": 6,
+    "score": 13.905795340429343
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C26",
+    "rank": 7,
+    "score": 13.514395216754872
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C94",
+    "rank": 8,
+    "score": 12.10876957026003
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 9,
+    "score": 10.871257109511053
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 10,
+    "score": 10.648459634340533
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rank": 11,
+    "score": 10.504737546228677
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 12,
+    "score": 10.243685537064952
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C51",
+    "rank": 13,
+    "score": 9.87092041233381
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P33_C159",
+    "rank": 14,
+    "score": 9.644420342999519
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C111",
+    "rank": 15,
+    "score": 9.556896053860884
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P10_C51",
+    "rank": 16,
+    "score": 9.348971909780516
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C24",
+    "rank": 17,
+    "score": 9.241978735846448
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 18,
+    "score": 9.210509401382964
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 19,
+    "score": 9.20285678693747
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rank": 20,
+    "score": 9.17306202391956
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "ranks": {
+     "bm25": 2,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+    "rrf_rank": 2,
+    "rrf_score": 0.03252247488101534,
+    "ranks": {
+     "bm25": 1,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "ranks": {
+     "bm25": 5,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C26",
+    "rrf_rank": 4,
+    "rrf_score": 0.03055037313432836,
+    "ranks": {
+     "bm25": 7,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rrf_rank": 5,
+    "rrf_score": 0.03036576949620428,
+    "ranks": {
+     "bm25": 3,
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rrf_rank": 6,
+    "rrf_score": 0.02819138376017471,
+    "ranks": {
+     "bm25": 9,
+     "dense": 13
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rrf_rank": 7,
+    "rrf_score": 0.02797339593114241,
+    "ranks": {
+     "bm25": 11,
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rrf_rank": 8,
+    "rrf_score": 0.027364110201042444,
+    "ranks": {
+     "bm25": 19,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rrf_rank": 9,
+    "rrf_score": 0.025657894736842105,
+    "ranks": {
+     "bm25": 20,
+     "dense": 16
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rrf_rank": 10,
+    "rrf_score": 0.015625,
+    "ranks": {
+     "bm25": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rrf_rank": 11,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C110",
+    "rrf_rank": 12,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C23",
+    "rrf_rank": 13,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "bm25": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rrf_rank": 14,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C94",
+    "rrf_rank": 15,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rrf_rank": 16,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rrf_rank": 17,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rrf_rank": 18,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rrf_rank": 19,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "bm25": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C51",
+    "rrf_rank": 20,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "bm25": 13
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+    "rank": 1,
+    "score": 5.3840436935424805
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+    "rank": 2,
+    "score": 4.156034469604492
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 3,
+    "score": 1.9757040739059448
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 4,
+    "score": 0.8329229950904846
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 5,
+    "score": 0.819308876991272
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C26",
+    "rank": 6,
+    "score": 0.6984463930130005
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 7,
+    "score": -1.1756830215454102
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C110",
+    "rank": 8,
+    "score": -1.6870942115783691
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rank": 9,
+    "score": -1.8410910367965698
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 10,
+    "score": -2.857308864593506
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 11,
+    "score": -3.3237595558166504
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rank": 12,
+    "score": -3.465667724609375
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 13,
+    "score": -3.7842183113098145
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C94",
+    "rank": 14,
+    "score": -4.391254425048828
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 15,
+    "score": -4.544975757598877
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C23",
+    "rank": 16,
+    "score": -5.021493911743164
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rank": 17,
+    "score": -5.655714988708496
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 18,
+    "score": -6.924978256225586
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rank": 19,
+    "score": -9.834328651428223
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P7_C51",
+    "rank": 20,
+    "score": -11.007041931152344
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.022,
+   "bm25": 0.0023,
+   "rrf": 0.0001,
+   "rerank": 1.5616,
+   "total": 1.5917
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_42c21548ea7b43ab",
+  "query_id": "Q_a1cf391725a94542",
+  "question": "What were the total carbon emissions of pretraining the Llama 2 family?",
+  "answer_text": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_42c21548ea7b43ab_CL0",
+    "answer_id": "ANS_42c21548ea7b43ab",
+    "claim_index": 0,
+    "text": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+    "cited_evidence_ids": [
+     "EV_a1cf391725a94542_7a4d86d30438",
+     "EV_a1cf391725a94542_63869483f737"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": 0,
+    "answer_char_end": 93
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_a1cf391725a94542_7a4d86d30438",
+   "EV_a1cf391725a94542_63869483f737",
+   "EV_a1cf391725a94542_26c08d7e300e",
+   "EV_a1cf391725a94542_5d334be43a93",
+   "EV_a1cf391725a94542_ed821640ac1a"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_a1cf391725a94542_7a4d86d30438",
+   "E2": "EV_a1cf391725a94542_63869483f737",
+   "E3": "EV_a1cf391725a94542_26c08d7e300e",
+   "E4": "EV_a1cf391725a94542_5d334be43a93",
+   "E5": "EV_a1cf391725a94542_ed821640ac1a"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "bff980fbcec64dea1d1bbf46d16a40c29e663ca9683dfc90061674c8b89ecd63",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2911,
+      "prompt_cached_tokens": null,
+      "output_tokens": 158,
+      "estimated_prompt_tokens": 4126,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.071,
+       "eval": 0.209,
+       "total": 0.28
+      },
+      "latency_s": 11.581,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2911,
+   "output_tokens": 158,
+   "generated_at": "2026-12-20T11:53:13.032393Z"
+  },
+  "timings_s": {
+   "llm_answer": 11.582,
+   "generation_total": 11.584
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_42c21548ea7b43ab",
+   "query_id": "Q_a1cf391725a94542",
+   "question": "What were the total carbon emissions of pretraining the Llama 2 family?",
+   "answer_text": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+   "overall_status": "VERIFIED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_42c21548ea7b43ab_CL0",
+     "answer_id": "ANS_42c21548ea7b43ab",
+     "claim_index": 0,
+     "text": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+     "cited_evidence_ids": [
+      "EV_a1cf391725a94542_7a4d86d30438",
+      "EV_a1cf391725a94542_63869483f737"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": 0,
+     "answer_char_end": 93
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_42c21548ea7b43ab_CL0",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_a1cf391725a94542_7a4d86d30438",
+      "EV_a1cf391725a94542_63869483f737"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_7a4d86d30438"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8914817654665724,
+        "neutral": 0.10295323378362911,
+        "contradiction": 0.005565000749798499
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_7a4d86d30438"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9974174831194855,
+        "neutral": 0.0013494528830115932,
+        "contradiction": 0.0012330639975028552
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_7a4d86d30438"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.716925008294056,
+        "neutral": 0.27154161893898576,
+        "contradiction": 0.011533372766958252
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_7a4d86d30438"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7930025805450243,
+        "neutral": 0.19860013698619458,
+        "contradiction": 0.008397282468781133
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_7a4d86d30438"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.00138135991747536,
+        "neutral": 0.9979154752786561,
+        "contradiction": 0.0007031648038685041
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_63869483f737"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9568257632827607,
+        "neutral": 0.0322033285905301,
+        "contradiction": 0.010970908126709226
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_63869483f737"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0017847000784865744,
+        "neutral": 0.9974309221895058,
+        "contradiction": 0.0007843777320076554
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_63869483f737"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0018121364250934396,
+        "neutral": 0.9974872106681794,
+        "contradiction": 0.0007006529067271514
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_63869483f737"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0019232803205710028,
+        "neutral": 0.9975312446244097,
+        "contradiction": 0.0005454750550193106
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_63869483f737"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8120700627646354,
+        "neutral": 0.18007054558464006,
+        "contradiction": 0.007859391650724449
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_26c08d7e300e"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.006399164360711446,
+        "neutral": 0.9907029270197626,
+        "contradiction": 0.0028979086195259412
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_5d334be43a93"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.002705607044300532,
+        "neutral": 0.9909426035402906,
+        "contradiction": 0.006351789415408853
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_a1cf391725a94542_ed821640ac1a"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.010357271755001268,
+        "neutral": 0.9851436206388973,
+        "contradiction": 0.0044991076061015175
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 539.0,
+         "raw_text": "539",
+         "unit": null,
+         "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+         "page_num": 7,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 539.0,
+       "computed_unit": null,
+       "claimed_value": 539.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.5,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_42c21548ea7b43ab_CL0_CIT0",
+      "ANS_42c21548ea7b43ab_CL0_CIT1"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_a1cf391725a94542_7a4d86d30438: entailment=0.891, neutral=0.103, contradiction=0.006",
+      "NLI window EV_a1cf391725a94542_7a4d86d30438: entailment=0.997, neutral=0.001, contradiction=0.001",
+      "NLI window EV_a1cf391725a94542_7a4d86d30438: entailment=0.717, neutral=0.272, contradiction=0.012",
+      "NLI window EV_a1cf391725a94542_7a4d86d30438: entailment=0.793, neutral=0.199, contradiction=0.008",
+      "NLI window EV_a1cf391725a94542_7a4d86d30438: entailment=0.001, neutral=0.998, contradiction=0.001",
+      "NLI single EV_a1cf391725a94542_63869483f737: entailment=0.957, neutral=0.032, contradiction=0.011",
+      "NLI window EV_a1cf391725a94542_63869483f737: entailment=0.002, neutral=0.997, contradiction=0.001",
+      "NLI window EV_a1cf391725a94542_63869483f737: entailment=0.002, neutral=0.997, contradiction=0.001",
+      "NLI window EV_a1cf391725a94542_63869483f737: entailment=0.002, neutral=0.998, contradiction=0.001",
+      "NLI window EV_a1cf391725a94542_63869483f737: entailment=0.812, neutral=0.180, contradiction=0.008",
+      "NLI single EV_a1cf391725a94542_26c08d7e300e: entailment=0.006, neutral=0.991, contradiction=0.003",
+      "NLI single EV_a1cf391725a94542_5d334be43a93: entailment=0.003, neutral=0.991, contradiction=0.006",
+      "NLI single EV_a1cf391725a94542_ed821640ac1a: entailment=0.010, neutral=0.985, contradiction=0.004",
+      "numbers: '2' in 'Llama 2' is part of a name the evidence states verbatim, not a quantity",
+      "numbers: '539': matched",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.997; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.997)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_42c21548ea7b43ab_CL0_CIT0",
+     "claim_id": "ANS_42c21548ea7b43ab_CL0",
+     "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 7,
+     "bbox": [
+      71.50199890136719,
+      355.2998962402344,
+      541.7467041015625,
+      408.8995361328125
+     ],
+     "quoted_span": "We estimate the total emissions for training to be 539 tCO2eq, of which 100% were directly offset by Meta’s sustainability program.∗∗Our open release strategy also means that these pretraining costs will not need to be incurred by other companies, saving more global resources",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:53:18.241645Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_42c21548ea7b43ab_CL0_CIT1",
+     "claim_id": "ANS_42c21548ea7b43ab_CL0",
+     "evidence_id": "EV_a1cf391725a94542_63869483f737",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 77,
+     "bbox": [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ],
+     "quoted_span": "Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program. |\n| Training Data (Sections 2.1 and 3) |\n| Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:53:18.243982Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+     "query_id": "Q_a1cf391725a94542",
+     "chunk_id": "DOC_1df284ce95f78300_P7_C28",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        71.50199890136719,
+        162.74989318847656,
+        541.7417602539062,
+        205.43954467773438
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P7_E0",
+       "char_start": 0,
+       "char_end": 392
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        228.5589141845703,
+        540.0040283203125,
+        249.43051147460938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P7_E1",
+       "char_start": 394,
+       "char_end": 509
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        71.50199890136719,
+        262.54791259765625,
+        541.7427978515625,
+        348.87451171875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P7_E2",
+       "char_start": 511,
+       "char_end": 1353
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        71.50199890136719,
+        355.2998962402344,
+        541.7467041015625,
+        408.8995361328125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P7_E3",
+       "char_start": 1355,
+       "char_end": 1830
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        424.04864501953125,
+        265.9222412109375,
+        434.0112609863281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P7_E4",
+       "char_start": 1832,
+       "char_end": 1871
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Table 2: CO2 emissions during pretraining. Time: total GPU time required for training each model. Power Consumption: peak power capacity per GPU device for the GPUs used adjusted for power usage efficiency. 100% of the emissions are directly offset by Meta’s sustainability program, and because we are openly releasing these models, the pretraining costs do not need to be incurred by others.\n\ncan scale almost as well as expensive Infiniband up to 2000 GPUs, which makes pretraining even more democratizable.\n\nCarbon Footprint of Pretraining. Following preceding research (Bender et al., 2021a; Patterson et al., 2021; Wu et al., 2022; Dodge et al., 2022) and using power consumption estimates of GPU devices and carbon efficiency, we aim to calculate the carbon emissions resulting from the pretraining of Llama 2 models. The actual power usage of a GPU is dependent on its utilization and is likely to vary from the Thermal Design Power (TDP) that we employ as an estimation for GPU power. It is important to note that our calculations do not account for further power demands, such as those from interconnect or non-GPU server power consumption, nor from datacenter cooling systems. Additionally, the carbon output related to the production of AI hardware, like GPUs, could add to the overall carbon footprint as suggested by Gupta et al. (2022b,a).\n\nTable 2 summarizes the carbon emission for pretraining the Llama 2 family of models. A cumulative of 3.3M GPU hours of computation was performed on hardware of type A100-80GB (TDP of 400W or 350W). We estimate the total emissions for training to be 539 tCO2eq, of which 100% were directly offset by Meta’s sustainability program.∗∗Our open release strategy also means that these pretraining costs will not need to be incurred by other companies, saving more global resources.\n\n2.3 Llama 2 Pretrained Model Evaluation",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "2 Pretraining",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "2 Pretraining"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P7_C27",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P7_C26",
+       "DOC_1df284ce95f78300_P7_C29"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P7_E0",
+       "DOC_1df284ce95f78300_P7_E1",
+       "DOC_1df284ce95f78300_P7_E2",
+       "DOC_1df284ce95f78300_P7_E3",
+       "DOC_1df284ce95f78300_P7_E4"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.7352216243743896,
+      "bm25_rank": 1,
+      "bm25_score": 31.098767469986186,
+      "rrf_rank": 2,
+      "rrf_score": 0.03252247488101534,
+      "rerank_rank": 1,
+      "rerank_score": 5.3840436935424805,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:53:01.444189Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_a1cf391725a94542_63869483f737",
+     "query_id": "Q_a1cf391725a94542",
+     "chunk_id": "DOC_1df284ce95f78300_P77_C432",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        593.7752075195312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": null,
+       "char_start": null,
+       "char_end": null
+      }
+     ],
+     "content": {
+      "type": "table",
+      "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 18-28 of 28]\n| Model Details |\n|---|\n| Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc-tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute. |\n| Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program. |\n| Training Data (Sections 2.1 and 3) |\n| Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available |\n| sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining |\n| nor the fine-tuning datasets include Meta user data. |\n| Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is |\n| more recent, up to July 2023. |\n| Evaluation Results |\n| See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4). |\n| Ethical Considerations and Limitations (Section 5.2) |",
+      "structured_data": {
+       "table_id": "DOC_1df284ce95f78300_P77_T0",
+       "n_rows": 11,
+       "n_cols": 1,
+       "header_rows": [
+        [
+         "Model Details"
+        ]
+       ],
+       "headers": [
+        "Model Details"
+       ],
+       "rows": [
+        [
+         "Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc- tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute."
+        ],
+        [
+         "Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program."
+        ],
+        [
+         "Training Data (Sections 2.1 and 3)"
+        ],
+        [
+         "Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available"
+        ],
+        [
+         "sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining"
+        ],
+        [
+         "nor the fine-tuning datasets include Meta user data."
+        ],
+        [
+         "Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is"
+        ],
+        [
+         "more recent, up to July 2023."
+        ],
+        [
+         "Evaluation Results"
+        ],
+        [
+         "See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4)."
+        ],
+        [
+         "Ethical Considerations and Limitations (Section 5.2)"
+        ]
+       ],
+       "cells": [
+        {
+         "row": 0,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Details",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          128.5933074951172,
+          487.7791748046875,
+          138.7113037109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 1,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Training Factors We used custom training libraries, Meta’s Research Super Cluster, and produc- tion clusters for pretraining. Fine-tuning, annotation, and evaluation were also performed on third-party cloud compute.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          419.83770751953125,
+          487.7791748046875,
+          450.5802917480469
+         ],
+         "warnings": []
+        },
+        {
+         "row": 2,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Carbon Footprint Pretraining utilized a cumulative 3.3M GPU hours of computation on hardware of type A100-80GB (TDP of 350-400W). Estimated total emissions were 539 tCO2eq, 100% of which were offset by Meta’s sustainability program.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          450.5802917480469,
+          487.7791748046875,
+          481.32373046875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Training Data (Sections 2.1 and 3)",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          481.32373046875,
+          487.7791748046875,
+          494.62579345703125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Overview Llama 2 was pretrained on 2 trillion tokens of data from publicly available",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          494.62579345703125,
+          487.7791748046875,
+          506.0526123046875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "sources. The fine-tuning data includes publicly available instruction datasets, as well as over one million new human-annotated examples. Neither the pretraining",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          506.0526123046875,
+          487.7791748046875,
+          523.943359375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 6,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "nor the fine-tuning datasets include Meta user data.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          523.943359375,
+          487.7791748046875,
+          534.3145751953125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 7,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Data Freshness The pretraining data has a cutoff of September 2022, but some tuning data is",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          534.3145751953125,
+          487.7791748046875,
+          545.5943603515625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 8,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "more recent, up to July 2023.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          545.5943603515625,
+          487.7791748046875,
+          556.1126708984375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 9,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Evaluation Results",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          556.1126708984375,
+          487.7791748046875,
+          569.4146728515625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 10,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "See evaluations for pretraining (Section 2); fine-tuning (Section 3); and safety (Section 4).",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          569.4146728515625,
+          487.7791748046875,
+          582.7158813476562
+         ],
+         "warnings": []
+        },
+        {
+         "row": 11,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Ethical Considerations and Limitations (Section 5.2)",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          582.7158813476562,
+          487.7791748046875,
+          593.7752075195312
+         ],
+         "warnings": []
+        }
+       ],
+       "column_units": [
+        null
+       ],
+       "caption": null,
+       "footnotes": [],
+       "page_nums": [
+        77
+       ],
+       "is_multipage": false,
+       "continuation_of": null
+      },
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P77_C431",
+       "DOC_1df284ce95f78300_P77_C434"
+      ],
+      "source_element_ids": [],
+      "table_ids": [
+       "DOC_1df284ce95f78300_P77_T0"
+      ],
+      "evidence_ids": [],
+      "table_row_range": [
+       17,
+       28
+      ]
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.7517156600952148,
+      "bm25_rank": 2,
+      "bm25_score": 24.303850157506684,
+      "rrf_rank": 1,
+      "rrf_score": 0.03252247488101534,
+      "rerank_rank": 2,
+      "rerank_score": 4.156034469604492,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:53:01.444682Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_a1cf391725a94542_26c08d7e300e",
+     "query_id": "Q_a1cf391725a94542",
+     "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 6,
+       "bbox": [
+        71.50199890136719,
+        510.700927734375,
+        541.7446899414062,
+        531.5724487304688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P6_E27",
+       "char_start": 0,
+       "char_end": 207
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        71.58200073242188,
+        557.2769165039062,
+        541.2456665039062,
+        599.9664916992188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P6_E28",
+       "char_start": 209,
+       "char_end": 556
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        72.0,
+        616.6056518554688,
+        281.0152587890625,
+        626.5682373046875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P6_E29",
+       "char_start": 558,
+       "char_end": 600
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        72.0,
+        635.6658935546875,
+        541.3626708984375,
+        721.9924926757812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P6_E30",
+       "char_start": 602,
+       "char_end": 1437
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Figure 5: Training Loss for Llama 2 models. We compare the training loss of the Llama 2 family of models. We observe that after pretraining on 2T Tokens, the models still did not show any sign of saturation.\n\nTokenizer. We use the same tokenizer as Llama 1; it employs a bytepair encoding (BPE) algorithm (Sennrich et al., 2016) using the implementation from SentencePiece (Kudo and Richardson, 2018). As with Llama 1, we split all numbers into individual digits and use bytes to decompose unknown UTF-8 characters. The total vocabulary size is 32k tokens.\n\n2.2.1 Training Hardware & Carbon Footprint\n\nTraining Hardware. We pretrained our models on Meta’s Research Super Cluster (RSC) (Lee and Sengupta, 2022) as well as internal production clusters. Both clusters use NVIDIA A100s. There are two key differences between the two clusters, with the first being the type of interconnect available: RSC uses NVIDIA Quantum InfiniBand while our production cluster is equipped with a RoCE (RDMA over converged Ethernet) solution based on commodity ethernet Switches. Both of these solutions interconnect 200 Gbps end-points. The second difference is the per-GPU power consumption cap — RSC uses 400W while our production cluster uses 350W. With this two-cluster setup, we were able to compare the suitability of these different types of interconnect for large scale training. RoCE (which is a more affordable, commercial interconnect network)",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "2 Pretraining",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "2 Pretraining"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P6_C23",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P5_C22",
+       "DOC_1df284ce95f78300_P7_C26"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P6_E27",
+       "DOC_1df284ce95f78300_P6_E28",
+       "DOC_1df284ce95f78300_P6_E29",
+       "DOC_1df284ce95f78300_P6_E30"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 9,
+      "dense_score": 0.6421396732330322,
+      "bm25_rank": 3,
+      "bm25_score": 18.266650004868172,
+      "rrf_rank": 5,
+      "rrf_score": 0.03036576949620428,
+      "rerank_rank": 3,
+      "rerank_score": 1.9757040739059448,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:53:01.444876Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_a1cf391725a94542_5d334be43a93",
+     "query_id": "Q_a1cf391725a94542",
+     "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        367.8402404785156,
+        167.63177490234375,
+        382.1864318847656
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E1",
+       "char_start": 0,
+       "char_end": 13
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.54199981689453,
+        394.90191650390625,
+        541.7412719726562,
+        448.5005187988281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E2",
+       "char_start": 15,
+       "char_end": 548
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        464.2906494140625,
+        170.0518798828125,
+        474.2532653808594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E3",
+       "char_start": 550,
+       "char_end": 570
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.70099639892578,
+        483.81689453125,
+        540.0042114257812,
+        537.41650390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E4",
+       "char_start": 572,
+       "char_end": 1038
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.50199890136719,
+        543.8419189453125,
+        539.9966430664062,
+        564.7135009765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E5",
+       "char_start": 1040,
+       "char_end": 1228
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        580.503662109375,
+        168.896240234375,
+        590.4662475585938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E6",
+       "char_start": 1230,
+       "char_end": 1250
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.50199890136719,
+        600.0299072265625,
+        540.0040283203125,
+        664.5385131835938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E7",
+       "char_start": 1252,
+       "char_end": 1813
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "2 Pretraining\n\nTo create the new family of Llama 2 models, we began with the pretraining approach described in Touvron et al. (2023), using an optimized auto-regressive transformer, but made several changes to improve performance. Specifically, we performed more robust data cleaning, updated our data mixes, trained on 40% more total tokens, doubled the context length, and used grouped-query attention (GQA) to improve inference scalability for our larger models. Table 1 compares the attributes of the new Llama 2 models with the Llama 1 models.\n\n2.1 Pretraining Data\n\nOur training corpus includes a new mix of data from publicly available sources, which does not include data from Meta’s products or services. We made an effort to remove data from certain sites known to contain a high volume of personal information about private individuals. We trained on 2 trillion tokens of data as this provides a good performance–cost trade-off, up-sampling the most factual sources in an effort to increase knowledge and dampen hallucinations.\n\nWe performed a variety of pretraining data investigations so that users can better understand the potential capabilities and limitations of our models; results can be found in Section 4.1.\n\n2.2 Training Details\n\nWe adopt most of the pretraining setting and model architecture from Llama 1. We use the standard transformer architecture (Vaswani et al., 2017), apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019), use the SwiGLU activation function (Shazeer, 2020), and rotary positional embeddings (RoPE, Su et al. 2022). The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA). We detail in Appendix Section A.2.1 each of these differences with ablation experiments to demonstrate their importance.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "2 Pretraining",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "2 Pretraining"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P5_C20",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P5_C19",
+       "DOC_1df284ce95f78300_P5_C22"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P5_E1",
+       "DOC_1df284ce95f78300_P5_E2",
+       "DOC_1df284ce95f78300_P5_E3",
+       "DOC_1df284ce95f78300_P5_E4",
+       "DOC_1df284ce95f78300_P5_E5",
+       "DOC_1df284ce95f78300_P5_E6",
+       "DOC_1df284ce95f78300_P5_E7"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.7064734697341919,
+      "bm25_rank": 5,
+      "bm25_score": 15.096217808085374,
+      "rrf_rank": 3,
+      "rrf_score": 0.03125763125763126,
+      "rerank_rank": 4,
+      "rerank_score": 0.8329229950904846,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:53:01.445122Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_a1cf391725a94542_ed821640ac1a",
+     "query_id": "Q_a1cf391725a94542",
+     "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 36,
+       "bbox": [
+        72.0,
+        609.4322509765625,
+        168.4208221435547,
+        623.7784423828125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P36_E7",
+       "char_start": 0,
+       "char_end": 12
+      },
+      {
+       "page_num": 36,
+       "bbox": [
+        71.58200073242188,
+        635.6658935546875,
+        541.2499389648438,
+        721.9924926757812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P36_E8",
+       "char_start": 14,
+       "char_end": 853
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "7 Conclusion\n\nIn this study, we have introduced Llama 2, a new family of pretrained and fine-tuned models with scales of 7 billion to 70 billion parameters. These models have demonstrated their competitiveness with existing open-source chat models, as well as competency that is equivalent to some proprietary models on evaluation sets we examined, although they still lag behind other models like GPT-4. We meticulously elaborated on the methods and techniques applied in achieving our models, with a heavy emphasis on their alignment with the principles of helpfulness and safety. To contribute more significantly to society and foster the pace of research, we have responsibly opened access to Llama 2 and Llama 2-Chat. As part of our ongoing commitment to transparency and safety, we plan to make further improvements to Llama 2-Chat in future work.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "7 Conclusion",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "7 Conclusion"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P36_C176",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P36_C175",
+       "DOC_1df284ce95f78300_P37_C179"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P36_E7",
+       "DOC_1df284ce95f78300_P36_E8"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 8,
+      "dense_score": 0.6429688930511475,
+      "bm25_rank": 19,
+      "bm25_score": 9.20285678693747,
+      "rrf_rank": 8,
+      "rrf_score": 0.027364110201042444,
+      "rerank_rank": 5,
+      "rerank_score": 0.819308876991272,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:53:01.445249Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "bff980fbcec64dea1d1bbf46d16a40c29e663ca9683dfc90061674c8b89ecd63",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2911,
+       "prompt_cached_tokens": null,
+       "output_tokens": 158,
+       "estimated_prompt_tokens": 4126,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.071,
+        "eval": 0.209,
+        "total": 0.28
+       },
+       "latency_s": 11.581,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2911,
+    "output_tokens": 158,
+    "generated_at": "2026-12-20T11:53:13.032393Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 11.582,
+    "generation_total": 11.584,
+    "verify_nli": 5.187,
+    "verify_claims": 0.016,
+    "verification_total": 5.208,
+    "retrieval": 1.592
+   },
+   "created_at": "2026-12-20T11:53:18.244122Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_42c21548ea7b43ab_CL0",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9974,
+    "score": 0.9974,
+    "score_factors": {
+     "base": 0.9974
+    },
+    "nli_cpu_seconds": 10.353,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.9974,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 13,
+   "truncated_pairs": 0,
+   "cpu_seconds": 10.353,
+   "wall_seconds": 5.178,
+   "cpu_seconds_per_claim": 10.353
+  },
+  "timings_s": {
+   "nli": 5.187,
+   "claims": 0.016,
+   "verification_total": 5.208
+  }
+ },
+ "finished_at": "2026-12-20T11:53:18+00:00"
+}

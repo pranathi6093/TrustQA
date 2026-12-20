@@ -1,0 +1,3516 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q01",
+ "question": "How many identical layers make up the Transformer's encoder stack?",
+ "category": "digital_factual",
+ "tags": [
+  "team:single_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 3.836,
+  "generation": 0.471,
+  "verification": 6.837,
+  "total_this_attempt": 11.156
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:48:17+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  13.56
+ ],
+ "query_id": "Q_f90c6c64271b4ae3",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f90c6c64271b4ae3_11ff23e8b1e6",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 3,
+     "bbox": [
+      108.0,
+      591.4059448242188,
+      504.00146484375,
+      667.0530395507812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E14",
+     "char_start": 0,
+     "char_end": 685
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      108.0,
+      681.466552734375,
+      170.81419372558594,
+      691.4291381835938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E15",
+     "char_start": 687,
+     "char_end": 700
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      107.64099884033203,
+      701.5430297851562,
+      505.2488708496094,
+      722.4010620117188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E16",
+     "char_start": 702,
+     "char_end": 902
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      147.7830047607422,
+      71.19947814941406,
+      266.2183837890625,
+      81.16207885742188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E0",
+     "char_start": 904,
+     "char_end": 932
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      363.58599853515625,
+      71.19947814941406,
+      450.20074462890625,
+      81.16207885742188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E1",
+     "char_start": 934,
+     "char_end": 954
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      353.28000000000003,
+      144.0,
+      430.8,
+      166.32
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.8275,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E2",
+     "char_start": 956,
+     "char_end": 988
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      362.64,
+      200.39999999999998,
+      364.32,
+      202.8
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.31,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.31",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 4,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E3",
+     "char_start": 990,
+     "char_end": 991
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      274.3883056640625,
+      503.9972229003906,
+      295.3350830078125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E4",
+     "char_start": 993,
+     "char_end": 1126
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      317.2506103515625,
+      503.9951477050781,
+      338.0500793457031
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E5",
+     "char_start": 1128,
+     "char_end": 1263
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      108.0,
+      351.0565185546875,
+      263.8847961425781,
+      361.01910400390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E6",
+     "char_start": 1265,
+     "char_end": 1299
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      107.53199768066406,
+      369.7023010253906,
+      504.0005187988281,
+      412.4670715332031
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E7",
+     "char_start": 1301,
+     "char_end": 1602
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.\n\n3.2 Attention\n\nAn attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum\n\nScaled Dot-Product Attention\n\nMulti-Head Attention\n\neel Scaled Dot-Product Attention\n\ny\n\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.\n\nof the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.\n\n3.2.1 Scaled Dot-Product Attention\n\nWe call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv. We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Model Architecture",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "3 Model Architecture"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P2_C15",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P2_C16",
+     "DOC_bdfaa68d8984f0dc_P4_C19"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P3_E14",
+     "DOC_bdfaa68d8984f0dc_P3_E15",
+     "DOC_bdfaa68d8984f0dc_P3_E16",
+     "DOC_bdfaa68d8984f0dc_P4_E0",
+     "DOC_bdfaa68d8984f0dc_P4_E1",
+     "DOC_bdfaa68d8984f0dc_P4_E2",
+     "DOC_bdfaa68d8984f0dc_P4_E3",
+     "DOC_bdfaa68d8984f0dc_P4_E4",
+     "DOC_bdfaa68d8984f0dc_P4_E5",
+     "DOC_bdfaa68d8984f0dc_P4_E6",
+     "DOC_bdfaa68d8984f0dc_P4_E7"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.7150279879570007,
+    "bm25_rank": 2,
+    "bm25_score": 19.44073199491119,
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "rerank_rank": 1,
+    "rerank_score": 5.008352756500244,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:48:21.139715Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f90c6c64271b4ae3_d59fc64dae35",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 2,
+     "bbox": [
+      108.0,
+      642.504150390625,
+      226.09344482421875,
+      654.4593505859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P2_E10",
+     "char_start": 0,
+     "char_end": 20
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      108.0,
+      668.8084716796875,
+      505.7431640625,
+      722.4070434570312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P2_E11",
+     "char_start": 22,
+     "char_end": 504
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      322.08,
+      73.2,
+      367.44,
+      90.48
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.95,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E0",
+     "char_start": 506,
+     "char_end": 526
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      324.24,
+      147.12,
+      364.79999999999995,
+      198.0
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9413,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E1",
+     "char_start": 528,
+     "char_end": 562
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      246.24,
+      200.4,
+      286.8,
+      206.16
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9267,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E2",
+     "char_start": 564,
+     "char_end": 574
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      327.12,
+      204.72,
+      362.4,
+      220.56
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.7067,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E3",
+     "char_start": 576,
+     "char_end": 597
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      197.04,
+      245.04,
+      364.79999999999995,
+      317.76
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.7467,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E4",
+     "char_start": 599,
+     "char_end": 701
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      216.0,
+      310.32,
+      414.72,
+      325.2
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.89,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E5",
+     "char_start": 703,
+     "char_end": 722
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      216.48,
+      317.03999999999996,
+      414.24,
+      344.15999999999997
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.8467,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E6",
+     "char_start": 724,
+     "char_end": 757
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      197.04,
+      322.08,
+      215.76,
+      328.56
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.92,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E7",
+     "char_start": 759,
+     "char_end": 763
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      248.4,
+      345.59999999999997,
+      363.12,
+      352.56
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.96,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E8",
+     "char_start": 765,
+     "char_end": 784
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      255.6,
+      374.64,
+      368.64,
+      393.59999999999997
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9575,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E9",
+     "char_start": 786,
+     "char_end": 816
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      210.01100158691406,
+      404.7454528808594,
+      401.99029541015625,
+      414.70806884765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E10",
+     "char_start": 818,
+     "char_end": 865
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      107.69100189208984,
+      436.75225830078125,
+      505.2474670410156,
+      468.57806396484375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E11",
+     "char_start": 867,
+     "char_end": 1080
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      108.0,
+      482.99151611328125,
+      253.005615234375,
+      492.9541015625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E12",
+     "char_start": 1082,
+     "char_end": 1112
+    },
+    {
+     "page_num": 3,
+     "bbox": [
+      107.64099884033203,
+      502.8299255371094,
+      505.6571960449219,
+      579.7415161132812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E13",
+     "char_start": 1114,
+     "char_end": 1743
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "3 Model Architecture\n\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence of continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.\n\nOutput Probabilities\n\nAdd & Norm Feed Forward Add & Norm\n\nAdd & Norm\n\nMulti- Head Attention\n\nNx Add & Norm L Add & Norm _) Add & Norm Masked Multi- Head Multi-Head Attention Attention SE SE Posit\n\nional A) Positional\n\nding GS OLY Encoding Input Output\n\nEnco\n\nEmbedding Embedding\n\nInputs Outputs (shifted right)\n\nFigure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.\n\n3.1 Encoder and Decoder Stacks\n\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Model Architecture",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "3 Model Architecture"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P2_C15",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P2_C14",
+     "DOC_bdfaa68d8984f0dc_P3_C17"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P2_E10",
+     "DOC_bdfaa68d8984f0dc_P2_E11",
+     "DOC_bdfaa68d8984f0dc_P3_E0",
+     "DOC_bdfaa68d8984f0dc_P3_E1",
+     "DOC_bdfaa68d8984f0dc_P3_E2",
+     "DOC_bdfaa68d8984f0dc_P3_E3",
+     "DOC_bdfaa68d8984f0dc_P3_E4",
+     "DOC_bdfaa68d8984f0dc_P3_E5",
+     "DOC_bdfaa68d8984f0dc_P3_E6",
+     "DOC_bdfaa68d8984f0dc_P3_E7",
+     "DOC_bdfaa68d8984f0dc_P3_E8",
+     "DOC_bdfaa68d8984f0dc_P3_E9",
+     "DOC_bdfaa68d8984f0dc_P3_E10",
+     "DOC_bdfaa68d8984f0dc_P3_E11",
+     "DOC_bdfaa68d8984f0dc_P3_E12",
+     "DOC_bdfaa68d8984f0dc_P3_E13"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.7590659856796265,
+    "bm25_rank": 1,
+    "bm25_score": 20.73604628501095,
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "rerank_rank": 2,
+    "rerank_score": 2.230015754699707,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:48:21.140202Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f90c6c64271b4ae3_44c5c87809fb",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      364.8211669921875,
+      183.06671142578125,
+      376.7763671875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+     "char_start": 0,
+     "char_end": 12
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      389.0989074707031,
+      503.99725341796875,
+      420.8870849609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+     "char_start": 14,
+     "char_end": 241
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      427.23828125,
+      503.99761962890625,
+      470.0030822753906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+     "char_start": 243,
+     "char_end": 586
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.53199768066406,
+      476.443603515625,
+      505.6082458496094,
+      519.0997924804688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+     "char_start": 588,
+     "char_end": 991
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.69100189208984,
+      525.46923828125,
+      505.0701599121094,
+      546.6641235351562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+     "char_start": 993,
+     "char_end": 1104
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      558.951416015625,
+      504.00262451171875,
+      579.9900512695312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+     "char_start": 1106,
+     "char_end": 1234
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "7 Conclusion",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "7 Conclusion"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P10_C47",
+     "DOC_bdfaa68d8984f0dc_P10_C51"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P10_E4",
+     "DOC_bdfaa68d8984f0dc_P10_E5",
+     "DOC_bdfaa68d8984f0dc_P10_E6",
+     "DOC_bdfaa68d8984f0dc_P10_E7",
+     "DOC_bdfaa68d8984f0dc_P10_E8",
+     "DOC_bdfaa68d8984f0dc_P10_E9"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 4,
+    "dense_score": 0.6935148239135742,
+    "bm25_rank": 7,
+    "bm25_score": 11.204604352576785,
+    "rrf_rank": 4,
+    "rrf_score": 0.03055037313432836,
+    "rerank_rank": 3,
+    "rerank_score": -0.771409809589386,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:48:21.140430Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f90c6c64271b4ae3_a54c22af3ac1",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 5,
+     "bbox": [
+      135.39700317382812,
+      428.2974548339844,
+      504.00311279296875,
+      481.8960876464844
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E16",
+     "char_start": 0,
+     "char_end": 445
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      497.36053466796875,
+      292.8659973144531,
+      507.3231201171875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E17",
+     "char_start": 447,
+     "char_end": 486
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      517.7752685546875,
+      504.3429260253906,
+      549.6310424804688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E18",
+     "char_start": 488,
+     "char_end": 760
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      226.9010009765625,
+      568.1478881835938,
+      504.6673583984375,
+      579.6044921875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E19",
+     "char_start": 762,
+     "char_end": 798
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      107.53199768066406,
+      590.2403564453125,
+      505.74517822265625,
+      634.1185302734375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E20",
+     "char_start": 800,
+     "char_end": 1105
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      107.99999237060547,
+      648.3185424804688,
+      240.0242919921875,
+      658.2811279296875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E21",
+     "char_start": 1107,
+     "char_end": 1133
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      668.7332763671875,
+      505.74383544921875,
+      723.178955078125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E22",
+     "char_start": 1135,
+     "char_end": 1632
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      107.69100189208984,
+      71.2754135131836,
+      504.0035705566406,
+      102.98007202148438
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P6_E0",
+     "char_start": 1634,
+     "char_end": 1919
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position. We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections. See Figure 2.\n\n3.3 Position-wise Feed-Forward Networks\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.\n\nFFN(x) = max(0, xW1 + b1)W2 + b2 (2)\n\nWhile the linear transformations are the same across different positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.\n\n3.4 Embeddings and Softmax\n\nSimilarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-mation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.\n\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Model Architecture",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "3 Model Architecture"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P5_C21",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P5_C20",
+     "DOC_bdfaa68d8984f0dc_P6_C24"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P5_E16",
+     "DOC_bdfaa68d8984f0dc_P5_E17",
+     "DOC_bdfaa68d8984f0dc_P5_E18",
+     "DOC_bdfaa68d8984f0dc_P5_E19",
+     "DOC_bdfaa68d8984f0dc_P5_E20",
+     "DOC_bdfaa68d8984f0dc_P5_E21",
+     "DOC_bdfaa68d8984f0dc_P5_E22",
+     "DOC_bdfaa68d8984f0dc_P6_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 8,
+    "dense_score": 0.6751918792724609,
+    "bm25_rank": 12,
+    "bm25_score": 9.490699401605111,
+    "rrf_rank": 7,
+    "rrf_score": 0.028594771241830064,
+    "rerank_rank": 4,
+    "rerank_score": -1.1036509275436401,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:48:21.140695Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_f90c6c64271b4ae3_a2a228ac07ff",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      101.68938446044922,
+      503.996826171875,
+      122.57608032226562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E1",
+     "char_start": 0,
+     "char_end": 189
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      186.94000244140625,
+      145.8188018798828,
+      410.9222717285156,
+      158.40057373046875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E2",
+     "char_start": 191,
+     "char_end": 241
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      224.4970245361328,
+      161.95582580566406,
+      358.449462890625,
+      175.86456298828125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E3",
+     "char_start": 243,
+     "char_end": 271
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      381.9560241699219,
+      162.62989807128906,
+      418.9743347167969,
+      176.8326416015625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E4",
+     "char_start": 273,
+     "char_end": 282
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      412.8830261230469,
+      164.4070281982422,
+      425.0614929199219,
+      176.8326416015625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E5",
+     "char_start": 284,
+     "char_end": 287
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      350.7890319824219,
+      162.62989807128906,
+      390.0348815917969,
+      177.1466064453125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E6",
+     "char_start": 289,
+     "char_end": 297
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      107.53199768066406,
+      203.0707550048828,
+      302.9634094238281,
+      215.69085693359375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E7",
+     "char_start": 299,
+     "char_end": 347
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      369.2380065917969,
+      203.3453826904297,
+      450.17230224609375,
+      217.424560546875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E8",
+     "char_start": 349,
+     "char_end": 367
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      295.3039855957031,
+      203.34544372558594,
+      377.3168640136719,
+      217.60858154296875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E9",
+     "char_start": 369,
+     "char_end": 387
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      203.3453826904297,
+      502.823486328125,
+      227.94705200195312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E10",
+     "char_start": 389,
+     "char_end": 424
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      234.1418914794922,
+      504.0021057128906,
+      266.1540832519531
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E11",
+     "char_start": 426,
+     "char_end": 683
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      108.0,
+      280.27252197265625,
+      302.8584899902344,
+      290.235107421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E12",
+     "char_start": 685,
+     "char_end": 729
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      107.69100189208984,
+      299.41748046875,
+      372.6064453125,
+      309.3800964355469
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E13",
+     "char_start": 731,
+     "char_end": 797
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      135.39700317382812,
+      320.186279296875,
+      505.2421569824219,
+      373.861083984375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E14",
+     "char_start": 799,
+     "char_end": 1163
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      135.39700317382812,
+      379.6593017578125,
+      504.00323486328125,
+      422.424072265625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E15",
+     "char_start": 1165,
+     "char_end": 1456
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.\n\nMultiHead(Q, K, V ) = Concat(head1, ..., headh)W O\n\nwhere headi = Attention(QW Q\n\ni , V W V\n\ni )\n\ni , KW K\n\nWhere the projections are parameter matrices W Q\n\ni ∈Rdmodel×dk, W V\n\ni ∈Rdmodel×dk, W K\n\ni ∈Rdmodel×dv and W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\n\n3.2.3 Applications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9].\n\n• The encoder contains self-attention layers. In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder. Each position in the encoder can attend to all positions in the previous layer of the encoder.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Model Architecture",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "3 Model Architecture"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P4_C18",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P4_C19",
+     "DOC_bdfaa68d8984f0dc_P5_C22"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P5_E1",
+     "DOC_bdfaa68d8984f0dc_P5_E2",
+     "DOC_bdfaa68d8984f0dc_P5_E3",
+     "DOC_bdfaa68d8984f0dc_P5_E4",
+     "DOC_bdfaa68d8984f0dc_P5_E5",
+     "DOC_bdfaa68d8984f0dc_P5_E6",
+     "DOC_bdfaa68d8984f0dc_P5_E7",
+     "DOC_bdfaa68d8984f0dc_P5_E8",
+     "DOC_bdfaa68d8984f0dc_P5_E9",
+     "DOC_bdfaa68d8984f0dc_P5_E10",
+     "DOC_bdfaa68d8984f0dc_P5_E11",
+     "DOC_bdfaa68d8984f0dc_P5_E12",
+     "DOC_bdfaa68d8984f0dc_P5_E13",
+     "DOC_bdfaa68d8984f0dc_P5_E14",
+     "DOC_bdfaa68d8984f0dc_P5_E15"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 5,
+    "dense_score": 0.6895915269851685,
+    "bm25_rank": 3,
+    "bm25_score": 12.752184199863791,
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "rerank_rank": 5,
+    "rerank_score": -1.6819225549697876,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:48:21.141128Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+    "rank": 1,
+    "score": 0.7590659856796265
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 2,
+    "score": 0.7166129350662231
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+    "rank": 3,
+    "score": 0.7150279879570007
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 4,
+    "score": 0.6935148239135742
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+    "rank": 5,
+    "score": 0.6895915269851685
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P9_C46",
+    "rank": 6,
+    "score": 0.6827445030212402
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C28",
+    "rank": 7,
+    "score": 0.6820181012153625
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rank": 8,
+    "score": 0.6751918792724609
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 9,
+    "score": 0.6676914095878601
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P43_C216",
+    "rank": 10,
+    "score": 0.6669087409973145
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rank": 11,
+    "score": 0.6656111478805542
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 12,
+    "score": 0.6631736159324646
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P44_C224",
+    "rank": 13,
+    "score": 0.6594736576080322
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C29",
+    "rank": 14,
+    "score": 0.6567561030387878
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 15,
+    "score": 0.6564839482307434
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P15_C90",
+    "rank": 16,
+    "score": 0.6545953154563904
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 17,
+    "score": 0.6544314026832581
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 18,
+    "score": 0.6543852090835571
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C7",
+    "rank": 19,
+    "score": 0.6540446877479553
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C35",
+    "rank": 20,
+    "score": 0.6534349918365479
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+    "rank": 1,
+    "score": 20.73604628501095
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+    "rank": 2,
+    "score": 19.44073199491119
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+    "rank": 3,
+    "score": 12.752184199863791
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C29",
+    "rank": 4,
+    "score": 12.260663147240306
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 5,
+    "score": 12.21600322842268
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P67_C362",
+    "rank": 6,
+    "score": 11.926980442781854
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 7,
+    "score": 11.204604352576785
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C26",
+    "rank": 8,
+    "score": 11.111013375661669
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P57_C313",
+    "rank": 9,
+    "score": 10.402066283179712
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P66_C357",
+    "rank": 10,
+    "score": 9.870119351874076
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P60_C326",
+    "rank": 11,
+    "score": 9.784147986057246
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rank": 12,
+    "score": 9.490699401605111
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 13,
+    "score": 9.156142394335035
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P9_C43",
+    "rank": 14,
+    "score": 9.151966563978293
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P65_C355",
+    "rank": 15,
+    "score": 8.929685321267051
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rank": 16,
+    "score": 8.887207552787853
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C165",
+    "rank": 17,
+    "score": 8.82763502757223
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C28",
+    "rank": 18,
+    "score": 8.818225034971661
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P59_C321",
+    "rank": 19,
+    "score": 8.60384924956889
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C69",
+    "rank": 20,
+    "score": 8.539912700937558
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "ranks": {
+     "bm25": 1,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "ranks": {
+     "bm25": 2,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+    "rrf_rank": 3,
+    "rrf_score": 0.03125763125763126,
+    "ranks": {
+     "bm25": 3,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rrf_rank": 4,
+    "rrf_score": 0.03055037313432836,
+    "ranks": {
+     "bm25": 7,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rrf_rank": 5,
+    "rrf_score": 0.029273504273504274,
+    "ranks": {
+     "bm25": 5,
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C29",
+    "rrf_rank": 6,
+    "rrf_score": 0.029138513513513514,
+    "ranks": {
+     "bm25": 4,
+     "dense": 14
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rrf_rank": 7,
+    "rrf_score": 0.028594771241830064,
+    "ranks": {
+     "bm25": 12,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C28",
+    "rrf_rank": 8,
+    "rrf_score": 0.027745885954841176,
+    "ranks": {
+     "bm25": 18,
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rrf_rank": 9,
+    "rrf_score": 0.02651914295749912,
+    "ranks": {
+     "bm25": 13,
+     "dense": 18
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rrf_rank": 10,
+    "rrf_score": 0.016129032258064516,
+    "ranks": {
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P67_C362",
+    "rrf_rank": 11,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "bm25": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P9_C46",
+    "rrf_rank": 12,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C26",
+    "rrf_rank": 13,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P57_C313",
+    "rrf_rank": 14,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "bm25": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rrf_rank": 15,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P43_C216",
+    "rrf_rank": 16,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P66_C357",
+    "rrf_rank": 17,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P60_C326",
+    "rrf_rank": 18,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rrf_rank": 19,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P44_C224",
+    "rrf_rank": 20,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "dense": 13
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+    "rank": 1,
+    "score": 5.008352756500244
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+    "rank": 2,
+    "score": 2.230015754699707
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 3,
+    "score": -0.771409809589386
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rank": 4,
+    "score": -1.1036509275436401
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+    "rank": 5,
+    "score": -1.6819225549697876
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C26",
+    "rank": 6,
+    "score": -1.9868507385253906
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 7,
+    "score": -2.449268102645874
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 8,
+    "score": -2.9104108810424805
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 9,
+    "score": -3.664793014526367
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 10,
+    "score": -5.285495758056641
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P6_C28",
+    "rank": 11,
+    "score": -5.786707878112793
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C29",
+    "rank": 12,
+    "score": -6.202373027801514
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rank": 13,
+    "score": -8.112283706665039
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P9_C46",
+    "rank": 14,
+    "score": -8.71545124053955
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P43_C216",
+    "rank": 15,
+    "score": -8.961868286132812
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P44_C224",
+    "rank": 16,
+    "score": -9.137992858886719
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P66_C357",
+    "rank": 17,
+    "score": -11.450010299682617
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P60_C326",
+    "rank": 18,
+    "score": -11.461007118225098
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P67_C362",
+    "rank": 19,
+    "score": -11.477713584899902
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P57_C313",
+    "rank": 20,
+    "score": -11.481072425842285
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.029,
+   "bm25": 0.0249,
+   "rrf": 0.0001,
+   "rerank": 3.6053,
+   "total": 3.8291
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_717d1e09f96649cc",
+  "query_id": "Q_f90c6c64271b4ae3",
+  "question": "How many identical layers make up the Transformer's encoder stack?",
+  "answer_text": "The Transformer's encoder stack is composed of six identical layers.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_717d1e09f96649cc_CL0",
+    "answer_id": "ANS_717d1e09f96649cc",
+    "claim_index": 0,
+    "text": "The encoder is composed of a stack of N = 6 identical layers.",
+    "cited_evidence_ids": [
+     "EV_f90c6c64271b4ae3_d59fc64dae35"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [
+   "E2 has OCR text confidence 0.71, which may affect accuracy."
+  ],
+  "evidence_ids": [
+   "EV_f90c6c64271b4ae3_11ff23e8b1e6",
+   "EV_f90c6c64271b4ae3_d59fc64dae35",
+   "EV_f90c6c64271b4ae3_44c5c87809fb",
+   "EV_f90c6c64271b4ae3_a54c22af3ac1",
+   "EV_f90c6c64271b4ae3_a2a228ac07ff"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_f90c6c64271b4ae3_11ff23e8b1e6",
+   "E2": "EV_f90c6c64271b4ae3_d59fc64dae35",
+   "E3": "EV_f90c6c64271b4ae3_44c5c87809fb",
+   "E4": "EV_f90c6c64271b4ae3_a54c22af3ac1",
+   "E5": "EV_f90c6c64271b4ae3_a2a228ac07ff"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {
+   "EV_f90c6c64271b4ae3_11ff23e8b1e6": [
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.31",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 4,
+     "details": {}
+    }
+   ]
+  },
+  "warnings": [
+   {
+    "code": "NUMBER_NOT_VERBATIM",
+    "message": "answer text: 'six' does not occur verbatim in the evidence cited by the claims",
+    "severity": "warning",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "location": "answer",
+     "claim_id": null,
+     "token": "six",
+     "cited": [
+      "EV_f90c6c64271b4ae3_d59fc64dae35"
+     ]
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "a400c3b90cc2a13b15a03b8a09ee522d2dca0ce0d484dc7660d8d984d7d4e875",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 3047,
+      "prompt_cached_tokens": 2816,
+      "output_tokens": 190,
+      "estimated_prompt_tokens": 4453,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.008,
+       "eval": 0.282,
+       "total": 0.29
+      },
+      "latency_s": 0.392,
+      "attempts": 1,
+      "warnings": []
+     }
+    ]
+   },
+   "input_tokens": 3047,
+   "output_tokens": 190,
+   "generated_at": "2026-12-20T11:48:21.615295Z"
+  },
+  "timings_s": {
+   "llm_answer": 0.455,
+   "generation_total": 0.456
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_717d1e09f96649cc",
+   "query_id": "Q_f90c6c64271b4ae3",
+   "question": "How many identical layers make up the Transformer's encoder stack?",
+   "answer_text": "The Transformer's encoder stack is composed of six identical layers.",
+   "overall_status": "VERIFIED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_717d1e09f96649cc_CL0",
+     "answer_id": "ANS_717d1e09f96649cc",
+     "claim_index": 0,
+     "text": "The encoder is composed of a stack of N = 6 identical layers.",
+     "cited_evidence_ids": [
+      "EV_f90c6c64271b4ae3_d59fc64dae35"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_717d1e09f96649cc_CL0",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_f90c6c64271b4ae3_d59fc64dae35"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_11ff23e8b1e6"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.6090531235737144,
+        "neutral": 0.034847396708142075,
+        "contradiction": 0.3560994797181435
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_d59fc64dae35"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9913678495236583,
+        "neutral": 0.003774232826757887,
+        "contradiction": 0.004857917649583806
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_d59fc64dae35"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9950931124364946,
+        "neutral": 0.0039967014663679955,
+        "contradiction": 0.0009101860971374408
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_d59fc64dae35"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9937791379849737,
+        "neutral": 0.004822103380190156,
+        "contradiction": 0.001398758634836108
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_d59fc64dae35"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9904774561169772,
+        "neutral": 0.007338156557086175,
+        "contradiction": 0.002184387325936571
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_d59fc64dae35"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9893188585367917,
+        "neutral": 0.007762020541163693,
+        "contradiction": 0.0029191209220446185
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.019994391957065503,
+        "neutral": 0.9727046892841893,
+        "contradiction": 0.007300918758745198
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_a54c22af3ac1"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.044243888055769086,
+        "neutral": 0.8638434007132814,
+        "contradiction": 0.09191271123094956
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_f90c6c64271b4ae3_a2a228ac07ff"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.18764567375183105,
+        "neutral": 0.3619512915611267,
+        "contradiction": 0.45040303468704224
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 6.0,
+         "raw_text": "6",
+         "unit": null,
+         "evidence_id": "EV_f90c6c64271b4ae3_d59fc64dae35",
+         "page_num": 2,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 6.0,
+       "computed_unit": null,
+       "claimed_value": 6.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.5,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_717d1e09f96649cc_CL0_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_f90c6c64271b4ae3_11ff23e8b1e6: entailment=0.609, neutral=0.035, contradiction=0.356",
+      "NLI single EV_f90c6c64271b4ae3_d59fc64dae35: entailment=0.991, neutral=0.004, contradiction=0.005",
+      "NLI window EV_f90c6c64271b4ae3_d59fc64dae35: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_f90c6c64271b4ae3_d59fc64dae35: entailment=0.994, neutral=0.005, contradiction=0.001",
+      "NLI window EV_f90c6c64271b4ae3_d59fc64dae35: entailment=0.990, neutral=0.007, contradiction=0.002",
+      "NLI window EV_f90c6c64271b4ae3_d59fc64dae35: entailment=0.989, neutral=0.008, contradiction=0.003",
+      "NLI single EV_f90c6c64271b4ae3_44c5c87809fb: entailment=0.020, neutral=0.973, contradiction=0.007",
+      "NLI single EV_f90c6c64271b4ae3_a54c22af3ac1: entailment=0.044, neutral=0.864, contradiction=0.092",
+      "NLI single EV_f90c6c64271b4ae3_a2a228ac07ff: entailment=0.188, neutral=0.362, contradiction=0.450",
+      "numbers: '6': matched",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.995; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': 0.7067, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): score_reduction, qualification: extraction-quality factors {'ocr': 0.7852} applied to the uncalibrated score; supported, but the supporting evidence has extraction-quality warnings: OCR confidence 0.7067",
+      "FINAL: SUPPORTED (uncalibrated score 0.781)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_717d1e09f96649cc_CL0_CIT0",
+     "claim_id": "ANS_717d1e09f96649cc_CL0",
+     "evidence_id": "EV_f90c6c64271b4ae3_d59fc64dae35",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 3,
+     "bbox": [
+      107.64099884033203,
+      502.8299255371094,
+      505.6571960449219,
+      579.7415161132812
+     ],
+     "quoted_span": "Encoder: The encoder is composed of a stack of N = 6 identical layers",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:48:28.454900Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f90c6c64271b4ae3_11ff23e8b1e6",
+     "query_id": "Q_f90c6c64271b4ae3",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P3_C17",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 3,
+       "bbox": [
+        108.0,
+        591.4059448242188,
+        504.00146484375,
+        667.0530395507812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E14",
+       "char_start": 0,
+       "char_end": 685
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        108.0,
+        681.466552734375,
+        170.81419372558594,
+        691.4291381835938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E15",
+       "char_start": 687,
+       "char_end": 700
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        107.64099884033203,
+        701.5430297851562,
+        505.2488708496094,
+        722.4010620117188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E16",
+       "char_start": 702,
+       "char_end": 902
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        147.7830047607422,
+        71.19947814941406,
+        266.2183837890625,
+        81.16207885742188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E0",
+       "char_start": 904,
+       "char_end": 932
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        363.58599853515625,
+        71.19947814941406,
+        450.20074462890625,
+        81.16207885742188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E1",
+       "char_start": 934,
+       "char_end": 954
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        353.28000000000003,
+        144.0,
+        430.8,
+        166.32
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.8275,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E2",
+       "char_start": 956,
+       "char_end": 988
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        362.64,
+        200.39999999999998,
+        364.32,
+        202.8
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.31,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.31",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 4,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E3",
+       "char_start": 990,
+       "char_end": 991
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        274.3883056640625,
+        503.9972229003906,
+        295.3350830078125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E4",
+       "char_start": 993,
+       "char_end": 1126
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        317.2506103515625,
+        503.9951477050781,
+        338.0500793457031
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E5",
+       "char_start": 1128,
+       "char_end": 1263
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        108.0,
+        351.0565185546875,
+        263.8847961425781,
+        361.01910400390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E6",
+       "char_start": 1265,
+       "char_end": 1299
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        107.53199768066406,
+        369.7023010253906,
+        504.0005187988281,
+        412.4670715332031
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P4_E7",
+       "char_start": 1301,
+       "char_end": 1602
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.\n\n3.2 Attention\n\nAn attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum\n\nScaled Dot-Product Attention\n\nMulti-Head Attention\n\neel Scaled Dot-Product Attention\n\ny\n\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.\n\nof the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.\n\n3.2.1 Scaled Dot-Product Attention\n\nWe call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv. We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Model Architecture",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "3 Model Architecture"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P2_C15",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P2_C16",
+       "DOC_bdfaa68d8984f0dc_P4_C19"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P3_E14",
+       "DOC_bdfaa68d8984f0dc_P3_E15",
+       "DOC_bdfaa68d8984f0dc_P3_E16",
+       "DOC_bdfaa68d8984f0dc_P4_E0",
+       "DOC_bdfaa68d8984f0dc_P4_E1",
+       "DOC_bdfaa68d8984f0dc_P4_E2",
+       "DOC_bdfaa68d8984f0dc_P4_E3",
+       "DOC_bdfaa68d8984f0dc_P4_E4",
+       "DOC_bdfaa68d8984f0dc_P4_E5",
+       "DOC_bdfaa68d8984f0dc_P4_E6",
+       "DOC_bdfaa68d8984f0dc_P4_E7"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.7150279879570007,
+      "bm25_rank": 2,
+      "bm25_score": 19.44073199491119,
+      "rrf_rank": 2,
+      "rrf_score": 0.03200204813108039,
+      "rerank_rank": 1,
+      "rerank_score": 5.008352756500244,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:48:21.139715Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f90c6c64271b4ae3_d59fc64dae35",
+     "query_id": "Q_f90c6c64271b4ae3",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C16",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 2,
+       "bbox": [
+        108.0,
+        642.504150390625,
+        226.09344482421875,
+        654.4593505859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P2_E10",
+       "char_start": 0,
+       "char_end": 20
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        108.0,
+        668.8084716796875,
+        505.7431640625,
+        722.4070434570312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P2_E11",
+       "char_start": 22,
+       "char_end": 504
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        322.08,
+        73.2,
+        367.44,
+        90.48
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.95,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E0",
+       "char_start": 506,
+       "char_end": 526
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        324.24,
+        147.12,
+        364.79999999999995,
+        198.0
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9413,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E1",
+       "char_start": 528,
+       "char_end": 562
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        246.24,
+        200.4,
+        286.8,
+        206.16
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9267,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E2",
+       "char_start": 564,
+       "char_end": 574
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        327.12,
+        204.72,
+        362.4,
+        220.56
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.7067,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E3",
+       "char_start": 576,
+       "char_end": 597
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        197.04,
+        245.04,
+        364.79999999999995,
+        317.76
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.7467,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E4",
+       "char_start": 599,
+       "char_end": 701
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        216.0,
+        310.32,
+        414.72,
+        325.2
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.89,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E5",
+       "char_start": 703,
+       "char_end": 722
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        216.48,
+        317.03999999999996,
+        414.24,
+        344.15999999999997
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.8467,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E6",
+       "char_start": 724,
+       "char_end": 757
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        197.04,
+        322.08,
+        215.76,
+        328.56
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.92,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E7",
+       "char_start": 759,
+       "char_end": 763
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        248.4,
+        345.59999999999997,
+        363.12,
+        352.56
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.96,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E8",
+       "char_start": 765,
+       "char_end": 784
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        255.6,
+        374.64,
+        368.64,
+        393.59999999999997
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9575,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E9",
+       "char_start": 786,
+       "char_end": 816
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        210.01100158691406,
+        404.7454528808594,
+        401.99029541015625,
+        414.70806884765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E10",
+       "char_start": 818,
+       "char_end": 865
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        107.69100189208984,
+        436.75225830078125,
+        505.2474670410156,
+        468.57806396484375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E11",
+       "char_start": 867,
+       "char_end": 1080
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        108.0,
+        482.99151611328125,
+        253.005615234375,
+        492.9541015625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E12",
+       "char_start": 1082,
+       "char_end": 1112
+      },
+      {
+       "page_num": 3,
+       "bbox": [
+        107.64099884033203,
+        502.8299255371094,
+        505.6571960449219,
+        579.7415161132812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P3_E13",
+       "char_start": 1114,
+       "char_end": 1743
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "3 Model Architecture\n\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence of continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.\n\nOutput Probabilities\n\nAdd & Norm Feed Forward Add & Norm\n\nAdd & Norm\n\nMulti- Head Attention\n\nNx Add & Norm L Add & Norm _) Add & Norm Masked Multi- Head Multi-Head Attention Attention SE SE Posit\n\nional A) Positional\n\nding GS OLY Encoding Input Output\n\nEnco\n\nEmbedding Embedding\n\nInputs Outputs (shifted right)\n\nFigure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.\n\n3.1 Encoder and Decoder Stacks\n\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Model Architecture",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "3 Model Architecture"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P2_C15",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P2_C14",
+       "DOC_bdfaa68d8984f0dc_P3_C17"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P2_E10",
+       "DOC_bdfaa68d8984f0dc_P2_E11",
+       "DOC_bdfaa68d8984f0dc_P3_E0",
+       "DOC_bdfaa68d8984f0dc_P3_E1",
+       "DOC_bdfaa68d8984f0dc_P3_E2",
+       "DOC_bdfaa68d8984f0dc_P3_E3",
+       "DOC_bdfaa68d8984f0dc_P3_E4",
+       "DOC_bdfaa68d8984f0dc_P3_E5",
+       "DOC_bdfaa68d8984f0dc_P3_E6",
+       "DOC_bdfaa68d8984f0dc_P3_E7",
+       "DOC_bdfaa68d8984f0dc_P3_E8",
+       "DOC_bdfaa68d8984f0dc_P3_E9",
+       "DOC_bdfaa68d8984f0dc_P3_E10",
+       "DOC_bdfaa68d8984f0dc_P3_E11",
+       "DOC_bdfaa68d8984f0dc_P3_E12",
+       "DOC_bdfaa68d8984f0dc_P3_E13"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.7590659856796265,
+      "bm25_rank": 1,
+      "bm25_score": 20.73604628501095,
+      "rrf_rank": 1,
+      "rrf_score": 0.03278688524590164,
+      "rerank_rank": 2,
+      "rerank_score": 2.230015754699707,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:48:21.140202Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f90c6c64271b4ae3_44c5c87809fb",
+     "query_id": "Q_f90c6c64271b4ae3",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        364.8211669921875,
+        183.06671142578125,
+        376.7763671875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+       "char_start": 0,
+       "char_end": 12
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        389.0989074707031,
+        503.99725341796875,
+        420.8870849609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+       "char_start": 14,
+       "char_end": 241
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        427.23828125,
+        503.99761962890625,
+        470.0030822753906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+       "char_start": 243,
+       "char_end": 586
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.53199768066406,
+        476.443603515625,
+        505.6082458496094,
+        519.0997924804688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+       "char_start": 588,
+       "char_end": 991
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.69100189208984,
+        525.46923828125,
+        505.0701599121094,
+        546.6641235351562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+       "char_start": 993,
+       "char_end": 1104
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        558.951416015625,
+        504.00262451171875,
+        579.9900512695312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+       "char_start": 1106,
+       "char_end": 1234
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "7 Conclusion",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "7 Conclusion"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P10_C47",
+       "DOC_bdfaa68d8984f0dc_P10_C51"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P10_E4",
+       "DOC_bdfaa68d8984f0dc_P10_E5",
+       "DOC_bdfaa68d8984f0dc_P10_E6",
+       "DOC_bdfaa68d8984f0dc_P10_E7",
+       "DOC_bdfaa68d8984f0dc_P10_E8",
+       "DOC_bdfaa68d8984f0dc_P10_E9"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 4,
+      "dense_score": 0.6935148239135742,
+      "bm25_rank": 7,
+      "bm25_score": 11.204604352576785,
+      "rrf_rank": 4,
+      "rrf_score": 0.03055037313432836,
+      "rerank_rank": 3,
+      "rerank_score": -0.771409809589386,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:48:21.140430Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f90c6c64271b4ae3_a54c22af3ac1",
+     "query_id": "Q_f90c6c64271b4ae3",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 5,
+       "bbox": [
+        135.39700317382812,
+        428.2974548339844,
+        504.00311279296875,
+        481.8960876464844
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E16",
+       "char_start": 0,
+       "char_end": 445
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        497.36053466796875,
+        292.8659973144531,
+        507.3231201171875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E17",
+       "char_start": 447,
+       "char_end": 486
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        517.7752685546875,
+        504.3429260253906,
+        549.6310424804688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E18",
+       "char_start": 488,
+       "char_end": 760
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        226.9010009765625,
+        568.1478881835938,
+        504.6673583984375,
+        579.6044921875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E19",
+       "char_start": 762,
+       "char_end": 798
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        107.53199768066406,
+        590.2403564453125,
+        505.74517822265625,
+        634.1185302734375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E20",
+       "char_start": 800,
+       "char_end": 1105
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        107.99999237060547,
+        648.3185424804688,
+        240.0242919921875,
+        658.2811279296875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E21",
+       "char_start": 1107,
+       "char_end": 1133
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        668.7332763671875,
+        505.74383544921875,
+        723.178955078125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E22",
+       "char_start": 1135,
+       "char_end": 1632
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        107.69100189208984,
+        71.2754135131836,
+        504.0035705566406,
+        102.98007202148438
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P6_E0",
+       "char_start": 1634,
+       "char_end": 1919
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "• Similarly, self-attention layers in the decoder allow each position in the decoder to attend to all positions in the decoder up to and including that position. We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections. See Figure 2.\n\n3.3 Position-wise Feed-Forward Networks\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.\n\nFFN(x) = max(0, xW1 + b1)W2 + b2 (2)\n\nWhile the linear transformations are the same across different positions, they use different parameters from layer to layer. Another way of describing this is as two convolutions with kernel size 1. The dimensionality of input and output is dmodel = 512, and the inner-layer has dimensionality dff = 2048.\n\n3.4 Embeddings and Softmax\n\nSimilarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor-mation and softmax function to convert the decoder output to predicted next-token probabilities. In our model, we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation, similar to [30]. In the embedding layers, we multiply those weights by √dmodel.\n\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Model Architecture",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "3 Model Architecture"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P5_C21",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P5_C20",
+       "DOC_bdfaa68d8984f0dc_P6_C24"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P5_E16",
+       "DOC_bdfaa68d8984f0dc_P5_E17",
+       "DOC_bdfaa68d8984f0dc_P5_E18",
+       "DOC_bdfaa68d8984f0dc_P5_E19",
+       "DOC_bdfaa68d8984f0dc_P5_E20",
+       "DOC_bdfaa68d8984f0dc_P5_E21",
+       "DOC_bdfaa68d8984f0dc_P5_E22",
+       "DOC_bdfaa68d8984f0dc_P6_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 8,
+      "dense_score": 0.6751918792724609,
+      "bm25_rank": 12,
+      "bm25_score": 9.490699401605111,
+      "rrf_rank": 7,
+      "rrf_score": 0.028594771241830064,
+      "rerank_rank": 4,
+      "rerank_score": -1.1036509275436401,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:48:21.140695Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_f90c6c64271b4ae3_a2a228ac07ff",
+     "query_id": "Q_f90c6c64271b4ae3",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C20",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        101.68938446044922,
+        503.996826171875,
+        122.57608032226562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E1",
+       "char_start": 0,
+       "char_end": 189
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        186.94000244140625,
+        145.8188018798828,
+        410.9222717285156,
+        158.40057373046875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E2",
+       "char_start": 191,
+       "char_end": 241
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        224.4970245361328,
+        161.95582580566406,
+        358.449462890625,
+        175.86456298828125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E3",
+       "char_start": 243,
+       "char_end": 271
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        381.9560241699219,
+        162.62989807128906,
+        418.9743347167969,
+        176.8326416015625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E4",
+       "char_start": 273,
+       "char_end": 282
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        412.8830261230469,
+        164.4070281982422,
+        425.0614929199219,
+        176.8326416015625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E5",
+       "char_start": 284,
+       "char_end": 287
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        350.7890319824219,
+        162.62989807128906,
+        390.0348815917969,
+        177.1466064453125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E6",
+       "char_start": 289,
+       "char_end": 297
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        107.53199768066406,
+        203.0707550048828,
+        302.9634094238281,
+        215.69085693359375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E7",
+       "char_start": 299,
+       "char_end": 347
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        369.2380065917969,
+        203.3453826904297,
+        450.17230224609375,
+        217.424560546875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E8",
+       "char_start": 349,
+       "char_end": 367
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        295.3039855957031,
+        203.34544372558594,
+        377.3168640136719,
+        217.60858154296875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E9",
+       "char_start": 369,
+       "char_end": 387
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        203.3453826904297,
+        502.823486328125,
+        227.94705200195312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E10",
+       "char_start": 389,
+       "char_end": 424
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        234.1418914794922,
+        504.0021057128906,
+        266.1540832519531
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E11",
+       "char_start": 426,
+       "char_end": 683
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        108.0,
+        280.27252197265625,
+        302.8584899902344,
+        290.235107421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E12",
+       "char_start": 685,
+       "char_end": 729
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        107.69100189208984,
+        299.41748046875,
+        372.6064453125,
+        309.3800964355469
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E13",
+       "char_start": 731,
+       "char_end": 797
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        135.39700317382812,
+        320.186279296875,
+        505.2421569824219,
+        373.861083984375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E14",
+       "char_start": 799,
+       "char_end": 1163
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        135.39700317382812,
+        379.6593017578125,
+        504.00323486328125,
+        422.424072265625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P5_E15",
+       "char_start": 1165,
+       "char_end": 1456
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.\n\nMultiHead(Q, K, V ) = Concat(head1, ..., headh)W O\n\nwhere headi = Attention(QW Q\n\ni , V W V\n\ni )\n\ni , KW K\n\nWhere the projections are parameter matrices W Q\n\ni ∈Rdmodel×dk, W V\n\ni ∈Rdmodel×dk, W K\n\ni ∈Rdmodel×dv and W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\n\n3.2.3 Applications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9].\n\n• The encoder contains self-attention layers. In a self-attention layer all of the keys, values and queries come from the same place, in this case, the output of the previous layer in the encoder. Each position in the encoder can attend to all positions in the previous layer of the encoder.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Model Architecture",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "3 Model Architecture"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P4_C18",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P4_C19",
+       "DOC_bdfaa68d8984f0dc_P5_C22"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P5_E1",
+       "DOC_bdfaa68d8984f0dc_P5_E2",
+       "DOC_bdfaa68d8984f0dc_P5_E3",
+       "DOC_bdfaa68d8984f0dc_P5_E4",
+       "DOC_bdfaa68d8984f0dc_P5_E5",
+       "DOC_bdfaa68d8984f0dc_P5_E6",
+       "DOC_bdfaa68d8984f0dc_P5_E7",
+       "DOC_bdfaa68d8984f0dc_P5_E8",
+       "DOC_bdfaa68d8984f0dc_P5_E9",
+       "DOC_bdfaa68d8984f0dc_P5_E10",
+       "DOC_bdfaa68d8984f0dc_P5_E11",
+       "DOC_bdfaa68d8984f0dc_P5_E12",
+       "DOC_bdfaa68d8984f0dc_P5_E13",
+       "DOC_bdfaa68d8984f0dc_P5_E14",
+       "DOC_bdfaa68d8984f0dc_P5_E15"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 5,
+      "dense_score": 0.6895915269851685,
+      "bm25_rank": 3,
+      "bm25_score": 12.752184199863791,
+      "rrf_rank": 3,
+      "rrf_score": 0.03125763125763126,
+      "rerank_rank": 5,
+      "rerank_score": -1.6819225549697876,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:48:21.141128Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "NUMBER_NOT_VERBATIM",
+     "message": "answer text: 'six' does not occur verbatim in the evidence cited by the claims",
+     "severity": "warning",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "location": "answer",
+      "claim_id": null,
+      "token": "six",
+      "cited": [
+       "EV_f90c6c64271b4ae3_d59fc64dae35"
+      ]
+     }
+    },
+    {
+     "code": "CLAIM_QUALIFIED_BY_EXTRACTION_QUALITY",
+     "message": "claim ANS_717d1e09f96649cc_CL0 is supported, but by evidence with extraction-quality warnings",
+     "severity": "info",
+     "component": "verification",
+     "page_num": null,
+     "details": {
+      "claim_id": "ANS_717d1e09f96649cc_CL0",
+      "codes": [],
+      "ocr_confidence_min": 0.7067
+     }
+    },
+    {
+     "code": "ANSWER_TEXT_FLAGGED",
+     "message": "the answer text has 1 number/unit flag(s) from Phase 5; claims are verified individually, the answer text is shown as generated",
+     "severity": "info",
+     "component": "verification",
+     "page_num": null,
+     "details": {}
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "a400c3b90cc2a13b15a03b8a09ee522d2dca0ce0d484dc7660d8d984d7d4e875",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 3047,
+       "prompt_cached_tokens": 2816,
+       "output_tokens": 190,
+       "estimated_prompt_tokens": 4453,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.008,
+        "eval": 0.282,
+        "total": 0.29
+       },
+       "latency_s": 0.392,
+       "attempts": 1,
+       "warnings": []
+      }
+     ]
+    },
+    "input_tokens": 3047,
+    "output_tokens": 190,
+    "generated_at": "2026-12-20T11:48:21.615295Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 0.455,
+    "generation_total": 0.456,
+    "verify_nli": 6.774,
+    "verify_claims": 0.008,
+    "verification_total": 6.788,
+    "retrieval": 3.836
+   },
+   "created_at": "2026-12-20T11:48:28.455169Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_717d1e09f96649cc_CL0",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [
+     "score_reduction",
+     "qualification"
+    ],
+    "quality_reasons": [
+     "extraction-quality factors {'ocr': 0.7852} applied to the uncalibrated score",
+     "supported, but the supporting evidence has extraction-quality warnings: OCR confidence 0.7067"
+    ],
+    "quality": {
+     "ocr_confidence_min": 0.7067,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9951,
+    "score": 0.7814,
+    "score_factors": {
+     "base": 0.9951,
+     "ocr": 0.7852
+    },
+    "nli_cpu_seconds": 7.733,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.7814,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 9,
+   "truncated_pairs": 0,
+   "cpu_seconds": 7.733,
+   "wall_seconds": 3.879,
+   "cpu_seconds_per_claim": 7.733
+  },
+  "timings_s": {
+   "nli": 6.774,
+   "claims": 0.008,
+   "verification_total": 6.788
+  }
+ },
+ "finished_at": "2026-12-20T11:48:28+00:00"
+}

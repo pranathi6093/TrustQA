@@ -1,0 +1,359 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q49",
+ "question": "Why was Llama 2 34B released only for commercial use?",
+ "category": "insufficient_evidence",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.557,
+  "generation": 7.592,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:04:24+00:00"
+ },
+ "view": {
+  "question_id": "Q49",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_013580ea89dd411d_9eb427ac9b6a",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     35
+    ],
+    "bboxes": {
+     "35": [
+      [
+       72.0,
+       73.99293518066406,
+       540.004150390625,
+       116.68252563476562
+      ],
+      [
+       71.50199890136719,
+       123.10792541503906,
+       540.0038452148438,
+       154.88949584960938
+      ],
+      [
+       72.0,
+       161.3148956298828,
+       540.0030517578125,
+       184.19175720214844
+      ],
+      [
+       72.0,
+       199.48867797851562,
+       227.98439025878906,
+       209.45127868652344
+      ],
+      [
+       71.70099639892578,
+       219.12391662597656,
+       543.6808471679688,
+       261.8145446777344
+      ],
+      [
+       71.50199890136719,
+       268.23992919921875,
+       540.004150390625,
+       310.9305114746094
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_013580ea89dd411d_5a016eb1e126",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       95.41195678710938,
+       425.0829162597656,
+       540.1961059570312,
+       479.91851806640625
+      ],
+      [
+       95.41199493408203,
+       496.0888977050781,
+       540.0007934570312,
+       516.9605102539062
+      ],
+      [
+       71.50199890136719,
+       532.9909057617188,
+       541.249267578125,
+       609.7625122070312
+      ],
+      [
+       71.54199981689453,
+       616.1889038085938,
+       540.3876342773438,
+       647.969482421875
+      ],
+      [
+       85.68099975585938,
+       678.931884765625,
+       444.6431884765625,
+       711.7095947265625
+      ],
+      [
+       87.18699645996094,
+       711.4088745117188,
+       282.9259948730469,
+       722.3895874023438
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_013580ea89dd411d_ff9c9e8bde40",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": {
+     "77": [
+      [
+       127.37858581542969,
+       598.5484008789062,
+       477.3055725097656,
+       660.9341430664062
+      ],
+      [
+       228.95399475097656,
+       669.6326904296875,
+       382.7176513671875,
+       679.5952758789062
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_013580ea89dd411d_84038e6b7c7c",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": {
+     "77": [
+      [
+       127.6237564086914,
+       128.5933074951172,
+       487.7791748046875,
+       593.7752075195312
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_013580ea89dd411d_663f56fa999f",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       283.75799560546875,
+       338.20916748046875,
+       328.2432861328125,
+       350.16436767578125
+      ],
+      [
+       143.3669891357422,
+       365.8153076171875,
+       469.38153076171875,
+       485.19207763671875
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The 34B variant was not released for research because Meta lacked sufficient time to thoroughly red‑team it and ensure safety, so they limited its release to commercial use only.",
+  "answer_delivered": "The 34B variant was not released for research because Meta lacked sufficient time to thoroughly red‑team it and ensure safety, so they limited its release to commercial use only.",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+    "text": "Meta delayed the release of the 34B model due to a lack of time to sufficiently red‑team it.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_013580ea89dd411d_5a016eb1e126"
+    ]
+   },
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+    "text": "The release strategy emphasizes safety and responsible use, restricting models to commercial use when safety testing is incomplete.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_013580ea89dd411d_9eb427ac9b6a"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+    "evidence_id": "EV_013580ea89dd411d_5a016eb1e126",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": [
+     [
+      95.41195678710938,
+      425.0829162597656,
+      540.1961059570312,
+      479.91851806640625
+     ],
+     [
+      95.41199493408203,
+      496.0888977050781,
+      540.0007934570312,
+      516.9605102539062
+     ],
+     [
+      71.50199890136719,
+      532.9909057617188,
+      541.249267578125,
+      609.7625122070312
+     ],
+     [
+      71.54199981689453,
+      616.1889038085938,
+      540.3876342773438,
+      647.969482421875
+     ],
+     [
+      85.68099975585938,
+      678.931884765625,
+      444.6431884765625,
+      711.7095947265625
+     ],
+     [
+      87.18699645996094,
+      711.4088745117188,
+      282.9259948730469,
+      722.3895874023438
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+    "evidence_id": "EV_013580ea89dd411d_9eb427ac9b6a",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     35
+    ],
+    "bboxes": [
+     [
+      72.0,
+      73.99293518066406,
+      540.004150390625,
+      116.68252563476562
+     ],
+     [
+      71.50199890136719,
+      123.10792541503906,
+      540.0038452148438,
+      154.88949584960938
+     ],
+     [
+      72.0,
+      161.3148956298828,
+      540.0030517578125,
+      184.19175720214844
+     ],
+     [
+      72.0,
+      199.48867797851562,
+      227.98439025878906,
+      209.45127868652344
+     ],
+     [
+      71.70099639892578,
+      219.12391662597656,
+      543.6808471679688,
+      261.8145446777344
+     ],
+     [
+      71.50199890136719,
+      268.23992919921875,
+      540.004150390625,
+      310.9305114746094
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.557,
+   "generation": 7.592,
+   "verification": 9.329,
+   "total_this_attempt": 18.489
+  },
+  "input_tokens": 2789,
+  "output_tokens": 227,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

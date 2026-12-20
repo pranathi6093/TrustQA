@@ -1,0 +1,389 @@
+{
+ "variant": "live_demo",
+ "kind": "full",
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "overrides": {},
+ "numbers": true,
+ "derive": null,
+ "base": null,
+ "comparable": {
+  "project": {
+   "name": "trustqa",
+   "seed": 42,
+   "deterministic": true
+  },
+  "limits": {
+   "max_upload_mb": 50,
+   "max_pages_per_pdf": 100,
+   "max_concurrent_jobs": 1,
+   "parse_timeout_s": 1800,
+   "ocr_page_timeout_s": 120,
+   "model_load_timeout_s": 600,
+   "llm_timeout_s": 120,
+   "llm_max_retries": 8,
+   "max_loaded_models": 3,
+   "cleanup_temp_files": true,
+   "free_verifier_for_processing": true,
+   "torch_threads": 2
+  },
+  "ocr": {
+   "tesseract_cmd": null,
+   "languages": "eng",
+   "render_dpi": 300,
+   "psm": null,
+   "min_word_confidence": 60.0,
+   "low_page_confidence": 0.7
+  },
+  "ingestion": {
+   "parser": "pymupdf",
+   "fallback_to_pymupdf": true,
+   "copy_uploads": true,
+   "docling": {
+    "do_ocr": true,
+    "ocr_engine": "tesseract_cli",
+    "do_table_structure": true,
+    "num_threads": 6,
+    "artifacts_path": null
+   },
+   "classification": {
+    "min_native_chars": 30,
+    "max_replacement_char_ratio": 0.02,
+    "max_garbage_token_ratio": 0.35,
+    "min_printable_ratio": 0.9,
+    "high_image_coverage": 0.6,
+    "low_image_coverage": 0.15,
+    "min_ocr_region_area_ratio": 0.02,
+    "max_native_words_in_ocr_region": 3,
+    "blank_ink_ratio": 0.002,
+    "reocr_embedded_text_layers": false
+   },
+   "tables": {
+    "merge_multipage": true,
+    "continuation_edge_fraction": 0.25,
+    "number_locale": "auto",
+    "numeric_column_min_fraction": 0.5
+   },
+   "quality": {
+    "min_parser_text_overlap": 0.6
+   }
+  },
+  "chunking": {
+   "min_chunk_tokens": 300,
+   "max_chunk_tokens": 800,
+   "overlap_tokens": 80,
+   "tokenizer_id": "BAAI/bge-small-en-v1.5",
+   "tokenizer_revision": null,
+   "model_max_input_tokens": 512,
+   "reserved_query_tokens": 64,
+   "child_budget_tokenizers": [
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   ],
+   "allow_approximate_tokenizer": true,
+   "allow_tokenizer_download": true,
+   "exclude_furniture": true,
+   "drop_repeated_boilerplate": true,
+   "boilerplate_min_pages": 3,
+   "boilerplate_min_page_fraction": 0.5,
+   "boilerplate_max_chars": 120
+  },
+  "retrieval": {
+   "dense_top_k": 20,
+   "bm25_top_k": 20,
+   "rrf_top_k": 20,
+   "reranker_top_k": 5,
+   "rrf_k": 60,
+   "use_dense": true,
+   "use_bm25": true,
+   "use_reranker": true,
+   "bm25_k1": 1.5,
+   "bm25_b": 0.75,
+   "index_section_path": false,
+   "check_stale_on_query": true,
+   "keep_previous_builds": 1
+  },
+  "models": {
+   "device": "cpu",
+   "allow_download": true,
+   "embedding": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": null,
+    "batch_size": 32,
+    "half_embeddings": false,
+    "normalize_embeddings": true,
+    "query_prompt": "Represent this sentence for searching relevant passages: "
+   },
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": null,
+    "batch_size": 16,
+    "half_embeddings": false
+   },
+   "nli": {
+    "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": null,
+    "batch_size": 2,
+    "half_embeddings": true
+   }
+  },
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "model_digest": null,
+   "base_url": "https://api.groq.com/openai/v1",
+   "api_key_env": "GROQ_API_KEY",
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 8192,
+   "max_output_tokens": 2048,
+   "prompt_version": "v2",
+   "keep_alive": "5m",
+   "unload_after_generation": false,
+   "model_ram_gb": null,
+   "claim_decomposition": "inline",
+   "include_parent_context": false,
+   "truncation_margin_tokens": 64,
+   "use_cache": true,
+   "response_format": "json_schema",
+   "extra_body": {
+    "reasoning_effort": "low"
+   }
+  },
+  "verification": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "concatenate_premises": true,
+   "max_concatenated_premises": 3,
+   "sentence_windows": 4,
+   "check_uncited_evidence": true,
+   "uncited_nli_conflicts": false,
+   "numeric_text_support": "not_contradicted",
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "unload_retrieval_models": false,
+   "unload_nli_after": false,
+   "score_method": "uncalibrated-heuristic-v1"
+  },
+  "api": {
+   "host": "127.0.0.1",
+   "port": 8000,
+   "max_files_per_request": 10,
+   "max_queued_jobs": 20,
+   "job_history": 100,
+   "page_render_dpi": 110,
+   "max_render_dpi": 200,
+   "staging_max_age_hours": 24,
+   "private_uploads": true,
+   "private_upload_ttl_hours": 6.0
+  },
+  "ui": {
+   "api_base_url": "http://127.0.0.1:8000",
+   "poll_interval_s": 2.0,
+   "request_timeout_s": 30.0
+  },
+  "logging": {
+   "level": "INFO",
+   "json_format": false,
+   "to_file": false
+  }
+ },
+ "full": {
+  "project": {
+   "name": "trustqa",
+   "seed": 42,
+   "deterministic": true
+  },
+  "paths": {
+   "uploads_dir": "/home/runner/work/TrustQA/TrustQA/data/eval/workspaces/pymupdf-f4f2bbd018c5/uploads",
+   "extracted_dir": "/home/runner/work/TrustQA/TrustQA/data/eval/workspaces/pymupdf-f4f2bbd018c5/extracted",
+   "indexes_dir": "/home/runner/work/TrustQA/TrustQA/data/eval/workspaces/pymupdf-f4f2bbd018c5/indexes",
+   "logs_dir": "/home/runner/work/TrustQA/TrustQA/data/eval/workspaces/pymupdf-f4f2bbd018c5/logs",
+   "eval_dir": "/home/runner/work/TrustQA/TrustQA/data/eval",
+   "model_cache_dir": null,
+   "llm_cache_dir": "/home/runner/work/TrustQA/TrustQA/data/llm_cache"
+  },
+  "limits": {
+   "max_upload_mb": 50,
+   "max_pages_per_pdf": 100,
+   "max_concurrent_jobs": 1,
+   "parse_timeout_s": 1800,
+   "ocr_page_timeout_s": 120,
+   "model_load_timeout_s": 600,
+   "llm_timeout_s": 120,
+   "llm_max_retries": 8,
+   "max_loaded_models": 3,
+   "cleanup_temp_files": true,
+   "free_verifier_for_processing": true,
+   "torch_threads": 2
+  },
+  "ocr": {
+   "tesseract_cmd": null,
+   "languages": "eng",
+   "render_dpi": 300,
+   "psm": null,
+   "min_word_confidence": 60.0,
+   "low_page_confidence": 0.7
+  },
+  "ingestion": {
+   "parser": "pymupdf",
+   "fallback_to_pymupdf": true,
+   "copy_uploads": true,
+   "docling": {
+    "do_ocr": true,
+    "ocr_engine": "tesseract_cli",
+    "do_table_structure": true,
+    "num_threads": 6,
+    "artifacts_path": null
+   },
+   "classification": {
+    "min_native_chars": 30,
+    "max_replacement_char_ratio": 0.02,
+    "max_garbage_token_ratio": 0.35,
+    "min_printable_ratio": 0.9,
+    "high_image_coverage": 0.6,
+    "low_image_coverage": 0.15,
+    "min_ocr_region_area_ratio": 0.02,
+    "max_native_words_in_ocr_region": 3,
+    "blank_ink_ratio": 0.002,
+    "reocr_embedded_text_layers": false
+   },
+   "tables": {
+    "merge_multipage": true,
+    "continuation_edge_fraction": 0.25,
+    "number_locale": "auto",
+    "numeric_column_min_fraction": 0.5
+   },
+   "quality": {
+    "min_parser_text_overlap": 0.6
+   }
+  },
+  "chunking": {
+   "min_chunk_tokens": 300,
+   "max_chunk_tokens": 800,
+   "overlap_tokens": 80,
+   "tokenizer_id": "BAAI/bge-small-en-v1.5",
+   "tokenizer_revision": null,
+   "model_max_input_tokens": 512,
+   "reserved_query_tokens": 64,
+   "child_budget_tokenizers": [
+    "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+   ],
+   "allow_approximate_tokenizer": true,
+   "allow_tokenizer_download": true,
+   "exclude_furniture": true,
+   "drop_repeated_boilerplate": true,
+   "boilerplate_min_pages": 3,
+   "boilerplate_min_page_fraction": 0.5,
+   "boilerplate_max_chars": 120
+  },
+  "retrieval": {
+   "dense_top_k": 20,
+   "bm25_top_k": 20,
+   "rrf_top_k": 20,
+   "reranker_top_k": 5,
+   "rrf_k": 60,
+   "use_dense": true,
+   "use_bm25": true,
+   "use_reranker": true,
+   "bm25_k1": 1.5,
+   "bm25_b": 0.75,
+   "index_section_path": false,
+   "check_stale_on_query": true,
+   "keep_previous_builds": 1
+  },
+  "models": {
+   "device": "cpu",
+   "allow_download": true,
+   "embedding": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": null,
+    "batch_size": 32,
+    "half_embeddings": false,
+    "normalize_embeddings": true,
+    "query_prompt": "Represent this sentence for searching relevant passages: "
+   },
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": null,
+    "batch_size": 16,
+    "half_embeddings": false
+   },
+   "nli": {
+    "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": null,
+    "batch_size": 2,
+    "half_embeddings": true
+   }
+  },
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "model_digest": null,
+   "base_url": "https://api.groq.com/openai/v1",
+   "api_key_env": "GROQ_API_KEY",
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 8192,
+   "max_output_tokens": 2048,
+   "prompt_version": "v2",
+   "keep_alive": "5m",
+   "unload_after_generation": false,
+   "model_ram_gb": null,
+   "claim_decomposition": "inline",
+   "include_parent_context": false,
+   "truncation_margin_tokens": 64,
+   "use_cache": true,
+   "response_format": "json_schema",
+   "extra_body": {
+    "reasoning_effort": "low"
+   }
+  },
+  "verification": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "concatenate_premises": true,
+   "max_concatenated_premises": 3,
+   "sentence_windows": 4,
+   "check_uncited_evidence": true,
+   "uncited_nli_conflicts": false,
+   "numeric_text_support": "not_contradicted",
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "unload_retrieval_models": false,
+   "unload_nli_after": false,
+   "score_method": "uncalibrated-heuristic-v1"
+  },
+  "api": {
+   "host": "127.0.0.1",
+   "port": 8000,
+   "max_files_per_request": 10,
+   "max_queued_jobs": 20,
+   "job_history": 100,
+   "page_render_dpi": 110,
+   "max_render_dpi": 200,
+   "staging_max_age_hours": 24,
+   "private_uploads": true,
+   "private_upload_ttl_hours": 6.0
+  },
+  "ui": {
+   "api_base_url": "http://127.0.0.1:8000",
+   "poll_interval_s": 2.0,
+   "request_timeout_s": 30.0
+  },
+  "logging": {
+   "level": "INFO",
+   "json_format": false,
+   "to_file": false
+  }
+ }
+}

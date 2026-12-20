@@ -1,0 +1,245 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q22",
+ "question": "Which has the longer context length: Mistral 7B or Llama 2?",
+ "category": "multi_document",
+ "tags": [
+  "team:multi_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.632,
+  "generation": 13.507,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T11:55:11+00:00"
+ },
+ "view": {
+  "question_id": "Q22",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_e999eb505b7e4f87_f8977b1119db",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     47
+    ],
+    "bboxes": {
+     "47": [
+      [
+       71.69100189208984,
+       225.44593811035156,
+       541.7434692382812,
+       311.7715148925781
+      ],
+      [
+       71.54199981689453,
+       324.9299011230469,
+       541.2470092773438,
+       400.3475341796875
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_e999eb505b7e4f87_9b31b319d415",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     56
+    ],
+    "bboxes": {
+     "56": [
+      [
+       71.58200073242188,
+       207.46791076660156,
+       541.2484741210938,
+       293.7945251464844
+      ],
+      [
+       71.58200073242188,
+       300.21990966796875,
+       539.9993896484375,
+       332.0005187988281
+      ],
+      [
+       71.50199890136719,
+       338.4269104003906,
+       540.0040283203125,
+       381.11651611328125
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_e999eb505b7e4f87_663f56fa999f",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       283.75799560546875,
+       338.20916748046875,
+       328.2432861328125,
+       350.16436767578125
+      ],
+      [
+       143.3669891357422,
+       365.8153076171875,
+       469.38153076171875,
+       485.19207763671875
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_e999eb505b7e4f87_e0c67be33bae",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       108.0,
+       313.65045166015625,
+       497.3959655761719,
+       320.68792724609375
+      ],
+      [
+       107.7040023803711,
+       327.9936218261719,
+       504.00439453125,
+       347.0571594238281
+      ],
+      [
+       107.64099884033203,
+       380.94842529296875,
+       505.74432373046875,
+       445.6194763183594
+      ],
+      [
+       108.0,
+       451.9317932128906,
+       504.663330078125,
+       483.830078125
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_e999eb505b7e4f87_5a016eb1e126",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       95.41195678710938,
+       425.0829162597656,
+       540.1961059570312,
+       479.91851806640625
+      ],
+      [
+       95.41199493408203,
+       496.0888977050781,
+       540.0007934570312,
+       516.9605102539062
+      ],
+      [
+       71.50199890136719,
+       532.9909057617188,
+       541.249267578125,
+       609.7625122070312
+      ],
+      [
+       71.54199981689453,
+       616.1889038085938,
+       540.3876342773438,
+       647.969482421875
+      ],
+      [
+       85.68099975585938,
+       678.931884765625,
+       444.6431884765625,
+       711.7095947265625
+      ],
+      [
+       87.18699645996094,
+       711.4088745117188,
+       282.9259948730469,
+       722.3895874023438
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The provided evidence does not contain information about the context length of Mistral 7B, so it cannot determine which model has the longer context length.",
+  "answer_delivered": "",
+  "abstained": true,
+  "claims": [],
+  "citations": [],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.632,
+   "generation": 13.507,
+   "verification": 0.006,
+   "total_this_attempt": 15.153
+  },
+  "input_tokens": 2950,
+  "output_tokens": 156,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

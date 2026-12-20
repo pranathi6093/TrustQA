@@ -1,0 +1,349 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q39",
+ "question": "According to the Gemma report, by how many points does Gemma 7B beat Mistral 7B on MMLU?",
+ "category": "other",
+ "tags": [
+  "team:multi_hop"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.549,
+  "generation": 10.69,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:01:09+00:00"
+ },
+ "view": {
+  "question_id": "Q39",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_63c6f463ae194e72_dbf9b7ff84a0",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": {
+     "7": [
+      [
+       100.32198333740234,
+       90.41493225097656,
+       252.20762634277344,
+       220.1612091064453
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_63c6f463ae194e72_eb236073fedd",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     17
+    ],
+    "bboxes": {
+     "17": [
+      [
+       62.03499984741211,
+       304.4883117675781,
+       532.9179077148438,
+       329.1988525390625
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_63c6f463ae194e72_de55c889953d",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       304.7820129394531,
+       187.19326782226562,
+       534.6509399414062,
+       266.099853515625
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_63c6f463ae194e72_28f957d9b2d2",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       62.36199951171875,
+       274.11199951171875,
+       125.52599334716797,
+       287.06341552734375
+      ],
+      [
+       61.86000061035156,
+       300.709716796875,
+       291.90093994140625,
+       311.61883544921875
+      ],
+      [
+       305.1099853515625,
+       300.99969482421875,
+       534.7401733398438,
+       311.9088134765625
+      ],
+      [
+       62.36199951171875,
+       314.25872802734375,
+       290.17083740234375,
+       338.7168273925781
+      ],
+      [
+       62.36199951171875,
+       363.5080261230469,
+       217.55487060546875,
+       374.4171447753906
+      ],
+      [
+       304.2040100097656,
+       321.32373046875,
+       534.7327270507812,
+       427.07684326171875
+      ],
+      [
+       62.36199951171875,
+       385.5367431640625,
+       291.9002990722656,
+       450.6428527832031
+      ],
+      [
+       304.8370056152344,
+       429.71771240234375,
+       534.642822265625,
+       494.8228454589844
+      ],
+      [
+       304.8039855957031,
+       504.23773193359375,
+       534.6495971679688,
+       555.7948608398438
+      ],
+      [
+       61.97999954223633,
+       460.0577392578125,
+       291.89599609375,
+       606.4588012695312
+      ],
+      [
+       62.36199951171875,
+       631.2500610351562,
+       182.4929962158203,
+       642.1591186523438
+      ],
+      [
+       61.86000061035156,
+       653.2786865234375,
+       291.8958435058594,
+       664.1878051757812
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_63c6f463ae194e72_d9d8caa27038",
+    "doc_id": "DOC_d8f89e0a7e62c57e",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     6
+    ],
+    "bboxes": {
+     "6": [
+      [
+       62.03499984741211,
+       424.80029296875,
+       533.1013793945312,
+       476.60784912109375
+      ],
+      [
+       305.1099853515625,
+       500.647705078125,
+       533.9647827148438,
+       552.204833984375
+      ],
+      [
+       61.9370002746582,
+       500.647705078125,
+       291.89556884765625,
+       619.9508666992188
+      ],
+      [
+       62.36199951171875,
+       644.799072265625,
+       194.00213623046875,
+       655.7081298828125
+      ],
+      [
+       304.6839904785156,
+       557.6597290039062,
+       534.6512451171875,
+       721.56982421875
+      ],
+      [
+       305.1099853515625,
+       736.81884765625,
+       532.9158935546875,
+       758.644287109375
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "Gemma 7B beats Mistral 7B on MMLU by 0.4 points.",
+  "answer_delivered": "Gemma 7B beats Mistral 7B on MMLU by 0.4 points.",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL0",
+    "text": "Gemma 7B scores 64.6 on MMLU.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_63c6f463ae194e72_dbf9b7ff84a0"
+    ]
+   },
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL1",
+    "text": "Mistral 7B scores 64.2 on MMLU.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_63c6f463ae194e72_dbf9b7ff84a0"
+    ]
+   },
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL2",
+    "text": "The difference between Gemma 7B and Mistral 7B on MMLU is 0.4 points.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_63c6f463ae194e72_dbf9b7ff84a0"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL0",
+    "evidence_id": "EV_63c6f463ae194e72_dbf9b7ff84a0",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": [
+     [
+      100.32198333740234,
+      90.41493225097656,
+      252.20762634277344,
+      220.1612091064453
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL1",
+    "evidence_id": "EV_63c6f463ae194e72_dbf9b7ff84a0",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": [
+     [
+      100.32198333740234,
+      90.41493225097656,
+      252.20762634277344,
+      220.1612091064453
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_da87463729e14eb4_CL2",
+    "evidence_id": "EV_63c6f463ae194e72_dbf9b7ff84a0",
+    "filename": "gemma_2024.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": [
+     [
+      100.32198333740234,
+      90.41493225097656,
+      252.20762634277344,
+      220.1612091064453
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.549,
+   "generation": 10.69,
+   "verification": 9.367,
+   "total_this_attempt": 21.619
+  },
+  "input_tokens": 2608,
+  "output_tokens": 376,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

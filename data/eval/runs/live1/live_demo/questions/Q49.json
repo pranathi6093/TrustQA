@@ -1,0 +1,3148 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q49",
+ "question": "Why was Llama 2 34B released only for commercial use?",
+ "category": "insufficient_evidence",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.557,
+  "generation": 7.592,
+  "verification": 9.329,
+  "total_this_attempt": 18.489
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:06+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.78
+ ],
+ "query_id": "Q_013580ea89dd411d",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_013580ea89dd411d_9eb427ac9b6a",
+   "query_id": "Q_013580ea89dd411d",
+   "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 35,
+     "bbox": [
+      72.0,
+      73.99293518066406,
+      540.004150390625,
+      116.68252563476562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E0",
+     "char_start": 0,
+     "char_end": 383
+    },
+    {
+     "page_num": 35,
+     "bbox": [
+      71.50199890136719,
+      123.10792541503906,
+      540.0038452148438,
+      154.88949584960938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E1",
+     "char_start": 385,
+     "char_end": 672
+    },
+    {
+     "page_num": 35,
+     "bbox": [
+      72.0,
+      161.3148956298828,
+      540.0030517578125,
+      184.19175720214844
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E2",
+     "char_start": 674,
+     "char_end": 837
+    },
+    {
+     "page_num": 35,
+     "bbox": [
+      72.0,
+      199.48867797851562,
+      227.98439025878906,
+      209.45127868652344
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E3",
+     "char_start": 839,
+     "char_end": 871
+    },
+    {
+     "page_num": 35,
+     "bbox": [
+      71.70099639892578,
+      219.12391662597656,
+      543.6808471679688,
+      261.8145446777344
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E4",
+     "char_start": 873,
+     "char_end": 1213
+    },
+    {
+     "page_num": 35,
+     "bbox": [
+      71.50199890136719,
+      268.23992919921875,
+      540.004150390625,
+      310.9305114746094
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P35_E5",
+     "char_start": 1215,
+     "char_end": 1589
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Not everyone who uses AI models has good intentions, and conversational AI agents could potentially be used for nefarious purposes such as generating misinformation or retrieving information about topics like bioterrorism or cybercrime. We have, however, made efforts to tune the models to avoid these topics and diminish any capabilities they might have offered for those use cases.\n\nWhile we attempted to reasonably balance safety with helpfulness, in some instances, our safety tuning goes too far. Users of Llama 2-Chat may observe an overly cautious approach, with the model erring on the side of declining certain requests or responding with too many safety details.\n\nUsers of the pretrained models need to be particularly cautious, and should take extra steps in tuning and deployment as described in our Responsible Use Guide. §§\n\n5.3 Responsible Release Strategy\n\nRelease Details. We make Llama 2 available for both research and commercial use at https://ai.meta. com/resources/models-and-libraries/llama/. Those who use Llama 2 must comply with the terms of the provided license and our Acceptable Use Policy, which prohibit any uses that would violate applicable policies, laws, rules, and regulations.\n\nWe also provide code examples to help developers replicate our safe generations with Llama 2-Chat and apply basic safety techniques at the user input and model output layers. These code samples are available here: https://github.com/facebookresearch/llama. Finally, we are sharing a Responsible Use Guide, which provides guidelines regarding safe development and deployment.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "5 Discussion",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "5 Discussion"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P35_C167",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P34_C166",
+     "DOC_1df284ce95f78300_P35_C169"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P35_E0",
+     "DOC_1df284ce95f78300_P35_E1",
+     "DOC_1df284ce95f78300_P35_E2",
+     "DOC_1df284ce95f78300_P35_E3",
+     "DOC_1df284ce95f78300_P35_E4",
+     "DOC_1df284ce95f78300_P35_E5"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 6,
+    "dense_score": 0.5983635187149048,
+    "bm25_rank": 7,
+    "bm25_score": 10.545089304091894,
+    "rrf_rank": 2,
+    "rrf_score": 0.03007688828584351,
+    "rerank_rank": 1,
+    "rerank_score": 3.3280720710754395,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:04:07.908009Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_013580ea89dd411d_5a016eb1e126",
+   "query_id": "Q_013580ea89dd411d",
+   "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41195678710938,
+      425.0829162597656,
+      540.1961059570312,
+      479.91851806640625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+     "char_start": 0,
+     "char_end": 416
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41199493408203,
+      496.0888977050781,
+      540.0007934570312,
+      516.9605102539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+     "char_start": 418,
+     "char_end": 584
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.50199890136719,
+      532.9909057617188,
+      541.249267578125,
+      609.7625122070312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+     "char_start": 586,
+     "char_end": 1292
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.54199981689453,
+      616.1889038085938,
+      540.3876342773438,
+      647.969482421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+     "char_start": 1294,
+     "char_end": 1554
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      85.68099975585938,
+      678.931884765625,
+      444.6431884765625,
+      711.7095947265625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+     "char_start": 1556,
+     "char_end": 1735
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      87.18699645996094,
+      711.4088745117188,
+      282.9259948730469,
+      722.3895874023438
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+     "char_start": 1737,
+     "char_end": 1779
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "1 Introduction",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "1 Introduction"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P4_C16",
+     "DOC_1df284ce95f78300_P5_C19"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P4_E20",
+     "DOC_1df284ce95f78300_P4_E21",
+     "DOC_1df284ce95f78300_P4_E22",
+     "DOC_1df284ce95f78300_P4_E23",
+     "DOC_1df284ce95f78300_P4_E24",
+     "DOC_1df284ce95f78300_P4_E25"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 5,
+    "dense_score": 0.6132897138595581,
+    "bm25_rank": 11,
+    "bm25_score": 9.060788239014993,
+    "rrf_rank": 3,
+    "rrf_score": 0.02946912242686891,
+    "rerank_rank": 2,
+    "rerank_score": 3.118574380874634,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:04:07.908248Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_013580ea89dd411d_ff9c9e8bde40",
+   "query_id": "Q_013580ea89dd411d",
+   "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 77,
+     "bbox": [
+      127.37858581542969,
+      598.5484008789062,
+      477.3055725097656,
+      660.9341430664062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P77_E2",
+     "char_start": 0,
+     "char_end": 626
+    },
+    {
+     "page_num": 77,
+     "bbox": [
+      228.95399475097656,
+      669.6326904296875,
+      382.7176513671875,
+      679.5952758789062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P77_E3",
+     "char_start": 628,
+     "char_end": 661
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Llama 2 is a new technology that carries risks with use. Testing conducted to date has been in English, and has not covered, nor could it cover all scenarios. For these reasons, as with all LLMs, Llama 2’s potential outputs cannot be predicted in advance, and the model may in some instances produce inaccurate or objectionable responses to user prompts. Therefore, before deploying any applications of Llama 2, developers should perform safety testing and tuning tailored to their specific applications of the model. Please see the Responsible Use Guide available available at https://ai.meta.com/llama/responsible-user-guide\n\nTable 52: Model card for Llama 2.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P77_C433",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P77_C432"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P77_E2",
+     "DOC_1df284ce95f78300_P77_E3"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.6808421015739441,
+    "bm25_rank": null,
+    "bm25_score": null,
+    "rrf_rank": 9,
+    "rrf_score": 0.01639344262295082,
+    "rerank_rank": 3,
+    "rerank_score": 2.41677188873291,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:04:07.908378Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_013580ea89dd411d_84038e6b7c7c",
+   "query_id": "Q_013580ea89dd411d",
+   "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 77,
+     "bbox": [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": null,
+     "char_start": null,
+     "char_end": null
+    }
+   ],
+   "content": {
+    "type": "table",
+    "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 1-17 of 28]\n| Model Details |\n|---|\n| Model Developers Meta AI |\n| Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations. |\n| Input Models input text only. |\n| Output Models generate text only. |\n| Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce- |\n| ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety. |\n| Model Dates Llama 2 was trained between January 2023 and July 2023. |\n| Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback. |\n| License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/ |\n| Where to send com-ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/). |\n| Intended Use |\n| Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models |\n| are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. |\n| Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade |\n| compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for |\n| Llama 2. |\n| Hardware and Software (Section 2.2) |",
+    "structured_data": {
+     "table_id": "DOC_1df284ce95f78300_P77_T0",
+     "n_rows": 17,
+     "n_cols": 1,
+     "header_rows": [
+      [
+       "Model Details"
+      ]
+     ],
+     "headers": [
+      "Model Details"
+     ],
+     "rows": [
+      [
+       "Model Developers Meta AI"
+      ],
+      [
+       "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations."
+      ],
+      [
+       "Input Models input text only."
+      ],
+      [
+       "Output Models generate text only."
+      ],
+      [
+       "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-"
+      ],
+      [
+       "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety."
+      ],
+      [
+       "Model Dates Llama 2 was trained between January 2023 and July 2023."
+      ],
+      [
+       "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback."
+      ],
+      [
+       "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/"
+      ],
+      [
+       "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/)."
+      ],
+      [
+       "Intended Use"
+      ],
+      [
+       "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models"
+      ],
+      [
+       "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks."
+      ],
+      [
+       "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade"
+      ],
+      [
+       "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for"
+      ],
+      [
+       "Llama 2."
+      ],
+      [
+       "Hardware and Software (Section 2.2)"
+      ]
+     ],
+     "cells": [
+      {
+       "row": 0,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Details",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        138.7113037109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 1,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Developers Meta AI",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        138.7113037109375,
+        487.7791748046875,
+        151.563232421875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 2,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        151.563232421875,
+        487.7791748046875,
+        172.91192626953125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Input Models input text only.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        172.91192626953125,
+        487.7791748046875,
+        185.315185546875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Output Models generate text only.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        185.315185546875,
+        487.7791748046875,
+        197.71856689453125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        197.71856689453125,
+        487.7791748046875,
+        217.87014770507812
+       ],
+       "warnings": []
+      },
+      {
+       "row": 6,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        217.87014770507812,
+        487.7791748046875,
+        236.95797729492188
+       ],
+       "warnings": []
+      },
+      {
+       "row": 7,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Dates Llama 2 was trained between January 2023 and July 2023.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        236.95797729492188,
+        487.7791748046875,
+        249.3604736328125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 8,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        249.3604736328125,
+        487.7791748046875,
+        270.7091979980469
+       ],
+       "warnings": []
+      },
+      {
+       "row": 9,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        270.7091979980469,
+        487.7791748046875,
+        292.0578918457031
+       ],
+       "warnings": []
+      },
+      {
+       "row": 10,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/).",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        292.0578918457031,
+        487.7791748046875,
+        322.80133056640625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 11,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Intended Use",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        322.80133056640625,
+        487.7791748046875,
+        336.1033935546875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 12,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        336.1033935546875,
+        487.7791748046875,
+        347.8243408203125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 13,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        347.8243408203125,
+        487.7791748046875,
+        366.8468322753906
+       ],
+       "warnings": []
+      },
+      {
+       "row": 14,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        366.8468322753906,
+        487.7791748046875,
+        378.05303955078125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 15,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        378.05303955078125,
+        487.7791748046875,
+        396.15618896484375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 16,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Llama 2.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        396.15618896484375,
+        487.7791748046875,
+        406.53564453125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 17,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Hardware and Software (Section 2.2)",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        406.53564453125,
+        487.7791748046875,
+        419.83770751953125
+       ],
+       "warnings": []
+      }
+     ],
+     "column_units": [
+      null
+     ],
+     "caption": null,
+     "footnotes": [],
+     "page_nums": [
+      77
+     ],
+     "is_multipage": false,
+     "continuation_of": null
+    },
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P76_C429",
+     "DOC_1df284ce95f78300_P77_C432"
+    ],
+    "source_element_ids": [],
+    "table_ids": [
+     "DOC_1df284ce95f78300_P77_T0"
+    ],
+    "evidence_ids": [],
+    "table_row_range": [
+     0,
+     17
+    ]
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.6621658205986023,
+    "bm25_rank": 1,
+    "bm25_score": 20.154964709698366,
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "rerank_rank": 4,
+    "rerank_score": 2.401799201965332,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:04:07.909049Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_013580ea89dd411d_663f56fa999f",
+   "query_id": "Q_013580ea89dd411d",
+   "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+   "document": {
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      283.75799560546875,
+      338.20916748046875,
+      328.2432861328125,
+      350.16436767578125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P1_E4",
+     "char_start": 0,
+     "char_end": 8
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      143.3669891357422,
+      365.8153076171875,
+      469.38153076171875,
+      485.19207763671875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_dfbac4e7035344b3_P1_E5",
+     "char_start": 10,
+     "char_end": 821
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "Abstract\n\nWe introduce Mistral 7B, a 7–billion-parameter language model engineered for superior performance and efficiency. Mistral 7B outperforms the best open 13B model (Llama 2) across all evaluated benchmarks, and the best released 34B model (Llama 1) in reasoning, mathematics, and code generation. Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost. We also provide a model fine-tuned to follow instructions, Mistral 7B – Instruct, that surpasses Llama 2 13B – chat model both on human and automated benchmarks. Our models are released under the Apache 2.0 license. Code: https://github.com/mistralai/mistral-src Webpage: https://mistral.ai/news/announcing-mistral-7b/",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "Abstract",
+    "section_path": [
+     "Mistral 7B",
+     "Abstract"
+    ],
+    "parent_chunk_id": "DOC_dfbac4e7035344b3_P1_C2",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_dfbac4e7035344b3_P1_C1",
+     "DOC_dfbac4e7035344b3_P1_C5"
+    ],
+    "source_element_ids": [
+     "DOC_dfbac4e7035344b3_P1_E4",
+     "DOC_dfbac4e7035344b3_P1_E5"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": null,
+    "dense_score": null,
+    "bm25_rank": 2,
+    "bm25_score": 13.381997839362127,
+    "rrf_rank": 10,
+    "rrf_score": 0.016129032258064516,
+    "rerank_rank": 5,
+    "rerank_score": 1.5883924961090088,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T12:04:07.909186Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rank": 1,
+    "score": 0.6808421015739441
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 2,
+    "score": 0.6621658205986023
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 3,
+    "score": 0.6379320621490479
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C103",
+    "rank": 4,
+    "score": 0.6191087961196899
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 5,
+    "score": 0.6132897138595581
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+    "rank": 6,
+    "score": 0.5983635187149048
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C169",
+    "rank": 7,
+    "score": 0.5980929136276245
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 8,
+    "score": 0.5953200459480286
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 9,
+    "score": 0.5884623527526855
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C246",
+    "rank": 10,
+    "score": 0.5784044861793518
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 11,
+    "score": 0.5783423185348511
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 12,
+    "score": 0.5781247615814209
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 13,
+    "score": 0.5767463445663452
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 14,
+    "score": 0.5762995481491089
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P2_C11",
+    "rank": 15,
+    "score": 0.5745714902877808
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P31_C149",
+    "rank": 16,
+    "score": 0.5707920789718628
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P5_C25",
+    "rank": 17,
+    "score": 0.569660484790802
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P22_C110",
+    "rank": 18,
+    "score": 0.5687440633773804
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P51_C274",
+    "rank": 19,
+    "score": 0.5686129331588745
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C230",
+    "rank": 20,
+    "score": 0.5680197477340698
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 1,
+    "score": 20.154964709698366
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 2,
+    "score": 13.381997839362127
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rank": 3,
+    "score": 12.673025187081564
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 4,
+    "score": 12.445628499761819
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 5,
+    "score": 12.023359877060976
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C16",
+    "rank": 6,
+    "score": 10.805578090056159
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+    "rank": 7,
+    "score": 10.545089304091894
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P18_C88",
+    "rank": 8,
+    "score": 10.042421337880924
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 9,
+    "score": 9.603429590937157
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C12",
+    "rank": 10,
+    "score": 9.380746911689258
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 11,
+    "score": 9.060788239014993
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P9_C58",
+    "rank": 12,
+    "score": 8.534494960879965
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 13,
+    "score": 8.476921249407859
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 14,
+    "score": 8.365357707643668
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C165",
+    "rank": 15,
+    "score": 8.111784275136774
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 16,
+    "score": 8.045721052822707
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 17,
+    "score": 7.916368794063775
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P2_C11",
+    "rank": 18,
+    "score": 7.842126935167512
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P72_C392",
+    "rank": 19,
+    "score": 7.677378478507729
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P24_C119",
+    "rank": 20,
+    "score": 7.6738743493885915
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "ranks": {
+     "bm25": 1,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+    "rrf_rank": 2,
+    "rrf_score": 0.03007688828584351,
+    "ranks": {
+     "bm25": 7,
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rrf_rank": 3,
+    "rrf_score": 0.02946912242686891,
+    "ranks": {
+     "bm25": 11,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rrf_rank": 4,
+    "rrf_score": 0.02919863597612958,
+    "ranks": {
+     "bm25": 9,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rrf_rank": 5,
+    "rrf_score": 0.02886002886002886,
+    "ranks": {
+     "bm25": 17,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rrf_rank": 6,
+    "rrf_score": 0.027598020555767037,
+    "ranks": {
+     "bm25": 14,
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rrf_rank": 7,
+    "rrf_score": 0.02758751902587519,
+    "ranks": {
+     "bm25": 13,
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P2_C11",
+    "rrf_rank": 8,
+    "rrf_score": 0.026153846153846153,
+    "ranks": {
+     "bm25": 18,
+     "dense": 15
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rrf_rank": 9,
+    "rrf_score": 0.01639344262295082,
+    "ranks": {
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rrf_rank": 10,
+    "rrf_score": 0.016129032258064516,
+    "ranks": {
+     "bm25": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rrf_rank": 11,
+    "rrf_score": 0.015873015873015872,
+    "ranks": {
+     "bm25": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C103",
+    "rrf_rank": 12,
+    "rrf_score": 0.015625,
+    "ranks": {
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rrf_rank": 13,
+    "rrf_score": 0.015625,
+    "ranks": {
+     "bm25": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rrf_rank": 14,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "bm25": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C16",
+    "rrf_rank": 15,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "bm25": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C169",
+    "rrf_rank": 16,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P18_C88",
+    "rrf_rank": 17,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rrf_rank": 18,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C12",
+    "rrf_rank": 19,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C246",
+    "rrf_rank": 20,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+    "rank": 1,
+    "score": 3.3280720710754395
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 2,
+    "score": 3.118574380874634
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rank": 3,
+    "score": 2.41677188873291
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 4,
+    "score": 2.401799201965332
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+    "rank": 5,
+    "score": 1.5883924961090088
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P35_C169",
+    "rank": 6,
+    "score": 0.3343883156776428
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C12",
+    "rank": 7,
+    "score": -0.3268803656101227
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P18_C88",
+    "rank": 8,
+    "score": -0.8719613552093506
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 9,
+    "score": -0.9491888284683228
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 10,
+    "score": -1.1048097610473633
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 11,
+    "score": -1.6097434759140015
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rank": 12,
+    "score": -1.6609660387039185
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P2_C11",
+    "rank": 13,
+    "score": -1.9490790367126465
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 14,
+    "score": -2.048100233078003
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C20",
+    "rank": 15,
+    "score": -2.678757905960083
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P17_C103",
+    "rank": 16,
+    "score": -3.10426664352417
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P3_C19",
+    "rank": 17,
+    "score": -3.5798392295837402
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C16",
+    "rank": 18,
+    "score": -4.075672626495361
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C246",
+    "rank": 19,
+    "score": -4.2671613693237305
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C35",
+    "rank": 20,
+    "score": -4.533782958984375
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0225,
+   "bm25": 0.0024,
+   "rrf": 0.0001,
+   "rerank": 1.5252,
+   "total": 1.5563
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_d3ba3f85972c4bf7",
+  "query_id": "Q_013580ea89dd411d",
+  "question": "Why was Llama 2 34B released only for commercial use?",
+  "answer_text": "The 34B variant was not released for research because Meta lacked sufficient time to thoroughly red‑team it and ensure safety, so they limited its release to commercial use only.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+    "answer_id": "ANS_d3ba3f85972c4bf7",
+    "claim_index": 0,
+    "text": "Meta delayed the release of the 34B model due to a lack of time to sufficiently red‑team it.",
+    "cited_evidence_ids": [
+     "EV_013580ea89dd411d_5a016eb1e126"
+    ],
+    "is_numerical": false,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+    "answer_id": "ANS_d3ba3f85972c4bf7",
+    "claim_index": 1,
+    "text": "The release strategy emphasizes safety and responsible use, restricting models to commercial use when safety testing is incomplete.",
+    "cited_evidence_ids": [
+     "EV_013580ea89dd411d_9eb427ac9b6a"
+    ],
+    "is_numerical": false,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_013580ea89dd411d_9eb427ac9b6a",
+   "EV_013580ea89dd411d_5a016eb1e126",
+   "EV_013580ea89dd411d_ff9c9e8bde40",
+   "EV_013580ea89dd411d_84038e6b7c7c",
+   "EV_013580ea89dd411d_663f56fa999f"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_013580ea89dd411d_9eb427ac9b6a",
+   "E2": "EV_013580ea89dd411d_5a016eb1e126",
+   "E3": "EV_013580ea89dd411d_ff9c9e8bde40",
+   "E4": "EV_013580ea89dd411d_84038e6b7c7c",
+   "E5": "EV_013580ea89dd411d_663f56fa999f"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 3 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 3
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "d0ea2c7948385a4202e199934b5d3a65c2f0d5382574924ec02818f4ef451b1a",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2789,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 227,
+      "estimated_prompt_tokens": 3917,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.051,
+       "eval": 0.321,
+       "total": 0.372
+      },
+      "latency_s": 7.589,
+      "attempts": 3,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2789,
+   "output_tokens": 227,
+   "generated_at": "2026-12-20T12:04:15.503747Z"
+  },
+  "timings_s": {
+   "llm_answer": 7.59,
+   "generation_total": 7.591
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_d3ba3f85972c4bf7",
+   "query_id": "Q_013580ea89dd411d",
+   "question": "Why was Llama 2 34B released only for commercial use?",
+   "answer_text": "The 34B variant was not released for research because Meta lacked sufficient time to thoroughly red‑team it and ensure safety, so they limited its release to commercial use only.",
+   "overall_status": "PARTIALLY_SUPPORTED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+     "answer_id": "ANS_d3ba3f85972c4bf7",
+     "claim_index": 0,
+     "text": "Meta delayed the release of the 34B model due to a lack of time to sufficiently red‑team it.",
+     "cited_evidence_ids": [
+      "EV_013580ea89dd411d_5a016eb1e126"
+     ],
+     "is_numerical": false,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+     "answer_id": "ANS_d3ba3f85972c4bf7",
+     "claim_index": 1,
+     "text": "The release strategy emphasizes safety and responsible use, restricting models to commercial use when safety testing is incomplete.",
+     "cited_evidence_ids": [
+      "EV_013580ea89dd411d_9eb427ac9b6a"
+     ],
+     "is_numerical": false,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_013580ea89dd411d_5a016eb1e126"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.01842758465067577,
+        "neutral": 0.9783861216473699,
+        "contradiction": 0.003186293701954329
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7862942942205492,
+        "neutral": 0.1787111801677239,
+        "contradiction": 0.034994525611726904
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.949755535379434,
+        "neutral": 0.044229800140331225,
+        "contradiction": 0.006014664480234702
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9648822754112918,
+        "neutral": 0.03161660631930605,
+        "contradiction": 0.003501118269402114
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8887639343696662,
+        "neutral": 0.0890627607761504,
+        "contradiction": 0.022173304854183434
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9381513377150675,
+        "neutral": 0.051634332825561687,
+        "contradiction": 0.010214329459370826
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_ff9c9e8bde40"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0007932736873688851,
+        "neutral": 0.997013820180266,
+        "contradiction": 0.002192906132365179
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_84038e6b7c7c"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.028168377977996716,
+        "neutral": 0.9468265690842156,
+        "contradiction": 0.02500505293778765
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_663f56fa999f"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0010264136520548028,
+        "neutral": 0.9963064346826227,
+        "contradiction": 0.002667151665322485
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_d3ba3f85972c4bf7_CL0_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.018, neutral=0.978, contradiction=0.003",
+      "NLI single EV_013580ea89dd411d_5a016eb1e126: entailment=0.786, neutral=0.179, contradiction=0.035",
+      "NLI window EV_013580ea89dd411d_5a016eb1e126: entailment=0.950, neutral=0.044, contradiction=0.006",
+      "NLI window EV_013580ea89dd411d_5a016eb1e126: entailment=0.965, neutral=0.032, contradiction=0.004",
+      "NLI window EV_013580ea89dd411d_5a016eb1e126: entailment=0.889, neutral=0.089, contradiction=0.022",
+      "NLI window EV_013580ea89dd411d_5a016eb1e126: entailment=0.938, neutral=0.052, contradiction=0.010",
+      "NLI single EV_013580ea89dd411d_ff9c9e8bde40: entailment=0.001, neutral=0.997, contradiction=0.002",
+      "NLI single EV_013580ea89dd411d_84038e6b7c7c: entailment=0.028, neutral=0.947, contradiction=0.025",
+      "NLI single EV_013580ea89dd411d_663f56fa999f: entailment=0.001, neutral=0.996, contradiction=0.003",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.965; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.965)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.4397829970765934,
+        "neutral": 0.5204127910640957,
+        "contradiction": 0.0398042118593109
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.019095641874424116,
+        "neutral": 0.9726240076904004,
+        "contradiction": 0.008280350435175495
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.010400388733682969,
+        "neutral": 0.9875616161696961,
+        "contradiction": 0.0020379950966209416
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0032156958151976418,
+        "neutral": 0.9946037194215731,
+        "contradiction": 0.002180584763229241
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_9eb427ac9b6a"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.010968136479356155,
+        "neutral": 0.9859393370670196,
+        "contradiction": 0.00309252645362422
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_5a016eb1e126"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.17659063571471484,
+        "neutral": 0.7660477728916415,
+        "contradiction": 0.05736159139364365
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_ff9c9e8bde40"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.05891867727643815,
+        "neutral": 0.9249287833414573,
+        "contradiction": 0.016152539382104463
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_84038e6b7c7c"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.3778530138663634,
+        "neutral": 0.5993499282614313,
+        "contradiction": 0.022797057872205297
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_013580ea89dd411d_663f56fa999f"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0018794373046659466,
+        "neutral": 0.996642144638648,
+        "contradiction": 0.0014784180566860556
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_d3ba3f85972c4bf7_CL1_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.440, neutral=0.520, contradiction=0.040",
+      "NLI window EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.019, neutral=0.973, contradiction=0.008",
+      "NLI window EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.010, neutral=0.988, contradiction=0.002",
+      "NLI window EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.003, neutral=0.995, contradiction=0.002",
+      "NLI window EV_013580ea89dd411d_9eb427ac9b6a: entailment=0.011, neutral=0.986, contradiction=0.003",
+      "NLI single EV_013580ea89dd411d_5a016eb1e126: entailment=0.177, neutral=0.766, contradiction=0.057",
+      "NLI single EV_013580ea89dd411d_ff9c9e8bde40: entailment=0.059, neutral=0.925, contradiction=0.016",
+      "NLI single EV_013580ea89dd411d_84038e6b7c7c: entailment=0.378, neutral=0.599, contradiction=0.023",
+      "NLI single EV_013580ea89dd411d_663f56fa999f: entailment=0.002, neutral=0.997, contradiction=0.001",
+      "no non-truncated premise reaches P(entailment) >= 0.7 (uncalibrated)",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_d3ba3f85972c4bf7_CL0_CIT0",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+     "evidence_id": "EV_013580ea89dd411d_5a016eb1e126",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 4,
+     "bbox": [
+      85.68099975585938,
+      678.931884765625,
+      444.6431884765625,
+      711.7095947265625
+     ],
+     "quoted_span": "https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T12:04:24.830394Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_d3ba3f85972c4bf7_CL1_CIT0",
+     "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+     "evidence_id": "EV_013580ea89dd411d_9eb427ac9b6a",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 35,
+     "bbox": [
+      72.0,
+      161.3148956298828,
+      540.0030517578125,
+      184.19175720214844
+     ],
+     "quoted_span": "Users of the pretrained models need to be particularly cautious, and should take extra steps in tuning and deployment as described in our Responsible Use Guide. §§\n\n5.3 Responsible Release Strategy",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T12:04:24.835283Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_013580ea89dd411d_9eb427ac9b6a",
+     "query_id": "Q_013580ea89dd411d",
+     "chunk_id": "DOC_1df284ce95f78300_P35_C168",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 35,
+       "bbox": [
+        72.0,
+        73.99293518066406,
+        540.004150390625,
+        116.68252563476562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E0",
+       "char_start": 0,
+       "char_end": 383
+      },
+      {
+       "page_num": 35,
+       "bbox": [
+        71.50199890136719,
+        123.10792541503906,
+        540.0038452148438,
+        154.88949584960938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E1",
+       "char_start": 385,
+       "char_end": 672
+      },
+      {
+       "page_num": 35,
+       "bbox": [
+        72.0,
+        161.3148956298828,
+        540.0030517578125,
+        184.19175720214844
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E2",
+       "char_start": 674,
+       "char_end": 837
+      },
+      {
+       "page_num": 35,
+       "bbox": [
+        72.0,
+        199.48867797851562,
+        227.98439025878906,
+        209.45127868652344
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E3",
+       "char_start": 839,
+       "char_end": 871
+      },
+      {
+       "page_num": 35,
+       "bbox": [
+        71.70099639892578,
+        219.12391662597656,
+        543.6808471679688,
+        261.8145446777344
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E4",
+       "char_start": 873,
+       "char_end": 1213
+      },
+      {
+       "page_num": 35,
+       "bbox": [
+        71.50199890136719,
+        268.23992919921875,
+        540.004150390625,
+        310.9305114746094
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P35_E5",
+       "char_start": 1215,
+       "char_end": 1589
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Not everyone who uses AI models has good intentions, and conversational AI agents could potentially be used for nefarious purposes such as generating misinformation or retrieving information about topics like bioterrorism or cybercrime. We have, however, made efforts to tune the models to avoid these topics and diminish any capabilities they might have offered for those use cases.\n\nWhile we attempted to reasonably balance safety with helpfulness, in some instances, our safety tuning goes too far. Users of Llama 2-Chat may observe an overly cautious approach, with the model erring on the side of declining certain requests or responding with too many safety details.\n\nUsers of the pretrained models need to be particularly cautious, and should take extra steps in tuning and deployment as described in our Responsible Use Guide. §§\n\n5.3 Responsible Release Strategy\n\nRelease Details. We make Llama 2 available for both research and commercial use at https://ai.meta. com/resources/models-and-libraries/llama/. Those who use Llama 2 must comply with the terms of the provided license and our Acceptable Use Policy, which prohibit any uses that would violate applicable policies, laws, rules, and regulations.\n\nWe also provide code examples to help developers replicate our safe generations with Llama 2-Chat and apply basic safety techniques at the user input and model output layers. These code samples are available here: https://github.com/facebookresearch/llama. Finally, we are sharing a Responsible Use Guide, which provides guidelines regarding safe development and deployment.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "5 Discussion",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "5 Discussion"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P35_C167",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P34_C166",
+       "DOC_1df284ce95f78300_P35_C169"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P35_E0",
+       "DOC_1df284ce95f78300_P35_E1",
+       "DOC_1df284ce95f78300_P35_E2",
+       "DOC_1df284ce95f78300_P35_E3",
+       "DOC_1df284ce95f78300_P35_E4",
+       "DOC_1df284ce95f78300_P35_E5"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 6,
+      "dense_score": 0.5983635187149048,
+      "bm25_rank": 7,
+      "bm25_score": 10.545089304091894,
+      "rrf_rank": 2,
+      "rrf_score": 0.03007688828584351,
+      "rerank_rank": 1,
+      "rerank_score": 3.3280720710754395,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:04:07.908009Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_013580ea89dd411d_5a016eb1e126",
+     "query_id": "Q_013580ea89dd411d",
+     "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41195678710938,
+        425.0829162597656,
+        540.1961059570312,
+        479.91851806640625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+       "char_start": 0,
+       "char_end": 416
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41199493408203,
+        496.0888977050781,
+        540.0007934570312,
+        516.9605102539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+       "char_start": 418,
+       "char_end": 584
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.50199890136719,
+        532.9909057617188,
+        541.249267578125,
+        609.7625122070312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+       "char_start": 586,
+       "char_end": 1292
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.54199981689453,
+        616.1889038085938,
+        540.3876342773438,
+        647.969482421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+       "char_start": 1294,
+       "char_end": 1554
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        85.68099975585938,
+        678.931884765625,
+        444.6431884765625,
+        711.7095947265625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+       "char_start": 1556,
+       "char_end": 1735
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        87.18699645996094,
+        711.4088745117188,
+        282.9259948730469,
+        722.3895874023438
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+       "char_start": 1737,
+       "char_end": 1779
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "1 Introduction",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "1 Introduction"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P4_C16",
+       "DOC_1df284ce95f78300_P5_C19"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P4_E20",
+       "DOC_1df284ce95f78300_P4_E21",
+       "DOC_1df284ce95f78300_P4_E22",
+       "DOC_1df284ce95f78300_P4_E23",
+       "DOC_1df284ce95f78300_P4_E24",
+       "DOC_1df284ce95f78300_P4_E25"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 5,
+      "dense_score": 0.6132897138595581,
+      "bm25_rank": 11,
+      "bm25_score": 9.060788239014993,
+      "rrf_rank": 3,
+      "rrf_score": 0.02946912242686891,
+      "rerank_rank": 2,
+      "rerank_score": 3.118574380874634,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:04:07.908248Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_013580ea89dd411d_ff9c9e8bde40",
+     "query_id": "Q_013580ea89dd411d",
+     "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 77,
+       "bbox": [
+        127.37858581542969,
+        598.5484008789062,
+        477.3055725097656,
+        660.9341430664062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P77_E2",
+       "char_start": 0,
+       "char_end": 626
+      },
+      {
+       "page_num": 77,
+       "bbox": [
+        228.95399475097656,
+        669.6326904296875,
+        382.7176513671875,
+        679.5952758789062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P77_E3",
+       "char_start": 628,
+       "char_end": 661
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Llama 2 is a new technology that carries risks with use. Testing conducted to date has been in English, and has not covered, nor could it cover all scenarios. For these reasons, as with all LLMs, Llama 2’s potential outputs cannot be predicted in advance, and the model may in some instances produce inaccurate or objectionable responses to user prompts. Therefore, before deploying any applications of Llama 2, developers should perform safety testing and tuning tailored to their specific applications of the model. Please see the Responsible Use Guide available available at https://ai.meta.com/llama/responsible-user-guide\n\nTable 52: Model card for Llama 2.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P77_C433",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P77_C432"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P77_E2",
+       "DOC_1df284ce95f78300_P77_E3"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.6808421015739441,
+      "bm25_rank": null,
+      "bm25_score": null,
+      "rrf_rank": 9,
+      "rrf_score": 0.01639344262295082,
+      "rerank_rank": 3,
+      "rerank_score": 2.41677188873291,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:04:07.908378Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_013580ea89dd411d_84038e6b7c7c",
+     "query_id": "Q_013580ea89dd411d",
+     "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        593.7752075195312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": null,
+       "char_start": null,
+       "char_end": null
+      }
+     ],
+     "content": {
+      "type": "table",
+      "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 1-17 of 28]\n| Model Details |\n|---|\n| Model Developers Meta AI |\n| Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations. |\n| Input Models input text only. |\n| Output Models generate text only. |\n| Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce- |\n| ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety. |\n| Model Dates Llama 2 was trained between January 2023 and July 2023. |\n| Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback. |\n| License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/ |\n| Where to send com-ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/). |\n| Intended Use |\n| Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models |\n| are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. |\n| Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade |\n| compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for |\n| Llama 2. |\n| Hardware and Software (Section 2.2) |",
+      "structured_data": {
+       "table_id": "DOC_1df284ce95f78300_P77_T0",
+       "n_rows": 17,
+       "n_cols": 1,
+       "header_rows": [
+        [
+         "Model Details"
+        ]
+       ],
+       "headers": [
+        "Model Details"
+       ],
+       "rows": [
+        [
+         "Model Developers Meta AI"
+        ],
+        [
+         "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations."
+        ],
+        [
+         "Input Models input text only."
+        ],
+        [
+         "Output Models generate text only."
+        ],
+        [
+         "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-"
+        ],
+        [
+         "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety."
+        ],
+        [
+         "Model Dates Llama 2 was trained between January 2023 and July 2023."
+        ],
+        [
+         "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback."
+        ],
+        [
+         "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/"
+        ],
+        [
+         "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/)."
+        ],
+        [
+         "Intended Use"
+        ],
+        [
+         "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models"
+        ],
+        [
+         "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks."
+        ],
+        [
+         "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade"
+        ],
+        [
+         "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for"
+        ],
+        [
+         "Llama 2."
+        ],
+        [
+         "Hardware and Software (Section 2.2)"
+        ]
+       ],
+       "cells": [
+        {
+         "row": 0,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Details",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          128.5933074951172,
+          487.7791748046875,
+          138.7113037109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 1,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Developers Meta AI",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          138.7113037109375,
+          487.7791748046875,
+          151.563232421875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 2,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          151.563232421875,
+          487.7791748046875,
+          172.91192626953125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Input Models input text only.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          172.91192626953125,
+          487.7791748046875,
+          185.315185546875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Output Models generate text only.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          185.315185546875,
+          487.7791748046875,
+          197.71856689453125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          197.71856689453125,
+          487.7791748046875,
+          217.87014770507812
+         ],
+         "warnings": []
+        },
+        {
+         "row": 6,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          217.87014770507812,
+          487.7791748046875,
+          236.95797729492188
+         ],
+         "warnings": []
+        },
+        {
+         "row": 7,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Dates Llama 2 was trained between January 2023 and July 2023.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          236.95797729492188,
+          487.7791748046875,
+          249.3604736328125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 8,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          249.3604736328125,
+          487.7791748046875,
+          270.7091979980469
+         ],
+         "warnings": []
+        },
+        {
+         "row": 9,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          270.7091979980469,
+          487.7791748046875,
+          292.0578918457031
+         ],
+         "warnings": []
+        },
+        {
+         "row": 10,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/).",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          292.0578918457031,
+          487.7791748046875,
+          322.80133056640625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 11,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Intended Use",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          322.80133056640625,
+          487.7791748046875,
+          336.1033935546875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 12,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          336.1033935546875,
+          487.7791748046875,
+          347.8243408203125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 13,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          347.8243408203125,
+          487.7791748046875,
+          366.8468322753906
+         ],
+         "warnings": []
+        },
+        {
+         "row": 14,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          366.8468322753906,
+          487.7791748046875,
+          378.05303955078125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 15,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          378.05303955078125,
+          487.7791748046875,
+          396.15618896484375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 16,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Llama 2.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          396.15618896484375,
+          487.7791748046875,
+          406.53564453125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 17,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Hardware and Software (Section 2.2)",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          406.53564453125,
+          487.7791748046875,
+          419.83770751953125
+         ],
+         "warnings": []
+        }
+       ],
+       "column_units": [
+        null
+       ],
+       "caption": null,
+       "footnotes": [],
+       "page_nums": [
+        77
+       ],
+       "is_multipage": false,
+       "continuation_of": null
+      },
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P76_C429",
+       "DOC_1df284ce95f78300_P77_C432"
+      ],
+      "source_element_ids": [],
+      "table_ids": [
+       "DOC_1df284ce95f78300_P77_T0"
+      ],
+      "evidence_ids": [],
+      "table_row_range": [
+       0,
+       17
+      ]
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.6621658205986023,
+      "bm25_rank": 1,
+      "bm25_score": 20.154964709698366,
+      "rrf_rank": 1,
+      "rrf_score": 0.03252247488101534,
+      "rerank_rank": 4,
+      "rerank_score": 2.401799201965332,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:04:07.909049Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_013580ea89dd411d_663f56fa999f",
+     "query_id": "Q_013580ea89dd411d",
+     "chunk_id": "DOC_dfbac4e7035344b3_P1_C3",
+     "document": {
+      "doc_id": "DOC_dfbac4e7035344b3",
+      "filename": "mistral_7b_2023.pdf",
+      "file_hash": "dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        283.75799560546875,
+        338.20916748046875,
+        328.2432861328125,
+        350.16436767578125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P1_E4",
+       "char_start": 0,
+       "char_end": 8
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        143.3669891357422,
+        365.8153076171875,
+        469.38153076171875,
+        485.19207763671875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_dfbac4e7035344b3_P1_E5",
+       "char_start": 10,
+       "char_end": 821
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "Abstract\n\nWe introduce Mistral 7B, a 7–billion-parameter language model engineered for superior performance and efficiency. Mistral 7B outperforms the best open 13B model (Llama 2) across all evaluated benchmarks, and the best released 34B model (Llama 1) in reasoning, mathematics, and code generation. Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost. We also provide a model fine-tuned to follow instructions, Mistral 7B – Instruct, that surpasses Llama 2 13B – chat model both on human and automated benchmarks. Our models are released under the Apache 2.0 license. Code: https://github.com/mistralai/mistral-src Webpage: https://mistral.ai/news/announcing-mistral-7b/",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "Abstract",
+      "section_path": [
+       "Mistral 7B",
+       "Abstract"
+      ],
+      "parent_chunk_id": "DOC_dfbac4e7035344b3_P1_C2",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_dfbac4e7035344b3_P1_C1",
+       "DOC_dfbac4e7035344b3_P1_C5"
+      ],
+      "source_element_ids": [
+       "DOC_dfbac4e7035344b3_P1_E4",
+       "DOC_dfbac4e7035344b3_P1_E5"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": null,
+      "dense_score": null,
+      "bm25_rank": 2,
+      "bm25_score": 13.381997839362127,
+      "rrf_rank": 10,
+      "rrf_score": 0.016129032258064516,
+      "rerank_rank": 5,
+      "rerank_score": 1.5883924961090088,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T12:04:07.909186Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 3 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 3
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "d0ea2c7948385a4202e199934b5d3a65c2f0d5382574924ec02818f4ef451b1a",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2789,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 227,
+       "estimated_prompt_tokens": 3917,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.051,
+        "eval": 0.321,
+        "total": 0.372
+       },
+       "latency_s": 7.589,
+       "attempts": 3,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2789,
+    "output_tokens": 227,
+    "generated_at": "2026-12-20T12:04:15.503747Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 7.59,
+    "generation_total": 7.591,
+    "verify_nli": 9.305,
+    "verify_claims": 0.017,
+    "verification_total": 9.328,
+    "retrieval": 1.557
+   },
+   "created_at": "2026-12-20T12:04:24.835442Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL0",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9649,
+    "score": 0.9649,
+    "score_factors": {
+     "base": 0.9649
+    },
+    "nli_cpu_seconds": 9.244,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_d3ba3f85972c4bf7_CL1",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 9.244,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 18,
+   "truncated_pairs": 0,
+   "cpu_seconds": 18.489,
+   "wall_seconds": 9.294,
+   "cpu_seconds_per_claim": 9.244
+  },
+  "timings_s": {
+   "nli": 9.305,
+   "claims": 0.017,
+   "verification_total": 9.328
+  }
+ },
+ "finished_at": "2026-12-20T12:04:24+00:00"
+}

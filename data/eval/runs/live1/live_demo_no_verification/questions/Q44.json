@@ -1,0 +1,293 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q44",
+ "question": "What MMLU score did GPT-5 get?",
+ "category": "insufficient_evidence",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.645,
+  "generation": 15.403,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:02:42+00:00"
+ },
+ "view": {
+  "question_id": "Q44",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_311fe166f59c45c7_9ae1564b3223",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     8
+    ],
+    "bboxes": {
+     "8": [
+      [
+       132.3909912109375,
+       469.798828125,
+       479.60931396484375,
+       551.2278442382812
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_311fe166f59c45c7_1a43bf5ba8af",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     8
+    ],
+    "bboxes": {
+     "8": [
+      [
+       71.6709976196289,
+       239.88864135742188,
+       540.0029907226562,
+       249.8512420654297
+      ],
+      [
+       97.30500030517578,
+       279.95489501953125,
+       540.0043334960938,
+       311.73651123046875
+      ],
+      [
+       71.61100006103516,
+       322.4579162597656,
+       541.7396240234375,
+       376.0565185546875
+      ],
+      [
+       72.0,
+       382.48291015625,
+       541.2406616210938,
+       436.0815124511719
+      ],
+      [
+       71.50199890136719,
+       442.5079040527344,
+       452.0733642578125,
+       452.47052001953125
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_311fe166f59c45c7_751efc9beec3",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     48
+    ],
+    "bboxes": {
+     "48": [
+      [
+       71.58200073242188,
+       131.1839141845703,
+       540.3871459960938,
+       162.96450805664062
+      ],
+      [
+       390.71999999999997,
+       180.0,
+       458.64,
+       188.64000000000001
+      ],
+      [
+       162.0,
+       182.88,
+       237.35999999999999,
+       191.52
+      ],
+      [
+       331.2,
+       195.36,
+       361.2,
+       216.24
+      ],
+      [
+       92.64,
+       197.52,
+       137.04,
+       218.64000000000001
+      ],
+      [
+       307.67999999999995,
+       219.84,
+       316.32,
+       291.36
+      ],
+      [
+       81.12,
+       220.8,
+       98.4,
+       292.32
+      ],
+      [
+       92.88,
+       290.4,
+       98.4,
+       294.72
+      ],
+      [
+       380.15999999999997,
+       324.72,
+       472.08,
+       341.03999999999996
+      ],
+      [
+       155.76,
+       324.96000000000004,
+       243.84,
+       341.03999999999996
+      ],
+      [
+       71.58200073242188,
+       355.2991943359375,
+       541.660400390625,
+       408.280517578125
+      ],
+      [
+       71.58200073242188,
+       430.56591796875,
+       539.9996337890625,
+       451.4375305175781
+      ],
+      [
+       72.0,
+       457.8629150390625,
+       540.3844604492188,
+       500.5525207519531
+      ],
+      [
+       72.0,
+       514.1736450195312,
+       343.74981689453125,
+       524.13623046875
+      ],
+      [
+       72.0,
+       532.10888671875,
+       540.2886962890625,
+       552.9805297851562
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_311fe166f59c45c7_9f8f60c95b9a",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     34
+    ],
+    "bboxes": {
+     "34": [
+      [
+       203.4199981689453,
+       76.17391204833984,
+       408.5798645019531,
+       154.20620727539062
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_311fe166f59c45c7_0532ef221837",
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "pages": [
+     6
+    ],
+    "bboxes": {
+     "6": [
+      [
+       307.2760009765625,
+       420.5776672363281,
+       525.5452270507812,
+       526.331787109375
+      ],
+      [
+       71.99993133544922,
+       400.9557800292969,
+       290.2693176269531,
+       629.2669677734375
+      ],
+      [
+       71.99993133544922,
+       642.7742919921875,
+       154.7345428466797,
+       653.683349609375
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The provided evidence does not contain the MMLU score for GPT-5.",
+  "answer_delivered": "",
+  "abstained": true,
+  "claims": [],
+  "citations": [],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.645,
+   "generation": 15.403,
+   "verification": 0.008,
+   "total_this_attempt": 17.072
+  },
+  "input_tokens": 2984,
+  "output_tokens": 116,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

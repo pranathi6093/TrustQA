@@ -1,0 +1,327 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q16",
+ "question": "What were the total carbon emissions of pretraining the Llama 2 family?",
+ "category": "table_numerical",
+ "tags": [
+  "team:numerical_table"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.592,
+  "generation": 11.585,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T11:53:18+00:00"
+ },
+ "view": {
+  "question_id": "Q16",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": {
+     "7": [
+      [
+       71.50199890136719,
+       162.74989318847656,
+       541.7417602539062,
+       205.43954467773438
+      ],
+      [
+       72.0,
+       228.5589141845703,
+       540.0040283203125,
+       249.43051147460938
+      ],
+      [
+       71.50199890136719,
+       262.54791259765625,
+       541.7427978515625,
+       348.87451171875
+      ],
+      [
+       71.50199890136719,
+       355.2998962402344,
+       541.7467041015625,
+       408.8995361328125
+      ],
+      [
+       72.0,
+       424.04864501953125,
+       265.9222412109375,
+       434.0112609863281
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_a1cf391725a94542_63869483f737",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": {
+     "77": [
+      [
+       127.6237564086914,
+       128.5933074951172,
+       487.7791748046875,
+       593.7752075195312
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_a1cf391725a94542_26c08d7e300e",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     6
+    ],
+    "bboxes": {
+     "6": [
+      [
+       71.50199890136719,
+       510.700927734375,
+       541.7446899414062,
+       531.5724487304688
+      ],
+      [
+       71.58200073242188,
+       557.2769165039062,
+       541.2456665039062,
+       599.9664916992188
+      ],
+      [
+       72.0,
+       616.6056518554688,
+       281.0152587890625,
+       626.5682373046875
+      ],
+      [
+       72.0,
+       635.6658935546875,
+       541.3626708984375,
+       721.9924926757812
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_a1cf391725a94542_5d334be43a93",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       72.0,
+       367.8402404785156,
+       167.63177490234375,
+       382.1864318847656
+      ],
+      [
+       71.54199981689453,
+       394.90191650390625,
+       541.7412719726562,
+       448.5005187988281
+      ],
+      [
+       72.0,
+       464.2906494140625,
+       170.0518798828125,
+       474.2532653808594
+      ],
+      [
+       71.70099639892578,
+       483.81689453125,
+       540.0042114257812,
+       537.41650390625
+      ],
+      [
+       71.50199890136719,
+       543.8419189453125,
+       539.9966430664062,
+       564.7135009765625
+      ],
+      [
+       72.0,
+       580.503662109375,
+       168.896240234375,
+       590.4662475585938
+      ],
+      [
+       71.50199890136719,
+       600.0299072265625,
+       540.0040283203125,
+       664.5385131835938
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_a1cf391725a94542_ed821640ac1a",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     36
+    ],
+    "bboxes": {
+     "36": [
+      [
+       72.0,
+       609.4322509765625,
+       168.4208221435547,
+       623.7784423828125
+      ],
+      [
+       71.58200073242188,
+       635.6658935546875,
+       541.2499389648438,
+       721.9924926757812
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+  "answer_delivered": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_42c21548ea7b43ab_CL0",
+    "text": "The total carbon emissions of pretraining the Llama 2 family were estimated to be 539 tCO2eq.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_a1cf391725a94542_7a4d86d30438",
+     "EV_a1cf391725a94542_63869483f737"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_42c21548ea7b43ab_CL0",
+    "evidence_id": "EV_a1cf391725a94542_7a4d86d30438",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     7
+    ],
+    "bboxes": [
+     [
+      71.50199890136719,
+      162.74989318847656,
+      541.7417602539062,
+      205.43954467773438
+     ],
+     [
+      72.0,
+      228.5589141845703,
+      540.0040283203125,
+      249.43051147460938
+     ],
+     [
+      71.50199890136719,
+      262.54791259765625,
+      541.7427978515625,
+      348.87451171875
+     ],
+     [
+      71.50199890136719,
+      355.2998962402344,
+      541.7467041015625,
+      408.8995361328125
+     ],
+     [
+      72.0,
+      424.04864501953125,
+      265.9222412109375,
+      434.0112609863281
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_42c21548ea7b43ab_CL0",
+    "evidence_id": "EV_a1cf391725a94542_63869483f737",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     77
+    ],
+    "bboxes": [
+     [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.592,
+   "generation": 11.585,
+   "verification": 5.21,
+   "total_this_attempt": 18.396
+  },
+  "input_tokens": 2911,
+  "output_tokens": 158,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

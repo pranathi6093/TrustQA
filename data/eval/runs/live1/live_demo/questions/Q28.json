@@ -1,0 +1,3313 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q28",
+ "question": "Does BERT or Llama 2 use bidirectional context, and which one is auto-regressive?",
+ "category": "multi_document",
+ "tags": [
+  "team:multi_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.822,
+  "generation": 12.481,
+  "verification": 8.67,
+  "total_this_attempt": 22.983
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:56:59+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.78
+ ],
+ "query_id": "Q_59e86bed4e854a64",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_59e86bed4e854a64_5d334be43a93",
+   "query_id": "Q_59e86bed4e854a64",
+   "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      367.8402404785156,
+      167.63177490234375,
+      382.1864318847656
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E1",
+     "char_start": 0,
+     "char_end": 13
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.54199981689453,
+      394.90191650390625,
+      541.7412719726562,
+      448.5005187988281
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E2",
+     "char_start": 15,
+     "char_end": 548
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      464.2906494140625,
+      170.0518798828125,
+      474.2532653808594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E3",
+     "char_start": 550,
+     "char_end": 570
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.70099639892578,
+      483.81689453125,
+      540.0042114257812,
+      537.41650390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E4",
+     "char_start": 572,
+     "char_end": 1038
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.50199890136719,
+      543.8419189453125,
+      539.9966430664062,
+      564.7135009765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E5",
+     "char_start": 1040,
+     "char_end": 1228
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      72.0,
+      580.503662109375,
+      168.896240234375,
+      590.4662475585938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E6",
+     "char_start": 1230,
+     "char_end": 1250
+    },
+    {
+     "page_num": 5,
+     "bbox": [
+      71.50199890136719,
+      600.0299072265625,
+      540.0040283203125,
+      664.5385131835938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P5_E7",
+     "char_start": 1252,
+     "char_end": 1813
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "2 Pretraining\n\nTo create the new family of Llama 2 models, we began with the pretraining approach described in Touvron et al. (2023), using an optimized auto-regressive transformer, but made several changes to improve performance. Specifically, we performed more robust data cleaning, updated our data mixes, trained on 40% more total tokens, doubled the context length, and used grouped-query attention (GQA) to improve inference scalability for our larger models. Table 1 compares the attributes of the new Llama 2 models with the Llama 1 models.\n\n2.1 Pretraining Data\n\nOur training corpus includes a new mix of data from publicly available sources, which does not include data from Meta’s products or services. We made an effort to remove data from certain sites known to contain a high volume of personal information about private individuals. We trained on 2 trillion tokens of data as this provides a good performance–cost trade-off, up-sampling the most factual sources in an effort to increase knowledge and dampen hallucinations.\n\nWe performed a variety of pretraining data investigations so that users can better understand the potential capabilities and limitations of our models; results can be found in Section 4.1.\n\n2.2 Training Details\n\nWe adopt most of the pretraining setting and model architecture from Llama 1. We use the standard transformer architecture (Vaswani et al., 2017), apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019), use the SwiGLU activation function (Shazeer, 2020), and rotary positional embeddings (RoPE, Su et al. 2022). The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA). We detail in Appendix Section A.2.1 each of these differences with ablation experiments to demonstrate their importance.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "2 Pretraining",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "2 Pretraining"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P5_C20",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P5_C19",
+     "DOC_1df284ce95f78300_P5_C22"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P5_E1",
+     "DOC_1df284ce95f78300_P5_E2",
+     "DOC_1df284ce95f78300_P5_E3",
+     "DOC_1df284ce95f78300_P5_E4",
+     "DOC_1df284ce95f78300_P5_E5",
+     "DOC_1df284ce95f78300_P5_E6",
+     "DOC_1df284ce95f78300_P5_E7"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.7228274345397949,
+    "bm25_rank": 2,
+    "bm25_score": 18.568906682629606,
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "rerank_rank": 1,
+    "rerank_score": 2.935065746307373,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:57:00.853410Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_59e86bed4e854a64_caae59367764",
+   "query_id": "Q_59e86bed4e854a64",
+   "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      307.27593994140625,
+      632.7496337890625,
+      525.545166015625,
+      765.6016845703125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E11",
+     "char_start": 0,
+     "char_end": 464
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      72.0,
+      65.49368286132812,
+      290.2693176269531,
+      184.7968292236328
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P2_E0",
+     "char_start": 466,
+     "char_end": 883
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      307.2760009765625,
+      65.49386596679688,
+      525.5452270507812,
+      211.89503479003906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P2_E1",
+     "char_start": 885,
+     "char_end": 1407
+    },
+    {
+     "page_num": 2,
+     "bbox": [
+      74.11000061035156,
+      194.37173461914062,
+      290.2691955566406,
+      313.67486572265625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P2_E2",
+     "char_start": 1409,
+     "char_end": 1831
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "In this paper, we improve the fine-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi-rectionality constraint by using a “masked lan-guage model” (MLM) pre-training objective, in-spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked\n\nword based only on its context. Unlike left-to-right language model pre-training, the MLM ob-jective enables the representation to fuse the left and the right context, which allows us to pre-train a deep bidirectional Transformer. In addi-tion to the masked language model, we also use a “next sentence prediction” task that jointly pre-trains text-pair representations. The contributions of our paper are as follows:\n\nThese approaches have been generalized to coarser granularities, such as sentence embed-dings (Kiros et al., 2015; Logeswaran and Lee, 2018) or paragraph embeddings (Le and Mikolov, 2014). To train sentence representations, prior work has used objectives to rank candidate next sentences (Jernite et al., 2017; Logeswaran and Lee, 2018), left-to-right generation of next sen-tence words given a representation of the previous sentence (Kiros et al., 2015), or denoising auto-encoder derived objectives (Hill et al., 2016).\n\n• We demonstrate the importance of bidirectional pre-training for language representations. Un-like Radford et al. (2018), which uses unidirec-tional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations. This is also in contrast to Peters et al. (2018a), which uses a shallow concatenation of independently trained left-to-right and right-to-left LMs.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C5",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P1_C6",
+     "DOC_5692a5514787a8c6_P2_C9"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P1_E11",
+     "DOC_5692a5514787a8c6_P2_E0",
+     "DOC_5692a5514787a8c6_P2_E1",
+     "DOC_5692a5514787a8c6_P2_E2"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 9,
+    "dense_score": 0.7132977247238159,
+    "bm25_rank": 1,
+    "bm25_score": 20.130486189903124,
+    "rrf_rank": 4,
+    "rrf_score": 0.030886196246139225,
+    "rerank_rank": 2,
+    "rerank_score": 2.5214755535125732,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:57:00.853595Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_59e86bed4e854a64_84038e6b7c7c",
+   "query_id": "Q_59e86bed4e854a64",
+   "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 77,
+     "bbox": [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": null,
+     "char_start": null,
+     "char_end": null
+    }
+   ],
+   "content": {
+    "type": "table",
+    "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 1-17 of 28]\n| Model Details |\n|---|\n| Model Developers Meta AI |\n| Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations. |\n| Input Models input text only. |\n| Output Models generate text only. |\n| Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce- |\n| ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety. |\n| Model Dates Llama 2 was trained between January 2023 and July 2023. |\n| Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback. |\n| License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/ |\n| Where to send com-ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/). |\n| Intended Use |\n| Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models |\n| are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. |\n| Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade |\n| compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for |\n| Llama 2. |\n| Hardware and Software (Section 2.2) |",
+    "structured_data": {
+     "table_id": "DOC_1df284ce95f78300_P77_T0",
+     "n_rows": 17,
+     "n_cols": 1,
+     "header_rows": [
+      [
+       "Model Details"
+      ]
+     ],
+     "headers": [
+      "Model Details"
+     ],
+     "rows": [
+      [
+       "Model Developers Meta AI"
+      ],
+      [
+       "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations."
+      ],
+      [
+       "Input Models input text only."
+      ],
+      [
+       "Output Models generate text only."
+      ],
+      [
+       "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-"
+      ],
+      [
+       "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety."
+      ],
+      [
+       "Model Dates Llama 2 was trained between January 2023 and July 2023."
+      ],
+      [
+       "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback."
+      ],
+      [
+       "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/"
+      ],
+      [
+       "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/)."
+      ],
+      [
+       "Intended Use"
+      ],
+      [
+       "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models"
+      ],
+      [
+       "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks."
+      ],
+      [
+       "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade"
+      ],
+      [
+       "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for"
+      ],
+      [
+       "Llama 2."
+      ],
+      [
+       "Hardware and Software (Section 2.2)"
+      ]
+     ],
+     "cells": [
+      {
+       "row": 0,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Details",
+       "is_header": true,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        138.7113037109375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 1,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Developers Meta AI",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        138.7113037109375,
+        487.7791748046875,
+        151.563232421875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 2,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        151.563232421875,
+        487.7791748046875,
+        172.91192626953125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 3,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Input Models input text only.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        172.91192626953125,
+        487.7791748046875,
+        185.315185546875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 4,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Output Models generate text only.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        185.315185546875,
+        487.7791748046875,
+        197.71856689453125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 5,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        197.71856689453125,
+        487.7791748046875,
+        217.87014770507812
+       ],
+       "warnings": []
+      },
+      {
+       "row": 6,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        217.87014770507812,
+        487.7791748046875,
+        236.95797729492188
+       ],
+       "warnings": []
+      },
+      {
+       "row": 7,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Model Dates Llama 2 was trained between January 2023 and July 2023.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        236.95797729492188,
+        487.7791748046875,
+        249.3604736328125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 8,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        249.3604736328125,
+        487.7791748046875,
+        270.7091979980469
+       ],
+       "warnings": []
+      },
+      {
+       "row": 9,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        270.7091979980469,
+        487.7791748046875,
+        292.0578918457031
+       ],
+       "warnings": []
+      },
+      {
+       "row": 10,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/).",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        292.0578918457031,
+        487.7791748046875,
+        322.80133056640625
+       ],
+       "warnings": []
+      },
+      {
+       "row": 11,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Intended Use",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        322.80133056640625,
+        487.7791748046875,
+        336.1033935546875
+       ],
+       "warnings": []
+      },
+      {
+       "row": 12,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        336.1033935546875,
+        487.7791748046875,
+        347.8243408203125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 13,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        347.8243408203125,
+        487.7791748046875,
+        366.8468322753906
+       ],
+       "warnings": []
+      },
+      {
+       "row": 14,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        366.8468322753906,
+        487.7791748046875,
+        378.05303955078125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 15,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        378.05303955078125,
+        487.7791748046875,
+        396.15618896484375
+       ],
+       "warnings": []
+      },
+      {
+       "row": 16,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Llama 2.",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        396.15618896484375,
+        487.7791748046875,
+        406.53564453125
+       ],
+       "warnings": []
+      },
+      {
+       "row": 17,
+       "col": 0,
+       "row_span": 1,
+       "col_span": 1,
+       "raw_text": "Hardware and Software (Section 2.2)",
+       "is_header": false,
+       "parsed_value": null,
+       "unit": null,
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        406.53564453125,
+        487.7791748046875,
+        419.83770751953125
+       ],
+       "warnings": []
+      }
+     ],
+     "column_units": [
+      null
+     ],
+     "caption": null,
+     "footnotes": [],
+     "page_nums": [
+      77
+     ],
+     "is_multipage": false,
+     "continuation_of": null
+    },
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P76_C429",
+     "DOC_1df284ce95f78300_P77_C432"
+    ],
+    "source_element_ids": [],
+    "table_ids": [
+     "DOC_1df284ce95f78300_P77_T0"
+    ],
+    "evidence_ids": [],
+    "table_row_range": [
+     0,
+     17
+    ]
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.7391776442527771,
+    "bm25_rank": 3,
+    "bm25_score": 16.653104092725115,
+    "rrf_rank": 1,
+    "rrf_score": 0.032266458495966696,
+    "rerank_rank": 3,
+    "rerank_score": 1.5126566886901855,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:57:00.854253Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_59e86bed4e854a64_f8977b1119db",
+   "query_id": "Q_59e86bed4e854a64",
+   "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 47,
+     "bbox": [
+      71.69100189208984,
+      225.44593811035156,
+      541.7434692382812,
+      311.7715148925781
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P47_E3",
+     "char_start": 0,
+     "char_end": 810
+    },
+    {
+     "page_num": 47,
+     "bbox": [
+      71.54199981689453,
+      324.9299011230469,
+      541.2470092773438,
+      400.3475341796875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P47_E4",
+     "char_start": 812,
+     "char_end": 1546
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Context Length. We expand the context window for Llama 2 from 2048 tokens to 4096 tokens. The longer context window enables models to process more information, which is particularly useful for supporting longer histories in chat applications, various summarization tasks, and understanding longer documents. Table 16 compares the performance of 2k and 4k context pretraining on long-context benchmarks. Both models are trained for 150B tokens, keeping the same architecture and hyperparameters as a baseline, varying only the context length. We observe improvement on SCROLLS (Shaham et al., 2022), where the average input length is 3.5k, and no performance degradation on SQUAD (Rajpurkar et al., 2018). Table 17 shows that the longer context model retains strong performance on various general-purpose tasks.\n\nGrouped-Query Attention. A standard practice for autoregressive decoding is to cache the key (K) and value (V) pairs for the previous tokens in the sequence, speeding up attention computation. With increasing context windows or batch sizes, however, the memory costs associated with the KV cache size in multi-head attention (MHA) models grow significantly. For larger models, where KV cache size becomes a bottleneck, key and value projections can be shared across multiple heads without much degradation of performance (Chowdhery et al., 2022). Either the original multi-query format with a single KV projection (MQA, Shazeer, 2019) or a grouped-query attention variant with 8 KV projections (GQA, Ainslie et al., 2023) can be used.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P47_C231",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P47_C230",
+     "DOC_1df284ce95f78300_P47_C233"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P47_E3",
+     "DOC_1df284ce95f78300_P47_E4"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 7,
+    "dense_score": 0.7149003148078918,
+    "bm25_rank": null,
+    "bm25_score": null,
+    "rrf_rank": 11,
+    "rrf_score": 0.014925373134328358,
+    "rerank_rank": 4,
+    "rerank_score": 0.037336818873882294,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:57:00.854386Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_59e86bed4e854a64_bdd3e79ceb8e",
+   "query_id": "Q_59e86bed4e854a64",
+   "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      220.8509979248047,
+      86.62200927734375,
+      376.69384765625,
+      100.96820831298828
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E1",
+     "char_start": 0,
+     "char_end": 22
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      107.78799438476562,
+      130.8321533203125,
+      492.7443542480469,
+      170.3608856201172
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E2",
+     "char_start": 24,
+     "char_end": 155
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      158.89096069335938,
+      224.32415771484375,
+      203.37625122070312,
+      236.27935791015625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E3",
+     "char_start": 157,
+     "char_end": 165
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      89.00794982910156,
+      245.81947326660156,
+      273.2627868652344,
+      423.1550598144531
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E4",
+     "char_start": 167,
+     "char_end": 822
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      307.27593994140625,
+      225.22647094726562,
+      525.5454711914062,
+      425.82366943359375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E5",
+     "char_start": 824,
+     "char_end": 1536
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "Language Understanding\n\nJacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com\n\nAbstract\n\nWe introduce a new language representa-tion model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language repre-sentation models (Peters et al., 2018a; Rad-ford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a re-sult, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications.\n\nThere are two existing strategies for apply-ing pre-trained language representations to down-stream tasks: feature-based and fine-tuning. The feature-based approach, such as ELMo (Peters et al., 2018a), uses task-specific architectures that include the pre-trained representations as addi-tional features. The fine-tuning approach, such as the Generative Pre-trained Transformer (OpenAI GPT) (Radford et al., 2018), introduces minimal task-specific parameters, and is trained on the downstream tasks by simply fine-tuning all pre-trained parameters. The two approaches share the same objective function during pre-training, where they use unidirectional language models to learn general language representations.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "Language Understanding",
+    "section_path": [
+     "Language Understanding"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C2",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P1_C1",
+     "DOC_5692a5514787a8c6_P1_C4"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P1_E1",
+     "DOC_5692a5514787a8c6_P1_E2",
+     "DOC_5692a5514787a8c6_P1_E3",
+     "DOC_5692a5514787a8c6_P1_E4",
+     "DOC_5692a5514787a8c6_P1_E5"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.7315037250518799,
+    "bm25_rank": 4,
+    "bm25_score": 15.630243089373806,
+    "rrf_rank": 3,
+    "rrf_score": 0.031754032258064516,
+    "rerank_rank": 5,
+    "rerank_score": -0.06147655472159386,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:57:00.854573Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 1,
+    "score": 0.7391776442527771
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rank": 2,
+    "score": 0.7315037250518799
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 3,
+    "score": 0.7228274345397949
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C44",
+    "rank": 4,
+    "score": 0.7222932577133179
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 5,
+    "score": 0.7203333377838135
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 6,
+    "score": 0.7186920642852783
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rank": 7,
+    "score": 0.7149003148078918
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 8,
+    "score": 0.7139588594436646
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+    "rank": 9,
+    "score": 0.7132977247238159
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 10,
+    "score": 0.7095881104469299
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P2_C9",
+    "rank": 11,
+    "score": 0.7076910138130188
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rank": 12,
+    "score": 0.7042102813720703
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rank": 13,
+    "score": 0.7016966342926025
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P4_C18",
+    "rank": 14,
+    "score": 0.696705162525177
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 15,
+    "score": 0.6963207721710205
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C69",
+    "rank": 16,
+    "score": 0.6947003602981567
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 17,
+    "score": 0.6942281723022461
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P32_C155",
+    "rank": 18,
+    "score": 0.6941208839416504
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rank": 19,
+    "score": 0.6926776170730591
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C35",
+    "rank": 20,
+    "score": 0.6924247145652771
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+    "rank": 1,
+    "score": 20.130486189903124
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 2,
+    "score": 18.568906682629606
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 3,
+    "score": 16.653104092725115
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rank": 4,
+    "score": 15.630243089373806
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P4_C18",
+    "rank": 5,
+    "score": 15.112726918702197
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C69",
+    "rank": 6,
+    "score": 14.471725243590575
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C68",
+    "rank": 7,
+    "score": 14.366306471135093
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C44",
+    "rank": 8,
+    "score": 14.030629198940034
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 9,
+    "score": 13.18126689131371
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rank": 10,
+    "score": 13.094039495726243
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rank": 11,
+    "score": 13.090305991784435
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rank": 12,
+    "score": 12.57025412870035
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C14",
+    "rank": 13,
+    "score": 12.55301039649927
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 14,
+    "score": 12.352074724287913
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+    "rank": 15,
+    "score": 11.801474884319822
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C303",
+    "rank": 16,
+    "score": 11.727064678589901
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P57_C315",
+    "rank": 17,
+    "score": 11.567497568236353
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rank": 18,
+    "score": 11.413543369524957
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P4_C22",
+    "rank": 19,
+    "score": 11.257524473517211
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P64_C349",
+    "rank": 20,
+    "score": 11.15314187641792
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rrf_rank": 1,
+    "rrf_score": 0.032266458495966696,
+    "ranks": {
+     "bm25": 3,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rrf_rank": 2,
+    "rrf_score": 0.03200204813108039,
+    "ranks": {
+     "bm25": 2,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rrf_rank": 3,
+    "rrf_score": 0.031754032258064516,
+    "ranks": {
+     "bm25": 4,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+    "rrf_rank": 4,
+    "rrf_score": 0.030886196246139225,
+    "ranks": {
+     "bm25": 1,
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C44",
+    "rrf_rank": 5,
+    "rrf_score": 0.030330882352941176,
+    "ranks": {
+     "bm25": 8,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rrf_rank": 6,
+    "rrf_score": 0.029877369007803793,
+    "ranks": {
+     "bm25": 9,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P4_C18",
+    "rrf_rank": 7,
+    "rrf_score": 0.0288981288981289,
+    "ranks": {
+     "bm25": 5,
+     "dense": 14
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C69",
+    "rrf_rank": 8,
+    "rrf_score": 0.028309409888357256,
+    "ranks": {
+     "bm25": 6,
+     "dense": 16
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rrf_rank": 9,
+    "rrf_score": 0.027799227799227798,
+    "ranks": {
+     "bm25": 14,
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rrf_rank": 10,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rrf_rank": 11,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C68",
+    "rrf_rank": 12,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "bm25": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rrf_rank": 13,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rrf_rank": 14,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rrf_rank": 15,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P2_C9",
+    "rrf_rank": 16,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rrf_rank": 17,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rrf_rank": 18,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "bm25": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rrf_rank": 19,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "dense": 13
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C14",
+    "rrf_rank": 20,
+    "rrf_score": 0.0136986301369863,
+    "ranks": {
+     "bm25": 13
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 1,
+    "score": 2.935065746307373
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+    "rank": 2,
+    "score": 2.5214755535125732
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 3,
+    "score": 1.5126566886901855
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+    "rank": 4,
+    "score": 0.037336818873882294
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rank": 5,
+    "score": -0.06147655472159386
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P2_C9",
+    "rank": 6,
+    "score": -0.5318737030029297
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 7,
+    "score": -1.2341344356536865
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P4_C18",
+    "rank": 8,
+    "score": -1.4942314624786377
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C14",
+    "rank": 9,
+    "score": -2.8209288120269775
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P20_C95",
+    "rank": 10,
+    "score": -3.1035637855529785
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C44",
+    "rank": 11,
+    "score": -3.2688043117523193
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 12,
+    "score": -3.797177791595459
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rank": 13,
+    "score": -4.571368217468262
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 14,
+    "score": -4.927987098693848
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C68",
+    "rank": 15,
+    "score": -4.95472526550293
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rank": 16,
+    "score": -5.561263084411621
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rank": 17,
+    "score": -5.569150447845459
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P5_C22",
+    "rank": 18,
+    "score": -6.780564785003662
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 19,
+    "score": -7.003715515136719
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P12_C69",
+    "rank": 20,
+    "score": -8.740531921386719
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0256,
+   "bm25": 0.0027,
+   "rrf": 0.0001,
+   "rerank": 1.7874,
+   "total": 1.8217
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_6f8efdc657b54e6b",
+  "query_id": "Q_59e86bed4e854a64",
+  "question": "Does BERT or Llama 2 use bidirectional context, and which one is auto-regressive?",
+  "answer_text": "BERT uses bidirectional context, while Llama 2 is an auto‑regressive model.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+    "answer_id": "ANS_6f8efdc657b54e6b",
+    "claim_index": 0,
+    "text": "BERT uses bidirectional context.",
+    "cited_evidence_ids": [
+     "EV_59e86bed4e854a64_caae59367764",
+     "EV_59e86bed4e854a64_bdd3e79ceb8e"
+    ],
+    "is_numerical": false,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+    "answer_id": "ANS_6f8efdc657b54e6b",
+    "claim_index": 1,
+    "text": "Llama 2 is an auto‑regressive language model.",
+    "cited_evidence_ids": [
+     "EV_59e86bed4e854a64_84038e6b7c7c"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_59e86bed4e854a64_5d334be43a93",
+   "EV_59e86bed4e854a64_caae59367764",
+   "EV_59e86bed4e854a64_84038e6b7c7c",
+   "EV_59e86bed4e854a64_f8977b1119db",
+   "EV_59e86bed4e854a64_bdd3e79ceb8e"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_59e86bed4e854a64_5d334be43a93",
+   "E2": "EV_59e86bed4e854a64_caae59367764",
+   "E3": "EV_59e86bed4e854a64_84038e6b7c7c",
+   "E4": "EV_59e86bed4e854a64_f8977b1119db",
+   "E5": "EV_59e86bed4e854a64_bdd3e79ceb8e"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "e89c498cf46775c82f8cab434593b1a962ee3ed05dad4fc1a1e74027146f9b4d",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 3131,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 216,
+      "estimated_prompt_tokens": 4543,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.057,
+       "eval": 0.282,
+       "total": 0.339
+      },
+      "latency_s": 12.477,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 3131,
+   "output_tokens": 216,
+   "generated_at": "2026-12-20T11:57:13.337835Z"
+  },
+  "timings_s": {
+   "llm_answer": 12.479,
+   "generation_total": 12.48
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_6f8efdc657b54e6b",
+   "query_id": "Q_59e86bed4e854a64",
+   "question": "Does BERT or Llama 2 use bidirectional context, and which one is auto-regressive?",
+   "answer_text": "BERT uses bidirectional context, while Llama 2 is an auto‑regressive model.",
+   "overall_status": "VERIFIED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+     "answer_id": "ANS_6f8efdc657b54e6b",
+     "claim_index": 0,
+     "text": "BERT uses bidirectional context.",
+     "cited_evidence_ids": [
+      "EV_59e86bed4e854a64_caae59367764",
+      "EV_59e86bed4e854a64_bdd3e79ceb8e"
+     ],
+     "is_numerical": false,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+     "answer_id": "ANS_6f8efdc657b54e6b",
+     "claim_index": 1,
+     "text": "Llama 2 is an auto‑regressive language model.",
+     "cited_evidence_ids": [
+      "EV_59e86bed4e854a64_84038e6b7c7c"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_59e86bed4e854a64_caae59367764",
+      "EV_59e86bed4e854a64_bdd3e79ceb8e"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_5d334be43a93"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.006518199257269391,
+        "neutral": 0.9862069116552075,
+        "contradiction": 0.007274889087523132
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9763289507692375,
+        "neutral": 0.016069686721238072,
+        "contradiction": 0.007601362509524444
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.43877722505398914,
+        "neutral": 0.31993960380734193,
+        "contradiction": 0.24128317113866893
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.20747912492696383,
+        "neutral": 0.4093296940924364,
+        "contradiction": 0.3831911809805998
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.6799395781746443,
+        "neutral": 0.26064142973186716,
+        "contradiction": 0.05941899209348846
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.4679757356643677,
+        "neutral": 0.3990327715873718,
+        "contradiction": 0.1329914927482605
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.06561348929475565,
+        "neutral": 0.8937888015547515,
+        "contradiction": 0.04059770915049288
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_f8977b1119db"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.02933907898694252,
+        "neutral": 0.9582331808560403,
+        "contradiction": 0.012427740157017279
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9923445067268192,
+        "neutral": 0.0051388976875918506,
+        "contradiction": 0.0025165955855889492
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9473258915234204,
+        "neutral": 0.046086193259605494,
+        "contradiction": 0.006587915216974103
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9597287340584736,
+        "neutral": 0.034214152340417366,
+        "contradiction": 0.006057113601109004
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9922085184906583,
+        "neutral": 0.005925462340435563,
+        "contradiction": 0.0018660191689061757
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9597821815450868,
+        "neutral": 0.034219694934739635,
+        "contradiction": 0.005998123520173634
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_6f8efdc657b54e6b_CL0_CIT0",
+      "ANS_6f8efdc657b54e6b_CL0_CIT1"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_59e86bed4e854a64_5d334be43a93: entailment=0.007, neutral=0.986, contradiction=0.007",
+      "NLI single EV_59e86bed4e854a64_caae59367764: entailment=0.976, neutral=0.016, contradiction=0.008",
+      "NLI window EV_59e86bed4e854a64_caae59367764: entailment=0.439, neutral=0.320, contradiction=0.241",
+      "NLI window EV_59e86bed4e854a64_caae59367764: entailment=0.207, neutral=0.409, contradiction=0.383",
+      "NLI window EV_59e86bed4e854a64_caae59367764: entailment=0.680, neutral=0.261, contradiction=0.059",
+      "NLI window EV_59e86bed4e854a64_caae59367764: entailment=0.468, neutral=0.399, contradiction=0.133",
+      "NLI single EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.066, neutral=0.894, contradiction=0.041",
+      "NLI single EV_59e86bed4e854a64_f8977b1119db: entailment=0.029, neutral=0.958, contradiction=0.012",
+      "NLI single EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.992, neutral=0.005, contradiction=0.003",
+      "NLI window EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.947, neutral=0.046, contradiction=0.007",
+      "NLI window EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.960, neutral=0.034, contradiction=0.006",
+      "NLI window EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.992, neutral=0.006, contradiction=0.002",
+      "NLI window EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.960, neutral=0.034, contradiction=0.006",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.992; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.992)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_59e86bed4e854a64_84038e6b7c7c"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_5d334be43a93"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0074941011457587605,
+        "neutral": 0.9862763098341374,
+        "contradiction": 0.006229589020103878
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_caae59367764"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.009318878882861583,
+        "neutral": 0.9823923716157604,
+        "contradiction": 0.008288749501378043
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.21794810566383443,
+        "neutral": 0.1347654292767431,
+        "contradiction": 0.6472864650594224
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7113847679541649,
+        "neutral": 0.10616854499154876,
+        "contradiction": 0.18244668705428624
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.744274420791691,
+        "neutral": 0.09403746364927,
+        "contradiction": 0.16168811555903892
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5400584694717019,
+        "neutral": 0.17801815965690496,
+        "contradiction": 0.2819233708713932
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_84038e6b7c7c"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7317622358483242,
+        "neutral": 0.10390026199743346,
+        "contradiction": 0.16433750215424225
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_f8977b1119db"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.12324539148329847,
+        "neutral": 0.8448907953286006,
+        "contradiction": 0.03186381318810095
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_59e86bed4e854a64_bdd3e79ceb8e"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.018077503744424676,
+        "neutral": 0.9379130300759608,
+        "contradiction": 0.044009466179614466
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_6f8efdc657b54e6b_CL1_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_59e86bed4e854a64_5d334be43a93: entailment=0.007, neutral=0.986, contradiction=0.006",
+      "NLI single EV_59e86bed4e854a64_caae59367764: entailment=0.009, neutral=0.982, contradiction=0.008",
+      "NLI single EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.218, neutral=0.135, contradiction=0.647",
+      "NLI window EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.711, neutral=0.106, contradiction=0.182",
+      "NLI window EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.744, neutral=0.094, contradiction=0.162",
+      "NLI window EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.540, neutral=0.178, contradiction=0.282",
+      "NLI window EV_59e86bed4e854a64_84038e6b7c7c: entailment=0.732, neutral=0.104, contradiction=0.164",
+      "NLI single EV_59e86bed4e854a64_f8977b1119db: entailment=0.123, neutral=0.845, contradiction=0.032",
+      "NLI single EV_59e86bed4e854a64_bdd3e79ceb8e: entailment=0.018, neutral=0.938, contradiction=0.044",
+      "numbers: '2' in 'Llama 2' is part of a name the evidence states verbatim, not a quantity",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.744; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.744)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_6f8efdc657b54e6b_CL0_CIT0",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+     "evidence_id": "EV_59e86bed4e854a64_caae59367764",
+     "doc_id": "DOC_5692a5514787a8c6",
+     "page_num": 2,
+     "bbox": [
+      74.11000061035156,
+      194.37173461914062,
+      290.2691955566406,
+      313.67486572265625
+     ],
+     "quoted_span": "Un-like Radford et al. (2018), which uses unidirec-tional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:57:21.998868Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_6f8efdc657b54e6b_CL0_CIT1",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+     "evidence_id": "EV_59e86bed4e854a64_bdd3e79ceb8e",
+     "doc_id": "DOC_5692a5514787a8c6",
+     "page_num": 1,
+     "bbox": [
+      89.00794982910156,
+      245.81947326660156,
+      273.2627868652344,
+      423.1550598144531
+     ],
+     "quoted_span": "Unlike recent language repre-sentation models (Peters et al., 2018a; Rad-ford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:57:22.001268Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_6f8efdc657b54e6b_CL1_CIT0",
+     "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+     "evidence_id": "EV_59e86bed4e854a64_84038e6b7c7c",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 77,
+     "bbox": [
+      127.6237564086914,
+      128.5933074951172,
+      487.7791748046875,
+      593.7752075195312
+     ],
+     "quoted_span": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:57:22.009925Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_59e86bed4e854a64_5d334be43a93",
+     "query_id": "Q_59e86bed4e854a64",
+     "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        367.8402404785156,
+        167.63177490234375,
+        382.1864318847656
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E1",
+       "char_start": 0,
+       "char_end": 13
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.54199981689453,
+        394.90191650390625,
+        541.7412719726562,
+        448.5005187988281
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E2",
+       "char_start": 15,
+       "char_end": 548
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        464.2906494140625,
+        170.0518798828125,
+        474.2532653808594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E3",
+       "char_start": 550,
+       "char_end": 570
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.70099639892578,
+        483.81689453125,
+        540.0042114257812,
+        537.41650390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E4",
+       "char_start": 572,
+       "char_end": 1038
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.50199890136719,
+        543.8419189453125,
+        539.9966430664062,
+        564.7135009765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E5",
+       "char_start": 1040,
+       "char_end": 1228
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        72.0,
+        580.503662109375,
+        168.896240234375,
+        590.4662475585938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E6",
+       "char_start": 1230,
+       "char_end": 1250
+      },
+      {
+       "page_num": 5,
+       "bbox": [
+        71.50199890136719,
+        600.0299072265625,
+        540.0040283203125,
+        664.5385131835938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P5_E7",
+       "char_start": 1252,
+       "char_end": 1813
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "2 Pretraining\n\nTo create the new family of Llama 2 models, we began with the pretraining approach described in Touvron et al. (2023), using an optimized auto-regressive transformer, but made several changes to improve performance. Specifically, we performed more robust data cleaning, updated our data mixes, trained on 40% more total tokens, doubled the context length, and used grouped-query attention (GQA) to improve inference scalability for our larger models. Table 1 compares the attributes of the new Llama 2 models with the Llama 1 models.\n\n2.1 Pretraining Data\n\nOur training corpus includes a new mix of data from publicly available sources, which does not include data from Meta’s products or services. We made an effort to remove data from certain sites known to contain a high volume of personal information about private individuals. We trained on 2 trillion tokens of data as this provides a good performance–cost trade-off, up-sampling the most factual sources in an effort to increase knowledge and dampen hallucinations.\n\nWe performed a variety of pretraining data investigations so that users can better understand the potential capabilities and limitations of our models; results can be found in Section 4.1.\n\n2.2 Training Details\n\nWe adopt most of the pretraining setting and model architecture from Llama 1. We use the standard transformer architecture (Vaswani et al., 2017), apply pre-normalization using RMSNorm (Zhang and Sennrich, 2019), use the SwiGLU activation function (Shazeer, 2020), and rotary positional embeddings (RoPE, Su et al. 2022). The primary architectural differences from Llama 1 include increased context length and grouped-query attention (GQA). We detail in Appendix Section A.2.1 each of these differences with ablation experiments to demonstrate their importance.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "2 Pretraining",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "2 Pretraining"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P5_C20",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P5_C19",
+       "DOC_1df284ce95f78300_P5_C22"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P5_E1",
+       "DOC_1df284ce95f78300_P5_E2",
+       "DOC_1df284ce95f78300_P5_E3",
+       "DOC_1df284ce95f78300_P5_E4",
+       "DOC_1df284ce95f78300_P5_E5",
+       "DOC_1df284ce95f78300_P5_E6",
+       "DOC_1df284ce95f78300_P5_E7"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.7228274345397949,
+      "bm25_rank": 2,
+      "bm25_score": 18.568906682629606,
+      "rrf_rank": 2,
+      "rrf_score": 0.03200204813108039,
+      "rerank_rank": 1,
+      "rerank_score": 2.935065746307373,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:57:00.853410Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_59e86bed4e854a64_caae59367764",
+     "query_id": "Q_59e86bed4e854a64",
+     "chunk_id": "DOC_5692a5514787a8c6_P1_C7",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        307.27593994140625,
+        632.7496337890625,
+        525.545166015625,
+        765.6016845703125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E11",
+       "char_start": 0,
+       "char_end": 464
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        72.0,
+        65.49368286132812,
+        290.2693176269531,
+        184.7968292236328
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P2_E0",
+       "char_start": 466,
+       "char_end": 883
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        307.2760009765625,
+        65.49386596679688,
+        525.5452270507812,
+        211.89503479003906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P2_E1",
+       "char_start": 885,
+       "char_end": 1407
+      },
+      {
+       "page_num": 2,
+       "bbox": [
+        74.11000061035156,
+        194.37173461914062,
+        290.2691955566406,
+        313.67486572265625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P2_E2",
+       "char_start": 1409,
+       "char_end": 1831
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "In this paper, we improve the fine-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi-rectionality constraint by using a “masked lan-guage model” (MLM) pre-training objective, in-spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked\n\nword based only on its context. Unlike left-to-right language model pre-training, the MLM ob-jective enables the representation to fuse the left and the right context, which allows us to pre-train a deep bidirectional Transformer. In addi-tion to the masked language model, we also use a “next sentence prediction” task that jointly pre-trains text-pair representations. The contributions of our paper are as follows:\n\nThese approaches have been generalized to coarser granularities, such as sentence embed-dings (Kiros et al., 2015; Logeswaran and Lee, 2018) or paragraph embeddings (Le and Mikolov, 2014). To train sentence representations, prior work has used objectives to rank candidate next sentences (Jernite et al., 2017; Logeswaran and Lee, 2018), left-to-right generation of next sen-tence words given a representation of the previous sentence (Kiros et al., 2015), or denoising auto-encoder derived objectives (Hill et al., 2016).\n\n• We demonstrate the importance of bidirectional pre-training for language representations. Un-like Radford et al. (2018), which uses unidirec-tional language models for pre-training, BERT uses masked language models to enable pre-trained deep bidirectional representations. This is also in contrast to Peters et al. (2018a), which uses a shallow concatenation of independently trained left-to-right and right-to-left LMs.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C5",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P1_C6",
+       "DOC_5692a5514787a8c6_P2_C9"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P1_E11",
+       "DOC_5692a5514787a8c6_P2_E0",
+       "DOC_5692a5514787a8c6_P2_E1",
+       "DOC_5692a5514787a8c6_P2_E2"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 9,
+      "dense_score": 0.7132977247238159,
+      "bm25_rank": 1,
+      "bm25_score": 20.130486189903124,
+      "rrf_rank": 4,
+      "rrf_score": 0.030886196246139225,
+      "rerank_rank": 2,
+      "rerank_score": 2.5214755535125732,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:57:00.853595Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_59e86bed4e854a64_84038e6b7c7c",
+     "query_id": "Q_59e86bed4e854a64",
+     "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 77,
+       "bbox": [
+        127.6237564086914,
+        128.5933074951172,
+        487.7791748046875,
+        593.7752075195312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": null,
+       "char_start": null,
+       "char_end": null
+      }
+     ],
+     "content": {
+      "type": "table",
+      "text_representation": "[DOC_1df284ce95f78300_P77_T0 rows 1-17 of 28]\n| Model Details |\n|---|\n| Model Developers Meta AI |\n| Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations. |\n| Input Models input text only. |\n| Output Models generate text only. |\n| Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce- |\n| ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety. |\n| Model Dates Llama 2 was trained between January 2023 and July 2023. |\n| Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback. |\n| License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/ |\n| Where to send com-ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/). |\n| Intended Use |\n| Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models |\n| are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks. |\n| Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade |\n| compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for |\n| Llama 2. |\n| Hardware and Software (Section 2.2) |",
+      "structured_data": {
+       "table_id": "DOC_1df284ce95f78300_P77_T0",
+       "n_rows": 17,
+       "n_cols": 1,
+       "header_rows": [
+        [
+         "Model Details"
+        ]
+       ],
+       "headers": [
+        "Model Details"
+       ],
+       "rows": [
+        [
+         "Model Developers Meta AI"
+        ],
+        [
+         "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations."
+        ],
+        [
+         "Input Models input text only."
+        ],
+        [
+         "Output Models generate text only."
+        ],
+        [
+         "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-"
+        ],
+        [
+         "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety."
+        ],
+        [
+         "Model Dates Llama 2 was trained between January 2023 and July 2023."
+        ],
+        [
+         "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback."
+        ],
+        [
+         "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/"
+        ],
+        [
+         "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/)."
+        ],
+        [
+         "Intended Use"
+        ],
+        [
+         "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models"
+        ],
+        [
+         "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks."
+        ],
+        [
+         "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade"
+        ],
+        [
+         "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for"
+        ],
+        [
+         "Llama 2."
+        ],
+        [
+         "Hardware and Software (Section 2.2)"
+        ]
+       ],
+       "cells": [
+        {
+         "row": 0,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Details",
+         "is_header": true,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          128.5933074951172,
+          487.7791748046875,
+          138.7113037109375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 1,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Developers Meta AI",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          138.7113037109375,
+          487.7791748046875,
+          151.563232421875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 2,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Variations Llama 2 comes in a range of parameter sizes—7B, 13B, and 70B—as well as pretrained and fine-tuned variations.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          151.563232421875,
+          487.7791748046875,
+          172.91192626953125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 3,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Input Models input text only.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          172.91192626953125,
+          487.7791748046875,
+          185.315185546875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 4,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Output Models generate text only.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          185.315185546875,
+          487.7791748046875,
+          197.71856689453125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 5,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Architecture Llama 2 is an auto-regressive language model that uses an optimized transformer architecture. The tuned versions use supervised fine-tuning (SFT) and reinforce-",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          197.71856689453125,
+          487.7791748046875,
+          217.87014770507812
+         ],
+         "warnings": []
+        },
+        {
+         "row": 6,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "ment learning with human feedback (RLHF) to align to human preferences for helpfulness and safety.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          217.87014770507812,
+          487.7791748046875,
+          236.95797729492188
+         ],
+         "warnings": []
+        },
+        {
+         "row": 7,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Model Dates Llama 2 was trained between January 2023 and July 2023.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          236.95797729492188,
+          487.7791748046875,
+          249.3604736328125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 8,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Status This is a static model trained on an offline dataset. Future versions of the tuned models will be released as we improve model safety with community feedback.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          249.3604736328125,
+          487.7791748046875,
+          270.7091979980469
+         ],
+         "warnings": []
+        },
+        {
+         "row": 9,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "License A custom commercial license is available at: ai.meta.com/resources/ models-and-libraries/llama-downloads/",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          270.7091979980469,
+          487.7791748046875,
+          292.0578918457031
+         ],
+         "warnings": []
+        },
+        {
+         "row": 10,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Where to send com- ments Instructions on how to provide feedback or comments on the model can be found in the model README, or by opening an issue in the GitHub repository (https://github.com/facebookresearch/llama/).",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          292.0578918457031,
+          487.7791748046875,
+          322.80133056640625
+         ],
+         "warnings": []
+        },
+        {
+         "row": 11,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Intended Use",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          322.80133056640625,
+          487.7791748046875,
+          336.1033935546875
+         ],
+         "warnings": []
+        },
+        {
+         "row": 12,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Intended Use Cases Llama 2 is intended for commercial and research use in English. Tuned models",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          336.1033935546875,
+          487.7791748046875,
+          347.8243408203125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 13,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "are intended for assistant-like chat, whereas pretrained models can be adapted for a variety of natural language generation tasks.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          347.8243408203125,
+          487.7791748046875,
+          366.8468322753906
+         ],
+         "warnings": []
+        },
+        {
+         "row": 14,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Out-of-Scope Uses Use in any manner that violates applicable laws or regulations (including trade",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          366.8468322753906,
+          487.7791748046875,
+          378.05303955078125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 15,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "compliance laws). Use in languages other than English. Use in any other way that is prohibited by the Acceptable Use Policy and Licensing Agreement for",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          378.05303955078125,
+          487.7791748046875,
+          396.15618896484375
+         ],
+         "warnings": []
+        },
+        {
+         "row": 16,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Llama 2.",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          396.15618896484375,
+          487.7791748046875,
+          406.53564453125
+         ],
+         "warnings": []
+        },
+        {
+         "row": 17,
+         "col": 0,
+         "row_span": 1,
+         "col_span": 1,
+         "raw_text": "Hardware and Software (Section 2.2)",
+         "is_header": false,
+         "parsed_value": null,
+         "unit": null,
+         "page_num": 77,
+         "bbox": [
+          127.6237564086914,
+          406.53564453125,
+          487.7791748046875,
+          419.83770751953125
+         ],
+         "warnings": []
+        }
+       ],
+       "column_units": [
+        null
+       ],
+       "caption": null,
+       "footnotes": [],
+       "page_nums": [
+        77
+       ],
+       "is_multipage": false,
+       "continuation_of": null
+      },
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P77_C430",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P76_C429",
+       "DOC_1df284ce95f78300_P77_C432"
+      ],
+      "source_element_ids": [],
+      "table_ids": [
+       "DOC_1df284ce95f78300_P77_T0"
+      ],
+      "evidence_ids": [],
+      "table_row_range": [
+       0,
+       17
+      ]
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.7391776442527771,
+      "bm25_rank": 3,
+      "bm25_score": 16.653104092725115,
+      "rrf_rank": 1,
+      "rrf_score": 0.032266458495966696,
+      "rerank_rank": 3,
+      "rerank_score": 1.5126566886901855,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:57:00.854253Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_59e86bed4e854a64_f8977b1119db",
+     "query_id": "Q_59e86bed4e854a64",
+     "chunk_id": "DOC_1df284ce95f78300_P47_C232",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 47,
+       "bbox": [
+        71.69100189208984,
+        225.44593811035156,
+        541.7434692382812,
+        311.7715148925781
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P47_E3",
+       "char_start": 0,
+       "char_end": 810
+      },
+      {
+       "page_num": 47,
+       "bbox": [
+        71.54199981689453,
+        324.9299011230469,
+        541.2470092773438,
+        400.3475341796875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P47_E4",
+       "char_start": 812,
+       "char_end": 1546
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Context Length. We expand the context window for Llama 2 from 2048 tokens to 4096 tokens. The longer context window enables models to process more information, which is particularly useful for supporting longer histories in chat applications, various summarization tasks, and understanding longer documents. Table 16 compares the performance of 2k and 4k context pretraining on long-context benchmarks. Both models are trained for 150B tokens, keeping the same architecture and hyperparameters as a baseline, varying only the context length. We observe improvement on SCROLLS (Shaham et al., 2022), where the average input length is 3.5k, and no performance degradation on SQUAD (Rajpurkar et al., 2018). Table 17 shows that the longer context model retains strong performance on various general-purpose tasks.\n\nGrouped-Query Attention. A standard practice for autoregressive decoding is to cache the key (K) and value (V) pairs for the previous tokens in the sequence, speeding up attention computation. With increasing context windows or batch sizes, however, the memory costs associated with the KV cache size in multi-head attention (MHA) models grow significantly. For larger models, where KV cache size becomes a bottleneck, key and value projections can be shared across multiple heads without much degradation of performance (Chowdhery et al., 2022). Either the original multi-query format with a single KV projection (MQA, Shazeer, 2019) or a grouped-query attention variant with 8 KV projections (GQA, Ainslie et al., 2023) can be used.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P47_C231",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P47_C230",
+       "DOC_1df284ce95f78300_P47_C233"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P47_E3",
+       "DOC_1df284ce95f78300_P47_E4"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 7,
+      "dense_score": 0.7149003148078918,
+      "bm25_rank": null,
+      "bm25_score": null,
+      "rrf_rank": 11,
+      "rrf_score": 0.014925373134328358,
+      "rerank_rank": 4,
+      "rerank_score": 0.037336818873882294,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:57:00.854386Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_59e86bed4e854a64_bdd3e79ceb8e",
+     "query_id": "Q_59e86bed4e854a64",
+     "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        220.8509979248047,
+        86.62200927734375,
+        376.69384765625,
+        100.96820831298828
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E1",
+       "char_start": 0,
+       "char_end": 22
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        107.78799438476562,
+        130.8321533203125,
+        492.7443542480469,
+        170.3608856201172
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E2",
+       "char_start": 24,
+       "char_end": 155
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        158.89096069335938,
+        224.32415771484375,
+        203.37625122070312,
+        236.27935791015625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E3",
+       "char_start": 157,
+       "char_end": 165
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        89.00794982910156,
+        245.81947326660156,
+        273.2627868652344,
+        423.1550598144531
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E4",
+       "char_start": 167,
+       "char_end": 822
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        307.27593994140625,
+        225.22647094726562,
+        525.5454711914062,
+        425.82366943359375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E5",
+       "char_start": 824,
+       "char_end": 1536
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "Language Understanding\n\nJacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com\n\nAbstract\n\nWe introduce a new language representa-tion model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language repre-sentation models (Peters et al., 2018a; Rad-ford et al., 2018), BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a re-sult, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial task-specific architecture modifications.\n\nThere are two existing strategies for apply-ing pre-trained language representations to down-stream tasks: feature-based and fine-tuning. The feature-based approach, such as ELMo (Peters et al., 2018a), uses task-specific architectures that include the pre-trained representations as addi-tional features. The fine-tuning approach, such as the Generative Pre-trained Transformer (OpenAI GPT) (Radford et al., 2018), introduces minimal task-specific parameters, and is trained on the downstream tasks by simply fine-tuning all pre-trained parameters. The two approaches share the same objective function during pre-training, where they use unidirectional language models to learn general language representations.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "Language Understanding",
+      "section_path": [
+       "Language Understanding"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C2",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P1_C1",
+       "DOC_5692a5514787a8c6_P1_C4"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P1_E1",
+       "DOC_5692a5514787a8c6_P1_E2",
+       "DOC_5692a5514787a8c6_P1_E3",
+       "DOC_5692a5514787a8c6_P1_E4",
+       "DOC_5692a5514787a8c6_P1_E5"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.7315037250518799,
+      "bm25_rank": 4,
+      "bm25_score": 15.630243089373806,
+      "rrf_rank": 3,
+      "rrf_score": 0.031754032258064516,
+      "rerank_rank": 5,
+      "rerank_score": -0.06147655472159386,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:57:00.854573Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "e89c498cf46775c82f8cab434593b1a962ee3ed05dad4fc1a1e74027146f9b4d",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 3131,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 216,
+       "estimated_prompt_tokens": 4543,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.057,
+        "eval": 0.282,
+        "total": 0.339
+       },
+       "latency_s": 12.477,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 3131,
+    "output_tokens": 216,
+    "generated_at": "2026-12-20T11:57:13.337835Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 12.479,
+    "generation_total": 12.48,
+    "verify_nli": 8.646,
+    "verify_claims": 0.017,
+    "verification_total": 8.668,
+    "retrieval": 1.822
+   },
+   "created_at": "2026-12-20T11:57:22.010063Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL0",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9923,
+    "score": 0.9923,
+    "score_factors": {
+     "base": 0.9923
+    },
+    "nli_cpu_seconds": 10.196,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_6f8efdc657b54e6b_CL1",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.7443,
+    "score": 0.7443,
+    "score_factors": {
+     "base": 0.7443
+    },
+    "nli_cpu_seconds": 7.059,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.7443,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 22,
+   "truncated_pairs": 0,
+   "cpu_seconds": 17.255,
+   "wall_seconds": 8.634,
+   "cpu_seconds_per_claim": 8.627
+  },
+  "timings_s": {
+   "nli": 8.646,
+   "claims": 0.017,
+   "verification_total": 8.668
+  }
+ },
+ "finished_at": "2026-12-20T11:57:22+00:00"
+}

@@ -1,0 +1,2568 @@
+{
+ "run_id": "live1",
+ "git": {
+  "commit": "b40c430751255a81b30c9c9a59697d7eef03176f",
+  "branch": "main",
+  "dirty": false,
+  "changed_files": []
+ },
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "processor": "",
+  "packages": {
+   "torch": "2.15.0+cpu",
+   "transformers": "5.22.1",
+   "sentence-transformers": "6.2.0",
+   "faiss-cpu": "1.15.1",
+   "rank-bm25": "0.2.2",
+   "docling": null,
+   "docling-core": null,
+   "pymupdf": "2.1",
+   "pytesseract": "0.3.13",
+   "numpy": "2.5.4",
+   "pydantic": "2.14.2",
+   "httpx": "0.28.1"
+  },
+  "tesseract": "5.5.0"
+ },
+ "dataset": {
+  "gold_sha256_now": "ae3c729292634c70b8777ed9ed10cf8b3749d42448084b2a880a09f77d187f74",
+  "gold_sha256_at_run": "ae3c729292634c70b8777ed9ed10cf8b3749d42448084b2a880a09f77d187f74",
+  "gold_changed_since_run": false,
+  "synthetic": false,
+  "questions": 50
+ },
+ "f1_threshold": 0.5,
+ "correctness_rule": "AUTOMATIC PROXY: answer correctness = numeric match for numeric gold, else exact match or token F1 >= 0.5; any answer to an unanswerable/false-premise/contradictory question is incorrect. It is not a human judgement of the system's answer.",
+ "ground_truth": "human annotation (primary, single annotator); no LLM-as-judge is used; automatic proxies are labelled",
+ "limitation": "pilot of 50 questions on the user's documents: report sample sizes; results do not support broad generalisation",
+ "answer_types": {
+  "answerable": 40,
+  "contradictory": 4,
+  "false_premise": 3,
+  "unanswerable": 3
+ },
+ "variants": {
+  "live_demo": {
+   "coverage_of_run": {
+    "gold_questions": 50,
+    "outputs": 50,
+    "ok": 50,
+    "errors": [],
+    "not_run": []
+   },
+   "retrieval": {
+    "recall@1": {
+     "value": 0.5625,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.425,
+      0.6916666666666667
+     ]
+    },
+    "precision@1": {
+     "value": 0.675,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.525,
+      0.825
+     ]
+    },
+    "ndcg@1": {
+     "value": 0.675,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.525,
+      0.825
+     ]
+    },
+    "recall@3": {
+     "value": 0.7416666666666667,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6166666666666667,
+      0.85
+     ]
+    },
+    "precision@3": {
+     "value": 0.39166666666666666,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.31666666666666665,
+      0.4583333333333333
+     ]
+    },
+    "ndcg@3": {
+     "value": 0.6978979834871126,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5820001238475131,
+      0.7985947405953896
+     ]
+    },
+    "recall@5": {
+     "value": 0.775,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6625,
+      0.8708333333333332
+     ]
+    },
+    "precision@5": {
+     "value": 0.3,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.24500000000000002,
+      0.355
+     ]
+    },
+    "ndcg@5": {
+     "value": 0.7121078484814098,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6032258950803912,
+      0.804809698538545
+     ]
+    },
+    "mrr": {
+     "value": 0.7641666666666667,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6433125,
+      0.8683333333333334
+     ]
+    }
+   },
+   "answer": {
+    "exact_match": {
+     "value": 0.0,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "token_f1": {
+     "value": 0.22549149574181043,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.14767196011879524,
+      0.3061735912624261
+     ]
+    },
+    "exact_match_generated": {
+     "value": 0.0,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "token_f1_generated": {
+     "value": 0.30029775321441143,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.23065777932417994,
+      0.3719128819227544
+     ]
+    },
+    "numerical_accuracy": {
+     "value": 0.4583333333333333,
+     "n": 24,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.25,
+      0.6666666666666666
+     ]
+    },
+    "numerical_operand_recall": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no numeric gold with operands has an answer",
+     "ci95": null,
+     "note": "gold operands found among the operands of the system's MATCHED numerical checks (same file and page, same printed value)"
+    },
+    "numerical_accuracy_grounded": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no numeric gold with operands has an answer",
+     "ci95": null,
+     "note": "expected result within tolerance AND every gold operand used"
+    },
+    "note": "delivered answer = empty when the system abstained; *_generated = the LLM text; numerical accuracy = the gold expected result within its tolerance"
+   },
+   "evidence_and_citations": {
+    "claim_support_rate_system": {
+     "value": 0.53125,
+     "n": 64,
+     "computable": true,
+     "reason": null,
+     "ci95": null
+    },
+    "unsupported_claim_rate_system": {
+     "value": 0.15,
+     "n": 40,
+     "computable": true,
+     "reason": "claims in delivered answers whose verifier status is not SUPPORTED",
+     "ci95": null
+    },
+    "unsupported_claim_rate_human": {
+     "value": 0.0,
+     "n": 23,
+     "computable": true,
+     "reason": "23 of 40 delivered claims have a gold label; claim labels come from gold expected_claims via an AUTOMATIC alignment (token F1 >= 0.5 and equal numbers); post-run human claim judgements are the fallback",
+     "ci95": null
+    },
+    "citation_precision": {
+     "value": 0.717948717948718,
+     "n": 39,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5641025641025641,
+      0.8461538461538461
+     ]
+    },
+    "citation_recall": {
+     "value": 0.7777777777777778,
+     "n": 24,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6041666666666666,
+      0.9166666666666666
+     ]
+    },
+    "citation_document_correctness": {
+     "value": 1.0,
+     "n": 39,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "citation_page_correctness": {
+     "value": 0.717948717948718,
+     "n": 39,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5641025641025641,
+      0.8461538461538461
+     ]
+    },
+    "citation_region_correctness": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no gold evidence bbox matched a correct-page citation with a bbox",
+     "ci95": null,
+     "mean_iou": null
+    },
+    "citation_validation_vs_gold": {
+     "value": 0.5384615384615384,
+     "n": 73,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "precision": 0.56,
+     "recall": 0.5185185185185185,
+     "f1": 0.5384615384615384,
+     "tp": 14,
+     "fp": 11,
+     "fn": 13,
+     "tn": 35,
+     "accuracy": 0.6712328767123288,
+     "note": "positive = the citation's page is not a gold evidence page; predicted = the validator marked it invalid. The validator checks existence/region/support, not gold relevance, so this is an agreement measure"
+    }
+   },
+   "verification": {
+    "claim_classification": {
+     "value": 0.7,
+     "n": 30,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "accuracy": 0.7,
+     "macro_f1": 0.8235294117647058,
+     "per_class": {
+      "SUPPORTED": {
+       "precision": 1.0,
+       "recall": 0.7,
+       "f1": 0.8235294117647058,
+       "support": 30
+      },
+      "CONTRADICTED": {
+       "precision": 0.0,
+       "recall": null,
+       "f1": null,
+       "support": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+       "precision": 0.0,
+       "recall": null,
+       "f1": null,
+       "support": 0
+      }
+     },
+     "labels": [
+      "SUPPORTED",
+      "CONTRADICTED",
+      "INSUFFICIENT_EVIDENCE"
+     ],
+     "confusion": [
+      [
+       21,
+       1,
+       8
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "cohen_kappa": 0.0,
+     "label_sources": {
+      "expected_claims": 30,
+      "judgements": 0,
+      "unlabelled": 34
+     },
+     "note": "claim labels come from gold expected_claims via an AUTOMATIC alignment (token F1 >= 0.5 and equal numbers); post-run human claim judgements are the fallback"
+    },
+    "expected_claim_recall": {
+     "value": 0.5219298245614035,
+     "n": 38,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.3771929824561403,
+      0.6710526315789473
+     ],
+     "note": "share of SUPPORTED expected claims matched by a generated claim (claim labels come from gold expected_claims via an AUTOMATIC alignment (token F1 >= 0.5 and equal numbers); post-run human claim judgements are the fallback)"
+    },
+    "conflict_interpretation_accuracy": {
+     "value": 0.5,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "resolved vs unresolved matches the gold interpretation (no detected conflict = wrong)"
+    },
+    "conflict_interpretation_accuracy_fine": {
+     "value": 0.5,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "the gold interpretation (e.g. different_period) is among the system's recorded resolutions (keyword mapping of the verifier's resolution text)"
+    },
+    "conflict_source_recall": {
+     "value": 0.375,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "note": "share of gold conflict source pages that appear in the system's conflict records"
+    },
+    "contradiction_detection": {
+     "value": 0.5714285714285715,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "precision": 0.6666666666666666,
+     "recall": 0.5,
+     "f1": 0.5714285714285715,
+     "tp": 2,
+     "fp": 1,
+     "fn": 2,
+     "tn": 45,
+     "accuracy": 0.94,
+     "definition": "question level; predicted = at least one UNRESOLVED conflict; gold = expected_conflict with every conflict-role document in this corpus"
+    },
+    "conflict_any_detection": {
+     "value": 0.4444444444444445,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "precision": 0.4,
+     "recall": 0.5,
+     "f1": 0.4444444444444445,
+     "tp": 2,
+     "fp": 3,
+     "fn": 2,
+     "tn": 43,
+     "accuracy": 0.9,
+     "definition": "as above, counting resolved (explained) conflicts too"
+    }
+   },
+   "abstention": {
+    "abstention_accuracy": {
+     "value": 0.66,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.54,
+      0.78
+     ]
+    },
+    "coverage": {
+     "value": 0.5,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.36,
+      0.64
+     ]
+    },
+    "selective_accuracy": {
+     "value": 0.72,
+     "n": 25,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5590000000000002,
+      0.88
+     ]
+    },
+    "ece_uncalibrated_score": {
+     "value": 0.22416153846153852,
+     "n": 39,
+     "computable": true,
+     "reason": "uncalibrated-heuristic-v1 answer score vs correctness of the generated answer (questions with claims)",
+     "ci95": null
+    },
+    "brier_uncalibrated_score": {
+     "value": 0.2456104412820513,
+     "n": 39,
+     "computable": true,
+     "reason": null,
+     "ci95": null
+    },
+    "reliability_uncalibrated": [
+     {
+      "bin": 0,
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 18,
+      "mean_score": 0.0,
+      "accuracy": 0.2777777777777778
+     },
+     {
+      "bin": 1,
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 2,
+      "lower": 0.2,
+      "upper": 0.30000000000000004,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 3,
+      "lower": 0.30000000000000004,
+      "upper": 0.4,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 4,
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 5,
+      "lower": 0.5,
+      "upper": 0.6000000000000001,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 6,
+      "lower": 0.6000000000000001,
+      "upper": 0.7000000000000001,
+      "count": 0,
+      "mean_score": null,
+      "accuracy": null
+     },
+     {
+      "bin": 7,
+      "lower": 0.7000000000000001,
+      "upper": 0.8,
+      "count": 4,
+      "mean_score": 0.774425,
+      "accuracy": 0.75
+     },
+     {
+      "bin": 8,
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 1,
+      "mean_score": 0.8456,
+      "accuracy": 1.0
+     },
+     {
+      "bin": 9,
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 16,
+      "mean_score": 0.9681375000000001,
+      "accuracy": 0.75
+     }
+    ],
+    "calibration_cv_isotonic": {
+     "value": null,
+     "n": 39,
+     "computable": false,
+     "reason": "cross-validated isotonic calibration (1-fold document-grouped, out-of-fold predictions, seed 42): fewer than 2 document groups",
+     "ci95": null,
+     "method": "cross-validated isotonic calibration (1-fold document-grouped, out-of-fold predictions, seed 42)"
+    },
+    "calibration_cv_platt": {
+     "value": null,
+     "n": 39,
+     "computable": false,
+     "reason": "cross-validated platt calibration (1-fold document-grouped, out-of-fold predictions, seed 42): fewer than 2 document groups",
+     "ci95": null,
+     "method": "cross-validated platt calibration (1-fold document-grouped, out-of-fold predictions, seed 42)"
+    },
+    "correctness_rule": "AUTOMATIC PROXY: answer correctness = numeric match for numeric gold, else exact match or token F1 >= 0.5; any answer to an unanswerable/false-premise/contradictory question is incorrect. It is not a human judgement of the system's answer."
+   },
+   "performance": {
+    "retrieval": {
+     "value": 1.69606,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 1.69606,
+     "median_s": 1.649,
+     "p90_s": 1.7724,
+     "min_s": 1.519,
+     "max_s": 3.836,
+     "total_s": 84.803
+    },
+    "generation": {
+     "value": 12.51658,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 12.51658,
+     "median_s": 12.163499999999999,
+     "p90_s": 19.4938,
+     "min_s": 0.438,
+     "max_s": 28.674,
+     "total_s": 625.829
+    },
+    "verification": {
+     "value": 5.3472800000000005,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 5.3472800000000005,
+     "median_s": 4.7425,
+     "p90_s": 10.4039,
+     "min_s": 0.005,
+     "max_s": 15.903,
+     "total_s": 267.36400000000003
+    },
+    "generation_uncached": {
+     "value": 12.51658,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 12.51658,
+     "median_s": 12.163499999999999,
+     "p90_s": 19.4938,
+     "min_s": 0.438,
+     "max_s": 28.674,
+     "total_s": 625.829
+    },
+    "total": {
+     "value": 19.559919999999998,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 19.559919999999998,
+     "median_s": 20.078,
+     "p90_s": 26.546200000000006,
+     "min_s": 5.6049999999999995,
+     "max_s": 35.589,
+     "total_s": 977.9959999999999
+    },
+    "input_tokens": {
+     "value": 2981.68,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      2894.5385,
+      3074.956
+     ]
+    },
+    "output_tokens": {
+     "value": 221.12,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      197.91899999999998,
+      246.14399999999998
+     ]
+    },
+    "llm_calls_total": 50,
+    "llm_cache_hits_total": 0,
+    "api_cost": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "not computable: the D-01 LLM runs locally in Ollama; there is no per-token price. Token counts are reported instead",
+     "ci95": null
+    }
+   },
+   "by_category": {
+    "digital_factual": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.36318,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.16979000000000002,
+       0.5602212499999999
+      ]
+     },
+     "numeric_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     }
+    },
+    "table_numerical": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.15305,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.06722,
+       0.24416675
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.6,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3,
+       0.9
+      ]
+     },
+     "recall@5": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "multi_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.27967,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.10369999999999999,
+       0.4722689999999999
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "recall@5": {
+      "value": 0.45,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3333333333333333,
+       0.55
+      ]
+     }
+    },
+    "other": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.10606,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.03485,
+       0.18332025
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.2,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.5
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "recall@5": {
+      "value": 0.95,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.85,
+       1.0
+      ]
+     }
+    },
+    "conflicting": {
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "insufficient_evidence": {
+     "abstention_correct": {
+      "value": 0.8333333333333334,
+      "n": 6,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    }
+   },
+   "by_answer_type": {
+    "answerable": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.22549000000000002,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.1476688125,
+       0.30617131249999985
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.4583333333333333,
+      "n": 24,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.25,
+       0.6666666666666666
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.6,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.45,
+       0.75
+      ]
+     },
+     "recall@5": {
+      "value": 0.775,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.6625,
+       0.8708333333333332
+      ]
+     }
+    },
+    "contradictory": {
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "unanswerable": {
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 3,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "false_premise": {
+     "abstention_correct": {
+      "value": 0.6666666666666666,
+      "n": 3,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "by_tag": {
+    "team:single_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.36318,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.16979000000000002,
+       0.5602212499999999
+      ]
+     },
+     "numeric_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     }
+    },
+    "team:numerical_table": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.15305,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.06722,
+       0.24416675
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.6,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3,
+       0.9
+      ]
+     },
+     "recall@5": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "team:multi_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.27967,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.10369999999999999,
+       0.4722689999999999
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "recall@5": {
+      "value": 0.45,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3333333333333333,
+       0.55
+      ]
+     }
+    },
+    "team:multi_hop": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.10606,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.03485,
+       0.18332025
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.2,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.5
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     },
+     "recall@5": {
+      "value": 0.95,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.85,
+       1.0
+      ]
+     }
+    },
+    "team:unanswerable_tricky": {
+     "abstention_correct": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     }
+    }
+   },
+   "kind": "full",
+   "workspace": "pymupdf",
+   "observed_models": {
+    "ollama_version": [
+     "https://api.groq.com/openai/v1"
+    ],
+    "reranker_revision": [
+     "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    ],
+    "embedder_revision": [
+     "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    ],
+    "nli_revision": [
+     "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+    ]
+   }
+  },
+  "live_demo_no_verification": {
+   "coverage_of_run": {
+    "gold_questions": 50,
+    "outputs": 50,
+    "ok": 50,
+    "errors": [],
+    "not_run": []
+   },
+   "retrieval": {
+    "recall@1": {
+     "value": 0.5625,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.425,
+      0.6916666666666667
+     ]
+    },
+    "precision@1": {
+     "value": 0.675,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.525,
+      0.825
+     ]
+    },
+    "ndcg@1": {
+     "value": 0.675,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.525,
+      0.825
+     ]
+    },
+    "recall@3": {
+     "value": 0.7416666666666667,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6166666666666667,
+      0.85
+     ]
+    },
+    "precision@3": {
+     "value": 0.39166666666666666,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.31666666666666665,
+      0.4583333333333333
+     ]
+    },
+    "ndcg@3": {
+     "value": 0.6978979834871126,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5820001238475131,
+      0.7985947405953896
+     ]
+    },
+    "recall@5": {
+     "value": 0.775,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6625,
+      0.8708333333333332
+     ]
+    },
+    "precision@5": {
+     "value": 0.3,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.24500000000000002,
+      0.355
+     ]
+    },
+    "ndcg@5": {
+     "value": 0.7121078484814098,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6032258950803912,
+      0.804809698538545
+     ]
+    },
+    "mrr": {
+     "value": 0.7641666666666667,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.6433125,
+      0.8683333333333334
+     ]
+    }
+   },
+   "answer": {
+    "exact_match": {
+     "value": 0.0,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "token_f1": {
+     "value": 0.281298137238989,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.21195335071658822,
+      0.35470376942400983
+     ]
+    },
+    "exact_match_generated": {
+     "value": 0.0,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "token_f1_generated": {
+     "value": 0.30029775321441143,
+     "n": 40,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.23065777932417994,
+      0.3719128819227544
+     ]
+    },
+    "numerical_accuracy": {
+     "value": 0.5833333333333334,
+     "n": 24,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.375,
+      0.7916666666666666
+     ]
+    },
+    "numerical_operand_recall": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no numeric gold with operands has an answer",
+     "ci95": null,
+     "note": "gold operands found among the operands of the system's MATCHED numerical checks (same file and page, same printed value)"
+    },
+    "numerical_accuracy_grounded": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no numeric gold with operands has an answer",
+     "ci95": null,
+     "note": "expected result within tolerance AND every gold operand used"
+    },
+    "note": "delivered answer = empty when the system abstained; *_generated = the LLM text; numerical accuracy = the gold expected result within its tolerance"
+   },
+   "evidence_and_citations": {
+    "claim_support_rate_system": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no verified claims (variant without verification or no claims)",
+     "ci95": null
+    },
+    "unsupported_claim_rate_system": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no verified claims in delivered answers",
+     "ci95": null
+    },
+    "unsupported_claim_rate_human": {
+     "value": 0.0,
+     "n": 30,
+     "computable": true,
+     "reason": "30 of 64 delivered claims have a gold label; claim labels come from gold expected_claims via an AUTOMATIC alignment (token F1 >= 0.5 and equal numbers); post-run human claim judgements are the fallback",
+     "ci95": null
+    },
+    "citation_precision": {
+     "value": 0.6301369863013698,
+     "n": 73,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5205479452054794,
+      0.7397260273972602
+     ]
+    },
+    "citation_recall": {
+     "value": 0.7156862745098039,
+     "n": 34,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5784313725490196,
+      0.8382352941176471
+     ]
+    },
+    "citation_document_correctness": {
+     "value": 0.9863013698630136,
+     "n": 73,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.958904109589041,
+      1.0
+     ]
+    },
+    "citation_page_correctness": {
+     "value": 0.6388888888888888,
+     "n": 72,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.5277777777777778,
+      0.75
+     ]
+    },
+    "citation_region_correctness": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no gold evidence bbox matched a correct-page citation with a bbox",
+     "ci95": null,
+     "mean_iou": null
+    }
+   },
+   "verification": {
+    "claim_classification": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no verified system claim has a gold label (no expected_claims matched and no claim judgement)",
+     "ci95": null,
+     "label_sources": {
+      "expected_claims": 0,
+      "judgements": 0,
+      "unlabelled": 0
+     }
+    },
+    "expected_claim_recall": {
+     "value": 0.5219298245614035,
+     "n": 38,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.3771929824561403,
+      0.6710526315789473
+     ],
+     "note": "share of SUPPORTED expected claims matched by a generated claim (claim labels come from gold expected_claims via an AUTOMATIC alignment (token F1 >= 0.5 and equal numbers); post-run human claim judgements are the fallback)"
+    },
+    "conflict_interpretation_accuracy": {
+     "value": 0.5,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "resolved vs unresolved matches the gold interpretation (no detected conflict = wrong)"
+    },
+    "conflict_interpretation_accuracy_fine": {
+     "value": 0.5,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "note": "the gold interpretation (e.g. different_period) is among the system's recorded resolutions (keyword mapping of the verifier's resolution text)"
+    },
+    "conflict_source_recall": {
+     "value": 0.375,
+     "n": 4,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "note": "share of gold conflict source pages that appear in the system's conflict records"
+    },
+    "contradiction_detection": {
+     "value": 0.6666666666666666,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "tn": 46,
+     "accuracy": 0.96,
+     "definition": "question level; predicted = at least one UNRESOLVED conflict; gold = expected_conflict with every conflict-role document in this corpus"
+    },
+    "conflict_any_detection": {
+     "value": 0.6666666666666666,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "tp": 2,
+     "fp": 0,
+     "fn": 2,
+     "tn": 46,
+     "accuracy": 0.96,
+     "definition": "as above, counting resolved (explained) conflicts too"
+    }
+   },
+   "abstention": {
+    "abstention_accuracy": {
+     "value": 0.78,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.66,
+      0.88
+     ]
+    },
+    "coverage": {
+     "value": 0.78,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.66,
+      0.88
+     ]
+    },
+    "selective_accuracy": {
+     "value": 0.5384615384615384,
+     "n": 39,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      0.38461538461538464,
+      0.6923076923076923
+     ]
+    },
+    "ece_uncalibrated_score": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no verified answer with claims and a score (basic RAG / no verification have no score)",
+     "ci95": null
+    },
+    "brier_uncalibrated_score": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no verified answer with claims and a score (basic RAG / no verification have no score)",
+     "ci95": null
+    },
+    "correctness_rule": "AUTOMATIC PROXY: answer correctness = numeric match for numeric gold, else exact match or token F1 >= 0.5; any answer to an unanswerable/false-premise/contradictory question is incorrect. It is not a human judgement of the system's answer."
+   },
+   "performance": {
+    "retrieval": {
+     "value": 1.69606,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 1.69606,
+     "median_s": 1.649,
+     "p90_s": 1.7724,
+     "min_s": 1.519,
+     "max_s": 3.836,
+     "total_s": 84.803
+    },
+    "generation": {
+     "value": 12.51658,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 12.51658,
+     "median_s": 12.163499999999999,
+     "p90_s": 19.4938,
+     "min_s": 0.438,
+     "max_s": 28.674,
+     "total_s": 625.829
+    },
+    "verification": {
+     "value": 5.3472800000000005,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 5.3472800000000005,
+     "median_s": 4.7425,
+     "p90_s": 10.4039,
+     "min_s": 0.005,
+     "max_s": 15.903,
+     "total_s": 267.36400000000003
+    },
+    "generation_uncached": {
+     "value": 12.51658,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 12.51658,
+     "median_s": 12.163499999999999,
+     "p90_s": 19.4938,
+     "min_s": 0.438,
+     "max_s": 28.674,
+     "total_s": 625.829
+    },
+    "total": {
+     "value": 19.559919999999998,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 19.559919999999998,
+     "median_s": 20.078,
+     "p90_s": 26.546200000000006,
+     "min_s": 5.6049999999999995,
+     "max_s": 35.589,
+     "total_s": 977.9959999999999
+    },
+    "input_tokens": {
+     "value": 2981.68,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      2894.5385,
+      3074.956
+     ]
+    },
+    "output_tokens": {
+     "value": 221.12,
+     "n": 50,
+     "computable": true,
+     "reason": null,
+     "ci95": [
+      197.91899999999998,
+      246.14399999999998
+     ]
+    },
+    "llm_calls_total": 50,
+    "llm_cache_hits_total": 0,
+    "api_cost": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "not computable: the D-01 LLM runs locally in Ollama; there is no per-token price. Token counts are reported instead",
+     "ci95": null
+    }
+   },
+   "by_category": {
+    "digital_factual": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.43937,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.285963,
+       0.592651
+      ]
+     },
+     "numeric_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     }
+    },
+    "table_numerical": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.18638,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.09972,
+       0.273047
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.6,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3,
+       0.9
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "multi_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.34539,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.18421975000000002,
+       0.5073529999999999
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.7,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.4,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.45,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3333333333333333,
+       0.55
+      ]
+     }
+    },
+    "other": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.15403,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.09219224999999999,
+       0.21664
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.4,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.1,
+       0.7
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.95,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.85,
+       1.0
+      ]
+     }
+    },
+    "conflicting": {
+     "abstention_correct": {
+      "value": 0.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "insufficient_evidence": {
+     "abstention_correct": {
+      "value": 0.8333333333333334,
+      "n": 6,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    }
+   },
+   "by_answer_type": {
+    "answerable": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.2812925,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.21194825,
+       0.35470043749999997
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.5833333333333334,
+      "n": 24,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.375,
+       0.7916666666666666
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.85,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.725,
+       0.95
+      ]
+     },
+     "recall@5": {
+      "value": 0.775,
+      "n": 40,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.6625,
+       0.8708333333333332
+      ]
+     }
+    },
+    "contradictory": {
+     "abstention_correct": {
+      "value": 0.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "unanswerable": {
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 3,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "false_premise": {
+     "abstention_correct": {
+      "value": 0.6666666666666666,
+      "n": 3,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "by_tag": {
+    "team:single_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.43937,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.285963,
+       0.592651
+      ]
+     },
+     "numeric_correct": {
+      "value": 1.0,
+      "n": 4,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "abstention_correct": {
+      "value": 1.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       1.0,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     }
+    },
+    "team:numerical_table": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.18638,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.09972,
+       0.273047
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.6,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3,
+       0.9
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.9,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.7,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     }
+    },
+    "team:multi_document": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.34539,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.18421975000000002,
+       0.5073529999999999
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.7,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.4,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.45,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.3333333333333333,
+       0.55
+      ]
+     }
+    },
+    "team:multi_hop": {
+     "exact_match": {
+      "value": 0.0,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "token_f1": {
+      "value": 0.15403,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.09219224999999999,
+       0.21664
+      ]
+     },
+     "numeric_correct": {
+      "value": 0.4,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.1,
+       0.7
+      ]
+     },
+     "abstention_correct": {
+      "value": 0.8,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.5,
+       1.0
+      ]
+     },
+     "recall@5": {
+      "value": 0.95,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.85,
+       1.0
+      ]
+     }
+    },
+    "team:unanswerable_tricky": {
+     "abstention_correct": {
+      "value": 0.5,
+      "n": 10,
+      "computable": true,
+      "reason": null,
+      "ci95": [
+       0.2,
+       0.8
+      ]
+     }
+    }
+   },
+   "kind": "derived",
+   "workspace": "pymupdf",
+   "observed_models": {}
+  }
+ },
+ "annotator_agreement": {
+  "annotators": 1,
+  "primary_annotators": [
+   "AI-drafted; verified by Deepti (single pass, no second annotator)",
+   "AI-drafted; verified by Dhanishka (single pass, no second annotator)",
+   "AI-drafted; verified by Keerthi (single pass, no second annotator)",
+   "AI-drafted; verified by Pranathi (single pass, no second annotator)"
+  ],
+  "computable": false,
+  "reason": "only one annotator: inter-annotator agreement cannot be measured and disagreements cannot be adjudicated; every gold label is a single person's judgement"
+ },
+ "adjudication": {
+  "disagreements": {},
+  "decisions": {},
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ "claim_judgements": 0,
+ "ablations": [
+  {
+   "ablation": 1,
+   "title": "Basic RAG vs complete TrustQA",
+   "variants": [
+    "basic_rag",
+    "trustqa_full"
+   ],
+   "changes": "basic_rag changes FIVE components at once: (1) retrieval = dense only (no BM25, no RRF fusion, no cross-encoder reranking), same final evidence count 5 and same context budget; (2) prompt = plain 'baseline-rag-v1' (no evidence aliases, no extraction-quality notes, no claim/citation/conflict fields), one LLM call; (3) no claims or citations; (4) no verification (no NLI, numbers, citation validation, contradiction checks); (5) abstention only when the model writes INSUFFICIENT_EVIDENCE. Same corpus/workspace, questions, LLM, digest and decoding settings. Differences cannot be attributed to one component; ablations 3, 4 and 6 separate them. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['basic_rag', 'trustqa_full']"
+  },
+  {
+   "ablation": 2,
+   "title": "Basic parsing vs layout-aware extraction",
+   "variants": [
+    "parsing_basic",
+    "trustqa_full"
+   ],
+   "changes": "Changes only the parser (PyMuPDF baseline instead of Docling; Tesseract where needed), hence the extraction, chunks and index. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['parsing_basic', 'trustqa_full']"
+  },
+  {
+   "ablation": 3,
+   "title": "Dense vs BM25 vs hybrid retrieval",
+   "variants": [
+    "retrieval_dense",
+    "retrieval_bm25",
+    "trustqa_full"
+   ],
+   "changes": "Changes only which first-stage retrievers run (dense only / BM25 only / both + RRF); the reranker and everything downstream are unchanged. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['retrieval_bm25', 'retrieval_dense', 'trustqa_full']"
+  },
+  {
+   "ablation": 4,
+   "title": "No reranking vs reranking",
+   "variants": [
+    "retrieval_no_rerank",
+    "trustqa_full"
+   ],
+   "changes": "Changes only the reranker (off: the first 5 RRF results are kept). Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['retrieval_no_rerank', 'trustqa_full']"
+  },
+  {
+   "ablation": 5,
+   "title": "Flattened vs structured tables",
+   "variants": [
+    "tables_flattened",
+    "trustqa_full"
+   ],
+   "changes": "Changes only the table representation: tables linearised to plain text (no cells, headers, units or parsed values), re-chunked and re-indexed; same Docling extraction otherwise. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['tables_flattened', 'trustqa_full']"
+  },
+  {
+   "ablation": 6,
+   "title": "No verification vs NLI verification",
+   "variants": [
+    "no_verification",
+    "verify_nli_only"
+   ],
+   "changes": "Same saved evidence and generated answers; changes only whether NLI verification (without numbers) runs; without it the generator's answer, citations and own abstention are delivered as is. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['no_verification', 'verify_nli_only']"
+  },
+  {
+   "ablation": 7,
+   "title": "NLI vs NLI + numerical verification",
+   "variants": [
+    "verify_nli_only",
+    "trustqa_full"
+   ],
+   "changes": "Same saved evidence and generated answers; changes only whether the deterministic numerical validator runs (off: numerical claims are judged by NLI). Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['trustqa_full', 'verify_nli_only']"
+  },
+  {
+   "ablation": 8,
+   "title": "Generated citations vs ground-truth citation validation",
+   "variants": [
+    "citations_unvalidated",
+    "trustqa_full"
+   ],
+   "changes": "Same outputs; changes only whether citations are filtered by validation against the stored pages. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['citations_unvalidated', 'trustqa_full']"
+  },
+  {
+   "ablation": 9,
+   "title": "No abstention vs evidence-based abstention",
+   "variants": [
+    "no_abstention",
+    "trustqa_full"
+   ],
+   "changes": "Same outputs; changes only whether verification-based abstention withholds the answer. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['no_abstention', 'trustqa_full']"
+  },
+  {
+   "ablation": 10,
+   "title": "Clean OCR vs degraded OCR",
+   "variants": [
+    "trustqa_full",
+    "ocr_degraded"
+   ],
+   "changes": "Changes only the input images of the selected documents (rasterised 110 dpi, blur, noise, JPEG) and therefore their OCR. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "the degraded documents are chosen without gold data: the dataset manifest's degrade_documents, else every document with a SCANNED or MIXED page in the docling workspace",
+   "status": "not computable: variants not run: ['ocr_degraded', 'trustqa_full']"
+  },
+  {
+   "ablation": 11,
+   "title": "Consistent vs conflicting documents",
+   "variants": [
+    "corpus_consistent",
+    "trustqa_full"
+   ],
+   "changes": "Changes only the corpus: the manifest's conflicting_documents removed (consistent) vs present. Questions, models and settings are unchanged.",
+   "note": "the complete corpus contains the conflicting documents; the consistent corpus excludes the dataset manifest's conflicting_documents",
+   "status": "not computable: variants not run: ['corpus_consistent', 'trustqa_full']"
+  },
+  {
+   "ablation": 101,
+   "title": "Extra: quality_aware off vs on (Known issue 30)",
+   "variants": [
+    "quality_aware_off",
+    "trustqa_full"
+   ],
+   "changes": "Same saved outputs; changes only verification.quality_aware. Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['quality_aware_off', 'trustqa_full']"
+  },
+  {
+   "ablation": 102,
+   "title": "Extra: section path in the indexed text (D-25)",
+   "variants": [
+    "trustqa_full",
+    "index_section_path"
+   ],
+   "changes": "Changes only retrieval.index_section_path (the indexed text, hence the index). Held fixed: corpus, questions, gold, evaluation protocol, chunking (300/800/80 parents, 448-token children), embedding/reranker/NLI models, the D-01 LLM with its digest and decoding settings.",
+   "note": "",
+   "status": "not computable: variants not run: ['index_section_path', 'trustqa_full']"
+  }
+ ],
+ "processing": {
+  "pymupdf": {
+   "metrics": {
+    "cer": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no processing references supplied (references in the dataset manifest; Part V §4 manually checked)",
+     "ci95": null
+    },
+    "wer": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no processing references supplied (references in the dataset manifest; Part V §4 manually checked)",
+     "ci95": null
+    },
+    "table_structure": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no processing references supplied (references in the dataset manifest; Part V §4 manually checked)",
+     "ci95": null
+    },
+    "extraction_failure_detection": {
+     "value": null,
+     "n": 0,
+     "computable": false,
+     "reason": "no processing references supplied (references in the dataset manifest; Part V §4 manually checked)",
+     "ci95": null
+    }
+   },
+   "ingestion_timings": {
+    "validation": {
+     "value": 0.011999999999999999,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 0.011999999999999999,
+     "median_s": 0.006,
+     "p90_s": 0.0222,
+     "min_s": 0.005,
+     "max_s": 0.023,
+     "total_s": 0.05999999999999999
+    },
+    "registration": {
+     "value": 0.0028,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 0.0028,
+     "median_s": 0.003,
+     "p90_s": 0.004200000000000001,
+     "min_s": 0.001,
+     "max_s": 0.005,
+     "total_s": 0.014
+    },
+    "classification": {
+     "value": 1.6789999999999998,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 1.6789999999999998,
+     "median_s": 0.702,
+     "p90_s": 3.7926,
+     "min_s": 0.549,
+     "max_s": 5.779,
+     "total_s": 8.395
+    },
+    "layout_extraction": {
+     "value": 18.178,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 18.178,
+     "median_s": 8.083,
+     "p90_s": 40.066,
+     "min_s": 5.641,
+     "max_s": 60.482,
+     "total_s": 90.89
+    },
+    "ocr": {
+     "value": 2.9166,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 2.9166,
+     "median_s": 1.282,
+     "p90_s": 7.187800000000001,
+     "min_s": 0.0,
+     "max_s": 9.337,
+     "total_s": 14.583
+    },
+    "tables": {
+     "value": 0.0,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 0.0,
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "min_s": 0.0,
+     "max_s": 0.0,
+     "total_s": 0.0
+    },
+    "records": {
+     "value": 0.08220000000000001,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 0.08220000000000001,
+     "median_s": 0.019,
+     "p90_s": 0.20360000000000003,
+     "min_s": 0.006,
+     "max_s": 0.28,
+     "total_s": 0.41100000000000003
+    },
+    "persist": {
+     "value": 0.0692,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 0.0692,
+     "median_s": 0.021,
+     "p90_s": 0.1574,
+     "min_s": 0.011,
+     "max_s": 0.201,
+     "total_s": 0.346
+    },
+    "document_wall": {
+     "value": 22.9726,
+     "n": 5,
+     "computable": true,
+     "reason": null,
+     "ci95": null,
+     "mean_s": 22.9726,
+     "median_s": 10.049,
+     "p90_s": 50.315000000000005,
+     "min_s": 8.252,
+     "max_s": 75.825,
+     "total_s": 114.863
+    },
+    "ocr_note": "'ocr' = TrustQA's own Tesseract stage; OCR done INSIDE Docling (docling_ocr) is part of 'docling_parse' and cannot be separated"
+   },
+   "failed_documents": []
+  }
+ }
+}

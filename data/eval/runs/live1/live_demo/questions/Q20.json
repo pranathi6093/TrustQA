@@ -1,0 +1,2359 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q20",
+ "question": "What SQuAD v1.1 Test F1 did BERT reach?",
+ "category": "table_numerical",
+ "tags": [
+  "team:numerical_table"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.548,
+  "generation": 9.516,
+  "verification": 3.025,
+  "total_this_attempt": 14.098
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:54:20+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.76
+ ],
+ "query_id": "Q_4012952f0cdb4c4b",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_4012952f0cdb4c4b_c000d15e310d",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 1,
+     "bbox": [
+      89.00794982910156,
+      429.2594299316406,
+      273.2563171386719,
+      546.8179321289062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E6",
+     "char_start": 0,
+     "char_end": 418
+    },
+    {
+     "page_num": 1,
+     "bbox": [
+      71.99995422363281,
+      557.10302734375,
+      154.81362915039062,
+      569.0582275390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P1_E7",
+     "char_start": 420,
+     "char_end": 434
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art re-sults on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answer-ing Test F1 to 93.2 (1.5 point absolute im-provement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).\n\n1 Introduction",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "Language Understanding",
+    "section_path": [
+     "Language Understanding"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C2",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P1_C3",
+     "DOC_5692a5514787a8c6_P1_C6"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P1_E6",
+     "DOC_5692a5514787a8c6_P1_E7"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.6560382843017578,
+    "bm25_rank": 1,
+    "bm25_score": 25.836113623408778,
+    "rrf_rank": 1,
+    "rrf_score": 0.032266458495966696,
+    "rerank_rank": 1,
+    "rerank_score": 6.026952266693115,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:22.136035Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_4012952f0cdb4c4b_a2da98c5ae01",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      251.1134796142578,
+      290.2706298828125,
+      284.9870910644531
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E0",
+     "char_start": 0,
+     "char_end": 128
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.2760009765625,
+      241.8088836669922,
+      525.5482177734375,
+      320.85784912109375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E1",
+     "char_start": 130,
+     "char_end": 402
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Table 2: SQuAD 1.1 results. The BERT ensemble is 7x systems which use different pre-training check-points and fine-tuning seeds.\n\nˆ si,j = maxj≥iS·Ti + E·Tj. We predict a non-null answer when ˆ si,j > snull + τ, where the thresh-old τ is selected on the dev set to maximize F1. We did not use TriviaQA data for this model. We fine-tuned for 2 epochs with a learning rate of 5e-5 and a batch size of 48.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C34",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P7_C33",
+     "DOC_5692a5514787a8c6_P7_C37"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P7_E0",
+     "DOC_5692a5514787a8c6_P7_E1"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.664827823638916,
+    "bm25_rank": 3,
+    "bm25_score": 16.746773985128684,
+    "rrf_rank": 2,
+    "rrf_score": 0.032266458495966696,
+    "rerank_rank": 2,
+    "rerank_score": 4.207947731018066,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:22.136176Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_4012952f0cdb4c4b_459cc18d6d45",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 6,
+     "bbox": [
+      307.2760925292969,
+      530.1857299804688,
+      525.5453491210938,
+      663.0368041992188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E8",
+     "char_start": 0,
+     "char_end": 479
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      71.99993133544922,
+      661.5709228515625,
+      290.2691650390625,
+      713.1279296875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E9",
+     "char_start": 481,
+     "char_end": 655
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      307.276123046875,
+      666.8907470703125,
+      525.5453491210938,
+      731.996826171875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E10",
+     "char_start": 657,
+     "char_end": 892
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      72.0,
+      723.8236694335938,
+      290.26898193359375,
+      755.25439453125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E11",
+     "char_start": 894,
+     "char_end": 1055
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      81.66398620605469,
+      754.6236572265625,
+      230.8302764892578,
+      765.1323852539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E12",
+     "char_start": 1057,
+     "char_end": 1096
+    },
+    {
+     "page_num": 6,
+     "bbox": [
+      307.2760009765625,
+      744.6607055664062,
+      525.5444946289062,
+      765.1323852539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P6_E13",
+     "char_start": 1098,
+     "char_end": 1200
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Table 2 shows top leaderboard entries as well as results from top published systems (Seo et al., 2017; Clark and Gardner, 2018; Peters et al., 2018a; Hu et al., 2018). The top results from the SQuAD leaderboard do not have up-to-date public system descriptions available,11 and are allowed to use any public data when training their systems. We therefore use modest data augmentation in our system by first fine-tuning on TriviaQA (Joshi et al., 2017) befor fine-tuning on SQuAD.\n\nThe Stanford Question Answering Dataset (SQuAD v1.1) is a collection of 100k crowd-sourced question/answer pairs (Rajpurkar et al., 2016). Given a question and a passage from\n\nOur best performing system outperforms the top leaderboard system by +1.5 F1 in ensembling and +1.3 F1 as a single system. In fact, our single BERT model outperforms the top ensemble sys-tem in terms of F1 score. Without TriviaQA fine-\n\n9The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERTBASE and BERTLARGE.\n\n10https://gluebenchmark.com/leaderboard\n\n11QANet is described in Yu et al. (2018), but the system has improved substantially after publication.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P6_C30",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P6_C29",
+     "DOC_5692a5514787a8c6_P7_C33"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P6_E8",
+     "DOC_5692a5514787a8c6_P6_E9",
+     "DOC_5692a5514787a8c6_P6_E10",
+     "DOC_5692a5514787a8c6_P6_E11",
+     "DOC_5692a5514787a8c6_P6_E12",
+     "DOC_5692a5514787a8c6_P6_E13"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 4,
+    "dense_score": 0.6348762512207031,
+    "bm25_rank": 2,
+    "bm25_score": 19.035381001323323,
+    "rrf_rank": 3,
+    "rrf_score": 0.031754032258064516,
+    "rerank_rank": 3,
+    "rerank_score": 2.6502203941345215,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:22.136395Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_4012952f0cdb4c4b_6c38ea3f8fa2",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      605.147705078125,
+      290.2702941894531,
+      724.4507446289062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E12",
+     "char_start": 0,
+     "char_end": 427
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      734.6986694335938,
+      290.2695617675781,
+      765.1323852539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E13",
+     "char_start": 429,
+     "char_end": 603
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      727.5938720703125,
+      525.5452270507812,
+      765.6019287109375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E14",
+     "char_start": 605,
+     "char_end": 753
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      307.2760009765625,
+      65.49386596679688,
+      525.545166015625,
+      103.50196838378906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P8_E0",
+     "char_start": 755,
+     "char_end": 882
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "We use a simple approach to extend the SQuAD v1.1 BERT model for this task. We treat ques-tions that do not have an answer as having an an-swer span with start and end at the [CLS] to-ken. The probability space for the start and end answer span positions is extended to include the position of the [CLS] token. For prediction, we compare the score of the no-answer span: snull = S·C + E·C to the score of the best non-null span\n\n12The TriviaQA data we used consists of paragraphs from TriviaQA-Wiki formed of the first 400 tokens in documents, that contain at least one of the provided possible answers.\n\nIn this section, we perform ablation experiments over a number of facets of BERT in order to better understand their relative importance. Additional\n\nresults are still far worse than those of the pre-trained bidirectional models. The BiLSTM hurts performance on the GLUE tasks.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C38",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P7_C39",
+     "DOC_5692a5514787a8c6_P8_C42"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P7_E12",
+     "DOC_5692a5514787a8c6_P7_E13",
+     "DOC_5692a5514787a8c6_P7_E14",
+     "DOC_5692a5514787a8c6_P8_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 7,
+    "dense_score": 0.6186475157737732,
+    "bm25_rank": 8,
+    "bm25_score": 10.95902808397609,
+    "rrf_rank": 7,
+    "rrf_score": 0.029631255487269532,
+    "rerank_rank": 4,
+    "rerank_score": 2.1987075805664062,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:22.136562Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_4012952f0cdb4c4b_ad63878d25a8",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      324.0477600097656,
+      525.54541015625,
+      402.702880859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E2",
+     "char_start": 0,
+     "char_end": 260
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      415.9871826171875,
+      363.2506408691406,
+      426.89630126953125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E3",
+     "char_start": 262,
+     "char_end": 270
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      447.58245849609375,
+      290.27056884765625,
+      469.50006103515625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E4",
+     "char_start": 272,
+     "char_end": 360
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      434.65679931640625,
+      525.5452880859375,
+      513.3119506835938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E5",
+     "char_start": 362,
+     "char_end": 633
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      494.296630859375,
+      290.26922607421875,
+      518.7547607421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E6",
+     "char_start": 635,
+     "char_end": 734
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      531.8740234375,
+      154.734619140625,
+      542.7830810546875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E7",
+     "char_start": 736,
+     "char_end": 750
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      72.0,
+      550.4486694335938,
+      290.2692565917969,
+      602.0047607421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E8",
+     "char_start": 752,
+     "char_end": 934
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      516.5028686523438,
+      525.5452270507812,
+      622.2559204101562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E9",
+     "char_start": 936,
+     "char_end": 1308
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      625.4468994140625,
+      525.5452880859375,
+      690.5529174804688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E10",
+     "char_start": 1310,
+     "char_end": 1530
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      307.27606201171875,
+      704.4143676757812,
+      409.9114685058594,
+      716.3695678710938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P7_E11",
+     "char_start": 1532,
+     "char_end": 1550
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "The results compared to prior leaderboard en-tries and top published work (Sun et al., 2018; Wang et al., 2018b) are shown in Table 3, exclud-ing systems that use BERT as one of their com-ponents. We observe a +5.1 F1 improvement over the previous best system.\n\n4.4 SWAG\n\nTable 3: SQuAD 2.0 results. We exclude entries that use BERT as one of their components.\n\nThe Situations With Adversarial Generations (SWAG) dataset contains 113k sentence-pair com-pletion examples that evaluate grounded common-sense inference (Zellers et al., 2018). Given a sen-tence, the task is to choose the most plausible con-tinuation among four choices.\n\ntuning data, we only lose 0.1-0.4 F1, still outper-forming all existing systems by a wide margin.12\n\n4.3 SQuAD v2.0\n\nThe SQuAD 2.0 task extends the SQuAD 1.1 problem definition by allowing for the possibility that no short answer exists in the provided para-graph, making the problem more realistic.\n\nWhen fine-tuning on the SWAG dataset, we construct four input sequences, each containing the concatenation of the given sentence (sentence A) and a possible continuation (sentence B). The only task-specific parameters introduced is a vec-tor whose dot product with the [CLS] token rep-resentation C denotes a score for each choice which is normalized with a softmax layer.\n\nWe fine-tune the model for 3 epochs with a learning rate of 2e-5 and a batch size of 16. Re-sults are presented in Table 4. BERTLARGE out-performs the authors’ baseline ESIM+ELMo sys-tem by +27.1% and OpenAI GPT by 8.3%.\n\n5 Ablation Studies",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C38",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P7_C37",
+     "DOC_5692a5514787a8c6_P7_C40"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P7_E2",
+     "DOC_5692a5514787a8c6_P7_E3",
+     "DOC_5692a5514787a8c6_P7_E4",
+     "DOC_5692a5514787a8c6_P7_E5",
+     "DOC_5692a5514787a8c6_P7_E6",
+     "DOC_5692a5514787a8c6_P7_E7",
+     "DOC_5692a5514787a8c6_P7_E8",
+     "DOC_5692a5514787a8c6_P7_E9",
+     "DOC_5692a5514787a8c6_P7_E10",
+     "DOC_5692a5514787a8c6_P7_E11"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 5,
+    "dense_score": 0.6342836618423462,
+    "bm25_rank": 5,
+    "bm25_score": 12.269419685980566,
+    "rrf_rank": 4,
+    "rrf_score": 0.03076923076923077,
+    "rerank_rank": 5,
+    "rerank_score": 1.4557673931121826,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:54:22.136874Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+    "rank": 1,
+    "score": 0.664827823638916
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C49",
+    "rank": 2,
+    "score": 0.6619850397109985
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+    "rank": 3,
+    "score": 0.6560382843017578
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+    "rank": 4,
+    "score": 0.6348762512207031
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+    "rank": 5,
+    "score": 0.6342836618423462
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 6,
+    "score": 0.6235738396644592
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+    "rank": 7,
+    "score": 0.6186475157737732
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C29",
+    "rank": 8,
+    "score": 0.6175169944763184
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C37",
+    "rank": 9,
+    "score": 0.614320695400238
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C42",
+    "rank": 10,
+    "score": 0.6101205348968506
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C28",
+    "rank": 11,
+    "score": 0.6008722186088562
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rank": 12,
+    "score": 0.587013840675354
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C33",
+    "rank": 13,
+    "score": 0.5868308544158936
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 14,
+    "score": 0.5837644338607788
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rank": 15,
+    "score": 0.5699299573898315
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 16,
+    "score": 0.5674810409545898
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rank": 17,
+    "score": 0.564896821975708
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C44",
+    "rank": 18,
+    "score": 0.5636653304100037
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rank": 19,
+    "score": 0.5631999969482422
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rank": 20,
+    "score": 0.5624029040336609
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+    "rank": 1,
+    "score": 25.836113623408778
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+    "rank": 2,
+    "score": 19.035381001323323
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+    "rank": 3,
+    "score": 16.746773985128684
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rank": 4,
+    "score": 13.622193875520807
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+    "rank": 5,
+    "score": 12.269419685980566
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C37",
+    "rank": 6,
+    "score": 12.090825395538445
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C33",
+    "rank": 7,
+    "score": 11.87118754266497
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+    "rank": 8,
+    "score": 10.95902808397609
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rank": 9,
+    "score": 10.661185949664361
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C42",
+    "rank": 10,
+    "score": 9.98897662059371
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C49",
+    "rank": 11,
+    "score": 9.986564849402168
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P50_C265",
+    "rank": 12,
+    "score": 9.788736896277044
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C29",
+    "rank": 13,
+    "score": 9.105288827085317
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rank": 14,
+    "score": 8.699746302493367
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C28",
+    "rank": 15,
+    "score": 8.662464556971152
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C47",
+    "rank": 16,
+    "score": 7.648828189456148
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C165",
+    "rank": 17,
+    "score": 7.547853280989434
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 18,
+    "score": 7.015583373654175
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 19,
+    "score": 6.960161524762002
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P30_C141",
+    "rank": 20,
+    "score": 6.73901118024617
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+    "rrf_rank": 1,
+    "rrf_score": 0.032266458495966696,
+    "ranks": {
+     "bm25": 1,
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+    "rrf_rank": 2,
+    "rrf_score": 0.032266458495966696,
+    "ranks": {
+     "bm25": 3,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+    "rrf_rank": 3,
+    "rrf_score": 0.031754032258064516,
+    "ranks": {
+     "bm25": 2,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+    "rrf_rank": 4,
+    "rrf_score": 0.03076923076923077,
+    "ranks": {
+     "bm25": 5,
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C49",
+    "rrf_rank": 5,
+    "rrf_score": 0.03021353930031804,
+    "ranks": {
+     "bm25": 11,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C37",
+    "rrf_rank": 6,
+    "rrf_score": 0.02964426877470356,
+    "ranks": {
+     "bm25": 6,
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+    "rrf_rank": 7,
+    "rrf_score": 0.029631255487269532,
+    "ranks": {
+     "bm25": 8,
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C33",
+    "rrf_rank": 8,
+    "rrf_score": 0.02862400327131466,
+    "ranks": {
+     "bm25": 7,
+     "dense": 13
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C42",
+    "rrf_rank": 9,
+    "rrf_score": 0.02857142857142857,
+    "ranks": {
+     "bm25": 10,
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C29",
+    "rrf_rank": 10,
+    "rrf_score": 0.028404512489927477,
+    "ranks": {
+     "bm25": 13,
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rrf_rank": 11,
+    "rrf_score": 0.028125,
+    "ranks": {
+     "bm25": 4,
+     "dense": 20
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C28",
+    "rrf_rank": 12,
+    "rrf_score": 0.027417840375586856,
+    "ranks": {
+     "bm25": 15,
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rrf_rank": 13,
+    "rrf_score": 0.02715098147128967,
+    "ranks": {
+     "bm25": 9,
+     "dense": 19
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rrf_rank": 14,
+    "rrf_score": 0.026500526500526502,
+    "ranks": {
+     "bm25": 14,
+     "dense": 17
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rrf_rank": 15,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P50_C265",
+    "rrf_rank": 16,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "bm25": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rrf_rank": 17,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rrf_rank": 18,
+    "rrf_score": 0.013513513513513514,
+    "ranks": {
+     "dense": 14
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rrf_rank": 19,
+    "rrf_score": 0.013333333333333334,
+    "ranks": {
+     "dense": 15
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rrf_rank": 20,
+    "rrf_score": 0.013157894736842105,
+    "ranks": {
+     "dense": 16
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+    "rank": 1,
+    "score": 6.026952266693115
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+    "rank": 2,
+    "score": 4.207947731018066
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+    "rank": 3,
+    "score": 2.6502203941345215
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+    "rank": 4,
+    "score": 2.1987075805664062
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+    "rank": 5,
+    "score": 1.4557673931121826
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C49",
+    "rank": 6,
+    "score": -1.2283847332000732
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C29",
+    "rank": 7,
+    "score": -1.5251179933547974
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P5_C22",
+    "rank": 8,
+    "score": -1.5884559154510498
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C42",
+    "rank": 9,
+    "score": -1.7267639636993408
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C33",
+    "rank": 10,
+    "score": -2.2373783588409424
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P6_C28",
+    "rank": 11,
+    "score": -2.4149818420410156
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P9_C51",
+    "rank": 12,
+    "score": -3.761260509490967
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P7_C37",
+    "rank": 13,
+    "score": -4.119842052459717
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C12",
+    "rank": 14,
+    "score": -7.097458362579346
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P50_C265",
+    "rank": 15,
+    "score": -7.604314804077148
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 16,
+    "score": -7.730380535125732
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C235",
+    "rank": 17,
+    "score": -8.129260063171387
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P1_C3",
+    "rank": 18,
+    "score": -9.26664924621582
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C15",
+    "rank": 19,
+    "score": -9.289905548095703
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 20,
+    "score": -9.829082489013672
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0208,
+   "bm25": 0.0018,
+   "rrf": 0.0001,
+   "rerank": 1.52,
+   "total": 1.5482
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_51f4fadb33a74c15",
+  "query_id": "Q_4012952f0cdb4c4b",
+  "question": "What SQuAD v1.1 Test F1 did BERT reach?",
+  "answer_text": "BERT reached a SQuAD v1.1 Test F1 of 93.2.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_51f4fadb33a74c15_CL0",
+    "answer_id": "ANS_51f4fadb33a74c15",
+    "claim_index": 0,
+    "text": "BERT reached a SQuAD v1.1 Test F1 of 93.2.",
+    "cited_evidence_ids": [
+     "EV_4012952f0cdb4c4b_c000d15e310d"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": 0,
+    "answer_char_end": 42
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_4012952f0cdb4c4b_c000d15e310d",
+   "EV_4012952f0cdb4c4b_a2da98c5ae01",
+   "EV_4012952f0cdb4c4b_459cc18d6d45",
+   "EV_4012952f0cdb4c4b_6c38ea3f8fa2",
+   "EV_4012952f0cdb4c4b_ad63878d25a8"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_4012952f0cdb4c4b_c000d15e310d",
+   "E2": "EV_4012952f0cdb4c4b_a2da98c5ae01",
+   "E3": "EV_4012952f0cdb4c4b_459cc18d6d45",
+   "E4": "EV_4012952f0cdb4c4b_6c38ea3f8fa2",
+   "E5": "EV_4012952f0cdb4c4b_ad63878d25a8"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "b727c889f39755a3cf0ecce0666fc8c3352a1d479a0e7fb1bc36cc8b00bc33ad",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2423,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 176,
+      "estimated_prompt_tokens": 3188,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.04,
+       "eval": 0.237,
+       "total": 0.277
+      },
+      "latency_s": 9.514,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2423,
+   "output_tokens": 176,
+   "generated_at": "2026-12-20T11:54:31.655448Z"
+  },
+  "timings_s": {
+   "llm_answer": 9.515,
+   "generation_total": 9.516
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_51f4fadb33a74c15",
+   "query_id": "Q_4012952f0cdb4c4b",
+   "question": "What SQuAD v1.1 Test F1 did BERT reach?",
+   "answer_text": "BERT reached a SQuAD v1.1 Test F1 of 93.2.",
+   "overall_status": "VERIFIED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_51f4fadb33a74c15_CL0",
+     "answer_id": "ANS_51f4fadb33a74c15",
+     "claim_index": 0,
+     "text": "BERT reached a SQuAD v1.1 Test F1 of 93.2.",
+     "cited_evidence_ids": [
+      "EV_4012952f0cdb4c4b_c000d15e310d"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": 0,
+     "answer_char_end": 42
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_51f4fadb33a74c15_CL0",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_4012952f0cdb4c4b_c000d15e310d"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_c000d15e310d"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.5056321821426011,
+        "neutral": 0.039121404954979185,
+        "contradiction": 0.45524641290241974
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_c000d15e310d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8053914859589665,
+        "neutral": 0.017242273219438605,
+        "contradiction": 0.17736624082159488
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_c000d15e310d"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0028692697514803465,
+        "neutral": 0.9946799284351946,
+        "contradiction": 0.002450801813325023
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_c000d15e310d"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.00749861135261664,
+        "neutral": 0.9813195626932125,
+        "contradiction": 0.011181825954170855
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_c000d15e310d"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.03553372674485634,
+        "neutral": 0.7693832035270811,
+        "contradiction": 0.1950830697280626
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_a2da98c5ae01"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0040272980747555085,
+        "neutral": 0.9919159689322664,
+        "contradiction": 0.004056732992978085
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_459cc18d6d45"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.09513778735670829,
+        "neutral": 0.6528244359029163,
+        "contradiction": 0.2520377767403754
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_6c38ea3f8fa2"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.001909776622779648,
+        "neutral": 0.9962361621970786,
+        "contradiction": 0.0018540611801418487
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_4012952f0cdb4c4b_ad63878d25a8"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.06620441377162933,
+        "neutral": 0.8795532584190369,
+        "contradiction": 0.0542423278093338
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 93.2,
+         "raw_text": "93.2",
+         "unit": null,
+         "evidence_id": "EV_4012952f0cdb4c4b_c000d15e310d",
+         "page_num": 1,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 93.2,
+       "computed_unit": null,
+       "claimed_value": 93.2,
+       "claimed_unit": null,
+       "abs_tolerance": 0.05,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_51f4fadb33a74c15_CL0_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_4012952f0cdb4c4b_c000d15e310d: entailment=0.506, neutral=0.039, contradiction=0.455",
+      "NLI window EV_4012952f0cdb4c4b_c000d15e310d: entailment=0.805, neutral=0.017, contradiction=0.177",
+      "NLI window EV_4012952f0cdb4c4b_c000d15e310d: entailment=0.003, neutral=0.995, contradiction=0.002",
+      "NLI window EV_4012952f0cdb4c4b_c000d15e310d: entailment=0.007, neutral=0.981, contradiction=0.011",
+      "NLI window EV_4012952f0cdb4c4b_c000d15e310d: entailment=0.036, neutral=0.769, contradiction=0.195",
+      "NLI single EV_4012952f0cdb4c4b_a2da98c5ae01: entailment=0.004, neutral=0.992, contradiction=0.004",
+      "NLI single EV_4012952f0cdb4c4b_459cc18d6d45: entailment=0.095, neutral=0.653, contradiction=0.252",
+      "NLI single EV_4012952f0cdb4c4b_6c38ea3f8fa2: entailment=0.002, neutral=0.996, contradiction=0.002",
+      "NLI single EV_4012952f0cdb4c4b_ad63878d25a8: entailment=0.066, neutral=0.880, contradiction=0.054",
+      "numbers: '93.2': matched",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.900; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.900)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_51f4fadb33a74c15_CL0_CIT0",
+     "claim_id": "ANS_51f4fadb33a74c15_CL0",
+     "evidence_id": "EV_4012952f0cdb4c4b_c000d15e310d",
+     "doc_id": "DOC_5692a5514787a8c6",
+     "page_num": 1,
+     "bbox": [
+      89.00794982910156,
+      429.2594299316406,
+      273.2563171386719,
+      546.8179321289062
+     ],
+     "quoted_span": "It obtains new state-of-the-art re-sults on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answer-ing Test F1 to 93.2 (1.5 point absolute im-provement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:54:34.682447Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_4012952f0cdb4c4b_c000d15e310d",
+     "query_id": "Q_4012952f0cdb4c4b",
+     "chunk_id": "DOC_5692a5514787a8c6_P1_C4",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 1,
+       "bbox": [
+        89.00794982910156,
+        429.2594299316406,
+        273.2563171386719,
+        546.8179321289062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E6",
+       "char_start": 0,
+       "char_end": 418
+      },
+      {
+       "page_num": 1,
+       "bbox": [
+        71.99995422363281,
+        557.10302734375,
+        154.81362915039062,
+        569.0582275390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P1_E7",
+       "char_start": 420,
+       "char_end": 434
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art re-sults on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answer-ing Test F1 to 93.2 (1.5 point absolute im-provement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).\n\n1 Introduction",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "Language Understanding",
+      "section_path": [
+       "Language Understanding"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P1_C2",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P1_C3",
+       "DOC_5692a5514787a8c6_P1_C6"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P1_E6",
+       "DOC_5692a5514787a8c6_P1_E7"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.6560382843017578,
+      "bm25_rank": 1,
+      "bm25_score": 25.836113623408778,
+      "rrf_rank": 1,
+      "rrf_score": 0.032266458495966696,
+      "rerank_rank": 1,
+      "rerank_score": 6.026952266693115,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:22.136035Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_4012952f0cdb4c4b_a2da98c5ae01",
+     "query_id": "Q_4012952f0cdb4c4b",
+     "chunk_id": "DOC_5692a5514787a8c6_P7_C35",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        251.1134796142578,
+        290.2706298828125,
+        284.9870910644531
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E0",
+       "char_start": 0,
+       "char_end": 128
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.2760009765625,
+        241.8088836669922,
+        525.5482177734375,
+        320.85784912109375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E1",
+       "char_start": 130,
+       "char_end": 402
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Table 2: SQuAD 1.1 results. The BERT ensemble is 7x systems which use different pre-training check-points and fine-tuning seeds.\n\nˆ si,j = maxj≥iS·Ti + E·Tj. We predict a non-null answer when ˆ si,j > snull + τ, where the thresh-old τ is selected on the dev set to maximize F1. We did not use TriviaQA data for this model. We fine-tuned for 2 epochs with a learning rate of 5e-5 and a batch size of 48.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C34",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P7_C33",
+       "DOC_5692a5514787a8c6_P7_C37"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P7_E0",
+       "DOC_5692a5514787a8c6_P7_E1"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.664827823638916,
+      "bm25_rank": 3,
+      "bm25_score": 16.746773985128684,
+      "rrf_rank": 2,
+      "rrf_score": 0.032266458495966696,
+      "rerank_rank": 2,
+      "rerank_score": 4.207947731018066,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:22.136176Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_4012952f0cdb4c4b_459cc18d6d45",
+     "query_id": "Q_4012952f0cdb4c4b",
+     "chunk_id": "DOC_5692a5514787a8c6_P6_C31",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 6,
+       "bbox": [
+        307.2760925292969,
+        530.1857299804688,
+        525.5453491210938,
+        663.0368041992188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E8",
+       "char_start": 0,
+       "char_end": 479
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        71.99993133544922,
+        661.5709228515625,
+        290.2691650390625,
+        713.1279296875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E9",
+       "char_start": 481,
+       "char_end": 655
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        307.276123046875,
+        666.8907470703125,
+        525.5453491210938,
+        731.996826171875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E10",
+       "char_start": 657,
+       "char_end": 892
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        72.0,
+        723.8236694335938,
+        290.26898193359375,
+        755.25439453125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E11",
+       "char_start": 894,
+       "char_end": 1055
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        81.66398620605469,
+        754.6236572265625,
+        230.8302764892578,
+        765.1323852539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E12",
+       "char_start": 1057,
+       "char_end": 1096
+      },
+      {
+       "page_num": 6,
+       "bbox": [
+        307.2760009765625,
+        744.6607055664062,
+        525.5444946289062,
+        765.1323852539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P6_E13",
+       "char_start": 1098,
+       "char_end": 1200
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Table 2 shows top leaderboard entries as well as results from top published systems (Seo et al., 2017; Clark and Gardner, 2018; Peters et al., 2018a; Hu et al., 2018). The top results from the SQuAD leaderboard do not have up-to-date public system descriptions available,11 and are allowed to use any public data when training their systems. We therefore use modest data augmentation in our system by first fine-tuning on TriviaQA (Joshi et al., 2017) befor fine-tuning on SQuAD.\n\nThe Stanford Question Answering Dataset (SQuAD v1.1) is a collection of 100k crowd-sourced question/answer pairs (Rajpurkar et al., 2016). Given a question and a passage from\n\nOur best performing system outperforms the top leaderboard system by +1.5 F1 in ensembling and +1.3 F1 as a single system. In fact, our single BERT model outperforms the top ensemble sys-tem in terms of F1 score. Without TriviaQA fine-\n\n9The GLUE data set distribution does not include the Test labels, and we only made a single GLUE evaluation server submission for each of BERTBASE and BERTLARGE.\n\n10https://gluebenchmark.com/leaderboard\n\n11QANet is described in Yu et al. (2018), but the system has improved substantially after publication.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P6_C30",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P6_C29",
+       "DOC_5692a5514787a8c6_P7_C33"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P6_E8",
+       "DOC_5692a5514787a8c6_P6_E9",
+       "DOC_5692a5514787a8c6_P6_E10",
+       "DOC_5692a5514787a8c6_P6_E11",
+       "DOC_5692a5514787a8c6_P6_E12",
+       "DOC_5692a5514787a8c6_P6_E13"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 4,
+      "dense_score": 0.6348762512207031,
+      "bm25_rank": 2,
+      "bm25_score": 19.035381001323323,
+      "rrf_rank": 3,
+      "rrf_score": 0.031754032258064516,
+      "rerank_rank": 3,
+      "rerank_score": 2.6502203941345215,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:22.136395Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_4012952f0cdb4c4b_6c38ea3f8fa2",
+     "query_id": "Q_4012952f0cdb4c4b",
+     "chunk_id": "DOC_5692a5514787a8c6_P7_C40",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        605.147705078125,
+        290.2702941894531,
+        724.4507446289062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E12",
+       "char_start": 0,
+       "char_end": 427
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        734.6986694335938,
+        290.2695617675781,
+        765.1323852539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E13",
+       "char_start": 429,
+       "char_end": 603
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        727.5938720703125,
+        525.5452270507812,
+        765.6019287109375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E14",
+       "char_start": 605,
+       "char_end": 753
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        307.2760009765625,
+        65.49386596679688,
+        525.545166015625,
+        103.50196838378906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P8_E0",
+       "char_start": 755,
+       "char_end": 882
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "We use a simple approach to extend the SQuAD v1.1 BERT model for this task. We treat ques-tions that do not have an answer as having an an-swer span with start and end at the [CLS] to-ken. The probability space for the start and end answer span positions is extended to include the position of the [CLS] token. For prediction, we compare the score of the no-answer span: snull = S·C + E·C to the score of the best non-null span\n\n12The TriviaQA data we used consists of paragraphs from TriviaQA-Wiki formed of the first 400 tokens in documents, that contain at least one of the provided possible answers.\n\nIn this section, we perform ablation experiments over a number of facets of BERT in order to better understand their relative importance. Additional\n\nresults are still far worse than those of the pre-trained bidirectional models. The BiLSTM hurts performance on the GLUE tasks.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C38",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P7_C39",
+       "DOC_5692a5514787a8c6_P8_C42"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P7_E12",
+       "DOC_5692a5514787a8c6_P7_E13",
+       "DOC_5692a5514787a8c6_P7_E14",
+       "DOC_5692a5514787a8c6_P8_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 7,
+      "dense_score": 0.6186475157737732,
+      "bm25_rank": 8,
+      "bm25_score": 10.95902808397609,
+      "rrf_rank": 7,
+      "rrf_score": 0.029631255487269532,
+      "rerank_rank": 4,
+      "rerank_score": 2.1987075805664062,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:22.136562Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_4012952f0cdb4c4b_ad63878d25a8",
+     "query_id": "Q_4012952f0cdb4c4b",
+     "chunk_id": "DOC_5692a5514787a8c6_P7_C39",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        324.0477600097656,
+        525.54541015625,
+        402.702880859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E2",
+       "char_start": 0,
+       "char_end": 260
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        415.9871826171875,
+        363.2506408691406,
+        426.89630126953125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E3",
+       "char_start": 262,
+       "char_end": 270
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        447.58245849609375,
+        290.27056884765625,
+        469.50006103515625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E4",
+       "char_start": 272,
+       "char_end": 360
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        434.65679931640625,
+        525.5452880859375,
+        513.3119506835938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E5",
+       "char_start": 362,
+       "char_end": 633
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        494.296630859375,
+        290.26922607421875,
+        518.7547607421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E6",
+       "char_start": 635,
+       "char_end": 734
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        531.8740234375,
+        154.734619140625,
+        542.7830810546875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E7",
+       "char_start": 736,
+       "char_end": 750
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        72.0,
+        550.4486694335938,
+        290.2692565917969,
+        602.0047607421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E8",
+       "char_start": 752,
+       "char_end": 934
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        516.5028686523438,
+        525.5452270507812,
+        622.2559204101562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E9",
+       "char_start": 936,
+       "char_end": 1308
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        625.4468994140625,
+        525.5452880859375,
+        690.5529174804688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E10",
+       "char_start": 1310,
+       "char_end": 1530
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        307.27606201171875,
+        704.4143676757812,
+        409.9114685058594,
+        716.3695678710938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P7_E11",
+       "char_start": 1532,
+       "char_end": 1550
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "The results compared to prior leaderboard en-tries and top published work (Sun et al., 2018; Wang et al., 2018b) are shown in Table 3, exclud-ing systems that use BERT as one of their com-ponents. We observe a +5.1 F1 improvement over the previous best system.\n\n4.4 SWAG\n\nTable 3: SQuAD 2.0 results. We exclude entries that use BERT as one of their components.\n\nThe Situations With Adversarial Generations (SWAG) dataset contains 113k sentence-pair com-pletion examples that evaluate grounded common-sense inference (Zellers et al., 2018). Given a sen-tence, the task is to choose the most plausible con-tinuation among four choices.\n\ntuning data, we only lose 0.1-0.4 F1, still outper-forming all existing systems by a wide margin.12\n\n4.3 SQuAD v2.0\n\nThe SQuAD 2.0 task extends the SQuAD 1.1 problem definition by allowing for the possibility that no short answer exists in the provided para-graph, making the problem more realistic.\n\nWhen fine-tuning on the SWAG dataset, we construct four input sequences, each containing the concatenation of the given sentence (sentence A) and a possible continuation (sentence B). The only task-specific parameters introduced is a vec-tor whose dot product with the [CLS] token rep-resentation C denotes a score for each choice which is normalized with a softmax layer.\n\nWe fine-tune the model for 3 epochs with a learning rate of 2e-5 and a batch size of 16. Re-sults are presented in Table 4. BERTLARGE out-performs the authors’ baseline ESIM+ELMo sys-tem by +27.1% and OpenAI GPT by 8.3%.\n\n5 Ablation Studies",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P7_C38",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P7_C37",
+       "DOC_5692a5514787a8c6_P7_C40"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P7_E2",
+       "DOC_5692a5514787a8c6_P7_E3",
+       "DOC_5692a5514787a8c6_P7_E4",
+       "DOC_5692a5514787a8c6_P7_E5",
+       "DOC_5692a5514787a8c6_P7_E6",
+       "DOC_5692a5514787a8c6_P7_E7",
+       "DOC_5692a5514787a8c6_P7_E8",
+       "DOC_5692a5514787a8c6_P7_E9",
+       "DOC_5692a5514787a8c6_P7_E10",
+       "DOC_5692a5514787a8c6_P7_E11"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 5,
+      "dense_score": 0.6342836618423462,
+      "bm25_rank": 5,
+      "bm25_score": 12.269419685980566,
+      "rrf_rank": 4,
+      "rrf_score": 0.03076923076923077,
+      "rerank_rank": 5,
+      "rerank_score": 1.4557673931121826,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:54:22.136874Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "b727c889f39755a3cf0ecce0666fc8c3352a1d479a0e7fb1bc36cc8b00bc33ad",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2423,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 176,
+       "estimated_prompt_tokens": 3188,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.04,
+        "eval": 0.237,
+        "total": 0.277
+       },
+       "latency_s": 9.514,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2423,
+    "output_tokens": 176,
+    "generated_at": "2026-12-20T11:54:31.655448Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 9.515,
+    "generation_total": 9.516,
+    "verify_nli": 3.012,
+    "verify_claims": 0.008,
+    "verification_total": 3.024,
+    "retrieval": 1.548
+   },
+   "created_at": "2026-12-20T11:54:34.682596Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_51f4fadb33a74c15_CL0",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9,
+    "score": 0.9,
+    "score_factors": {
+     "base": 0.9
+    },
+    "nli_cpu_seconds": 6.013,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.9,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 9,
+   "truncated_pairs": 0,
+   "cpu_seconds": 6.013,
+   "wall_seconds": 3.007,
+   "cpu_seconds_per_claim": 6.013
+  },
+  "timings_s": {
+   "nli": 3.012,
+   "claims": 0.008,
+   "verification_total": 3.024
+  }
+ },
+ "finished_at": "2026-12-20T11:54:34+00:00"
+}

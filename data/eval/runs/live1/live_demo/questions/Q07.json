@@ -1,0 +1,3325 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q07",
+ "question": "What new technique does the Llama 2 paper introduce to help control dialogue flow over multiple turns?",
+ "category": "digital_factual",
+ "tags": [
+  "team:single_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.66,
+  "generation": 17.573,
+  "verification": 10.592,
+  "total_this_attempt": 29.836
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:49:32+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.77
+ ],
+ "query_id": "Q_fa462a455e7e4178",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_fa462a455e7e4178_ad5be5c93937",
+   "query_id": "Q_fa462a455e7e4178",
+   "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 8,
+     "bbox": [
+      72.0,
+      624.898193359375,
+      170.81663513183594,
+      639.244384765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P8_E6",
+     "char_start": 0,
+     "char_end": 13
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      72.0,
+      652.0048828125,
+      541.5445556640625,
+      672.8765258789062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P8_E7",
+     "char_start": 15,
+     "char_end": 229
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      71.54199981689453,
+      679.3029174804688,
+      540.0040893554688,
+      721.9924926757812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P8_E8",
+     "char_start": 231,
+     "char_end": 617
+    },
+    {
+     "page_num": 9,
+     "bbox": [
+      72.0,
+      74.68264770507812,
+      234.6593017578125,
+      84.64524841308594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P9_E0",
+     "char_start": 619,
+     "char_end": 651
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "3 Fine-tuning\n\nLlama 2-Chat is the result of several months of research and iterative applications of alignment techniques, including both instruction tuning and RLHF, requiring significant computational and annotation resources.\n\nIn this section, we report on our experiments and findings using supervised fine-tuning (Section 3.1), as well as initial and iterative reward modeling (Section 3.2.2) and RLHF (Section 3.2.3). We also share a new technique, Ghost Attention (GAtt), which we find helps control dialogue flow over multiple turns (Section 3.3). See Section 4.2 for safety evaluations on fine-tuned models.\n\n3.1 Supervised Fine-Tuning (SFT)",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Fine-tuning",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "3 Fine-tuning"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P8_C40",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P8_C39",
+     "DOC_1df284ce95f78300_P9_C43"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P8_E6",
+     "DOC_1df284ce95f78300_P8_E7",
+     "DOC_1df284ce95f78300_P8_E8",
+     "DOC_1df284ce95f78300_P9_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.7609909176826477,
+    "bm25_rank": 1,
+    "bm25_score": 36.37747546106527,
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "rerank_rank": 1,
+    "rerank_score": 7.256670951843262,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:49:34.637903Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_fa462a455e7e4178_93c51508710d",
+   "query_id": "Q_fa462a455e7e4178",
+   "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 16,
+     "bbox": [
+      120.72,
+      109.68,
+      135.36,
+      207.12
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.565,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {
+        "tokens": [
+         {
+          "text": "2)",
+          "conf": 29.0
+         },
+         {
+          "text": "2)",
+          "conf": 30.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.56",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E4",
+     "char_start": 0,
+     "char_end": 9
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      148.56,
+      113.75999999999999,
+      199.68,
+      121.44
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.96,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E5",
+     "char_start": 11,
+     "char_end": 23
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      352.79999999999995,
+      126.72,
+      367.91999999999996,
+      132.96
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.0,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.00",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E6",
+     "char_start": 25,
+     "char_end": 29
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      353.03999999999996,
+      149.28,
+      438.0,
+      155.76
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9586,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E7",
+     "char_start": 31,
+     "char_end": 58
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      148.8,
+      169.2,
+      255.12,
+      177.12
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9543,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E8",
+     "char_start": 60,
+     "char_end": 87
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      352.56,
+      171.12,
+      382.79999999999995,
+      177.6
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.155,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.15",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E9",
+     "char_start": 89,
+     "char_end": 93
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      352.79999999999995,
+      193.92000000000002,
+      489.59999999999997,
+      198.95999999999998
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9571,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E10",
+     "char_start": 95,
+     "char_end": 139
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      148.56,
+      197.04,
+      294.24,
+      234.72
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.9579,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E11",
+     "char_start": 141,
+     "char_end": 290
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      352.56,
+      214.79999999999998,
+      386.4,
+      221.51999999999998
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.315,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.32",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E12",
+     "char_start": 292,
+     "char_end": 298
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      353.03999999999996,
+      238.32,
+      368.15999999999997,
+      244.56
+     ],
+     "extraction_method": "tesseract_ocr",
+     "ocr_confidence": 0.94,
+     "engine_version": "tesseract 5.5.0",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E13",
+     "char_start": 300,
+     "char_end": 306
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      118.01000213623047,
+      288.76763916015625,
+      493.9896545410156,
+      298.7505798339844
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E15",
+     "char_start": 308,
+     "char_end": 389
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      71.50199890136719,
+      324.56890869140625,
+      540.3552856445312,
+      389.0765380859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E16",
+     "char_start": 391,
+     "char_end": 1012
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      72.0,
+      407.9826354980469,
+      295.91937255859375,
+      417.94525146484375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E17",
+     "char_start": 1014,
+     "char_end": 1059
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      72.0,
+      428.7549133300781,
+      541.2429809570312,
+      471.44451904296875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E18",
+     "char_start": 1061,
+     "char_end": 1462
+    },
+    {
+     "page_num": 16,
+     "bbox": [
+      71.69100189208984,
+      477.87091064453125,
+      540.0040893554688,
+      509.6515197753906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P16_E19",
+     "char_start": 1464,
+     "char_end": 1775
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "e 2) e 2)\n\nWho are you?\n\nGre;\n\nHow to go from Paris to NY?\n\nHow to go from Paris to NY?\n\n+ at\n\nWhat caused the extinction of the dinosaurs?\n\nThere are several ways to travel from Paris to New York, depending on your budget, time constraints, and personal preferences. Here are some options:\n\nys GAO\n\nItaly?\n\nFigure 9: Issues with multi-turn memory (left) can be improved with GAtt (right).\n\nWe train for between 200 and 400 iterations for all our models, and use evaluations on held-out prompts for early stopping. Each iteration of PPO on the 70B model takes on average ≈330 seconds. To train quickly with large batch sizes, we use FSDP (Zhao et al., 2023). This was effective when using O(1) forward or backward passes, but caused a large slow down (≈20×) during generation, even when using a large batch size and KV cache. We were able to mitigate this by consolidating the model weights to each node once before generation and then freeing the memory after generation, resuming the rest of the training loop.\n\n3.3 System Message for Multi-Turn Consistency\n\nIn a dialogue setup, some instructions should apply for all the conversation turns, e.g., to respond succinctly, or to “act as” some public figure. When we provided such instructions to Llama 2-Chat, the subsequent response should always respect the constraint. However, our initial RLHF models tended to forget the initial instruction after a few turns of dialogue, as illustrated in Figure 9 (left).\n\nTo address these limitations, we propose Ghost Attention (GAtt), a very simple method inspired by Context Distillation (Bai et al., 2022b) that hacks the fine-tuning data to help the attention focus in a multi-stage process. GAtt enables dialogue control over multiple turns, as illustrated in Figure 9 (right).",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Fine-tuning",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "3 Fine-tuning"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P16_C77",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P15_C76",
+     "DOC_1df284ce95f78300_P16_C79"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P16_E4",
+     "DOC_1df284ce95f78300_P16_E5",
+     "DOC_1df284ce95f78300_P16_E6",
+     "DOC_1df284ce95f78300_P16_E7",
+     "DOC_1df284ce95f78300_P16_E8",
+     "DOC_1df284ce95f78300_P16_E9",
+     "DOC_1df284ce95f78300_P16_E10",
+     "DOC_1df284ce95f78300_P16_E11",
+     "DOC_1df284ce95f78300_P16_E12",
+     "DOC_1df284ce95f78300_P16_E13",
+     "DOC_1df284ce95f78300_P16_E15",
+     "DOC_1df284ce95f78300_P16_E16",
+     "DOC_1df284ce95f78300_P16_E17",
+     "DOC_1df284ce95f78300_P16_E18",
+     "DOC_1df284ce95f78300_P16_E19"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": null,
+    "dense_score": null,
+    "bm25_rank": 2,
+    "bm25_score": 25.186655929185005,
+    "rrf_rank": 8,
+    "rrf_score": 0.016129032258064516,
+    "rerank_rank": 2,
+    "rerank_score": 1.6071432828903198,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:49:34.638437Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_fa462a455e7e4178_fe6c63c60da3",
+   "query_id": "Q_fa462a455e7e4178",
+   "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 10,
+     "bbox": [
+      72.0,
+      401.2059020996094,
+      541.743896484375,
+      476.6225280761719
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P10_E6",
+     "char_start": 0,
+     "char_end": 705
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      71.50199890136719,
+      483.0489196777344,
+      541.7398071289062,
+      580.2835083007812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P10_E7",
+     "char_start": 707,
+     "char_end": 1626
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      72.0,
+      595.3616333007812,
+      184.3282928466797,
+      605.32421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P10_E8",
+     "char_start": 1628,
+     "char_end": 1649
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "Human annotations were collected in batches on a weekly basis. As we collected more preference data, our reward models improved, and we were able to train progressively better versions for Llama 2-Chat (see the results in Section 5, Figure 20). Llama 2-Chat improvement also shifted the model’s data distribution. Since reward model accuracy can quickly degrade if not exposed to this new sample distribution, i.e., from hyper-specialization (Scialom et al., 2020b), it is important before a new Llama 2-Chat tuning iteration to gather new preference data using the latest Llama 2-Chat iterations. This step helps keep the reward model on-distribution and maintain an accurate reward for the latest model.\n\nIn Table 6, we report the statistics of reward modeling data that we collected over time, and present them against multiple open-source preference datasets including Anthropic Helpful and Harmless (Bai et al., 2022a), OpenAI Summarize (Stiennon et al., 2020), OpenAI WebGPT (Nakano et al., 2021), StackExchange (Lambert et al., 2023), Stanford Human Preferences (Ethayarajh et al., 2022), and Synthetic GPT-J (Havrilla). We collected a large dataset of over 1 million binary comparisons based on humans applying our specified guidelines, which we refer to as Meta reward modeling data. Note that the number of tokens in prompts and answers differs depending on the text domain. Summarization and online forum data generally have longer prompts, while dialogue-style prompts are usually shorter. Compared to existing open-source datasets, our preference data features more conversation turns, and are longer, on average.\n\n3.2.2 Reward Modeling",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "3 Fine-tuning",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "3 Fine-tuning"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P10_C47",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P10_C48",
+     "DOC_1df284ce95f78300_P10_C51"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P10_E6",
+     "DOC_1df284ce95f78300_P10_E7",
+     "DOC_1df284ce95f78300_P10_E8"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 17,
+    "dense_score": 0.7015030384063721,
+    "bm25_rank": 3,
+    "bm25_score": 18.578737038666077,
+    "rrf_rank": 4,
+    "rrf_score": 0.02886002886002886,
+    "rerank_rank": 3,
+    "rerank_score": 1.3768939971923828,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:49:34.638588Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_fa462a455e7e4178_5a016eb1e126",
+   "query_id": "Q_fa462a455e7e4178",
+   "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41195678710938,
+      425.0829162597656,
+      540.1961059570312,
+      479.91851806640625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+     "char_start": 0,
+     "char_end": 416
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      95.41199493408203,
+      496.0888977050781,
+      540.0007934570312,
+      516.9605102539062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+     "char_start": 418,
+     "char_end": 584
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.50199890136719,
+      532.9909057617188,
+      541.249267578125,
+      609.7625122070312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+     "char_start": 586,
+     "char_end": 1292
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      71.54199981689453,
+      616.1889038085938,
+      540.3876342773438,
+      647.969482421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+     "char_start": 1294,
+     "char_end": 1554
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      85.68099975585938,
+      678.931884765625,
+      444.6431884765625,
+      711.7095947265625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+     "char_start": 1556,
+     "char_end": 1735
+    },
+    {
+     "page_num": 4,
+     "bbox": [
+      87.18699645996094,
+      711.4088745117188,
+      282.9259948730469,
+      722.3895874023438
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+     "char_start": 1737,
+     "char_end": 1779
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "1 Introduction",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "1 Introduction"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P4_C16",
+     "DOC_1df284ce95f78300_P5_C19"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P4_E20",
+     "DOC_1df284ce95f78300_P4_E21",
+     "DOC_1df284ce95f78300_P4_E22",
+     "DOC_1df284ce95f78300_P4_E23",
+     "DOC_1df284ce95f78300_P4_E24",
+     "DOC_1df284ce95f78300_P4_E25"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 4,
+    "dense_score": 0.7484568357467651,
+    "bm25_rank": 6,
+    "bm25_score": 13.87512420149588,
+    "rrf_rank": 2,
+    "rrf_score": 0.030776515151515152,
+    "rerank_rank": 4,
+    "rerank_score": 1.3753585815429688,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:49:34.638824Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_fa462a455e7e4178_728e9d2e87ae",
+   "query_id": "Q_fa462a455e7e4178",
+   "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+   "document": {
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+   },
+   "provenance": [
+    {
+     "page_num": 56,
+     "bbox": [
+      72.0,
+      74.68264770507812,
+      190.6146697998047,
+      84.64524841308594
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P56_E0",
+     "char_start": 0,
+     "char_end": 22
+    },
+    {
+     "page_num": 56,
+     "bbox": [
+      71.58200073242188,
+      92.89790344238281,
+      541.7469482421875,
+      201.04251098632812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_1df284ce95f78300_P56_E1",
+     "char_start": 24,
+     "char_end": 1067
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "A.3.7 Human Evaluation\n\nPrompts and Generations. To compare the models, we collect a diverse set of over 4000 single and multi turn prompts. We manually collected single turn prompts spanning the following categories: factual questions, writing and content creation, language assistance, recommendations, and dialogue. For multi-turn prompts, annotators interacted with another model to generate a set of multi-turn prompts. To help ensure fairness, we asked annotators to collect multi-turn prompts by using four different interaction methods: (a) ChatGPT as the interaction model, (b) Llama 2-Chat as the interaction model, (c) best response between ChatGPT and Llama 2-Chat at every turn as selected by the annotators, (d) alternating between ChatGPT and Llama 2-Chat at every turn. We also categorized multi-turn prompts into the same five categories listed above. Since it can be hard to categorize multi-turn prompts into a single category, annotators could select up to two categories for multi-turn prompts. Example evaluation prompts can be seen in Table 33.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "A Appendix",
+    "section_path": [
+     "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+     "A Appendix"
+    ],
+    "parent_chunk_id": "DOC_1df284ce95f78300_P55_C299",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_1df284ce95f78300_P55_C300",
+     "DOC_1df284ce95f78300_P56_C303"
+    ],
+    "source_element_ids": [
+     "DOC_1df284ce95f78300_P56_E0",
+     "DOC_1df284ce95f78300_P56_E1"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 6,
+    "dense_score": 0.7381369471549988,
+    "bm25_rank": 9,
+    "bm25_score": 12.608421272949624,
+    "rrf_rank": 3,
+    "rrf_score": 0.02964426877470356,
+    "rerank_rank": 5,
+    "rerank_score": 0.8173476457595825,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:49:34.638958Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 1,
+    "score": 0.7649348974227905
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+    "rank": 2,
+    "score": 0.7609909176826477
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 3,
+    "score": 0.7497459650039673
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 4,
+    "score": 0.7484568357467651
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rank": 5,
+    "score": 0.7469412088394165
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+    "rank": 6,
+    "score": 0.7381369471549988
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 7,
+    "score": 0.7335968017578125
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P31_C147",
+    "rank": 8,
+    "score": 0.7335137724876404
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 9,
+    "score": 0.733064591884613
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C15",
+    "rank": 10,
+    "score": 0.7301255464553833
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 11,
+    "score": 0.7264066934585571
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P58_C316",
+    "rank": 12,
+    "score": 0.7162149548530579
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P32_C155",
+    "rank": 13,
+    "score": 0.7125025987625122
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P18_C88",
+    "rank": 14,
+    "score": 0.7121079564094543
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P47_C230",
+    "rank": 15,
+    "score": 0.7053790092468262
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 16,
+    "score": 0.704420804977417
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+    "rank": 17,
+    "score": 0.7015030384063721
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P43_C219",
+    "rank": 18,
+    "score": 0.7000684142112732
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P48_C246",
+    "rank": 19,
+    "score": 0.6990795731544495
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C434",
+    "rank": 20,
+    "score": 0.6973445415496826
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+    "rank": 1,
+    "score": 36.37747546106527
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+    "rank": 2,
+    "score": 25.186655929185005
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+    "rank": 3,
+    "score": 18.578737038666077
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 4,
+    "score": 18.337722221897526
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rank": 5,
+    "score": 17.016799689625753
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 6,
+    "score": 13.87512420149588
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rank": 7,
+    "score": 13.563300195842336
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P4_C25",
+    "rank": 8,
+    "score": 12.900660619455032
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+    "rank": 9,
+    "score": 12.608421272949624
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 10,
+    "score": 11.920499690996177
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P17_C82",
+    "rank": 11,
+    "score": 11.711977652373385
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P6_C39",
+    "rank": 12,
+    "score": 11.534491913777057
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P60_C326",
+    "rank": 13,
+    "score": 11.473915376731812
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P52_C281",
+    "rank": 14,
+    "score": 11.29462567723339
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C79",
+    "rank": 15,
+    "score": 11.03706192381084
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P18_C87",
+    "rank": 16,
+    "score": 10.766317631957804
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C165",
+    "rank": 17,
+    "score": 10.707648855928763
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 18,
+    "score": 10.45341679251582
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P9_C60",
+    "rank": 19,
+    "score": 10.274358673742448
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C84",
+    "rank": 20,
+    "score": 10.134477037864164
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+    "rrf_rank": 1,
+    "rrf_score": 0.03252247488101534,
+    "ranks": {
+     "bm25": 1,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rrf_rank": 2,
+    "rrf_score": 0.030776515151515152,
+    "ranks": {
+     "bm25": 6,
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+    "rrf_rank": 3,
+    "rrf_score": 0.02964426877470356,
+    "ranks": {
+     "bm25": 9,
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+    "rrf_rank": 4,
+    "rrf_score": 0.02886002886002886,
+    "ranks": {
+     "bm25": 3,
+     "dense": 17
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rrf_rank": 5,
+    "rrf_score": 0.028782894736842105,
+    "ranks": {
+     "bm25": 4,
+     "dense": 16
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rrf_rank": 6,
+    "rrf_score": 0.02690501986276634,
+    "ranks": {
+     "bm25": 18,
+     "dense": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rrf_rank": 7,
+    "rrf_score": 0.01639344262295082,
+    "ranks": {
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+    "rrf_rank": 8,
+    "rrf_score": 0.016129032258064516,
+    "ranks": {
+     "bm25": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rrf_rank": 9,
+    "rrf_score": 0.015873015873015872,
+    "ranks": {
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rrf_rank": 10,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "bm25": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rrf_rank": 11,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rrf_rank": 12,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "bm25": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rrf_rank": 13,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P31_C147",
+    "rrf_rank": 14,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P4_C25",
+    "rrf_rank": 15,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "bm25": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rrf_rank": 16,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C15",
+    "rrf_rank": 17,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rrf_rank": 18,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P17_C82",
+    "rrf_rank": 19,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P58_C316",
+    "rrf_rank": 20,
+    "rrf_score": 0.013888888888888888,
+    "ranks": {
+     "dense": 12
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+    "rank": 1,
+    "score": 7.256670951843262
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+    "rank": 2,
+    "score": 1.6071432828903198
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+    "rank": 3,
+    "score": 1.3768939971923828
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+    "rank": 4,
+    "score": 1.3753585815429688
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+    "rank": 5,
+    "score": 0.8173476457595825
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P36_C177",
+    "rank": 6,
+    "score": 0.7459898591041565
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P19_C92",
+    "rank": 7,
+    "score": 0.36918753385543823
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C297",
+    "rank": 8,
+    "score": -0.06695067882537842
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P1_C3",
+    "rank": 9,
+    "score": -0.19184938073158264
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C21",
+    "rank": 10,
+    "score": -0.7794410586357117
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P3_C15",
+    "rank": 11,
+    "score": -1.0001038312911987
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C19",
+    "rank": 12,
+    "score": -1.7120471000671387
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P29_C140",
+    "rank": 13,
+    "score": -2.7216744422912598
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P77_C431",
+    "rank": 14,
+    "score": -3.3260281085968018
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P34_C166",
+    "rank": 15,
+    "score": -3.529611349105835
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P58_C316",
+    "rank": 16,
+    "score": -4.554049491882324
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P31_C147",
+    "rank": 17,
+    "score": -7.238883018493652
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P4_C25",
+    "rank": 18,
+    "score": -7.403163909912109
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P17_C82",
+    "rank": 19,
+    "score": -11.166316986083984
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P55_C300",
+    "rank": 20,
+    "score": -11.351486206054688
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.0253,
+   "bm25": 0.003,
+   "rrf": 0.0001,
+   "rerank": 1.6256,
+   "total": 1.6597
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_b273dabc16544a55",
+  "query_id": "Q_fa462a455e7e4178",
+  "question": "What new technique does the Llama 2 paper introduce to help control dialogue flow over multiple turns?",
+  "answer_text": "The Llama 2 paper introduces a new technique called Ghost Attention (GAtt) to help control dialogue flow over multiple turns.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_b273dabc16544a55_CL0",
+    "answer_id": "ANS_b273dabc16544a55",
+    "claim_index": 0,
+    "text": "The new technique introduced is Ghost Attention (GAtt).",
+    "cited_evidence_ids": [
+     "EV_fa462a455e7e4178_ad5be5c93937",
+     "EV_fa462a455e7e4178_93c51508710d"
+    ],
+    "is_numerical": false,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_b273dabc16544a55_CL1",
+    "answer_id": "ANS_b273dabc16544a55",
+    "claim_index": 1,
+    "text": "Ghost Attention helps control dialogue flow over multiple turns.",
+    "cited_evidence_ids": [
+     "EV_fa462a455e7e4178_ad5be5c93937",
+     "EV_fa462a455e7e4178_93c51508710d"
+    ],
+    "is_numerical": false,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_fa462a455e7e4178_ad5be5c93937",
+   "EV_fa462a455e7e4178_93c51508710d",
+   "EV_fa462a455e7e4178_fe6c63c60da3",
+   "EV_fa462a455e7e4178_5a016eb1e126",
+   "EV_fa462a455e7e4178_728e9d2e87ae"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_fa462a455e7e4178_ad5be5c93937",
+   "E2": "EV_fa462a455e7e4178_93c51508710d",
+   "E3": "EV_fa462a455e7e4178_fe6c63c60da3",
+   "E4": "EV_fa462a455e7e4178_5a016eb1e126",
+   "E5": "EV_fa462a455e7e4178_728e9d2e87ae"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {
+   "EV_fa462a455e7e4178_93c51508710d": [
+    {
+     "code": "OCR_UNCERTAIN_NUMBER",
+     "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 16,
+     "details": {
+      "tokens": [
+       {
+        "text": "2)",
+        "conf": 29.0
+       },
+       {
+        "text": "2)",
+        "conf": 30.0
+       }
+      ]
+     }
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.56",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 16,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.00",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 16,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.15",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 16,
+     "details": {}
+    },
+    {
+     "code": "LOW_OCR_CONFIDENCE",
+     "message": "paragraph OCR confidence 0.32",
+     "severity": "warning",
+     "component": "tesseract",
+     "page_num": 16,
+     "details": {}
+    }
+   ]
+  },
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   },
+   {
+    "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+    "message": "claim ANS_b273dabc16544a55_CL0 cites evidence with extraction warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+    "severity": "info",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "claim_id": "ANS_b273dabc16544a55_CL0",
+     "codes": [
+      "LOW_OCR_CONFIDENCE",
+      "OCR_UNCERTAIN_NUMBER"
+     ]
+    }
+   },
+   {
+    "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+    "message": "claim ANS_b273dabc16544a55_CL1 cites evidence with extraction warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+    "severity": "info",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "claim_id": "ANS_b273dabc16544a55_CL1",
+     "codes": [
+      "LOW_OCR_CONFIDENCE",
+      "OCR_UNCERTAIN_NUMBER"
+     ]
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "166508921ce5ed1c311d31f653a1e777cf4907732221fb7fef65a355fe3fca05",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 3030,
+      "prompt_cached_tokens": null,
+      "output_tokens": 189,
+      "estimated_prompt_tokens": 4190,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.07,
+       "eval": 0.263,
+       "total": 0.333
+      },
+      "latency_s": 17.57,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 3030,
+   "output_tokens": 189,
+   "generated_at": "2026-12-20T11:49:52.214288Z"
+  },
+  "timings_s": {
+   "llm_answer": 17.571,
+   "generation_total": 17.573
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_b273dabc16544a55",
+   "query_id": "Q_fa462a455e7e4178",
+   "question": "What new technique does the Llama 2 paper introduce to help control dialogue flow over multiple turns?",
+   "answer_text": "The Llama 2 paper introduces a new technique called Ghost Attention (GAtt) to help control dialogue flow over multiple turns.",
+   "overall_status": "INSUFFICIENT_EVIDENCE",
+   "abstained": true,
+   "abstention_reason": "no claim is supported by the evidence",
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_b273dabc16544a55_CL0",
+     "answer_id": "ANS_b273dabc16544a55",
+     "claim_index": 0,
+     "text": "The new technique introduced is Ghost Attention (GAtt).",
+     "cited_evidence_ids": [
+      "EV_fa462a455e7e4178_ad5be5c93937",
+      "EV_fa462a455e7e4178_93c51508710d"
+     ],
+     "is_numerical": false,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_b273dabc16544a55_CL1",
+     "answer_id": "ANS_b273dabc16544a55",
+     "claim_index": 1,
+     "text": "Ghost Attention helps control dialogue flow over multiple turns.",
+     "cited_evidence_ids": [
+      "EV_fa462a455e7e4178_ad5be5c93937",
+      "EV_fa462a455e7e4178_93c51508710d"
+     ],
+     "is_numerical": false,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_b273dabc16544a55_CL0",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [
+      "EV_fa462a455e7e4178_ad5be5c93937",
+      "EV_fa462a455e7e4178_93c51508710d"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.24530752734266303,
+        "neutral": 0.20529617981005252,
+        "contradiction": 0.5493962928472844
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9924089692555743,
+        "neutral": 0.006925766205517775,
+        "contradiction": 0.0006652645389078571
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9962081644298075,
+        "neutral": 0.0032315767118294703,
+        "contradiction": 0.0005602588583630227
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9965176698346351,
+        "neutral": 0.0027231534794340084,
+        "contradiction": 0.0007591766859308896
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9601617266306268,
+        "neutral": 0.03217287497954984,
+        "contradiction": 0.0076653983898233875
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.991027868645876,
+        "neutral": 0.007305234914245773,
+        "contradiction": 0.0016668964398782271
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9203352554968713,
+        "neutral": 0.07443528057571248,
+        "contradiction": 0.005229463927416189
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.97947039805315,
+        "neutral": 0.017844158541193356,
+        "contradiction": 0.002685443405656697
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9922439301199412,
+        "neutral": 0.006198363747612953,
+        "contradiction": 0.0015577061324458777
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9941320848652426,
+        "neutral": 0.0038596912542924345,
+        "contradiction": 0.0020082238804649513
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_fe6c63c60da3"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.005816789297678891,
+        "neutral": 0.9706282953504716,
+        "contradiction": 0.023554915351849514
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_5a016eb1e126"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0036423972859480963,
+        "neutral": 0.9939795873669802,
+        "contradiction": 0.0023780153470716755
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_728e9d2e87ae"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.00021185917715436884,
+        "neutral": 0.9971261480644228,
+        "contradiction": 0.0026619927584228425
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_b273dabc16544a55_CL0_CIT0",
+      "ANS_b273dabc16544a55_CL0_CIT1"
+     ],
+     "quality_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {
+        "tokens": [
+         {
+          "text": "2)",
+          "conf": 29.0
+         },
+         {
+          "text": "2)",
+          "conf": 30.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.56",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.00",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.15",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.32",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "decision_trace": [
+      "NLI single EV_fa462a455e7e4178_ad5be5c93937: entailment=0.245, neutral=0.205, contradiction=0.549",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.992, neutral=0.007, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.996, neutral=0.003, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.997, neutral=0.003, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.960, neutral=0.032, contradiction=0.008",
+      "NLI single EV_fa462a455e7e4178_93c51508710d: entailment=0.991, neutral=0.007, contradiction=0.002",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.920, neutral=0.074, contradiction=0.005",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.979, neutral=0.018, contradiction=0.003",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.992, neutral=0.006, contradiction=0.002",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.994, neutral=0.004, contradiction=0.002",
+      "NLI single EV_fa462a455e7e4178_fe6c63c60da3: entailment=0.006, neutral=0.971, contradiction=0.024",
+      "NLI single EV_fa462a455e7e4178_5a016eb1e126: entailment=0.004, neutral=0.994, contradiction=0.002",
+      "NLI single EV_fa462a455e7e4178_728e9d2e87ae: entailment=0.000, neutral=0.997, contradiction=0.003",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.997; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': 0.0, 'warning_codes': ['LOW_OCR_CONFIDENCE', 'OCR_UNCERTAIN_NUMBER'], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): score_reduction, qualification, abstention: extraction-quality factors {'ocr': 0.0, 'quality_warnings': 0.9025} applied to the uncalibrated score; supported, but the supporting evidence has extraction-quality warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER; quality-adjusted score 0.000 below verification.min_claim_score=0.5 (uncalibrated)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_b273dabc16544a55_CL1",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [
+      "EV_fa462a455e7e4178_ad5be5c93937",
+      "EV_fa462a455e7e4178_93c51508710d"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.0016610863405089925,
+        "neutral": 0.0019996611885959954,
+        "contradiction": 0.996339252470895
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9952760572750392,
+        "neutral": 0.004176942479646005,
+        "contradiction": 0.0005470002453148393
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9974432747648156,
+        "neutral": 0.002090377641732711,
+        "contradiction": 0.000466347593451673
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9946817619638626,
+        "neutral": 0.004396931673791321,
+        "contradiction": 0.000921306362346106
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_ad5be5c93937"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.840029534548411,
+        "neutral": 0.11360984998341705,
+        "contradiction": 0.046360615468171926
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9948299833288257,
+        "neutral": 0.00402676231687968,
+        "contradiction": 0.001143254354294671
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9790314392609711,
+        "neutral": 0.019668272343242914,
+        "contradiction": 0.001300288395785984
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9897528901773957,
+        "neutral": 0.008927063098649008,
+        "contradiction": 0.0013200467239553816
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.02110779504626243,
+        "neutral": 0.021399207721335627,
+        "contradiction": 0.957492997232402
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_93c51508710d"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9870402425403652,
+        "neutral": 0.010748554812655445,
+        "contradiction": 0.002211202646979426
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_fe6c63c60da3"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.06672024261430923,
+        "neutral": 0.9184103396986288,
+        "contradiction": 0.014869417687061985
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_5a016eb1e126"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.044480409452467964,
+        "neutral": 0.9502640362129249,
+        "contradiction": 0.005255554334607183
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_fa462a455e7e4178_728e9d2e87ae"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0043099925869139665,
+        "neutral": 0.992857520934219,
+        "contradiction": 0.0028324864788670592
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_b273dabc16544a55_CL1_CIT0",
+      "ANS_b273dabc16544a55_CL1_CIT1"
+     ],
+     "quality_warnings": [
+      {
+       "code": "OCR_UNCERTAIN_NUMBER",
+       "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {
+        "tokens": [
+         {
+          "text": "2)",
+          "conf": 29.0
+         },
+         {
+          "text": "2)",
+          "conf": 30.0
+         }
+        ]
+       }
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.56",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.00",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.15",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      },
+      {
+       "code": "LOW_OCR_CONFIDENCE",
+       "message": "paragraph OCR confidence 0.32",
+       "severity": "warning",
+       "component": "tesseract",
+       "page_num": 16,
+       "details": {}
+      }
+     ],
+     "decision_trace": [
+      "NLI single EV_fa462a455e7e4178_ad5be5c93937: entailment=0.002, neutral=0.002, contradiction=0.996",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.997, neutral=0.002, contradiction=0.000",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_ad5be5c93937: entailment=0.840, neutral=0.114, contradiction=0.046",
+      "NLI single EV_fa462a455e7e4178_93c51508710d: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.979, neutral=0.020, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.990, neutral=0.009, contradiction=0.001",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.021, neutral=0.021, contradiction=0.957",
+      "NLI window EV_fa462a455e7e4178_93c51508710d: entailment=0.987, neutral=0.011, contradiction=0.002",
+      "NLI single EV_fa462a455e7e4178_fe6c63c60da3: entailment=0.067, neutral=0.918, contradiction=0.015",
+      "NLI single EV_fa462a455e7e4178_5a016eb1e126: entailment=0.044, neutral=0.950, contradiction=0.005",
+      "NLI single EV_fa462a455e7e4178_728e9d2e87ae: entailment=0.004, neutral=0.993, contradiction=0.003",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.997; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': 0.0, 'warning_codes': ['LOW_OCR_CONFIDENCE', 'OCR_UNCERTAIN_NUMBER'], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): score_reduction, qualification, abstention: extraction-quality factors {'ocr': 0.0, 'quality_warnings': 0.9025} applied to the uncalibrated score; supported, but the supporting evidence has extraction-quality warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER; quality-adjusted score 0.000 below verification.min_claim_score=0.5 (uncalibrated)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_b273dabc16544a55_CL0_CIT0",
+     "claim_id": "ANS_b273dabc16544a55_CL0",
+     "evidence_id": "EV_fa462a455e7e4178_ad5be5c93937",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 8,
+     "bbox": [
+      71.54199981689453,
+      679.3029174804688,
+      540.0040893554688,
+      721.9924926757812
+     ],
+     "quoted_span": "We also share a new technique, Ghost Attention (GAtt), which we find helps control dialogue flow over multiple turns (Section 3.3",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:50:02.800931Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_b273dabc16544a55_CL0_CIT1",
+     "claim_id": "ANS_b273dabc16544a55_CL0",
+     "evidence_id": "EV_fa462a455e7e4178_93c51508710d",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 16,
+     "bbox": [
+      71.69100189208984,
+      477.87091064453125,
+      540.0040893554688,
+      509.6515197753906
+     ],
+     "quoted_span": "To address these limitations, we propose Ghost Attention (GAtt), a very simple method inspired by Context Distillation (Bai et al., 2022b) that hacks the fine-tuning data to help the attention focus in a multi-stage process",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:50:02.804073Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_b273dabc16544a55_CL1_CIT0",
+     "claim_id": "ANS_b273dabc16544a55_CL1",
+     "evidence_id": "EV_fa462a455e7e4178_ad5be5c93937",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 8,
+     "bbox": [
+      71.54199981689453,
+      679.3029174804688,
+      540.0040893554688,
+      721.9924926757812
+     ],
+     "quoted_span": "We also share a new technique, Ghost Attention (GAtt), which we find helps control dialogue flow over multiple turns (Section 3.3",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:50:02.806308Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_b273dabc16544a55_CL1_CIT1",
+     "claim_id": "ANS_b273dabc16544a55_CL1",
+     "evidence_id": "EV_fa462a455e7e4178_93c51508710d",
+     "doc_id": "DOC_1df284ce95f78300",
+     "page_num": 16,
+     "bbox": [
+      71.69100189208984,
+      477.87091064453125,
+      540.0040893554688,
+      509.6515197753906
+     ],
+     "quoted_span": "GAtt enables dialogue control over multiple turns, as illustrated in Figure 9 (right",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:50:02.809178Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_fa462a455e7e4178_ad5be5c93937",
+     "query_id": "Q_fa462a455e7e4178",
+     "chunk_id": "DOC_1df284ce95f78300_P8_C41",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 8,
+       "bbox": [
+        72.0,
+        624.898193359375,
+        170.81663513183594,
+        639.244384765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P8_E6",
+       "char_start": 0,
+       "char_end": 13
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        72.0,
+        652.0048828125,
+        541.5445556640625,
+        672.8765258789062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P8_E7",
+       "char_start": 15,
+       "char_end": 229
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        71.54199981689453,
+        679.3029174804688,
+        540.0040893554688,
+        721.9924926757812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P8_E8",
+       "char_start": 231,
+       "char_end": 617
+      },
+      {
+       "page_num": 9,
+       "bbox": [
+        72.0,
+        74.68264770507812,
+        234.6593017578125,
+        84.64524841308594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P9_E0",
+       "char_start": 619,
+       "char_end": 651
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "3 Fine-tuning\n\nLlama 2-Chat is the result of several months of research and iterative applications of alignment techniques, including both instruction tuning and RLHF, requiring significant computational and annotation resources.\n\nIn this section, we report on our experiments and findings using supervised fine-tuning (Section 3.1), as well as initial and iterative reward modeling (Section 3.2.2) and RLHF (Section 3.2.3). We also share a new technique, Ghost Attention (GAtt), which we find helps control dialogue flow over multiple turns (Section 3.3). See Section 4.2 for safety evaluations on fine-tuned models.\n\n3.1 Supervised Fine-Tuning (SFT)",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Fine-tuning",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "3 Fine-tuning"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P8_C40",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P8_C39",
+       "DOC_1df284ce95f78300_P9_C43"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P8_E6",
+       "DOC_1df284ce95f78300_P8_E7",
+       "DOC_1df284ce95f78300_P8_E8",
+       "DOC_1df284ce95f78300_P9_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.7609909176826477,
+      "bm25_rank": 1,
+      "bm25_score": 36.37747546106527,
+      "rrf_rank": 1,
+      "rrf_score": 0.03252247488101534,
+      "rerank_rank": 1,
+      "rerank_score": 7.256670951843262,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:49:34.637903Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_fa462a455e7e4178_93c51508710d",
+     "query_id": "Q_fa462a455e7e4178",
+     "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 16,
+       "bbox": [
+        120.72,
+        109.68,
+        135.36,
+        207.12
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.565,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "OCR_UNCERTAIN_NUMBER",
+         "message": "2 numeric token(s) below confidence 60.0; values kept as recognised",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 16,
+         "details": {
+          "tokens": [
+           {
+            "text": "2)",
+            "conf": 29.0
+           },
+           {
+            "text": "2)",
+            "conf": 30.0
+           }
+          ]
+         }
+        },
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.56",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 16,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E4",
+       "char_start": 0,
+       "char_end": 9
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        148.56,
+        113.75999999999999,
+        199.68,
+        121.44
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.96,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E5",
+       "char_start": 11,
+       "char_end": 23
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        352.79999999999995,
+        126.72,
+        367.91999999999996,
+        132.96
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.0,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.00",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 16,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E6",
+       "char_start": 25,
+       "char_end": 29
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        353.03999999999996,
+        149.28,
+        438.0,
+        155.76
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9586,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E7",
+       "char_start": 31,
+       "char_end": 58
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        148.8,
+        169.2,
+        255.12,
+        177.12
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9543,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E8",
+       "char_start": 60,
+       "char_end": 87
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        352.56,
+        171.12,
+        382.79999999999995,
+        177.6
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.155,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.15",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 16,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E9",
+       "char_start": 89,
+       "char_end": 93
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        352.79999999999995,
+        193.92000000000002,
+        489.59999999999997,
+        198.95999999999998
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9571,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E10",
+       "char_start": 95,
+       "char_end": 139
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        148.56,
+        197.04,
+        294.24,
+        234.72
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.9579,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E11",
+       "char_start": 141,
+       "char_end": 290
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        352.56,
+        214.79999999999998,
+        386.4,
+        221.51999999999998
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.315,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [
+        {
+         "code": "LOW_OCR_CONFIDENCE",
+         "message": "paragraph OCR confidence 0.32",
+         "severity": "warning",
+         "component": "tesseract",
+         "page_num": 16,
+         "details": {}
+        }
+       ],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E12",
+       "char_start": 292,
+       "char_end": 298
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        353.03999999999996,
+        238.32,
+        368.15999999999997,
+        244.56
+       ],
+       "extraction_method": "tesseract_ocr",
+       "ocr_confidence": 0.94,
+       "engine_version": "tesseract 5.5.0",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E13",
+       "char_start": 300,
+       "char_end": 306
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        118.01000213623047,
+        288.76763916015625,
+        493.9896545410156,
+        298.7505798339844
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E15",
+       "char_start": 308,
+       "char_end": 389
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        71.50199890136719,
+        324.56890869140625,
+        540.3552856445312,
+        389.0765380859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E16",
+       "char_start": 391,
+       "char_end": 1012
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        72.0,
+        407.9826354980469,
+        295.91937255859375,
+        417.94525146484375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E17",
+       "char_start": 1014,
+       "char_end": 1059
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        72.0,
+        428.7549133300781,
+        541.2429809570312,
+        471.44451904296875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E18",
+       "char_start": 1061,
+       "char_end": 1462
+      },
+      {
+       "page_num": 16,
+       "bbox": [
+        71.69100189208984,
+        477.87091064453125,
+        540.0040893554688,
+        509.6515197753906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P16_E19",
+       "char_start": 1464,
+       "char_end": 1775
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "e 2) e 2)\n\nWho are you?\n\nGre;\n\nHow to go from Paris to NY?\n\nHow to go from Paris to NY?\n\n+ at\n\nWhat caused the extinction of the dinosaurs?\n\nThere are several ways to travel from Paris to New York, depending on your budget, time constraints, and personal preferences. Here are some options:\n\nys GAO\n\nItaly?\n\nFigure 9: Issues with multi-turn memory (left) can be improved with GAtt (right).\n\nWe train for between 200 and 400 iterations for all our models, and use evaluations on held-out prompts for early stopping. Each iteration of PPO on the 70B model takes on average ≈330 seconds. To train quickly with large batch sizes, we use FSDP (Zhao et al., 2023). This was effective when using O(1) forward or backward passes, but caused a large slow down (≈20×) during generation, even when using a large batch size and KV cache. We were able to mitigate this by consolidating the model weights to each node once before generation and then freeing the memory after generation, resuming the rest of the training loop.\n\n3.3 System Message for Multi-Turn Consistency\n\nIn a dialogue setup, some instructions should apply for all the conversation turns, e.g., to respond succinctly, or to “act as” some public figure. When we provided such instructions to Llama 2-Chat, the subsequent response should always respect the constraint. However, our initial RLHF models tended to forget the initial instruction after a few turns of dialogue, as illustrated in Figure 9 (left).\n\nTo address these limitations, we propose Ghost Attention (GAtt), a very simple method inspired by Context Distillation (Bai et al., 2022b) that hacks the fine-tuning data to help the attention focus in a multi-stage process. GAtt enables dialogue control over multiple turns, as illustrated in Figure 9 (right).",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Fine-tuning",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "3 Fine-tuning"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P16_C77",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P15_C76",
+       "DOC_1df284ce95f78300_P16_C79"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P16_E4",
+       "DOC_1df284ce95f78300_P16_E5",
+       "DOC_1df284ce95f78300_P16_E6",
+       "DOC_1df284ce95f78300_P16_E7",
+       "DOC_1df284ce95f78300_P16_E8",
+       "DOC_1df284ce95f78300_P16_E9",
+       "DOC_1df284ce95f78300_P16_E10",
+       "DOC_1df284ce95f78300_P16_E11",
+       "DOC_1df284ce95f78300_P16_E12",
+       "DOC_1df284ce95f78300_P16_E13",
+       "DOC_1df284ce95f78300_P16_E15",
+       "DOC_1df284ce95f78300_P16_E16",
+       "DOC_1df284ce95f78300_P16_E17",
+       "DOC_1df284ce95f78300_P16_E18",
+       "DOC_1df284ce95f78300_P16_E19"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": null,
+      "dense_score": null,
+      "bm25_rank": 2,
+      "bm25_score": 25.186655929185005,
+      "rrf_rank": 8,
+      "rrf_score": 0.016129032258064516,
+      "rerank_rank": 2,
+      "rerank_score": 1.6071432828903198,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:49:34.638437Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_fa462a455e7e4178_fe6c63c60da3",
+     "query_id": "Q_fa462a455e7e4178",
+     "chunk_id": "DOC_1df284ce95f78300_P10_C49",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 10,
+       "bbox": [
+        72.0,
+        401.2059020996094,
+        541.743896484375,
+        476.6225280761719
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P10_E6",
+       "char_start": 0,
+       "char_end": 705
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        71.50199890136719,
+        483.0489196777344,
+        541.7398071289062,
+        580.2835083007812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P10_E7",
+       "char_start": 707,
+       "char_end": 1626
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        72.0,
+        595.3616333007812,
+        184.3282928466797,
+        605.32421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P10_E8",
+       "char_start": 1628,
+       "char_end": 1649
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "Human annotations were collected in batches on a weekly basis. As we collected more preference data, our reward models improved, and we were able to train progressively better versions for Llama 2-Chat (see the results in Section 5, Figure 20). Llama 2-Chat improvement also shifted the model’s data distribution. Since reward model accuracy can quickly degrade if not exposed to this new sample distribution, i.e., from hyper-specialization (Scialom et al., 2020b), it is important before a new Llama 2-Chat tuning iteration to gather new preference data using the latest Llama 2-Chat iterations. This step helps keep the reward model on-distribution and maintain an accurate reward for the latest model.\n\nIn Table 6, we report the statistics of reward modeling data that we collected over time, and present them against multiple open-source preference datasets including Anthropic Helpful and Harmless (Bai et al., 2022a), OpenAI Summarize (Stiennon et al., 2020), OpenAI WebGPT (Nakano et al., 2021), StackExchange (Lambert et al., 2023), Stanford Human Preferences (Ethayarajh et al., 2022), and Synthetic GPT-J (Havrilla). We collected a large dataset of over 1 million binary comparisons based on humans applying our specified guidelines, which we refer to as Meta reward modeling data. Note that the number of tokens in prompts and answers differs depending on the text domain. Summarization and online forum data generally have longer prompts, while dialogue-style prompts are usually shorter. Compared to existing open-source datasets, our preference data features more conversation turns, and are longer, on average.\n\n3.2.2 Reward Modeling",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "3 Fine-tuning",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "3 Fine-tuning"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P10_C47",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P10_C48",
+       "DOC_1df284ce95f78300_P10_C51"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P10_E6",
+       "DOC_1df284ce95f78300_P10_E7",
+       "DOC_1df284ce95f78300_P10_E8"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 17,
+      "dense_score": 0.7015030384063721,
+      "bm25_rank": 3,
+      "bm25_score": 18.578737038666077,
+      "rrf_rank": 4,
+      "rrf_score": 0.02886002886002886,
+      "rerank_rank": 3,
+      "rerank_score": 1.3768939971923828,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:49:34.638588Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_fa462a455e7e4178_5a016eb1e126",
+     "query_id": "Q_fa462a455e7e4178",
+     "chunk_id": "DOC_1df284ce95f78300_P4_C18",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41195678710938,
+        425.0829162597656,
+        540.1961059570312,
+        479.91851806640625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E20",
+       "char_start": 0,
+       "char_end": 416
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        95.41199493408203,
+        496.0888977050781,
+        540.0007934570312,
+        516.9605102539062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E21",
+       "char_start": 418,
+       "char_end": 584
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.50199890136719,
+        532.9909057617188,
+        541.249267578125,
+        609.7625122070312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E22",
+       "char_start": 586,
+       "char_end": 1292
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        71.54199981689453,
+        616.1889038085938,
+        540.3876342773438,
+        647.969482421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E23",
+       "char_start": 1294,
+       "char_end": 1554
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        85.68099975585938,
+        678.931884765625,
+        444.6431884765625,
+        711.7095947265625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E24",
+       "char_start": 1556,
+       "char_end": 1735
+      },
+      {
+       "page_num": 4,
+       "bbox": [
+        87.18699645996094,
+        711.4088745117188,
+        282.9259948730469,
+        722.3895874023438
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P4_E25",
+       "char_start": 1737,
+       "char_end": 1779
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "1. Llama 2, an updated version of Llama 1, trained on a new mix of publicly available data. We also increased the size of the pretraining corpus by 40%, doubled the context length of the model, and adopted grouped-query attention (Ainslie et al., 2023). We are releasing variants of Llama 2 with 7B, 13B, and 70B parameters. We have also trained 34B variants, which we report on in this paper but are not releasing.§\n\n2. Llama 2-Chat, a fine-tuned version of Llama 2 that is optimized for dialogue use cases. We release variants of this model with 7B, 13B, and 70B parameters as well.\n\nWe believe that the open release of LLMs, when done safely, will be a net benefit to society. Like all LLMs, Llama 2 is a new technology that carries potential risks with use (Bender et al., 2021b; Weidinger et al., 2021; Solaiman et al., 2023). Testing conducted to date has been in English and has not — and could not — cover all scenarios. Therefore, before deploying any applications of Llama 2-Chat, developers should perform safety testing and tuning tailored to their specific applications of the model. We provide a responsible use guide¶ and code examples‖ to facilitate the safe deployment of Llama 2 and Llama 2-Chat. More details of our responsible release strategy can be found in Section 5.3.\n\nThe remainder of this paper describes our pretraining methodology (Section 2), fine-tuning methodology (Section 3), approach to model safety (Section 4), key observations and insights (Section 5), relevant related work (Section 6), and conclusions (Section 7).\n\n‡https://ai.meta.com/resources/models-and-libraries/llama/ §We are delaying the release of the 34B model due to a lack of time to sufficiently red team. ¶https://ai.meta.com/llama\n\n‖https://github.com/facebookresearch/llama",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "1 Introduction",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "1 Introduction"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P4_C17",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P4_C16",
+       "DOC_1df284ce95f78300_P5_C19"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P4_E20",
+       "DOC_1df284ce95f78300_P4_E21",
+       "DOC_1df284ce95f78300_P4_E22",
+       "DOC_1df284ce95f78300_P4_E23",
+       "DOC_1df284ce95f78300_P4_E24",
+       "DOC_1df284ce95f78300_P4_E25"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 4,
+      "dense_score": 0.7484568357467651,
+      "bm25_rank": 6,
+      "bm25_score": 13.87512420149588,
+      "rrf_rank": 2,
+      "rrf_score": 0.030776515151515152,
+      "rerank_rank": 4,
+      "rerank_score": 1.3753585815429688,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:49:34.638824Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_fa462a455e7e4178_728e9d2e87ae",
+     "query_id": "Q_fa462a455e7e4178",
+     "chunk_id": "DOC_1df284ce95f78300_P56_C301",
+     "document": {
+      "doc_id": "DOC_1df284ce95f78300",
+      "filename": "llama2_2023.pdf",
+      "file_hash": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91"
+     },
+     "provenance": [
+      {
+       "page_num": 56,
+       "bbox": [
+        72.0,
+        74.68264770507812,
+        190.6146697998047,
+        84.64524841308594
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P56_E0",
+       "char_start": 0,
+       "char_end": 22
+      },
+      {
+       "page_num": 56,
+       "bbox": [
+        71.58200073242188,
+        92.89790344238281,
+        541.7469482421875,
+        201.04251098632812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_1df284ce95f78300_P56_E1",
+       "char_start": 24,
+       "char_end": 1067
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "A.3.7 Human Evaluation\n\nPrompts and Generations. To compare the models, we collect a diverse set of over 4000 single and multi turn prompts. We manually collected single turn prompts spanning the following categories: factual questions, writing and content creation, language assistance, recommendations, and dialogue. For multi-turn prompts, annotators interacted with another model to generate a set of multi-turn prompts. To help ensure fairness, we asked annotators to collect multi-turn prompts by using four different interaction methods: (a) ChatGPT as the interaction model, (b) Llama 2-Chat as the interaction model, (c) best response between ChatGPT and Llama 2-Chat at every turn as selected by the annotators, (d) alternating between ChatGPT and Llama 2-Chat at every turn. We also categorized multi-turn prompts into the same five categories listed above. Since it can be hard to categorize multi-turn prompts into a single category, annotators could select up to two categories for multi-turn prompts. Example evaluation prompts can be seen in Table 33.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "A Appendix",
+      "section_path": [
+       "arXiv:2307.09288v2 [cs.CL] 19 Jul 2023",
+       "A Appendix"
+      ],
+      "parent_chunk_id": "DOC_1df284ce95f78300_P55_C299",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_1df284ce95f78300_P55_C300",
+       "DOC_1df284ce95f78300_P56_C303"
+      ],
+      "source_element_ids": [
+       "DOC_1df284ce95f78300_P56_E0",
+       "DOC_1df284ce95f78300_P56_E1"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 6,
+      "dense_score": 0.7381369471549988,
+      "bm25_rank": 9,
+      "bm25_score": 12.608421272949624,
+      "rrf_rank": 3,
+      "rrf_score": 0.02964426877470356,
+      "rerank_rank": 5,
+      "rerank_score": 0.8173476457595825,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:49:34.638958Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    },
+    {
+     "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+     "message": "claim ANS_b273dabc16544a55_CL0 cites evidence with extraction warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+     "severity": "info",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "claim_id": "ANS_b273dabc16544a55_CL0",
+      "codes": [
+       "LOW_OCR_CONFIDENCE",
+       "OCR_UNCERTAIN_NUMBER"
+      ]
+     }
+    },
+    {
+     "code": "CLAIM_USES_FLAGGED_EVIDENCE",
+     "message": "claim ANS_b273dabc16544a55_CL1 cites evidence with extraction warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+     "severity": "info",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "claim_id": "ANS_b273dabc16544a55_CL1",
+      "codes": [
+       "LOW_OCR_CONFIDENCE",
+       "OCR_UNCERTAIN_NUMBER"
+      ]
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "166508921ce5ed1c311d31f653a1e777cf4907732221fb7fef65a355fe3fca05",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 3030,
+       "prompt_cached_tokens": null,
+       "output_tokens": 189,
+       "estimated_prompt_tokens": 4190,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.07,
+        "eval": 0.263,
+        "total": 0.333
+       },
+       "latency_s": 17.57,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 3030,
+    "output_tokens": 189,
+    "generated_at": "2026-12-20T11:49:52.214288Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 17.571,
+    "generation_total": 17.573,
+    "verify_nli": 10.57,
+    "verify_claims": 0.015,
+    "verification_total": 10.59,
+    "retrieval": 1.66
+   },
+   "created_at": "2026-12-20T11:50:02.809313Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_b273dabc16544a55_CL0",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [
+     "score_reduction",
+     "qualification",
+     "abstention"
+    ],
+    "quality_reasons": [
+     "extraction-quality factors {'ocr': 0.0, 'quality_warnings': 0.9025} applied to the uncalibrated score",
+     "supported, but the supporting evidence has extraction-quality warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+     "quality-adjusted score 0.000 below verification.min_claim_score=0.5 (uncalibrated)"
+    ],
+    "quality": {
+     "ocr_confidence_min": 0.0,
+     "warning_codes": [
+      "LOW_OCR_CONFIDENCE",
+      "OCR_UNCERTAIN_NUMBER"
+     ],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9965,
+    "score": 0.0,
+    "score_factors": {
+     "base": 0.9965,
+     "ocr": 0.0,
+     "quality_warnings": 0.9025
+    },
+    "nli_cpu_seconds": 10.523,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_b273dabc16544a55_CL1",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [
+     "score_reduction",
+     "qualification",
+     "abstention"
+    ],
+    "quality_reasons": [
+     "extraction-quality factors {'ocr': 0.0, 'quality_warnings': 0.9025} applied to the uncalibrated score",
+     "supported, but the supporting evidence has extraction-quality warnings: LOW_OCR_CONFIDENCE, OCR_UNCERTAIN_NUMBER",
+     "quality-adjusted score 0.000 below verification.min_claim_score=0.5 (uncalibrated)"
+    ],
+    "quality": {
+     "ocr_confidence_min": 0.0,
+     "warning_codes": [
+      "LOW_OCR_CONFIDENCE",
+      "OCR_UNCERTAIN_NUMBER"
+     ],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9974,
+    "score": 0.0,
+    "score_factors": {
+     "base": 0.9974,
+     "ocr": 0.0,
+     "quality_warnings": 0.9025
+    },
+    "nli_cpu_seconds": 10.523,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 26,
+   "truncated_pairs": 0,
+   "cpu_seconds": 21.047,
+   "wall_seconds": 10.555,
+   "cpu_seconds_per_claim": 10.523
+  },
+  "timings_s": {
+   "nli": 10.57,
+   "claims": 0.015,
+   "verification_total": 10.59
+  }
+ },
+ "finished_at": "2026-12-20T11:50:02+00:00"
+}

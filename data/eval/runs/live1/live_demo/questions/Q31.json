@@ -1,0 +1,3611 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo",
+ "kind": "full",
+ "question_id": "Q31",
+ "question": "The Transformer (big) trained for 300,000 steps at 1.0 seconds per step. How many seconds is that, and is it consistent with the stated 3.5 days?",
+ "category": "other",
+ "tags": [
+  "team:multi_hop"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.756,
+  "generation": 7.779,
+  "verification": 15.903,
+  "total_this_attempt": 25.449
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T11:58:04+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.77
+ ],
+ "query_id": "Q_ab607861fe1e420a",
+ "index_build_id": "IDX_9bcc45eb5e0941f4",
+ "evidence": [
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+   "query_id": "Q_ab607861fe1e420a",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      299.91412353515625,
+      170.22682189941406,
+      311.86932373046875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E3",
+     "char_start": 0,
+     "char_end": 10
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.69100189208984,
+      326.0394287109375,
+      337.4783935546875,
+      336.0020446777344
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E4",
+     "char_start": 12,
+     "char_end": 70
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      352.72747802734375,
+      249.52862548828125,
+      362.6900634765625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E5",
+     "char_start": 72,
+     "char_end": 102
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      373.64630126953125,
+      505.654541015625,
+      449.1390686035156
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E6",
+     "char_start": 104,
+     "char_end": 694
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      465.863525390625,
+      233.04055786132812,
+      475.82611083984375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E7",
+     "char_start": 696,
+     "char_end": 721
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      486.7832946777344,
+      504.0014953613281,
+      540.45703125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E8",
+     "char_start": 723,
+     "char_end": 1121
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      108.0,
+      557.1824951171875,
+      174.1317596435547,
+      567.1450805664062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E9",
+     "char_start": 1123,
+     "char_end": 1136
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      576.5763549804688,
+      504.0029296875,
+      599.0480346679688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E10",
+     "char_start": 1138,
+     "char_end": 1291
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      162.89199829101562,
+      617.2303466796875,
+      219.3430633544922,
+      629.20849609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E11",
+     "char_start": 1293,
+     "char_end": 1306
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      202.8040008544922,
+      617.3783569335938,
+      504.6673278808594,
+      631.9703979492188
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E12",
+     "char_start": 1308,
+     "char_end": 1366
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.69100189208984,
+      642.7139282226562,
+      505.243896484375,
+      674.7250366210938
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E13",
+     "char_start": 1368,
+     "char_end": 1588
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.99999237060547,
+      691.4505004882812,
+      193.50897216796875,
+      701.4130859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E14",
+     "char_start": 1590,
+     "char_end": 1608
+    },
+    {
+     "page_num": 7,
+     "bbox": [
+      107.53199005126953,
+      712.4444580078125,
+      331.9892578125,
+      722.4070434570312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E15",
+     "char_start": 1610,
+     "char_end": 1666
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      71.19947814941406,
+      504.00311279296875,
+      92.07107543945312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E0",
+     "char_start": 1668,
+     "char_end": 1860
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "5 Training\n\nThis section describes the training regime for our models.\n\n5.1 Training Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-target vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.\n\n5.2 Hardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).\n\n5.3 Optimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning rate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5) (3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.\n\n5.4 Regularization\n\nWe employ three types of regularization during training:\n\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "5 Training",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "5 Training"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P7_C30",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P7_C29",
+     "DOC_bdfaa68d8984f0dc_P8_C33"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P7_E3",
+     "DOC_bdfaa68d8984f0dc_P7_E4",
+     "DOC_bdfaa68d8984f0dc_P7_E5",
+     "DOC_bdfaa68d8984f0dc_P7_E6",
+     "DOC_bdfaa68d8984f0dc_P7_E7",
+     "DOC_bdfaa68d8984f0dc_P7_E8",
+     "DOC_bdfaa68d8984f0dc_P7_E9",
+     "DOC_bdfaa68d8984f0dc_P7_E10",
+     "DOC_bdfaa68d8984f0dc_P7_E11",
+     "DOC_bdfaa68d8984f0dc_P7_E12",
+     "DOC_bdfaa68d8984f0dc_P7_E13",
+     "DOC_bdfaa68d8984f0dc_P7_E14",
+     "DOC_bdfaa68d8984f0dc_P7_E15",
+     "DOC_bdfaa68d8984f0dc_P8_E0"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 1,
+    "dense_score": 0.66485595703125,
+    "bm25_rank": 1,
+    "bm25_score": 50.79355568745902,
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "rerank_rank": 1,
+    "rerank_score": 1.3470076322555542,
+    "final_rank": 1
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:58:06.002411Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_ab607861fe1e420a_6bfc7599e76b",
+   "query_id": "Q_ab607861fe1e420a",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      371.2861633300781,
+      163.12542724609375,
+      383.2413635253906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E3",
+     "char_start": 0,
+     "char_end": 9
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      397.26751708984375,
+      219.07301330566406,
+      407.2301025390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E4",
+     "char_start": 11,
+     "char_end": 34
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      418.3014221191406,
+      504.6652526855469,
+      482.73406982421875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E5",
+     "char_start": 36,
+     "char_end": 551
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      488.9289245605469,
+      505.2453308105469,
+      533.113525390625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E6",
+     "char_start": 553,
+     "char_end": 890
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.64099884033203,
+      538.2002563476562,
+      504.0042724609375,
+      591.8740234375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E7",
+     "char_start": 892,
+     "char_end": 1348
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      598.3764038085938,
+      503.99761962890625,
+      640.9900512695312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E8",
+     "char_start": 1350,
+     "char_end": 1708
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      657.62548828125,
+      203.9398193359375,
+      667.5880737304688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E9",
+     "char_start": 1710,
+     "char_end": 1730
+    },
+    {
+     "page_num": 8,
+     "bbox": [
+      107.69100189208984,
+      678.5130615234375,
+      504.0009460449219,
+      699.4800415039062
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E10",
+     "char_start": 1732,
+     "char_end": 1922
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "6 Results\n\n6.1 Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.\n\n6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "6 Results",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "6 Results"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P8_C35",
+     "DOC_bdfaa68d8984f0dc_P8_C38"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P8_E3",
+     "DOC_bdfaa68d8984f0dc_P8_E4",
+     "DOC_bdfaa68d8984f0dc_P8_E5",
+     "DOC_bdfaa68d8984f0dc_P8_E6",
+     "DOC_bdfaa68d8984f0dc_P8_E7",
+     "DOC_bdfaa68d8984f0dc_P8_E8",
+     "DOC_bdfaa68d8984f0dc_P8_E9",
+     "DOC_bdfaa68d8984f0dc_P8_E10"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 2,
+    "dense_score": 0.6637281775474548,
+    "bm25_rank": 2,
+    "bm25_score": 23.327834523207322,
+    "rrf_rank": 2,
+    "rrf_score": 0.03225806451612903,
+    "rerank_rank": 2,
+    "rerank_score": -0.8926743865013123,
+    "final_rank": 2
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:58:06.002692Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_ab607861fe1e420a_0801779deb6e",
+   "query_id": "Q_ab607861fe1e420a",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      261.8519287109375,
+      504.2492980957031,
+      282.9540710449219
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E1",
+     "char_start": 0,
+     "char_end": 147
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      289.3052978515625,
+      505.6538391113281,
+      321.16107177734375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E2",
+     "char_start": 149,
+     "char_end": 385
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      327.5347595214844,
+      505.6565246582031,
+      348.4590759277344
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E3",
+     "char_start": 387,
+     "char_end": 559
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.\n\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-prisingly well, yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar [8].\n\nIn contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley- Parser [29] even when training only on the WSJ training set of 40K sentences.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "6 Results",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "6 Results"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C46",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P10_C45",
+     "DOC_bdfaa68d8984f0dc_P10_C49"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P10_E1",
+     "DOC_bdfaa68d8984f0dc_P10_E2",
+     "DOC_bdfaa68d8984f0dc_P10_E3"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 3,
+    "dense_score": 0.6182801127433777,
+    "bm25_rank": null,
+    "bm25_score": null,
+    "rrf_rank": 6,
+    "rrf_score": 0.015873015873015872,
+    "rerank_rank": 3,
+    "rerank_score": -1.5433590412139893,
+    "final_rank": 3
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:58:06.002890Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_ab607861fe1e420a_44c5c87809fb",
+   "query_id": "Q_ab607861fe1e420a",
+   "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+   "document": {
+    "doc_id": "DOC_bdfaa68d8984f0dc",
+    "filename": "attention_2017.pdf",
+    "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+   },
+   "provenance": [
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      364.8211669921875,
+      183.06671142578125,
+      376.7763671875
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+     "char_start": 0,
+     "char_end": 12
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      389.0989074707031,
+      503.99725341796875,
+      420.8870849609375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+     "char_start": 14,
+     "char_end": 241
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      427.23828125,
+      503.99761962890625,
+      470.0030822753906
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+     "char_start": 243,
+     "char_end": 586
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.53199768066406,
+      476.443603515625,
+      505.6082458496094,
+      519.0997924804688
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+     "char_start": 588,
+     "char_end": 991
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      107.69100189208984,
+      525.46923828125,
+      505.0701599121094,
+      546.6641235351562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+     "char_start": 993,
+     "char_end": 1104
+    },
+    {
+     "page_num": 10,
+     "bbox": [
+      108.0,
+      558.951416015625,
+      504.00262451171875,
+      579.9900512695312
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+     "char_start": 1106,
+     "char_end": 1234
+    }
+   ],
+   "content": {
+    "type": "mixed",
+    "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "7 Conclusion",
+    "section_path": [
+     "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+     "7 Conclusion"
+    ],
+    "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_bdfaa68d8984f0dc_P10_C47",
+     "DOC_bdfaa68d8984f0dc_P10_C51"
+    ],
+    "source_element_ids": [
+     "DOC_bdfaa68d8984f0dc_P10_E4",
+     "DOC_bdfaa68d8984f0dc_P10_E5",
+     "DOC_bdfaa68d8984f0dc_P10_E6",
+     "DOC_bdfaa68d8984f0dc_P10_E7",
+     "DOC_bdfaa68d8984f0dc_P10_E8",
+     "DOC_bdfaa68d8984f0dc_P10_E9"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": 5,
+    "dense_score": 0.611216127872467,
+    "bm25_rank": null,
+    "bm25_score": null,
+    "rrf_rank": 10,
+    "rrf_score": 0.015384615384615385,
+    "rerank_rank": 4,
+    "rerank_score": -2.555830717086792,
+    "final_rank": 4
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:58:06.003116Z"
+  },
+  {
+   "schema_version": "1.1",
+   "record_type": "evidence",
+   "evidence_id": "EV_ab607861fe1e420a_45c14197782f",
+   "query_id": "Q_ab607861fe1e420a",
+   "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+   "document": {
+    "doc_id": "DOC_5692a5514787a8c6",
+    "filename": "bert_2018.pdf",
+    "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+   },
+   "provenance": [
+    {
+     "page_num": 14,
+     "bbox": [
+      71.99998474121094,
+      348.186767578125,
+      290.269287109375,
+      508.1369323730469
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E10",
+     "char_start": 0,
+     "char_end": 570
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      85.01898193359375,
+      521.7808837890625,
+      290.2690734863281,
+      573.3369750976562
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E11",
+     "char_start": 572,
+     "char_end": 700
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      307.2759704589844,
+      497.305419921875,
+      525.5451049804688,
+      576.0601806640625
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E12",
+     "char_start": 702,
+     "char_end": 987
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      307.2760009765625,
+      585.301513671875,
+      525.5452270507812,
+      636.9581298828125
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E13",
+     "char_start": 989,
+     "char_end": 1159
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      85.01898193359375,
+      585.3103637695312,
+      290.2690124511719,
+      650.9749755859375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E14",
+     "char_start": 1161,
+     "char_end": 1352
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      85.01898193359375,
+      663.5059204101562,
+      290.26904296875,
+      701.5139770507812
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E15",
+     "char_start": 1354,
+     "char_end": 1485
+    },
+    {
+     "page_num": 14,
+     "bbox": [
+      85.01898193359375,
+      714.044921875,
+      290.26904296875,
+      765.6019287109375
+     ],
+     "extraction_method": "pymupdf_native",
+     "ocr_confidence": null,
+     "engine_version": "pymupdf 2.1",
+     "extraction_warnings": [],
+     "source_element_id": "DOC_5692a5514787a8c6_P14_E16",
+     "char_start": 1487,
+     "char_end": 1664
+    }
+   ],
+   "content": {
+    "type": "paragraph",
+    "text_representation": "The most comparable existing pre-training method to BERT is OpenAI GPT, which trains a left-to-right Transformer LM on a large text cor-pus. In fact, many of the design decisions in BERT were intentionally made to make it as close to GPT as possible so that the two methods could be minimally compared. The core argument of this work is that the bi-directionality and the two pre-training tasks presented in Section 3.1 account for the majority of the empirical improvements, but we do note that there are several other differences between how BERT and GPT were trained:\n\n• GPT is trained on the BooksCorpus (800M words); BERT is trained on the BooksCor-pus (800M words) and Wikipedia (2,500M words).\n\nMNLI Multi-Genre Natural Language Inference is a large-scale, crowdsourced entailment classifi-cation task (Williams et al., 2018). Given a pair of sentences, the goal is to predict whether the sec-ond sentence is an entailment, contradiction, or neutral with respect to the first one.\n\nQQP Quora Question Pairs is a binary classifi-cation task where the goal is to determine if two questions asked on Quora are semantically equiv-alent (Chen et al., 2018).\n\n• GPT uses a sentence separator ([SEP]) and classifier token ([CLS]) which are only in-troduced at fine-tuning time; BERT learns [SEP], [CLS] and sentence A/B embed-dings during pre-training.\n\n• GPT was trained for 1M steps with a batch size of 32,000 words; BERT was trained for 1M steps with a batch size of 128,000 words.\n\n• GPT used the same learning rate of 5e-5 for all fine-tuning experiments; BERT chooses a task-specific fine-tuning learning rate which performs the best on the development set.",
+    "structured_data": null,
+    "language": null
+   },
+   "relationships": {
+    "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+    "section_path": [
+     "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+    ],
+    "parent_chunk_id": "DOC_5692a5514787a8c6_P14_C73",
+    "child_chunk_ids": [],
+    "related_chunks": [
+     "DOC_5692a5514787a8c6_P14_C74",
+     "DOC_5692a5514787a8c6_P14_C77"
+    ],
+    "source_element_ids": [
+     "DOC_5692a5514787a8c6_P14_E10",
+     "DOC_5692a5514787a8c6_P14_E11",
+     "DOC_5692a5514787a8c6_P14_E12",
+     "DOC_5692a5514787a8c6_P14_E13",
+     "DOC_5692a5514787a8c6_P14_E14",
+     "DOC_5692a5514787a8c6_P14_E15",
+     "DOC_5692a5514787a8c6_P14_E16"
+    ],
+    "table_ids": [],
+    "evidence_ids": [],
+    "table_row_range": null
+   },
+   "scores": {
+    "dense_rank": null,
+    "dense_score": null,
+    "bm25_rank": 3,
+    "bm25_score": 22.5644114047733,
+    "rrf_rank": 5,
+    "rrf_score": 0.015873015873015872,
+    "rerank_rank": 5,
+    "rerank_score": -2.586104393005371,
+    "final_rank": 5
+   },
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "retrieved_at": "2026-12-20T11:58:06.003356Z"
+  }
+ ],
+ "retrieval": {
+  "dense": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 1,
+    "score": 0.66485595703125
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 2,
+    "score": 0.6637281775474548
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rank": 3,
+    "score": 0.6182801127433777
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rank": 4,
+    "score": 0.613434910774231
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 5,
+    "score": 0.611216127872467
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C7",
+    "rank": 6,
+    "score": 0.6078054904937744
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 7,
+    "score": 0.5986095666885376
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 8,
+    "score": 0.5954294204711914
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P13_C71",
+    "rank": 9,
+    "score": 0.5948354601860046
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rank": 10,
+    "score": 0.5916237235069275
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P15_C90",
+    "rank": 11,
+    "score": 0.5895755887031555
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 12,
+    "score": 0.5888022780418396
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P2_C12",
+    "rank": 13,
+    "score": 0.5882045030593872
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P7_C29",
+    "rank": 14,
+    "score": 0.5879541635513306
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C22",
+    "rank": 15,
+    "score": 0.5870948433876038
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P3_C13",
+    "rank": 16,
+    "score": 0.582155704498291
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P5_C22",
+    "rank": 17,
+    "score": 0.580685555934906
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P8_C42",
+    "rank": 18,
+    "score": 0.5800809264183044
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P6_C24",
+    "rank": 19,
+    "score": 0.5789443254470825
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 20,
+    "score": 0.5780695676803589
+   }
+  ],
+  "bm25": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 1,
+    "score": 50.79355568745902
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 2,
+    "score": 23.327834523207322
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 3,
+    "score": 22.5644114047733
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rank": 4,
+    "score": 20.06858047017871
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P12_C58",
+    "rank": 5,
+    "score": 17.86992104051475
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C298",
+    "rank": 6,
+    "score": 17.755015217361166
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 7,
+    "score": 17.59495431848139
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 8,
+    "score": 16.96904008349967
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C10",
+    "rank": 9,
+    "score": 16.682520920188164
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P13_C70",
+    "rank": 10,
+    "score": 16.236083679551406
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C45",
+    "rank": 11,
+    "score": 16.18012930944465
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C78",
+    "rank": 12,
+    "score": 15.935516138846083
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P8_C55",
+    "rank": 13,
+    "score": 15.869349224757917
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P57_C313",
+    "rank": 14,
+    "score": 15.745367741319432
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P15_C78",
+    "rank": 15,
+    "score": 15.728721942234621
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P4_C19",
+    "rank": 16,
+    "score": 15.703090894281898
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P15_C76",
+    "rank": 17,
+    "score": 15.660545164945889
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P11_C55",
+    "rank": 18,
+    "score": 15.650663989760632
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P9_C42",
+    "rank": 19,
+    "score": 15.237923372179969
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C84",
+    "rank": 20,
+    "score": 15.064927946192823
+   }
+  ],
+  "fused": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rrf_rank": 1,
+    "rrf_score": 0.03278688524590164,
+    "ranks": {
+     "bm25": 1,
+     "dense": 1
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rrf_rank": 2,
+    "rrf_score": 0.03225806451612903,
+    "ranks": {
+     "bm25": 2,
+     "dense": 2
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rrf_rank": 3,
+    "rrf_score": 0.028814262023217248,
+    "ranks": {
+     "bm25": 7,
+     "dense": 12
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rrf_rank": 4,
+    "rrf_score": 0.027205882352941177,
+    "ranks": {
+     "bm25": 8,
+     "dense": 20
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rrf_rank": 5,
+    "rrf_score": 0.015873015873015872,
+    "ranks": {
+     "bm25": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rrf_rank": 6,
+    "rrf_score": 0.015873015873015872,
+    "ranks": {
+     "dense": 3
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rrf_rank": 7,
+    "rrf_score": 0.015625,
+    "ranks": {
+     "bm25": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rrf_rank": 8,
+    "rrf_score": 0.015625,
+    "ranks": {
+     "dense": 4
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P12_C58",
+    "rrf_rank": 9,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "bm25": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rrf_rank": 10,
+    "rrf_score": 0.015384615384615385,
+    "ranks": {
+     "dense": 5
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C298",
+    "rrf_rank": 11,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "bm25": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C7",
+    "rrf_rank": 12,
+    "rrf_score": 0.015151515151515152,
+    "ranks": {
+     "dense": 6
+    }
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rrf_rank": 13,
+    "rrf_score": 0.014925373134328358,
+    "ranks": {
+     "dense": 7
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rrf_rank": 14,
+    "rrf_score": 0.014705882352941176,
+    "ranks": {
+     "dense": 8
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P13_C71",
+    "rrf_rank": 15,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "dense": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C10",
+    "rrf_rank": 16,
+    "rrf_score": 0.014492753623188406,
+    "ranks": {
+     "bm25": 9
+    }
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P13_C70",
+    "rrf_rank": 17,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "bm25": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rrf_rank": 18,
+    "rrf_score": 0.014285714285714285,
+    "ranks": {
+     "dense": 10
+    }
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C45",
+    "rrf_rank": 19,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "bm25": 11
+    }
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P15_C90",
+    "rrf_rank": 20,
+    "rrf_score": 0.014084507042253521,
+    "ranks": {
+     "dense": 11
+    }
+   }
+  ],
+  "reranked": [
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+    "rank": 1,
+    "score": 1.3470076322555542
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+    "rank": 2,
+    "score": -0.8926743865013123
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+    "rank": 3,
+    "score": -1.5433590412139893
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+    "rank": 4,
+    "score": -2.555830717086792
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+    "rank": 5,
+    "score": -2.586104393005371
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P16_C80",
+    "rank": 6,
+    "score": -3.758388042449951
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P8_C45",
+    "rank": 7,
+    "score": -4.552591800689697
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C33",
+    "rank": 8,
+    "score": -4.622751712799072
+   },
+   {
+    "chunk_id": "DOC_5692a5514787a8c6_P13_C71",
+    "rank": 9,
+    "score": -5.546570301055908
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P1_C9",
+    "rank": 10,
+    "score": -6.092884063720703
+   },
+   {
+    "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C38",
+    "rank": 11,
+    "score": -6.244360446929932
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P15_C90",
+    "rank": 12,
+    "score": -6.740257740020752
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P1_C7",
+    "rank": 13,
+    "score": -6.955592155456543
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P2_C14",
+    "rank": 14,
+    "score": -7.484383583068848
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P12_C58",
+    "rank": 15,
+    "score": -8.711244583129883
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P13_C70",
+    "rank": 16,
+    "score": -9.038370132446289
+   },
+   {
+    "chunk_id": "DOC_dfbac4e7035344b3_P2_C10",
+    "rank": 17,
+    "score": -9.61601734161377
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P16_C81",
+    "rank": 18,
+    "score": -9.824663162231445
+   },
+   {
+    "chunk_id": "DOC_1df284ce95f78300_P54_C298",
+    "rank": 19,
+    "score": -10.284893989562988
+   },
+   {
+    "chunk_id": "DOC_d8f89e0a7e62c57e_P3_C18",
+    "rank": 20,
+    "score": -10.323797225952148
+   }
+  ],
+  "warnings": [],
+  "timings_s": {
+   "dense": 0.031,
+   "bm25": 0.0041,
+   "rrf": 0.0001,
+   "rerank": 1.7148,
+   "total": 1.7558
+  },
+  "models": {
+   "reranker": {
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "activation": "Identity"
+   },
+   "embedder": {
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   }
+  }
+ },
+ "generated": {
+  "answer_id": "ANS_58876b73d2fa47b5",
+  "query_id": "Q_ab607861fe1e420a",
+  "question": "The Transformer (big) trained for 300,000 steps at 1.0 seconds per step. How many seconds is that, and is it consistent with the stated 3.5 days?",
+  "answer_text": "Training the Transformer (big) for 300,000 steps at 1.0 second per step equals 300,000 seconds, which is consistent with the reported training time of 3.5 days.",
+  "status": "ANSWERED",
+  "model_reported_status": "answered",
+  "status_mismatch": false,
+  "claims": [
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_58876b73d2fa47b5_CL0",
+    "answer_id": "ANS_58876b73d2fa47b5",
+    "claim_index": 0,
+    "text": "300,000 steps at 1.0 second per step equals 300,000 seconds.",
+    "cited_evidence_ids": [
+     "EV_ab607861fe1e420a_b079c229a9b0"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_58876b73d2fa47b5_CL1",
+    "answer_id": "ANS_58876b73d2fa47b5",
+    "claim_index": 1,
+    "text": "The big models were trained for 300,000 steps (3.5 days).",
+    "cited_evidence_ids": [
+     "EV_ab607861fe1e420a_b079c229a9b0",
+     "EV_ab607861fe1e420a_6bfc7599e76b"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   },
+   {
+    "schema_version": "1.1",
+    "record_type": "claim",
+    "claim_id": "ANS_58876b73d2fa47b5_CL2",
+    "answer_id": "ANS_58876b73d2fa47b5",
+    "claim_index": 2,
+    "text": "3.5 days corresponds to approximately 302,400 seconds, which is close to 300,000 seconds.",
+    "cited_evidence_ids": [
+     "EV_ab607861fe1e420a_b079c229a9b0",
+     "EV_ab607861fe1e420a_6bfc7599e76b"
+    ],
+    "is_numerical": true,
+    "is_material": true,
+    "answer_char_start": null,
+    "answer_char_end": null
+   }
+  ],
+  "conflicts": [],
+  "uncertainty_notes": [],
+  "evidence_ids": [
+   "EV_ab607861fe1e420a_b079c229a9b0",
+   "EV_ab607861fe1e420a_6bfc7599e76b",
+   "EV_ab607861fe1e420a_0801779deb6e",
+   "EV_ab607861fe1e420a_44c5c87809fb",
+   "EV_ab607861fe1e420a_45c14197782f"
+  ],
+  "evidence_aliases": {
+   "E1": "EV_ab607861fe1e420a_b079c229a9b0",
+   "E2": "EV_ab607861fe1e420a_6bfc7599e76b",
+   "E3": "EV_ab607861fe1e420a_0801779deb6e",
+   "E4": "EV_ab607861fe1e420a_44c5c87809fb",
+   "E5": "EV_ab607861fe1e420a_45c14197782f"
+  },
+  "omitted_evidence_ids": [],
+  "evidence_quality": {},
+  "warnings": [
+   {
+    "code": "LLM_RETRIED",
+    "message": "call succeeded after 2 attempts",
+    "severity": "info",
+    "component": "llm",
+    "page_num": null,
+    "details": {
+     "attempts": 2
+    }
+   },
+   {
+    "code": "NUMBER_NOT_VERBATIM",
+    "message": "claim ANS_58876b73d2fa47b5_CL2: '302,400' does not occur verbatim in its cited evidence",
+    "severity": "warning",
+    "component": "generation",
+    "page_num": null,
+    "details": {
+     "location": "claim",
+     "claim_id": "ANS_58876b73d2fa47b5_CL2",
+     "token": "302,400",
+     "cited": [
+      "EV_ab607861fe1e420a_b079c229a9b0",
+      "EV_ab607861fe1e420a_6bfc7599e76b"
+     ]
+    }
+   }
+  ],
+  "index_build_id": "IDX_9bcc45eb5e0941f4",
+  "generation": {
+   "provider": "openai_compatible",
+   "model_id": "openai/gpt-oss-120b",
+   "prompt_version": "v2",
+   "temperature": 0.0,
+   "max_output_tokens": 2048,
+   "api_version": "https://api.groq.com/openai/v1",
+   "extra_params": {
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "keep_alive": "5m",
+    "unload_after_generation": false,
+    "configured_model_digest": null,
+    "model_digest": null,
+    "ollama_version": "https://api.groq.com/openai/v1",
+    "claim_decomposition": "inline",
+    "include_parent_context": false,
+    "llm_calls": 1,
+    "cache_hits": 0,
+    "calls": [
+     {
+      "purpose": "answer",
+      "cache_key": "06441cec8b429136d242032a6527efd39c0d0d70260f035f95316e57aaf310c5",
+      "cache_hit": false,
+      "model_digest": null,
+      "server_version": "https://api.groq.com/openai/v1",
+      "prompt_tokens": 2944,
+      "prompt_cached_tokens": 768,
+      "output_tokens": 362,
+      "estimated_prompt_tokens": 4172,
+      "done_reason": "stop",
+      "durations_s": {
+       "prompt_eval": 0.051,
+       "eval": 0.477,
+       "total": 0.528
+      },
+      "latency_s": 7.774,
+      "attempts": 2,
+      "warnings": [
+       "LLM_RETRIED"
+      ]
+     }
+    ]
+   },
+   "input_tokens": 2944,
+   "output_tokens": 362,
+   "generated_at": "2026-12-20T11:58:13.785032Z"
+  },
+  "timings_s": {
+   "llm_answer": 7.775,
+   "generation_total": 7.779
+  }
+ },
+ "report": {
+  "final_answer": {
+   "schema_version": "1.1",
+   "record_type": "final_answer",
+   "answer_id": "ANS_58876b73d2fa47b5",
+   "query_id": "Q_ab607861fe1e420a",
+   "question": "The Transformer (big) trained for 300,000 steps at 1.0 seconds per step. How many seconds is that, and is it consistent with the stated 3.5 days?",
+   "answer_text": "Training the Transformer (big) for 300,000 steps at 1.0 second per step equals 300,000 seconds, which is consistent with the reported training time of 3.5 days.",
+   "overall_status": "PARTIALLY_SUPPORTED",
+   "abstained": false,
+   "abstention_reason": null,
+   "claims": [
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_58876b73d2fa47b5_CL0",
+     "answer_id": "ANS_58876b73d2fa47b5",
+     "claim_index": 0,
+     "text": "300,000 steps at 1.0 second per step equals 300,000 seconds.",
+     "cited_evidence_ids": [
+      "EV_ab607861fe1e420a_b079c229a9b0"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_58876b73d2fa47b5_CL1",
+     "answer_id": "ANS_58876b73d2fa47b5",
+     "claim_index": 1,
+     "text": "The big models were trained for 300,000 steps (3.5 days).",
+     "cited_evidence_ids": [
+      "EV_ab607861fe1e420a_b079c229a9b0",
+      "EV_ab607861fe1e420a_6bfc7599e76b"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "claim",
+     "claim_id": "ANS_58876b73d2fa47b5_CL2",
+     "answer_id": "ANS_58876b73d2fa47b5",
+     "claim_index": 2,
+     "text": "3.5 days corresponds to approximately 302,400 seconds, which is close to 300,000 seconds.",
+     "cited_evidence_ids": [
+      "EV_ab607861fe1e420a_b079c229a9b0",
+      "EV_ab607861fe1e420a_6bfc7599e76b"
+     ],
+     "is_numerical": true,
+     "is_material": true,
+     "answer_char_start": null,
+     "answer_char_end": null
+    }
+   ],
+   "verifications": [
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_58876b73d2fa47b5_CL0",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.6875863331402218,
+        "neutral": 0.19380389875933152,
+        "contradiction": 0.11860976810044677
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7716121846052747,
+        "neutral": 0.11637563518529315,
+        "contradiction": 0.1120121802094321
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.6423834179411282,
+        "neutral": 0.2276370836712668,
+        "contradiction": 0.12997949838760506
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9021172196303969,
+        "neutral": 0.032160238389975976,
+        "contradiction": 0.06572254197962707
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7353310365876247,
+        "neutral": 0.10700083950159432,
+        "contradiction": 0.15766812391078103
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.6950135412804161,
+        "neutral": 0.16958691659051678,
+        "contradiction": 0.13539954212906705
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_0801779deb6e"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7534641230534846,
+        "neutral": 0.1037915369380954,
+        "contradiction": 0.1427443400084199
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8354617108267036,
+        "neutral": 0.10124642100195821,
+        "contradiction": 0.0632918681713382
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_45c14197782f"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.021791675694053842,
+        "neutral": 0.04449734762222296,
+        "contradiction": 0.9337109766837232
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 300000.0,
+         "raw_text": "300,000",
+         "unit": null,
+         "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+         "page_num": 7,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 300000.0,
+       "computed_unit": null,
+       "claimed_value": 300000.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.5,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": [
+        "'300,000' read as 300000 (thousands separator, the text's number format)"
+       ]
+      },
+      {
+       "operands": [
+        {
+         "value": 1.0,
+         "raw_text": "1.0",
+         "unit": null,
+         "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+         "page_num": 7,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 1.0,
+       "computed_unit": null,
+       "claimed_value": 1.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.05,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": []
+      }
+     ],
+     "citation_ids": [
+      "ANS_58876b73d2fa47b5_CL0_CIT0"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_ab607861fe1e420a_b079c229a9b0: entailment=0.688, neutral=0.194, contradiction=0.119",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.772, neutral=0.116, contradiction=0.112",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.642, neutral=0.228, contradiction=0.130",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.902, neutral=0.032, contradiction=0.066",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.735, neutral=0.107, contradiction=0.158",
+      "NLI single EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.695, neutral=0.170, contradiction=0.135",
+      "NLI single EV_ab607861fe1e420a_0801779deb6e: entailment=0.753, neutral=0.104, contradiction=0.143",
+      "NLI single EV_ab607861fe1e420a_44c5c87809fb: entailment=0.835, neutral=0.101, contradiction=0.063",
+      "NLI single EV_ab607861fe1e420a_45c14197782f: entailment=0.022, neutral=0.044, contradiction=0.934",
+      "numbers: '300,000': matched ('300,000' read as 300000 (thousands separator, the text's number format))",
+      "numbers: '1.0': matched",
+      "numbers: '300,000': unbound (the claimed value '300,000' is stated in the cited evidence ('300,000' in 'The big models were trained for 300,000 steps (3.5 days).') but is not proven to be the same quantity: not compared with a different number, not contradicted)",
+      "numbers not all verified: '300,000': unbound",
+      "EV_ab607861fe1e420a_45c14197782f: NLI P(contradiction)=0.934 from evidence the answer did not cite; ignored (verification.uncited_nli_conflicts=false: only numbers can make an uncited passage a conflict)",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_58876b73d2fa47b5_CL1",
+     "status": "SUPPORTED",
+     "supporting_evidence_ids": [
+      "EV_ab607861fe1e420a_b079c229a9b0"
+     ],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.27924166481994706,
+        "neutral": 0.6866963838303574,
+        "contradiction": 0.034061951349695654
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9964870130357671,
+        "neutral": 0.002860796380857036,
+        "contradiction": 0.0006521905833757695
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9948676650842943,
+        "neutral": 0.004463066734669263,
+        "contradiction": 0.0006692681810364328
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.994878209820733,
+        "neutral": 0.004027487394023742,
+        "contradiction": 0.0010943027852432091
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.986795130148889,
+        "neutral": 0.011131521345483664,
+        "contradiction": 0.0020733485056274063
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.4326364559172264,
+        "neutral": 0.48496331591022446,
+        "contradiction": 0.08240022817254916
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0008919591250380079,
+        "neutral": 0.9988530930067585,
+        "contradiction": 0.000254947868203453
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0008182881383359994,
+        "neutral": 0.9989232542735071,
+        "contradiction": 0.00025845758815685197
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0008769974368667681,
+        "neutral": 0.9982170092104266,
+        "contradiction": 0.0009059933527066955
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0014451266274150818,
+        "neutral": 0.9964111613210752,
+        "contradiction": 0.0021437120515097425
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_0801779deb6e"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0006310101973143407,
+        "neutral": 0.9974145289372431,
+        "contradiction": 0.0019544608654425296
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "neutral",
+       "scores": {
+        "entailment": 0.0005673406839690799,
+        "neutral": 0.9990988696473377,
+        "contradiction": 0.0003337896686931406
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_45c14197782f"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.011442220865730185,
+        "neutral": 0.17002673589646874,
+        "contradiction": 0.8185310432378011
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [
+      {
+       "operands": [
+        {
+         "value": 300000.0,
+         "raw_text": "300,000",
+         "unit": null,
+         "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+         "page_num": 7,
+         "table_id": null,
+         "row": null,
+         "col": null,
+         "period": null
+        }
+       ],
+       "formula": "identity: claimed value = evidence value (base units)",
+       "computed_value": 300000.0,
+       "computed_unit": null,
+       "claimed_value": 300000.0,
+       "claimed_unit": null,
+       "abs_tolerance": 0.5,
+       "rel_tolerance": 0.0,
+       "units_consistent": true,
+       "matches": true,
+       "notes": [
+        "'300,000' read as 300000 (thousands separator, the text's number format)"
+       ]
+      }
+     ],
+     "citation_ids": [
+      "ANS_58876b73d2fa47b5_CL1_CIT0",
+      "ANS_58876b73d2fa47b5_CL1_CIT1"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_ab607861fe1e420a_b079c229a9b0: entailment=0.279, neutral=0.687, contradiction=0.034",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.996, neutral=0.003, contradiction=0.001",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.995, neutral=0.004, contradiction=0.001",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.987, neutral=0.011, contradiction=0.002",
+      "NLI single EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.433, neutral=0.485, contradiction=0.082",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.001, neutral=0.999, contradiction=0.000",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.001, neutral=0.999, contradiction=0.000",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.001, neutral=0.998, contradiction=0.001",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.001, neutral=0.996, contradiction=0.002",
+      "NLI single EV_ab607861fe1e420a_0801779deb6e: entailment=0.001, neutral=0.997, contradiction=0.002",
+      "NLI single EV_ab607861fe1e420a_44c5c87809fb: entailment=0.001, neutral=0.999, contradiction=0.000",
+      "NLI single EV_ab607861fe1e420a_45c14197782f: entailment=0.011, neutral=0.170, contradiction=0.819",
+      "numbers: '300,000': matched ('300,000' read as 300000 (thousands separator, the text's number format))",
+      "EV_ab607861fe1e420a_45c14197782f: NLI P(contradiction)=0.819 from evidence the answer did not cite; ignored (verification.uncited_nli_conflicts=false: only numbers can make an uncited passage a conflict)",
+      "SEMANTIC SUPPORT: SUPPORTED (uncalibrated semantic score 0.996; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none",
+      "FINAL: SUPPORTED (uncalibrated score 0.996)"
+     ]
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "verification",
+     "claim_id": "ANS_58876b73d2fa47b5_CL2",
+     "status": "INSUFFICIENT_EVIDENCE",
+     "supporting_evidence_ids": [],
+     "contradicting_evidence_ids": [],
+     "nli_results": [
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9307858885347146,
+        "neutral": 0.02035797691177071,
+        "contradiction": 0.048856134553514736
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8170206315973684,
+        "neutral": 0.08081762853939661,
+        "contradiction": 0.10216173986323505
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.7543240932033006,
+        "neutral": 0.12287276250882372,
+        "contradiction": 0.12280314428787563
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.8090209130505136,
+        "neutral": 0.05276115474527276,
+        "contradiction": 0.1382179322042137
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_b079c229a9b0"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.624836999918133,
+        "neutral": 0.2556061224820054,
+        "contradiction": 0.11955687759986156
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9154610224607129,
+        "neutral": 0.03390946832703941,
+        "contradiction": 0.05062950921224762
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9133082967846772,
+        "neutral": 0.06717670652031686,
+        "contradiction": 0.019514996695005928
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9028533168349662,
+        "neutral": 0.060765956049903896,
+        "contradiction": 0.03638072711512988
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9217135928230161,
+        "neutral": 0.03519656745172372,
+        "contradiction": 0.04308983972526012
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_6bfc7599e76b"
+       ],
+       "premise_strategy": "window",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9282620712992702,
+        "neutral": 0.02620115567924661,
+        "contradiction": 0.045536773021483186
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_0801779deb6e"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9258197674237755,
+        "neutral": 0.03052003175363193,
+        "contradiction": 0.043660200822592594
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_44c5c87809fb"
+       ],
+       "premise_strategy": "single",
+       "label": "entailment",
+       "scores": {
+        "entailment": 0.9680444511533822,
+        "neutral": 0.006466276818276048,
+        "contradiction": 0.025489272028341767
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      },
+      {
+       "evidence_ids": [
+        "EV_ab607861fe1e420a_45c14197782f"
+       ],
+       "premise_strategy": "single",
+       "label": "contradiction",
+       "scores": {
+        "entailment": 0.24557262110175293,
+        "neutral": 0.12450905610973262,
+        "contradiction": 0.6299183227885145
+       },
+       "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+       "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+       "premise_truncated": false
+      }
+     ],
+     "numerical_checks": [],
+     "citation_ids": [
+      "ANS_58876b73d2fa47b5_CL2_CIT0",
+      "ANS_58876b73d2fa47b5_CL2_CIT1"
+     ],
+     "quality_warnings": [],
+     "decision_trace": [
+      "NLI single EV_ab607861fe1e420a_b079c229a9b0: entailment=0.931, neutral=0.020, contradiction=0.049",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.817, neutral=0.081, contradiction=0.102",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.754, neutral=0.123, contradiction=0.123",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.809, neutral=0.053, contradiction=0.138",
+      "NLI window EV_ab607861fe1e420a_b079c229a9b0: entailment=0.625, neutral=0.256, contradiction=0.120",
+      "NLI single EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.915, neutral=0.034, contradiction=0.051",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.913, neutral=0.067, contradiction=0.020",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.903, neutral=0.061, contradiction=0.036",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.922, neutral=0.035, contradiction=0.043",
+      "NLI window EV_ab607861fe1e420a_6bfc7599e76b: entailment=0.928, neutral=0.026, contradiction=0.046",
+      "NLI single EV_ab607861fe1e420a_0801779deb6e: entailment=0.926, neutral=0.031, contradiction=0.044",
+      "NLI single EV_ab607861fe1e420a_44c5c87809fb: entailment=0.968, neutral=0.006, contradiction=0.025",
+      "NLI single EV_ab607861fe1e420a_45c14197782f: entailment=0.246, neutral=0.125, contradiction=0.630",
+      "numbers: '3.5': unbound (the claimed value '3.5' is stated in the cited evidence ('3.5' in 'Training took 3.5 days on 8 P100 GPUs.') but is not proven to be the same quantity: not compared with a different number, not contradicted)",
+      "numbers: '302,400': unbound",
+      "numbers: '300,000': unbound",
+      "numbers not all verified: '3.5': unbound; '302,400': unbound; '300,000': unbound",
+      "Phase 5 flags on ['302,400'] not resolved: claim cannot be SUPPORTED",
+      "SEMANTIC SUPPORT: INSUFFICIENT_EVIDENCE (uncalibrated semantic score 0.000; decided without extraction quality)",
+      "EXTRACTION QUALITY (recorded): {'ocr_confidence_min': None, 'warning_codes': [], 'numeric_operand_flags': []}",
+      "QUALITY POLICY (quality_aware): none (claim not semantically supported)",
+      "FINAL: INSUFFICIENT_EVIDENCE (uncalibrated score 0.000)"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_58876b73d2fa47b5_CL0_CIT0",
+     "claim_id": "ANS_58876b73d2fa47b5_CL0",
+     "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      486.7832946777344,
+      504.0014953613281,
+      540.45703125
+     ],
+     "quoted_span": "For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T11:58:29.667631Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_58876b73d2fa47b5_CL1_CIT0",
+     "claim_id": "ANS_58876b73d2fa47b5_CL1",
+     "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      486.7832946777344,
+      504.0014953613281,
+      540.45703125
+     ],
+     "quoted_span": "The big models were trained for 300,000 steps (3.5 days",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": true,
+      "is_stale": false,
+      "is_valid": true,
+      "failure_reasons": [],
+      "checked_at": "2026-12-20T11:58:29.675689Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_58876b73d2fa47b5_CL1_CIT1",
+     "claim_id": "ANS_58876b73d2fa47b5_CL1",
+     "evidence_id": "EV_ab607861fe1e420a_6bfc7599e76b",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      418.3014221191406,
+      504.6652526855469,
+      482.73406982421875
+     ],
+     "quoted_span": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T11:58:29.678340Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_58876b73d2fa47b5_CL2_CIT0",
+     "claim_id": "ANS_58876b73d2fa47b5_CL2",
+     "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 7,
+     "bbox": [
+      107.53199768066406,
+      486.7832946777344,
+      504.0014953613281,
+      540.45703125
+     ],
+     "quoted_span": "For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T11:58:29.687146Z"
+     }
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "citation",
+     "citation_id": "ANS_58876b73d2fa47b5_CL2_CIT1",
+     "claim_id": "ANS_58876b73d2fa47b5_CL2",
+     "evidence_id": "EV_ab607861fe1e420a_6bfc7599e76b",
+     "doc_id": "DOC_bdfaa68d8984f0dc",
+     "page_num": 8,
+     "bbox": [
+      108.0,
+      418.3014221191406,
+      504.6652526855469,
+      482.73406982421875
+     ],
+     "quoted_span": "Training took 3.5 days on 8 P100 GPUs",
+     "validation": {
+      "evidence_exists": true,
+      "document_exists": true,
+      "page_exists": true,
+      "page_matches_evidence": true,
+      "region_contains_evidence": true,
+      "supports_claim": false,
+      "is_stale": false,
+      "is_valid": false,
+      "failure_reasons": [
+       "does not support the claim (no entailment above the uncalibrated threshold and no numerical proof)"
+      ],
+      "checked_at": "2026-12-20T11:58:29.689768Z"
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_ab607861fe1e420a_b079c229a9b0",
+     "query_id": "Q_ab607861fe1e420a",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P7_C31",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        299.91412353515625,
+        170.22682189941406,
+        311.86932373046875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E3",
+       "char_start": 0,
+       "char_end": 10
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.69100189208984,
+        326.0394287109375,
+        337.4783935546875,
+        336.0020446777344
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E4",
+       "char_start": 12,
+       "char_end": 70
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        352.72747802734375,
+        249.52862548828125,
+        362.6900634765625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E5",
+       "char_start": 72,
+       "char_end": 102
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        373.64630126953125,
+        505.654541015625,
+        449.1390686035156
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E6",
+       "char_start": 104,
+       "char_end": 694
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        465.863525390625,
+        233.04055786132812,
+        475.82611083984375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E7",
+       "char_start": 696,
+       "char_end": 721
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        486.7832946777344,
+        504.0014953613281,
+        540.45703125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E8",
+       "char_start": 723,
+       "char_end": 1121
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        108.0,
+        557.1824951171875,
+        174.1317596435547,
+        567.1450805664062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E9",
+       "char_start": 1123,
+       "char_end": 1136
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199768066406,
+        576.5763549804688,
+        504.0029296875,
+        599.0480346679688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E10",
+       "char_start": 1138,
+       "char_end": 1291
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        162.89199829101562,
+        617.2303466796875,
+        219.3430633544922,
+        629.20849609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E11",
+       "char_start": 1293,
+       "char_end": 1306
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        202.8040008544922,
+        617.3783569335938,
+        504.6673278808594,
+        631.9703979492188
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E12",
+       "char_start": 1308,
+       "char_end": 1366
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.69100189208984,
+        642.7139282226562,
+        505.243896484375,
+        674.7250366210938
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E13",
+       "char_start": 1368,
+       "char_end": 1588
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.99999237060547,
+        691.4505004882812,
+        193.50897216796875,
+        701.4130859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E14",
+       "char_start": 1590,
+       "char_end": 1608
+      },
+      {
+       "page_num": 7,
+       "bbox": [
+        107.53199005126953,
+        712.4444580078125,
+        331.9892578125,
+        722.4070434570312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P7_E15",
+       "char_start": 1610,
+       "char_end": 1666
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        71.19947814941406,
+        504.00311279296875,
+        92.07107543945312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E0",
+       "char_start": 1668,
+       "char_end": 1860
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "5 Training\n\nThis section describes the training regime for our models.\n\n5.1 Training Data and Batching\n\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-target vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.\n\n5.2 Hardware and Schedule\n\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).\n\n5.3 Optimizer\n\nWe used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9. We varied the learning rate over the course of training, according to the formula:\n\nlrate = d−0.5\n\nmodel · min(step_num−0.5, step_num · warmup_steps−1.5) (3)\n\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps, and decreasing it thereafter proportionally to the inverse square root of the step number. We used warmup_steps = 4000.\n\n5.4 Regularization\n\nWe employ three types of regularization during training:\n\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "5 Training",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "5 Training"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P7_C30",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P7_C29",
+       "DOC_bdfaa68d8984f0dc_P8_C33"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P7_E3",
+       "DOC_bdfaa68d8984f0dc_P7_E4",
+       "DOC_bdfaa68d8984f0dc_P7_E5",
+       "DOC_bdfaa68d8984f0dc_P7_E6",
+       "DOC_bdfaa68d8984f0dc_P7_E7",
+       "DOC_bdfaa68d8984f0dc_P7_E8",
+       "DOC_bdfaa68d8984f0dc_P7_E9",
+       "DOC_bdfaa68d8984f0dc_P7_E10",
+       "DOC_bdfaa68d8984f0dc_P7_E11",
+       "DOC_bdfaa68d8984f0dc_P7_E12",
+       "DOC_bdfaa68d8984f0dc_P7_E13",
+       "DOC_bdfaa68d8984f0dc_P7_E14",
+       "DOC_bdfaa68d8984f0dc_P7_E15",
+       "DOC_bdfaa68d8984f0dc_P8_E0"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 1,
+      "dense_score": 0.66485595703125,
+      "bm25_rank": 1,
+      "bm25_score": 50.79355568745902,
+      "rrf_rank": 1,
+      "rrf_score": 0.03278688524590164,
+      "rerank_rank": 1,
+      "rerank_score": 1.3470076322555542,
+      "final_rank": 1
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:58:06.002411Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_ab607861fe1e420a_6bfc7599e76b",
+     "query_id": "Q_ab607861fe1e420a",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P8_C37",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        371.2861633300781,
+        163.12542724609375,
+        383.2413635253906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E3",
+       "char_start": 0,
+       "char_end": 9
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        397.26751708984375,
+        219.07301330566406,
+        407.2301025390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E4",
+       "char_start": 11,
+       "char_end": 34
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        418.3014221191406,
+        504.6652526855469,
+        482.73406982421875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E5",
+       "char_start": 36,
+       "char_end": 551
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        488.9289245605469,
+        505.2453308105469,
+        533.113525390625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E6",
+       "char_start": 553,
+       "char_end": 890
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.64099884033203,
+        538.2002563476562,
+        504.0042724609375,
+        591.8740234375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E7",
+       "char_start": 892,
+       "char_end": 1348
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        598.3764038085938,
+        503.99761962890625,
+        640.9900512695312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E8",
+       "char_start": 1350,
+       "char_end": 1708
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        108.0,
+        657.62548828125,
+        203.9398193359375,
+        667.5880737304688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E9",
+       "char_start": 1710,
+       "char_end": 1730
+      },
+      {
+       "page_num": 8,
+       "bbox": [
+        107.69100189208984,
+        678.5130615234375,
+        504.0009460449219,
+        699.4800415039062
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P8_E10",
+       "char_start": 1732,
+       "char_end": 1922
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "6 Results\n\n6.1 Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]. These hyperparameters were chosen after experimentation on the development set. We set the maximum output length during inference to input length + 50, but terminate early when possible [38].\n\nTable 2 summarizes our results and compares our translation quality and training costs to other model architectures from the literature. We estimate the number of floating point operations used to train a model by multiplying the training time, the number of GPUs used, and an estimate of the sustained single-precision floating-point capacity of each GPU 5.\n\n6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "6 Results",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "6 Results"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P8_C36",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P8_C35",
+       "DOC_bdfaa68d8984f0dc_P8_C38"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P8_E3",
+       "DOC_bdfaa68d8984f0dc_P8_E4",
+       "DOC_bdfaa68d8984f0dc_P8_E5",
+       "DOC_bdfaa68d8984f0dc_P8_E6",
+       "DOC_bdfaa68d8984f0dc_P8_E7",
+       "DOC_bdfaa68d8984f0dc_P8_E8",
+       "DOC_bdfaa68d8984f0dc_P8_E9",
+       "DOC_bdfaa68d8984f0dc_P8_E10"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 2,
+      "dense_score": 0.6637281775474548,
+      "bm25_rank": 2,
+      "bm25_score": 23.327834523207322,
+      "rrf_rank": 2,
+      "rrf_score": 0.03225806451612903,
+      "rerank_rank": 2,
+      "rerank_score": -0.8926743865013123,
+      "final_rank": 2
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:58:06.002692Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_ab607861fe1e420a_0801779deb6e",
+     "query_id": "Q_ab607861fe1e420a",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C47",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        261.8519287109375,
+        504.2492980957031,
+        282.9540710449219
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E1",
+       "char_start": 0,
+       "char_end": 147
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        289.3052978515625,
+        505.6538391113281,
+        321.16107177734375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E2",
+       "char_start": 149,
+       "char_end": 385
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        327.5347595214844,
+        505.6565246582031,
+        348.4590759277344
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E3",
+       "char_start": 387,
+       "char_end": 559
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "increased the maximum output length to input length + 300. We used a beam size of 21 and α = 0.3 for both WSJ only and the semi-supervised setting.\n\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-prisingly well, yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar [8].\n\nIn contrast to RNN sequence-to-sequence models [37], the Transformer outperforms the Berkeley- Parser [29] even when training only on the WSJ training set of 40K sentences.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "6 Results",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "6 Results"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C46",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P10_C45",
+       "DOC_bdfaa68d8984f0dc_P10_C49"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P10_E1",
+       "DOC_bdfaa68d8984f0dc_P10_E2",
+       "DOC_bdfaa68d8984f0dc_P10_E3"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 3,
+      "dense_score": 0.6182801127433777,
+      "bm25_rank": null,
+      "bm25_score": null,
+      "rrf_rank": 6,
+      "rrf_score": 0.015873015873015872,
+      "rerank_rank": 3,
+      "rerank_score": -1.5433590412139893,
+      "final_rank": 3
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:58:06.002890Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_ab607861fe1e420a_44c5c87809fb",
+     "query_id": "Q_ab607861fe1e420a",
+     "chunk_id": "DOC_bdfaa68d8984f0dc_P10_C49",
+     "document": {
+      "doc_id": "DOC_bdfaa68d8984f0dc",
+      "filename": "attention_2017.pdf",
+      "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+     },
+     "provenance": [
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        364.8211669921875,
+        183.06671142578125,
+        376.7763671875
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E4",
+       "char_start": 0,
+       "char_end": 12
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        389.0989074707031,
+        503.99725341796875,
+        420.8870849609375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E5",
+       "char_start": 14,
+       "char_end": 241
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        427.23828125,
+        503.99761962890625,
+        470.0030822753906
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E6",
+       "char_start": 243,
+       "char_end": 586
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.53199768066406,
+        476.443603515625,
+        505.6082458496094,
+        519.0997924804688
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E7",
+       "char_start": 588,
+       "char_end": 991
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        107.69100189208984,
+        525.46923828125,
+        505.0701599121094,
+        546.6641235351562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E8",
+       "char_start": 993,
+       "char_end": 1104
+      },
+      {
+       "page_num": 10,
+       "bbox": [
+        108.0,
+        558.951416015625,
+        504.00262451171875,
+        579.9900512695312
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_bdfaa68d8984f0dc_P10_E9",
+       "char_start": 1106,
+       "char_end": 1234
+      }
+     ],
+     "content": {
+      "type": "mixed",
+      "text_representation": "7 Conclusion\n\nIn this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.\n\nFor translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art. In the former task our best model outperforms even all previously reported ensembles.\n\nWe are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours.\n\nThe code we used to train and evaluate our models is available at https://github.com/ tensorflow/tensor2tensor.\n\nAcknowledgements We are grateful to Nal Kalchbrenner and Stephan Gouws for their fruitful comments, corrections and inspiration.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "7 Conclusion",
+      "section_path": [
+       "arXiv:1706.03762v7 [cs.CL] 2 Aug 2023",
+       "7 Conclusion"
+      ],
+      "parent_chunk_id": "DOC_bdfaa68d8984f0dc_P10_C48",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_bdfaa68d8984f0dc_P10_C47",
+       "DOC_bdfaa68d8984f0dc_P10_C51"
+      ],
+      "source_element_ids": [
+       "DOC_bdfaa68d8984f0dc_P10_E4",
+       "DOC_bdfaa68d8984f0dc_P10_E5",
+       "DOC_bdfaa68d8984f0dc_P10_E6",
+       "DOC_bdfaa68d8984f0dc_P10_E7",
+       "DOC_bdfaa68d8984f0dc_P10_E8",
+       "DOC_bdfaa68d8984f0dc_P10_E9"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": 5,
+      "dense_score": 0.611216127872467,
+      "bm25_rank": null,
+      "bm25_score": null,
+      "rrf_rank": 10,
+      "rrf_score": 0.015384615384615385,
+      "rerank_rank": 4,
+      "rerank_score": -2.555830717086792,
+      "final_rank": 4
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:58:06.003116Z"
+    },
+    {
+     "schema_version": "1.1",
+     "record_type": "evidence",
+     "evidence_id": "EV_ab607861fe1e420a_45c14197782f",
+     "query_id": "Q_ab607861fe1e420a",
+     "chunk_id": "DOC_5692a5514787a8c6_P14_C75",
+     "document": {
+      "doc_id": "DOC_5692a5514787a8c6",
+      "filename": "bert_2018.pdf",
+      "file_hash": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+     },
+     "provenance": [
+      {
+       "page_num": 14,
+       "bbox": [
+        71.99998474121094,
+        348.186767578125,
+        290.269287109375,
+        508.1369323730469
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E10",
+       "char_start": 0,
+       "char_end": 570
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        85.01898193359375,
+        521.7808837890625,
+        290.2690734863281,
+        573.3369750976562
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E11",
+       "char_start": 572,
+       "char_end": 700
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        307.2759704589844,
+        497.305419921875,
+        525.5451049804688,
+        576.0601806640625
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E12",
+       "char_start": 702,
+       "char_end": 987
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        307.2760009765625,
+        585.301513671875,
+        525.5452270507812,
+        636.9581298828125
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E13",
+       "char_start": 989,
+       "char_end": 1159
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        85.01898193359375,
+        585.3103637695312,
+        290.2690124511719,
+        650.9749755859375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E14",
+       "char_start": 1161,
+       "char_end": 1352
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        85.01898193359375,
+        663.5059204101562,
+        290.26904296875,
+        701.5139770507812
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E15",
+       "char_start": 1354,
+       "char_end": 1485
+      },
+      {
+       "page_num": 14,
+       "bbox": [
+        85.01898193359375,
+        714.044921875,
+        290.26904296875,
+        765.6019287109375
+       ],
+       "extraction_method": "pymupdf_native",
+       "ocr_confidence": null,
+       "engine_version": "pymupdf 2.1",
+       "extraction_warnings": [],
+       "source_element_id": "DOC_5692a5514787a8c6_P14_E16",
+       "char_start": 1487,
+       "char_end": 1664
+      }
+     ],
+     "content": {
+      "type": "paragraph",
+      "text_representation": "The most comparable existing pre-training method to BERT is OpenAI GPT, which trains a left-to-right Transformer LM on a large text cor-pus. In fact, many of the design decisions in BERT were intentionally made to make it as close to GPT as possible so that the two methods could be minimally compared. The core argument of this work is that the bi-directionality and the two pre-training tasks presented in Section 3.1 account for the majority of the empirical improvements, but we do note that there are several other differences between how BERT and GPT were trained:\n\n• GPT is trained on the BooksCorpus (800M words); BERT is trained on the BooksCor-pus (800M words) and Wikipedia (2,500M words).\n\nMNLI Multi-Genre Natural Language Inference is a large-scale, crowdsourced entailment classifi-cation task (Williams et al., 2018). Given a pair of sentences, the goal is to predict whether the sec-ond sentence is an entailment, contradiction, or neutral with respect to the first one.\n\nQQP Quora Question Pairs is a binary classifi-cation task where the goal is to determine if two questions asked on Quora are semantically equiv-alent (Chen et al., 2018).\n\n• GPT uses a sentence separator ([SEP]) and classifier token ([CLS]) which are only in-troduced at fine-tuning time; BERT learns [SEP], [CLS] and sentence A/B embed-dings during pre-training.\n\n• GPT was trained for 1M steps with a batch size of 32,000 words; BERT was trained for 1M steps with a batch size of 128,000 words.\n\n• GPT used the same learning rate of 5e-5 for all fine-tuning experiments; BERT chooses a task-specific fine-tuning learning rate which performs the best on the development set.",
+      "structured_data": null,
+      "language": null
+     },
+     "relationships": {
+      "parent_section": "arXiv:1810.04805v2 [cs.CL] 24 May 2019",
+      "section_path": [
+       "arXiv:1810.04805v2 [cs.CL] 24 May 2019"
+      ],
+      "parent_chunk_id": "DOC_5692a5514787a8c6_P14_C73",
+      "child_chunk_ids": [],
+      "related_chunks": [
+       "DOC_5692a5514787a8c6_P14_C74",
+       "DOC_5692a5514787a8c6_P14_C77"
+      ],
+      "source_element_ids": [
+       "DOC_5692a5514787a8c6_P14_E10",
+       "DOC_5692a5514787a8c6_P14_E11",
+       "DOC_5692a5514787a8c6_P14_E12",
+       "DOC_5692a5514787a8c6_P14_E13",
+       "DOC_5692a5514787a8c6_P14_E14",
+       "DOC_5692a5514787a8c6_P14_E15",
+       "DOC_5692a5514787a8c6_P14_E16"
+      ],
+      "table_ids": [],
+      "evidence_ids": [],
+      "table_row_range": null
+     },
+     "scores": {
+      "dense_rank": null,
+      "dense_score": null,
+      "bm25_rank": 3,
+      "bm25_score": 22.5644114047733,
+      "rrf_rank": 5,
+      "rrf_score": 0.015873015873015872,
+      "rerank_rank": 5,
+      "rerank_score": -2.586104393005371,
+      "final_rank": 5
+     },
+     "index_build_id": "IDX_9bcc45eb5e0941f4",
+     "retrieved_at": "2026-12-20T11:58:06.003356Z"
+    }
+   ],
+   "conflicts": [],
+   "warnings": [
+    {
+     "code": "LLM_RETRIED",
+     "message": "call succeeded after 2 attempts",
+     "severity": "info",
+     "component": "llm",
+     "page_num": null,
+     "details": {
+      "attempts": 2
+     }
+    },
+    {
+     "code": "NUMBER_NOT_VERBATIM",
+     "message": "claim ANS_58876b73d2fa47b5_CL2: '302,400' does not occur verbatim in its cited evidence",
+     "severity": "warning",
+     "component": "generation",
+     "page_num": null,
+     "details": {
+      "location": "claim",
+      "claim_id": "ANS_58876b73d2fa47b5_CL2",
+      "token": "302,400",
+      "cited": [
+       "EV_ab607861fe1e420a_b079c229a9b0",
+       "EV_ab607861fe1e420a_6bfc7599e76b"
+      ]
+     }
+    }
+   ],
+   "generation": {
+    "provider": "openai_compatible",
+    "model_id": "openai/gpt-oss-120b",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "api_version": "https://api.groq.com/openai/v1",
+    "extra_params": {
+     "seed": 42,
+     "num_ctx": 8192,
+     "num_predict": 2048,
+     "keep_alive": "5m",
+     "unload_after_generation": false,
+     "configured_model_digest": null,
+     "model_digest": null,
+     "ollama_version": "https://api.groq.com/openai/v1",
+     "claim_decomposition": "inline",
+     "include_parent_context": false,
+     "llm_calls": 1,
+     "cache_hits": 0,
+     "calls": [
+      {
+       "purpose": "answer",
+       "cache_key": "06441cec8b429136d242032a6527efd39c0d0d70260f035f95316e57aaf310c5",
+       "cache_hit": false,
+       "model_digest": null,
+       "server_version": "https://api.groq.com/openai/v1",
+       "prompt_tokens": 2944,
+       "prompt_cached_tokens": 768,
+       "output_tokens": 362,
+       "estimated_prompt_tokens": 4172,
+       "done_reason": "stop",
+       "durations_s": {
+        "prompt_eval": 0.051,
+        "eval": 0.477,
+        "total": 0.528
+       },
+       "latency_s": 7.774,
+       "attempts": 2,
+       "warnings": [
+        "LLM_RETRIED"
+       ]
+      }
+     ]
+    },
+    "input_tokens": 2944,
+    "output_tokens": 362,
+    "generated_at": "2026-12-20T11:58:13.785032Z"
+   },
+   "confidence": null,
+   "calibration_method": null,
+   "index_build_id": "IDX_9bcc45eb5e0941f4",
+   "stage_timings_s": {
+    "llm_answer": 7.775,
+    "generation_total": 7.779,
+    "verify_nli": 15.861,
+    "verify_claims": 0.034,
+    "verification_total": 15.901,
+    "retrieval": 1.756
+   },
+   "created_at": "2026-12-20T11:58:29.689932Z"
+  },
+  "claims": [
+   {
+    "claim_id": "ANS_58876b73d2fa47b5_CL0",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 8.123,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_58876b73d2fa47b5_CL1",
+    "status": "SUPPORTED",
+    "semantic_status": "SUPPORTED",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.9965,
+    "score": 0.9965,
+    "score_factors": {
+     "base": 0.9965
+    },
+    "nli_cpu_seconds": 11.733,
+    "truncated_pairs": 0
+   },
+   {
+    "claim_id": "ANS_58876b73d2fa47b5_CL2",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "semantic_status": "INSUFFICIENT_EVIDENCE",
+    "quality_aware": true,
+    "quality_actions": [],
+    "quality_reasons": [],
+    "quality": {
+     "ocr_confidence_min": null,
+     "warning_codes": [],
+     "numeric_operand_flags": []
+    },
+    "semantic_score": 0.0,
+    "score": 0.0,
+    "score_factors": {},
+    "nli_cpu_seconds": 11.733,
+    "truncated_pairs": 0
+   }
+  ],
+  "answer_score": 0.0,
+  "score_method": "uncalibrated-heuristic-v1",
+  "thresholds": {
+   "quality_aware": true,
+   "entailment_threshold": 0.7,
+   "contradiction_threshold": 0.7,
+   "min_ocr_confidence": 0.7,
+   "min_claim_score": 0.5,
+   "abstain_below_score": 0.5,
+   "numeric_rel_tolerance": 0.0,
+   "numeric_abs_tolerance": 0.0,
+   "note": "initial values, UNCALIBRATED (Phase 8)"
+  },
+  "nli": {
+   "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+   "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+   "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+   },
+   "max_length": 512,
+   "pairs": 35,
+   "truncated_pairs": 0,
+   "cpu_seconds": 31.59,
+   "wall_seconds": 15.843,
+   "cpu_seconds_per_claim": 10.53
+  },
+  "timings_s": {
+   "nli": 15.861,
+   "claims": 0.034,
+   "verification_total": 15.901
+  }
+ },
+ "finished_at": "2026-12-20T11:58:29+00:00"
+}

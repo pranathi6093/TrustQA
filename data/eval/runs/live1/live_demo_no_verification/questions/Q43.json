@@ -1,0 +1,422 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q43",
+ "question": "What is Llama 2 13B's MMLU score?",
+ "category": "conflicting",
+ "tags": [
+  "team:unanswerable_tricky"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.776,
+  "generation": 14.011,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T12:02:25+00:00"
+ },
+ "view": {
+  "question_id": "Q43",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_2b560241d6824199_5c69b1563be2",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       317.03999999999996,
+       217.68,
+       319.92,
+       222.0
+      ],
+      [
+       178.32000000000002,
+       227.28,
+       184.56,
+       231.6
+      ],
+      [
+       317.03999999999996,
+       233.76,
+       323.28,
+       238.07999999999998
+      ],
+      [
+       220.32,
+       234.23999999999998,
+       260.4,
+       247.2
+      ],
+      [
+       381.6,
+       236.16,
+       421.44,
+       247.68
+      ],
+      [
+       178.08,
+       240.72,
+       184.32000000000002,
+       244.79999999999998
+      ],
+      [
+       190.8,
+       250.07999999999998,
+       286.56,
+       261.84000000000003
+      ],
+      [
+       329.52,
+       250.07999999999998,
+       439.20000000000005,
+       261.84000000000003
+      ],
+      [
+       108.0,
+       270.94598388671875,
+       504.2022705078125,
+       309.8753967285156
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_2b560241d6824199_e0c67be33bae",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       108.0,
+       313.65045166015625,
+       497.3959655761719,
+       320.68792724609375
+      ],
+      [
+       107.7040023803711,
+       327.9936218261719,
+       504.00439453125,
+       347.0571594238281
+      ],
+      [
+       107.64099884033203,
+       380.94842529296875,
+       505.74432373046875,
+       445.6194763183594
+      ],
+      [
+       108.0,
+       451.9317932128906,
+       504.663330078125,
+       483.830078125
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_2b560241d6824199_efe2648895ad",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     49
+    ],
+    "bboxes": {
+     "49": [
+      [
+       95.57450103759766,
+       304.48175048828125,
+       518.6703491210938,
+       447.7276306152344
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_2b560241d6824199_a6707e1104a8",
+    "doc_id": "DOC_1df284ce95f78300",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     30
+    ],
+    "bboxes": {
+     "30": [
+      [
+       140.16,
+       176.16,
+       153.12,
+       182.16
+      ],
+      [
+       160.8,
+       176.16,
+       173.76,
+       182.16
+      ],
+      [
+       182.16,
+       176.16,
+       193.2,
+       182.16
+      ],
+      [
+       202.07999999999998,
+       176.16,
+       214.07999999999998,
+       182.16
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_2b560241d6824199_d98274c88ca5",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": {
+     "4": [
+      [
+       111.36,
+       84.0,
+       455.76,
+       192.95999999999998
+      ],
+      [
+       121.92,
+       151.92000000000002,
+       326.88,
+       169.92000000000002
+      ],
+      [
+       341.04,
+       191.28,
+       364.32,
+       195.83999999999997
+      ],
+      [
+       177.6,
+       192.0,
+       208.56,
+       197.76
+      ],
+      [
+       220.07999999999998,
+       192.0,
+       298.56,
+       197.76
+      ],
+      [
+       108.0,
+       206.52064514160156,
+       504.6728210449219,
+       245.525390625
+      ],
+      [
+       108.0,
+       266.2181701660156,
+       499.6279602050781,
+       273.19195556640625
+      ],
+      [
+       108.0,
+       279.3931579589844,
+       496.8172607421875,
+       294.3369445800781
+      ],
+      [
+       108.0,
+       300.4754638671875,
+       496.8139343261719,
+       307.512939453125
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "The provided evidence gives two different MMLU scores for Llama 2 13B: 54.8 (from a table) and 55.6% (from another table).",
+  "answer_delivered": "The provided evidence gives two different MMLU scores for Llama 2 13B: 54.8 (from a table) and 55.6% (from another table).",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_7351ba723a064c29_CL0",
+    "text": "Llama 2 13B has an MMLU score of 54.8 according to the table in evidence E3.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_2b560241d6824199_efe2648895ad"
+    ]
+   },
+   {
+    "claim_id": "ANS_7351ba723a064c29_CL1",
+    "text": "Llama 2 13B has an MMLU score of 55.6% according to the table in evidence E5.",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_2b560241d6824199_d98274c88ca5"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_7351ba723a064c29_CL0",
+    "evidence_id": "EV_2b560241d6824199_efe2648895ad",
+    "filename": "llama2_2023.pdf",
+    "pages": [
+     49
+    ],
+    "bboxes": [
+     [
+      95.57450103759766,
+      304.48175048828125,
+      518.6703491210938,
+      447.7276306152344
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_7351ba723a064c29_CL1",
+    "evidence_id": "EV_2b560241d6824199_d98274c88ca5",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     4
+    ],
+    "bboxes": [
+     [
+      111.36,
+      84.0,
+      455.76,
+      192.95999999999998
+     ],
+     [
+      121.92,
+      151.92000000000002,
+      326.88,
+      169.92000000000002
+     ],
+     [
+      341.04,
+      191.28,
+      364.32,
+      195.83999999999997
+     ],
+     [
+      177.6,
+      192.0,
+      208.56,
+      197.76
+     ],
+     [
+      220.07999999999998,
+      192.0,
+      298.56,
+      197.76
+     ],
+     [
+      108.0,
+      206.52064514160156,
+      504.6728210449219,
+      245.525390625
+     ],
+     [
+      108.0,
+      266.2181701660156,
+      499.6279602050781,
+      273.19195556640625
+     ],
+     [
+      108.0,
+      279.3931579589844,
+      496.8172607421875,
+      294.3369445800781
+     ],
+     [
+      108.0,
+      300.4754638671875,
+      496.8139343261719,
+      307.512939453125
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 1,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [
+   {
+    "resolved": false,
+    "resolution": "",
+    "units": [
+     [
+      "llama2_2023.pdf",
+      49
+     ],
+     [
+      "mistral_7b_2023.pdf",
+      4
+     ]
+    ]
+   }
+  ],
+  "timings_s": {
+   "retrieval": 1.776,
+   "generation": 14.011,
+   "verification": 7.8,
+   "total_this_attempt": 23.602
+  },
+  "input_tokens": 3112,
+  "output_tokens": 466,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}

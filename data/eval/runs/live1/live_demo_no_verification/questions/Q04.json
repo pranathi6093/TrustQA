@@ -1,0 +1,337 @@
+{
+ "schema": "trustqa-eval-output-1.0",
+ "run_id": "live1",
+ "variant": "live_demo_no_verification",
+ "kind": "derived",
+ "question_id": "Q04",
+ "question": "Which two attention mechanisms does Mistral 7B use?",
+ "category": "digital_factual",
+ "tags": [
+  "team:single_document"
+ ],
+ "workspace": "pymupdf",
+ "workspace_fingerprint": "f4f2bbd018c5",
+ "doc_map": {
+  "DOC_bdfaa68d8984f0dc": "attention_2017.pdf",
+  "DOC_5692a5514787a8c6": "bert_2018.pdf",
+  "DOC_d8f89e0a7e62c57e": "gemma_2024.pdf",
+  "DOC_1df284ce95f78300": "llama2_2023.pdf",
+  "DOC_dfbac4e7035344b3": "mistral_7b_2023.pdf"
+ },
+ "stages_done": [
+  "retrieval",
+  "generation",
+  "verification"
+ ],
+ "timings_s": {
+  "retrieval": 1.585,
+  "generation": 0.546,
+  "verification": 0.0,
+  "total_this_attempt": 0.001
+ },
+ "attempts": 1,
+ "started_at": "2026-12-20T12:04:36+00:00",
+ "status": "ok",
+ "available_ram_gb_at_start": [
+  12.7
+ ],
+ "derived_from": {
+  "variant": "live_demo",
+  "derive": "no_verification",
+  "finished_at": "2026-12-20T11:48:50+00:00"
+ },
+ "view": {
+  "question_id": "Q04",
+  "variant": "live_demo",
+  "ok": true,
+  "error": null,
+  "stages": [
+   "retrieval",
+   "generation",
+   "verification"
+  ],
+  "evidence": [
+   {
+    "evidence_id": "EV_4c3e896d6b984042_6f70d604f711",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       10.940000534057617,
+       214.47998046875,
+       37.619998931884766,
+       560.0
+      ],
+      [
+       107.64099884033203,
+       539.8743896484375,
+       505.2472229003906,
+       647.9430541992188
+      ],
+      [
+       108.0,
+       654.3684692382812,
+       505.7430725097656,
+       718.8770141601562
+      ]
+     ]
+    },
+    "rank": 1
+   },
+   {
+    "evidence_id": "EV_4c3e896d6b984042_663f56fa999f",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": {
+     "1": [
+      [
+       283.75799560546875,
+       338.20916748046875,
+       328.2432861328125,
+       350.16436767578125
+      ],
+      [
+       143.3669891357422,
+       365.8153076171875,
+       469.38153076171875,
+       485.19207763671875
+      ]
+     ]
+    },
+    "rank": 2
+   },
+   {
+    "evidence_id": "EV_4c3e896d6b984042_1dcb3b5f32d1",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     6
+    ],
+    "bboxes": {
+     "6": [
+      [
+       107.7040023803711,
+       206.43228149414062,
+       503.998046875,
+       225.3743896484375
+      ],
+      [
+       107.69100189208984,
+       260.4284362792969,
+       503.99755859375,
+       303.0420837402344
+      ],
+      [
+       107.69100189208984,
+       309.4222717285156,
+       504.34515380859375,
+       341.24908447265625
+      ]
+     ]
+    },
+    "rank": 3
+   },
+   {
+    "evidence_id": "EV_4c3e896d6b984042_ffbc5e0278c8",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     5
+    ],
+    "bboxes": {
+     "5": [
+      [
+       353.22198486328125,
+       572.7684936523438,
+       505.56939697265625,
+       621.7293701171875
+      ],
+      [
+       107.64099884033203,
+       553.2522583007812,
+       343.55865478515625,
+       628.7450561523438
+      ],
+      [
+       108.0,
+       647.14453125,
+       297.6380920410156,
+       657.1071166992188
+      ],
+      [
+       108.0,
+       668.7332763671875,
+       504.3428955078125,
+       722.4070434570312
+      ]
+     ]
+    },
+    "rank": 4
+   },
+   {
+    "evidence_id": "EV_4c3e896d6b984042_da4026370c23",
+    "doc_id": "DOC_dfbac4e7035344b3",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     2
+    ],
+    "bboxes": {
+     "2": [
+      [
+       108.0,
+       74.33230590820312,
+       505.2445373535156,
+       138.91506958007812
+      ],
+      [
+       108.0,
+       145.3565673828125,
+       503.9975891113281,
+       188.03109741210938
+      ]
+     ]
+    },
+    "rank": 5
+   }
+  ],
+  "answer_generated": "Mistral 7B uses grouped-query attention (GQA) and sliding window attention (SWA).",
+  "answer_delivered": "Mistral 7B uses grouped-query attention (GQA) and sliding window attention (SWA).",
+  "abstained": false,
+  "claims": [
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL0",
+    "text": "Mistral 7B leverages grouped-query attention (GQA).",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_4c3e896d6b984042_6f70d604f711"
+    ]
+   },
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL1",
+    "text": "Mistral 7B leverages sliding window attention (SWA).",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_4c3e896d6b984042_6f70d604f711"
+    ]
+   },
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL2",
+    "text": "Mistral 7B leverages grouped-query attention (GQA) and sliding window attention (SWA).",
+    "status": null,
+    "material": true,
+    "cited": [
+     "EV_4c3e896d6b984042_663f56fa999f"
+    ]
+   }
+  ],
+  "citations": [
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL0",
+    "evidence_id": "EV_4c3e896d6b984042_6f70d604f711",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": [
+     [
+      10.940000534057617,
+      214.47998046875,
+      37.619998931884766,
+      560.0
+     ],
+     [
+      107.64099884033203,
+      539.8743896484375,
+      505.2472229003906,
+      647.9430541992188
+     ],
+     [
+      108.0,
+      654.3684692382812,
+      505.7430725097656,
+      718.8770141601562
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL1",
+    "evidence_id": "EV_4c3e896d6b984042_6f70d604f711",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": [
+     [
+      10.940000534057617,
+      214.47998046875,
+      37.619998931884766,
+      560.0
+     ],
+     [
+      107.64099884033203,
+      539.8743896484375,
+      505.2472229003906,
+      647.9430541992188
+     ],
+     [
+      108.0,
+      654.3684692382812,
+      505.7430725097656,
+      718.8770141601562
+     ]
+    ],
+    "valid": null
+   },
+   {
+    "claim_id": "ANS_e06b8e605a8b47c4_CL2",
+    "evidence_id": "EV_4c3e896d6b984042_663f56fa999f",
+    "filename": "mistral_7b_2023.pdf",
+    "pages": [
+     1
+    ],
+    "bboxes": [
+     [
+      283.75799560546875,
+      338.20916748046875,
+      328.2432861328125,
+      350.16436767578125
+     ],
+     [
+      143.3669891357422,
+      365.8153076171875,
+      469.38153076171875,
+      485.19207763671875
+     ]
+    ],
+    "valid": null
+   }
+  ],
+  "verified": false,
+  "conflicts_unresolved": 0,
+  "conflicts_resolved": 0,
+  "answer_score": null,
+  "numeric_operands": [],
+  "conflicts": [],
+  "timings_s": {
+   "retrieval": 1.585,
+   "generation": 0.546,
+   "verification": 8.36,
+   "total_this_attempt": 10.5
+  },
+  "input_tokens": 2433,
+  "output_tokens": 263,
+  "llm_calls": 1,
+  "cache_hits": 0
+ },
+ "finished_at": "2026-12-20T12:04:36+00:00"
+}
