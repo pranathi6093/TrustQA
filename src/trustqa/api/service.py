@@ -126,6 +126,11 @@ class TrustQAService:
         self._snapshots: dict[str, tuple[datetime, object]] = {}
         # api.private_uploads: who may see which upload (None = every document is public, the local default)
         self.owners = OwnerStore(self.cfg.paths.extracted_dir / "owners.json") if self.cfg.api.private_uploads else None
+        if self.cfg.limits.torch_threads:                     # small hosts (hosted demo): bounded memory
+            from trustqa.memory import limit_malloc_arenas, limit_torch_threads
+
+            limit_malloc_arenas(2)
+            limit_torch_threads(self.cfg.limits.torch_threads)
 
     # ------------------------------------------------------------------ reads from request threads
     def read_files(self, key: str, compute):
@@ -251,6 +256,10 @@ class TrustQAService:
     def ingest(self, ctx: JobContext, upload_ids: list[str], force: bool = False,
                parser: Optional[str] = None, owner: Optional[str] = None) -> IngestResult:
         items: list[IngestItem] = []
+        if self.cfg.limits.free_verifier_for_processing and self._nli is None:
+            from trustqa.verification.nli_verifier import free_nli_models
+
+            free_nli_models()             # never embed a batch while the verifier is resident (small hosts)
         claim = self.owners is not None and owner is not None
         public_before = ({r.document.doc_id for r in self._registry().all()
                           if not self.owners.is_private(r.document.doc_id)} if claim else set())

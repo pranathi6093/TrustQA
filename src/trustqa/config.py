@@ -70,6 +70,10 @@ class LimitsConfig(_Section):
     llm_max_retries: int = Field(ge=0)
     max_loaded_models: PositiveInt
     cleanup_temp_files: bool = True
+    # small hosts (hosted demo): unload the NLI verifier before a processing job, so the embedder's batch never
+    # runs while the verifier is resident (it reloads on the next question)
+    free_verifier_for_processing: bool = False
+    torch_threads: Optional[PositiveInt] = None   # cap torch's CPU threads (each keeps its own scratch memory)
 
     @property
     def max_upload_bytes(self) -> int:
@@ -206,6 +210,9 @@ class ModelSpec(_Section):
     model_id: str
     revision: Optional[str] = None
     batch_size: PositiveInt = 16
+    # CPU only: keep the (large) token embedding table in float16 and compute in float32. Halves the table's
+    # memory (~0.2 GB for DeBERTa-v3's 128k vocabulary) with no measurable effect on the scores
+    half_embeddings: bool = False
 
 
 class EmbeddingModelSpec(ModelSpec):
