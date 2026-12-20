@@ -41,6 +41,7 @@ def test_ui_against_the_real_api(tmp_path):
     at = AppTest.from_function(_app, kwargs={"client": client}, default_timeout=60).run()
     assert not at.exception, at.exception
 
+    at.toggle(key="tq_show_explorer").set_value(True).run()         # Library tab is behind the advanced toggle
     pdf = F.digital(tmp_path / "digital.pdf")
     at.file_uploader(key="tq_uploader").set_value([("digital.pdf", pdf.read_bytes(), "application/pdf")]).run()
     at.button(key="tq_upload_btn").click().run()
