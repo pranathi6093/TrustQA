@@ -794,6 +794,42 @@ SCROLL_TOP_JS = """<script>(function () {
     var input = document.querySelector('[data-testid="stChatInput"] input[type="file"]');
     if (input) input.click();
   }, true);
+  // Smooth hand-over from one screen to the next: the moment the visitor sends a question (Enter, the send
+  // button or an example card) the current screen fades out in the browser, without waiting for the server.
+  // The class comes off as soon as the server sends the first piece of the new screen (any change inside the
+  // main area other than the chat box), or after a few seconds whatever happens.
+  var leave = function () {
+    var root = document.documentElement;
+    var main = document.querySelector('[data-testid="stMainBlockContainer"]');
+    if (root.classList.contains("tq-leaving") || !main) return;
+    root.classList.add("tq-leaving");
+    var done = function () { root.classList.remove("tq-leaving"); obs.disconnect(); clearTimeout(fallback); };
+    var obs = new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var t = records[i].target; var el = t.nodeType === 1 ? t : t.parentElement;
+        if (el && !el.closest('[data-testid="stBottom"], [data-testid="stChatInput"], [data-testid="stBottomBlockContainer"]')) {
+          setTimeout(done, 60); return;
+        }
+      }
+    });
+    var fallback = setTimeout(done, 2000);
+    setTimeout(function () { obs.observe(main, { childList: true, subtree: true, characterData: true }); }, 30);
+  };
+  var hasInput = function () {
+    var ci = document.querySelector('[data-testid="stChatInput"]');
+    if (!ci) return false;
+    var ta = ci.querySelector("textarea");
+    return !!((ta && ta.value.trim()) || ci.querySelector('[data-testid="stChatUploadedFile"], [data-testid*="UploadedFile"]'));
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.closest
+        && e.target.closest('[data-testid="stChatInput"]') && hasInput()) leave();
+  }, true);
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var send = e.target.closest('[data-testid="stChatInputSubmitButton"]');
+    if ((send && !send.disabled && hasInput()) || e.target.closest('[class*="st-key-tq_example_"] button')) leave();
+  }, true);
   document.addEventListener("click", function (e) {
     if (e.isTrusted && e.target.closest && e.target.closest('[data-testid="stTabs"] [role="tab"]')) {
       var b = box(); if (b) native.set.call(b, 0);
