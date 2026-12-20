@@ -210,9 +210,9 @@ class ModelSpec(_Section):
     model_id: str
     revision: Optional[str] = None
     batch_size: PositiveInt = 16
-    # CPU only: "int8" stores the Linear layers as 8-bit weights (dynamic quantization), about a third of the
-    # float32 memory and faster; None keeps float32
-    quantize: Optional[Literal["int8"]] = None
+    # CPU only: keep the (large) token embedding table in float16 and compute in float32. Halves the table's
+    # memory (~0.2 GB for DeBERTa-v3's 128k vocabulary) with no measurable effect on the scores
+    half_embeddings: bool = False
 
 
 class EmbeddingModelSpec(ModelSpec):

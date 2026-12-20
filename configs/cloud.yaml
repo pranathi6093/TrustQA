@@ -19,10 +19,10 @@ chunking:
 limits:
   max_pages_per_pdf: 100
   llm_timeout_s: 120
-  max_loaded_models: 3           # embedder, reranker and NLI model fit together (~0.6 GB with the int8 verifier)
-  # Streamlit Cloud caps the whole app at ~2.7 GB: measured peaks were ~2.9 GB with a float32 verifier, so the
-  # verifier is int8, torch uses 2 threads, memory is returned after each job, and processing a PDF first unloads
-  # the verifier
+  max_loaded_models: 3           # embedder, reranker and NLI model fit together (~0.9 GB)
+  # Streamlit Cloud caps the whole app at ~2.7 GB and the measured peak was ~2.9 GB, so: the verifier loads
+  # straight into float32 with a float16 embedding table and small batches, torch uses 2 threads, memory is
+  # returned to the OS after each job, and processing a PDF first unloads the verifier
   free_verifier_for_processing: true
   torch_threads: 2
 
@@ -35,8 +35,8 @@ models:
     # DeBERTa-v3-base trained on MNLI + FEVER + ANLI: the small cross-encoder misread plain statements in the demo
     # papers (e.g. "the 2B checkpoints use multi-query attention") as contradictions. ~0.7 GB in float32.
     model_id: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
-    batch_size: 4
-    quantize: int8                 # Linear layers in 8 bits: ~0.35 GB instead of ~0.7 GB, faster on CPU
+    batch_size: 2                  # attention activations dominate the peak while verifying
+    half_embeddings: true          # the 128k-token embedding table in float16: ~0.2 GB less, same scores
 
 generation:
   provider: openai_compatible
