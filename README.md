@@ -7,9 +7,16 @@
 [![Live demo](https://img.shields.io/badge/Live_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://trust-q-a.streamlit.app/)
 [![How it works](https://img.shields.io/badge/How_it_works-landing_page-FF7A50)](https://pranathi6093.github.io/TrustQA/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-790%2B-2EA44F)
+[![Tests](https://github.com/pranathi6093/TrustQA/actions/workflows/ci.yml/badge.svg)](https://github.com/pranathi6093/TrustQA/actions/workflows/ci.yml)
+![Test count](https://img.shields.io/badge/tests-830%2B_passing-2EA44F)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![FAISS](https://img.shields.io/badge/FAISS-hybrid_search-0467DF)
+
+<br>
+
+<img src="docs/media/demo.gif" alt="TrustQA demo: a verified answer with its source page, a question about a freshly uploaded PDF, and a refusal when the answer isn't in the documents" width="900">
+
+<sub>One minute in the live app: a cited answer with its source page, a question about an uploaded PDF, and a refusal to guess. Waiting time is sped up 3×.</sub>
 
 </div>
 
@@ -39,12 +46,6 @@ Mistral 7B). Good questions to try:
 
 > The free demo runs a lighter profile (Groq-hosted LLM, smaller verifier models) on a small CPU, so answers
 > take 20–60 s and can differ slightly from the evaluated configuration below.
-
-<!-- Screenshots: add docs/screenshots/answer.png and docs/screenshots/evidence.png after deploying, then
-     uncomment:
-![An answer with claim-level verification](docs/screenshots/answer.png)
-![The source viewer with the evidence region highlighted](docs/screenshots/evidence.png)
--->
 
 ## How it works
 
@@ -78,6 +79,45 @@ flowchart LR
 5. **Interface.** A FastAPI backend runs the pipeline as background jobs; a Streamlit UI shows the answer, a
    per-claim verification breakdown, and a source viewer that renders the cited page with the evidence region
    highlighted. An Evidence Explorer exposes every retrieval stage, NLI score and decision trace.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U(["User's browser"]) --> UI
+
+    subgraph APP["Streamlit Community Cloud (one Python process)"]
+        UI["Streamlit UI<br/>chat, source viewer,<br/>verification breakdown"] -- "HTTP on 127.0.0.1" --> API["FastAPI backend<br/>background jobs,<br/>health checks"]
+        API --> ING["Ingestion + chunking<br/>PyMuPDF / Docling, Tesseract OCR"]
+        API --> RET["Retrieval<br/>FAISS + BM25, RRF, reranker"]
+        API --> VER["Verification<br/>NLI, number checks,<br/>citations, conflicts"]
+        ING --> STORE[("Indexes + page images<br/>per-session private uploads")]
+        RET --> STORE
+    end
+
+    API -- "grounded prompt,<br/>JSON schema" --> LLM["LLM<br/>Groq (hosted demo)<br/>Ollama Qwen3 (local)"]
+    HF["Hugging Face models<br/>BGE embeddings, reranker,<br/>DeBERTa NLI"] -.-> RET
+    HF -.-> VER
+
+    subgraph GH["GitHub"]
+        CI["Actions: tests on every PR"]
+        LIB["Actions: prebuilt demo library"]
+        EVAL["Actions: live accuracy eval"]
+        PAGES["Pages: landing page"]
+    end
+    LIB -. "demo_library.tar.gz" .-> STORE
+```
+
+The UI never calls a model directly: it sends the question to the FastAPI backend, which runs retrieval,
+generation and verification as a background job and returns the answer with every claim's evidence and status.
+Locally the two halves run as separate processes (`uvicorn` and `streamlit run`); on the hosted demo
+`deploy/streamlit_app.py` starts the backend in a thread of the same process. The only external call at question
+time is the LLM; every check that decides whether an answer is shown runs locally without an LLM.
+
+**Tests and CI.** About 830 unit and integration tests cover parsing, chunking, retrieval, generation contracts,
+verification, the API and the UI. The [Tests workflow](.github/workflows/ci.yml) runs them on every pull request
+and push to `main`; tests that need large model downloads or a running Ollama server are marked and run on the full
+local stack instead. Run them with `pip install -e .[dev] && pytest -m "not requires_models and not requires_ollama"`.
 
 ## Results
 
