@@ -526,11 +526,9 @@ class TrustQAService:
             draw = ImageDraw.Draw(overlay)
             for x0, y0, x1, y1 in bboxes:
                 box = [(x0 - ox) * sx, (y0 - oy) * sy, (x1 - ox) * sx, (y1 - oy) * sy]
-                if lines:      # the quoted sentence is the highlight; the evidence region is only outlined
-                    draw.rectangle(box, outline=(220, 30, 30, 140), width=max(1, int(zoom / 1.5)))
-                else:
-                    draw.rectangle(box, fill=(255, 200, 0, 60), outline=(220, 30, 30, 255),
-                                   width=max(2, int(zoom)))
+                if lines:      # the quoted sentence is the highlight; the evidence region is not drawn
+                    continue
+                draw.rectangle(box, fill=(255, 210, 0, 70), outline=(230, 170, 0, 200), width=max(1, int(zoom / 1.5)))
             for x0, y0, x1, y1 in lines:
                 draw.rectangle([(x0 - ox) * sx - 1, (y0 - oy) * sy - 1, (x1 - ox) * sx + 1, (y1 - oy) * sy + 1],
                                fill=(255, 210, 0, 110))
