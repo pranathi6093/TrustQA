@@ -63,7 +63,7 @@ def file_stem(view: V.AnswerView) -> str:
 def to_markdown(view: V.AnswerView) -> str:
     x = answer_export(view)
     out = ["# TrustQA answer", "", f"**Question:** {x['question']}", "",
-           f"**Verdict:** {x['label']} (`{x['status'] or 'unknown'}`)", ""]
+           f"**Verdict:** {x['label']}", ""]
     if x["abstained"]:
         out += [f"> {x['note']}", "", "**Unverified draft** (not confirmed by the documents):", ""]
     else:
@@ -102,7 +102,6 @@ h2 { font-size: 12pt; margin: 14pt 0 4pt 0; color: #1F1D1A; }
 .ok { color: #177A4E; font-weight: bold; } .warn { color: #9A6700; font-weight: bold; }
 .bad { color: #B3263E; font-weight: bold; } .neutral { color: #5F6670; font-weight: bold; }
 .note { color: #9A6700; margin: 4pt 0; }
-.raw { font-family: monospace; font-size: 8.5pt; color: #6B665F; }
 li { margin: 0 0 6pt 0; }
 .quote { color: #3C3934; font-style: italic; margin: 2pt 0 0 0; }
 .foot { font-size: 8.5pt; color: #6B665F; margin-top: 16pt; }
@@ -114,8 +113,7 @@ def to_html(view: V.AnswerView) -> str:
     tone = V.status_tone(x["status"])
     h = [f'<h1>TrustQA answer</h1><p class="sub">Exported {x["date"]} · {escape(APP_URL)}</p>',
          f'<p class="label">Question</p><p class="q">{escape(x["question"])}</p>',
-         f'<p class="label">Verdict</p><p><span class="{tone}">{escape(x["label"])}</span> '
-         f'<span class="raw">{escape(x["status"] or "unknown")}</span></p>']
+         f'<p class="label">Verdict</p><p><span class="{tone}">{escape(x["label"])}</span></p>']
     if x["abstained"]:
         h.append(f'<p class="note">{escape(x["note"])}</p><p class="label">Unverified draft</p>')
     else:

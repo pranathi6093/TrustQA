@@ -14,7 +14,7 @@ def test_markdown_export_has_question_answer_verdict_and_quoted_sources():
     view = V.AnswerView(ask_result())
     md = X.to_markdown(view)
     assert "**Question:** What do the reports say?" in md
-    assert "Partially supported (`PARTIALLY_SUPPORTED`)" in md
+    assert "**Verdict:** Partially supported\n" in md and "PARTIALLY_SUPPORTED" not in md
     assert "North revenue was 1,234.5 USD m." in md
     assert "## Sources" in md and "page 1" in md
     assert "> The field survey recorded 42 stations in total." in md      # passage quoted when no span recorded
