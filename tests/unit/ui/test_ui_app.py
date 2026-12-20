@@ -129,10 +129,10 @@ def test_citation_navigation_and_source_viewer_with_and_without_bbox():
     cit_buttons = [b for b in at.button if b.key and b.key.startswith("tq_cit_")]
     assert len(cit_buttons) == 3
     table_btn = next(b for b in cit_buttons if "table_heavy.pdf" in b.label)
+    n = len(api.calls)
     table_btn.click().run()
     assert not at.exception, at.exception
-    img_calls = api.requests("GET", f"/documents/")
-    img = [r for r in img_calls if r.url.path.endswith("/image")][-1]
+    img = [r for r in api.calls[n:] if r.url.path.endswith("/image")][0]       # the source panel's page
     assert img.url.params.get_list("bbox") == ["72.00,100.00,540.00,300.00"]    # the recorded box only
     if img.url.params.get("quote"):                                                 # the supporting row/sentence
         assert any("Highlighted in yellow" in c.value for c in at.caption)
@@ -142,8 +142,9 @@ def test_citation_navigation_and_source_viewer_with_and_without_bbox():
     assert any("Citation validation" in m.value for m in at.markdown)
 
     survey_btn = next(b for b in at.button if b.key and b.key.startswith("tq_cit_") and "survey.pdf" in b.label)
+    n = len(api.calls)
     survey_btn.click().run()
-    img = [r for r in api.calls if r.url.path.endswith("/image")][-1]
+    img = [r for r in api.calls[n:] if r.url.path.endswith("/image")][0]
     assert img.url.params.get_list("bbox") == []                                    # no box guessed
     assert any(REGION_UNAVAILABLE in w.value for w in at.warning)
     assert any(SURVEY in c.value for c in at.code)                                 # the extracted passage
@@ -151,6 +152,10 @@ def test_citation_navigation_and_source_viewer_with_and_without_bbox():
 
 def test_evidence_explorer_shows_evidence_nli_numbers_citations_and_trace():
     at = _ask(MockAPI())
+    assert "Evidence" not in [t.label for t in at.tabs]                       # hidden from visitors by default
+    at.toggle(key="tq_show_explorer").set_value(True).run()                   # System status > show it
+    assert not at.exception, at.exception
+    assert "Evidence" in [t.label for t in at.tabs]
     frames = _frames(at)
     ev = next(df for df in frames if "rerank rank" in df.columns)
     assert len(ev) == 4 and {"dense rank", "bm25 rank", "rrf rank", "rerank score"} <= set(ev.columns)
@@ -179,7 +184,7 @@ def test_suggestion_cards_ask_and_new_question_clears_the_chat():
     assert "Claim-level verification" in _text(at)
     assert any(b.key == "tq_hist_0" for b in at.sidebar.button)        # the question is listed under Recent
     at.button(key="tq_new_btn").click().run()
-    assert "What would you like to know?" in _text(at) and "Claim-level verification" not in _text(at)
+    assert "Trust the answer." in _text(at) and "Claim-level verification" not in _text(at)
     at.button(key="tq_hist_0").click().run()                        # and can be shown again
     assert "Claim-level verification" in _text(at)
 
@@ -209,3 +214,15 @@ def test_any_document_opens_in_full_from_the_sidebar():
     at.button(key="tq_ask_reader_close").click().run()
     assert not [b for b in at.button if b.key == "tq_ask_reader_close"]
     assert any(b.key == "tq_lib_reader_next" for b in at.button)     # the Library tab reads papers too
+
+
+def test_not_covered_answer_hides_the_claim_counts():
+    res = ask_result()
+    fa = res["report"]["final_answer"]
+    fa.update(overall_status="INSUFFICIENT_EVIDENCE", abstained=True, claims=[], verifications=[], citations=[],
+              conflicts=[], answer_text=None, abstention_reason="no evidence")
+    res["report"]["claims"] = []
+    at = _ask(MockAPI(ask=res))
+    text = _text(at)
+    assert "Not in your documents" in text and "couldn't find this in your documents" in text
+    assert "Show the proof" not in text and "Claim-level verification" not in text and "0 of 0" not in text

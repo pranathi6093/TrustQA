@@ -5,6 +5,7 @@
 **Ask questions across your PDFs and get answers that are checked claim by claim against the source pages.**
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://trust-q-a.streamlit.app/)
+[![How it works](https://img.shields.io/badge/How_it_works-landing_page-FF7A50)](https://pranathi6093.github.io/TrustQA/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-790%2B-2EA44F)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)

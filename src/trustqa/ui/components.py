@@ -41,7 +41,7 @@ _md = block
 
 
 # --------------------------------------------------------------------------- header and theme
-def header(title: str, caption: str, status_html: str = "") -> None:
+def header(title: str, caption: str, status_html: str = "", link: Optional[tuple[str, str]] = None) -> None:
     """Slim top bar: logo + product name + one-line tagline on the left, the system-health chip and the
     sun/moon theme toggle on the right (normal columns, never fixed-positioned)."""
     with st.container(key="tq_header"):
@@ -50,7 +50,9 @@ def header(title: str, caption: str, status_html: str = "") -> None:
             _md(f'<div class="tq-topbar">{logo(30)}<span class="tq-topbar-name">{escape(title)}</span>'
                 f'<span class="tq-topbar-tag">{escape(caption)}</span></div>')
         with mid:
-            _md(f'<div class="tq-hstatus">{status_html}</div>')
+            how = (f'<a class="tq-howlink" href="{escape(link[0])}" target="_blank" rel="noopener">'
+                   f'{escape(link[1])}{icon("north_east")}</a>') if link else ""
+            _md(f'<div class="tq-hstatus">{how}{status_html}</div>')
         with right:
             theme_toggle()
 
@@ -163,6 +165,17 @@ def verdict_line(status: Optional[str], explanation: str = "") -> None:
     t = _tone(V.status_tone(status))
     _md(f'<div class="tq-verdict tq-{t}">{status_chip(status)}'
         + (f'<span class="tq-verdict-text">{escape(explanation)}</span>' if explanation else "") + "</div>")
+
+
+def verdict_pill(status: Optional[str], tone: Optional[str] = None, label: Optional[str] = None,
+                 meta: str = "", icon_name: Optional[str] = None) -> None:
+    """The answer's verdict as one small pill (friendly label; the raw enum stays in the DOM, visually hidden)
+    and an optional muted note beside it, such as "1 source"."""
+    t = _tone(tone or V.status_tone(status))
+    ico = icon(icon_name or {"ok": "check", "warn": "warning", "bad": "cancel", "neutral": "help"}[t])
+    _md(f'<div class="tq-verdict tq-{t}"><span class="tq-pill tq-{t}">{ico}{escape(label or V.status_label(status))}'
+        f' <span class="tq-raw">{escape(status or "unknown")}</span></span>'
+        + (f'<span class="tq-verdict-meta">{escape(meta)}</span>' if meta else "") + "</div>")
 
 
 def claim_header(status: Optional[str], text: str) -> None:

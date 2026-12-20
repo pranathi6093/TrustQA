@@ -19,18 +19,20 @@ THEMES = ("dark", "light")
 
 TOKENS: dict[str, dict[str, str]] = {
     "dark": {
-        "bg": "#0E0F11", "surface-1": "#16181B", "surface-2": "#1D2024", "surface-3": "#252930",
-        "border": "#2A2E33", "border-strong": "#3A3F46", "text": "#ECEDEE", "text-muted": "#9BA1A8",
-        "accent": "#E8624F", "accent-hover": "#F07A68", "accent-text": "#141414",
-        "ok": "#3FB27F", "warn": "#E0A33A", "bad": "#F2555D", "neutral": "#8B929A",
-        "tint": "14%", "shadow": "none", "shadow-pop": "0 4px 16px rgba(0,0,0,.45)",
+        "bg": "#09090B", "surface-1": "#131418", "surface-2": "#1A1B20", "surface-3": "#24252B",
+        "border": "#222329", "border-strong": "#30313A", "text": "#EDEDEF", "text-muted": "#9A9BA3",
+        "accent": "#FF7A50", "accent-hover": "#FF9068", "accent-text": "#170A04", "accent-2": "#FFAA5C",
+        "ok": "#3DD68C", "warn": "#F5C451", "bad": "#FF5A5F", "neutral": "#9A9BA3",
+        "tint": "11%", "shadow": "none", "shadow-pop": "0 20px 50px -20px rgba(0,0,0,.8)",
+        "sidebar": "#0E0F12",
     },
     "light": {
         "bg": "#FAF8F5", "surface-1": "#FFFFFF", "surface-2": "#F3F0EB", "surface-3": "#EAE6DF",
         "border": "#E4DFD7", "border-strong": "#CFC8BD", "text": "#1F1D1A", "text-muted": "#6B665F",
-        "accent": "#C8442F", "accent-hover": "#B33A27", "accent-text": "#FFFFFF",
+        "accent": "#C8442F", "accent-hover": "#B33A27", "accent-text": "#FFFFFF", "accent-2": "#E07A3A",
         "ok": "#177A4E", "warn": "#9A6700", "bad": "#B3263E", "neutral": "#5F6670",
         "tint": "10%", "shadow": "0 1px 2px rgba(31,29,26,.06)", "shadow-pop": "0 2px 8px rgba(31,29,26,.12)",
+        "sidebar": "#FFFFFF",
     },
 }
 
