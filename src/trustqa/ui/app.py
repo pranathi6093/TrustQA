@@ -42,7 +42,7 @@ PENDING = "tq_pending_question"  # a suggestion card's question, submitted on th
 STREAMED = "tq_streamed"       # answer ids already revealed with the typing effect
 LANDING_URL = "https://pranathi6093.github.io/TrustQA/"   # the "How it works" landing page (GitHub Pages, site/)
 PANEL_SOURCES = "tq_panel_sources"  # a plain answer's numbered sources, listed in the source panel
-EXPLORER = "tq_show_explorer"  # System status toggle: show the technical Library and Evidence tabs
+EXPLORER = "tq_show_explorer"  # Settings toggle: show the technical Library and Evidence tabs
 CHAT_UPLOAD = "tq_chat_upload"  # the PDF(s) attached in the chat box: {"job_id", "files", "question", "state", ...}
 PENDING_FILES = "tq_pending_files"  # files attached in the chat box, uploaded at the top of the next run
 ATTACH = "tq_attach"           # {ask job_id: [file dicts]}: questions asked together with an attached PDF
@@ -378,9 +378,8 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
         foot = st.container(key="tq_side_foot")          # pinned to the bottom of the sidebar by CSS
         foot.markdown(f'<div class="tq-block"><a class="tq-side-link" href="{LANDING_URL}" target="_blank" rel="noopener">'
                       f'{C.icon("auto_awesome")}How TrustQA works</a></div>', unsafe_allow_html=True)
-        healthy = "error" not in h and h.get("status") == "ok"
-        with foot.container(key="tq_health_ok" if healthy else "tq_health_warn"), \
-                st.expander("All systems running" if healthy else "System status", icon=":material/fiber_manual_record:"):
+        # health is shown once, in the header chip; this holds the details and the advanced options
+        with foot.container(key="tq_side_settings"), st.expander("Settings", icon=":material/tune:"):
             if "error" in h:
                 st.error(f"API unavailable: {h['error']}")
                 st.info("Start the backend in a second terminal: `.venv\\Scripts\\python.exe scripts\\run_api.py`, "
@@ -739,7 +738,7 @@ FAILURE_HINT = {
     "LLM_UNAVAILABLE": "The language model could not be reached (local: check that Ollama is running; hosted: "
                        "check the API key and rate limits), then ask again.",
     "LLM_TIMEOUT": "The local language model took too long: close other applications to free memory, then ask again.",
-    "MODEL_LOAD_ERROR": "A model could not be loaded: see System status in the sidebar (Check health).",
+    "MODEL_LOAD_ERROR": "A model could not be loaded: see Settings in the sidebar (Check health).",
     "LLM_OUTPUT_ERROR": "The language model returned an unusable answer: ask again, possibly rephrased.",
     "RESOURCE_LIMIT_EXCEEDED": "The question or its evidence exceeded a configured limit: try a shorter question.",
     "JOB_LOST": "The backend restarted or forgot this job: ask again.",
@@ -883,7 +882,7 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
             _user_bubble(_question_of(job))
             e = job.get("error") or {}
             st.error(f"The question failed at stage {job.get('stage')}: [{e.get('code')}] {e.get('message')}")
-            st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, System status) and ask again."))
+            st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, Settings) and ask again."))
         else:
             with st.container(key="tq_answer"):
                 _answer(view, docs)

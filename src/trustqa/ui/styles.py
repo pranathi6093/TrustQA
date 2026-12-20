@@ -595,10 +595,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .st-key-tq_side_foot .tq-side-link:hover { color: var(--tq-text) !important; }
 .st-key-tq_side_foot [data-testid="stExpander"] details { border: none !important; background: transparent !important; box-shadow: none !important; }
 .st-key-tq_side_foot [data-testid="stExpander"] summary { padding: 6px 10px !important; font-size: 0.9rem; color: var(--tq-text-muted) !important; }
-.st-key-tq_side_foot [data-testid="stExpander"] summary [data-testid="stIconMaterial"] { font-size: 0.7rem !important; }
-.st-key-tq_side_foot summary [data-testid="stExpanderIcon"] { font-size: 0.75rem !important; font-variation-settings: "FILL" 1; }
-[data-testid="stSidebar"] .st-key-tq_health_ok summary [data-testid="stExpanderIcon"] { color: var(--tq-ok) !important; }
-[data-testid="stSidebar"] .st-key-tq_health_warn summary [data-testid="stExpanderIcon"] { color: var(--tq-warn) !important; }
+.st-key-tq_side_foot summary [data-testid="stExpanderIcon"] { font-size: 1rem !important; color: var(--tq-text-muted) !important; }
 /* answer first: a small verdict tag and "Check sources" under the answer */
 .st-key-tq_vrow { margin-top: -10px; gap: 16px !important; }
 .st-key-tq_vrow .tq-block, .st-key-tq_vrow [data-testid="stMarkdownContainer"] p { margin: 0 !important; }
