@@ -54,6 +54,7 @@ from __future__ import annotations
 import functools
 import math
 import re
+import unicodedata
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Optional
@@ -282,11 +283,39 @@ def _unit_before(text: str, start: int) -> Optional[Unit]:
     return None
 
 
+CLOCK = Unit(raw="time of day", family="clock")
+_TIME = re.compile(r"(?<![\w.:])(?:(?P<h>[01]?\d|2[0-3])(?::(?P<m>[0-5]\d)|\.(?P<m2>[0-5]\d)(?=\s*[aApP]\.?[mM]\b))"
+                   r"(?:\s*(?P<ap>[aApP])\.?[mM]\.?(?![\w]))?"
+                   r"|(?P<h3>1[0-2]|0?[1-9])\s*(?P<ap3>[aApP])\.?[mM]\.?(?![\w]))(?![\w:])")
+
+
+def clock_times(text: str) -> list[Quantity]:
+    """Times of day ("8:00 AM", "9 pm", "21:30") as one quantity each, valued in minutes after midnight, so
+    "8 AM", "8:00 AM" and "08:00" compare equal and "8:00" is never read as the numbers 8 and 0."""
+    out: list[Quantity] = []
+    for m in _TIME.finditer(text):
+        h = int(m.group("h") or m.group("h3"))
+        mins = int(m.group("m") or m.group("m2") or 0)
+        ap = (m.group("ap") or m.group("ap3") or "").lower()
+        if ap:
+            if not 1 <= h <= 12:
+                continue
+            h = h % 12 + (12 if ap == "p" else 0)
+        raw = m.group(0).strip()
+        if raw.endswith(".") and raw[-3:-2] != ".":      # "9:00 PM." ends a sentence; "9 p.m." keeps its dot
+            raw = raw[:-1]
+        out.append(Quantity(raw, float(h * 60 + mins), CLOCK, m.start(), m.start() + len(m.group(0).rstrip()), 0,
+                            [f"'{raw}' is a time of day: {h:02d}:{mins:02d}"]))
+    return out
+
+
 def extract_quantities(text: str, locale: Optional[str] = "en") -> list[Quantity]:
     """Quantities in running text, in order; years without units are periods and are skipped."""
-    out: list[Quantity] = []
-    taken: list[tuple[int, int]] = []
+    out: list[Quantity] = clock_times(text)
+    taken: list[tuple[int, int]] = [(q.start, q.end) for q in out]
     for m in _DIGITS.finditer(text):
+        if any(s <= m.start() < e for s, e in taken):
+            continue                                   # part of a time of day
         raw = m.group(0)
         p = parse_number(raw, locale)
         notes: list[str] = []
@@ -354,8 +383,16 @@ were which with than then there these those also into per over under between bot
 before during more most less least very total sum combined value values""".split())
 
 
+def _fold(text: str) -> str:
+    """Lower case without accents ("Café" -> "cafe"), so accented and plain spellings are the same word."""
+    t = (text or "").lower()
+    if t.isascii():
+        return t
+    return "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+
+
 def content_words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z][a-z\-]{2,}", (text or "").lower())
+    return {w for w in re.findall(r"[a-z][a-z\-]{2,}", _fold(text))
             if w not in STOP and w not in SCALES and w not in CURRENCY_WORDS and w not in MEASURES
             and w not in _SMALL and w not in _TENS and w not in _BIG}
 
@@ -498,10 +535,10 @@ def bound(claim_text: str, op: Operand) -> bool:
             return False
         col_words = content_words(op.col_label or "")
         return not col_words or bool(col_words & content_words(claim_text))
-    cw = content_words(claim_text)
+    cw = {_stem(w) for w in content_words(claim_text)}       # "opens" binds to "open", "Sundays" to "Sunday"
     if not cw:
         return False
-    return len(cw & content_words(op.context)) / len(cw) >= 0.5
+    return len(cw & {_stem(w) for w in content_words(op.context)}) / len(cw) >= 0.5
 
 
 # --------------------------------------------------------------------------- same quantity (Known issues 64/65)
