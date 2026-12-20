@@ -238,6 +238,8 @@ class DocumentSummary(_Model):
     document_warning_count: int
     index_state: IndexState
     stale_reasons: list[str] = Field(default_factory=list)
+    private: bool = Field(default=False, description="a private upload of the requesting visitor "
+                                                     "(api.private_uploads); they can delete it")
 
 
 class DocumentList(_Model):
