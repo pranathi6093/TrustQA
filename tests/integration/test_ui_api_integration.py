@@ -52,11 +52,11 @@ def test_ui_against_the_real_api(tmp_path):
     assert list(docs["index"]) == ["indexed"]
 
     at.chat_input(key="tq_question").set_value("Who reviewed the methodology?").run()
-    _until(at, lambda a: any("Claim-level verification" in m.value for m in a.markdown))
+    _until(at, lambda a: any(b.key == "tq_check_sources" for b in a.button))
     assert any("VERIFIED" in m.value for m in at.markdown)
-    cit = next(b for b in at.button if b.key and b.key.startswith("tq_cit_"))
-    assert "digital.pdf" in cit.label and "invalid" not in cit.label
-    cit.click().run()
+    at.button(key="tq_check_sources").click().run()                   # one click opens the cited page
+    assert any("Claim-level verification" in m.value for m in at.markdown)
+    assert any("digital.pdf" in m.value for m in at.markdown)
     assert not at.exception, at.exception
     assert at.image                                                   # rendered by the API with PyMuPDF
     assert not any("Page image unavailable" in e.value for e in at.error)
