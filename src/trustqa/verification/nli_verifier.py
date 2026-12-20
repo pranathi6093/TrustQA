@@ -74,19 +74,24 @@ class HFNLIModel(_HFModel):
         super().__init__(*args, **kwargs)
         self._labels: Optional[dict[int, NLILabel]] = None
         self._max_len: Optional[int] = None
-        self.quantize: Optional[str] = None
+        self.half_embeddings = False
 
     def _construct(self):
         from transformers import AutoModelForSequenceClassification
 
+        import torch
+
+        # on a CPU, load straight into float32 (some checkpoints are stored in float16, which is many times slower
+        # on a CPU); converting after loading held both copies in memory at once
+        extra = {"dtype": torch.float32} if self.device == "cpu" else {}
         m = _load_local_first(AutoModelForSequenceClassification.from_pretrained, self.model_id, self.allow_download,
-                              self._what, revision=self._revision_cfg, cache_dir=self.cache_dir)
+                              self._what, revision=self._revision_cfg, cache_dir=self.cache_dir, **extra)
         self._labels = label_map_from_config(m.config.id2label)
         if self.device == "cpu" and getattr(m, "dtype", None) is not None and str(m.dtype) != "torch.float32":
-            m = m.float()      # some checkpoints are stored in float16, which is many times slower on a CPU
+            m = m.float()
         m.to(self.device)
-        if self.quantize == "int8" and self.device == "cpu":
-            m = quantize_int8(m, self.model_id)
+        if self.half_embeddings and self.device == "cpu":
+            half_input_embeddings(m)
         return m
 
     @property
@@ -151,18 +156,23 @@ class HFNLIModel(_HFModel):
         return out
 
 
-def quantize_int8(m, model_id: str):
-    """Dynamic int8 quantization of the Linear layers (weights stored in 8 bits, activations stay float). Falls back
-    to the float model when this torch build has no quantization support."""
+def half_input_embeddings(m) -> None:
+    """Store the token embedding table in float16; looked-up rows are returned as float32, so everything after
+    the lookup computes exactly as before (only the stored table values are rounded to float16)."""
     import torch
 
-    try:
-        q = torch.ao.quantization.quantize_dynamic(m, {torch.nn.Linear}, dtype=torch.qint8)
-    except Exception as e:  # noqa: BLE001 - a missing quantization engine must never break verification
-        log.warning("int8 quantization of %s unavailable (%s); using float32", model_id, e)
-        return m
-    log.info("quantized %s to int8 (Linear layers)", model_id)
-    return q
+    emb = m.get_input_embeddings()
+    if not isinstance(emb, torch.nn.Embedding) or emb.weight.dtype != torch.float32:
+        return
+
+    class _HalfEmbedding(torch.nn.Embedding):
+        def forward(self, ids):
+            return super().forward(ids).float()
+
+    new = _HalfEmbedding(emb.num_embeddings, emb.embedding_dim, padding_idx=emb.padding_idx, device="meta")
+    new.weight = torch.nn.Parameter(emb.weight.detach().half(), requires_grad=False)
+    m.set_input_embeddings(new)
+    log.info("NLI token embeddings stored in float16 (%d x %d)", emb.num_embeddings, emb.embedding_dim)
 
 
 _NLI: dict[tuple, HFNLIModel] = {}
@@ -172,11 +182,11 @@ def get_nli_model(cfg: TrustQAConfig, pool: ModelPool = MODEL_POOL) -> HFNLIMode
     spec = cfg.models.nli
     pool.capacity = cfg.limits.max_loaded_models
     key = (spec.model_id, spec.revision, cfg.models.device, _cache_dir(cfg), spec.batch_size, cfg.models.allow_download,
-           spec.quantize)
+           spec.half_embeddings)
     if key not in _NLI:
         _NLI[key] = HFNLIModel(spec.model_id, spec.revision, resolve_device(cfg.models.device), _cache_dir(cfg),
                                cfg.models.allow_download, spec.batch_size, pool)
-        _NLI[key].quantize = spec.quantize
+        _NLI[key].half_embeddings = spec.half_embeddings
     return _NLI[key]
 
 
