@@ -24,6 +24,7 @@ import streamlit as st
 
 from trustqa.api.display import REGION_UNAVAILABLE, SCORE_NOTE, TRACE_NOTE
 from trustqa.ui import components as C
+from trustqa.ui import export as X
 from trustqa.ui import views as V
 from trustqa.ui.client import APIError, TrustQAClient
 from trustqa.ui.styles import inject_css
@@ -1043,7 +1044,7 @@ def _answer(view: V.AnswerView, docs: Optional[dict] = None) -> None:
             chips = "".join(f'<span class="tq-cite">{n}</span>' for n in valid)
             _reveal(fa.get("answer_id") or fa["question"], f'<div class="tq-answer">{escape(text)}{chips}</div>',
                     text.split())
-            _verdict_row(status, numbered, number_of)
+            _verdict_row(status, numbered, number_of, view)
         if not plain:
             # the verdict comes first, so a partially supported answer is never read as fully supported
             if disagree:
@@ -1070,6 +1071,9 @@ def _answer(view: V.AnswerView, docs: Optional[dict] = None) -> None:
                 if abstained:
                     C.block('<div class="tq-label">Pages the draft cited</div>')
                 _source_buttons(view, numbered)
+                if text:
+                    with st.container(horizontal=True, key="tq_export_row"):
+                        _export_menu(view)
 
     warnings = fa.get("warnings") or []
     for w in warnings:
@@ -1095,7 +1099,20 @@ def _source_buttons(view: V.AnswerView, numbered: list[tuple[int, dict]]) -> Non
                       args=(cit["evidence_id"], cit.get("page_num"), cit["citation_id"]))
 
 
-def _verdict_row(status: Optional[str], numbered: list[tuple[int, dict]], number_of: dict) -> None:
+def _export_menu(view: V.AnswerView) -> None:
+    """A quiet "Export" menu: the question, answer, verdict and every cited page with its quote, as Markdown or
+    PDF (the PDF is built only when clicked)."""
+    with st.popover("Export", type="tertiary", icon=":material/download:"):
+        st.download_button("Markdown (.md)", X.to_markdown(view), file_name=X.export_name(view, "md"),
+                           mime="text/markdown", key="tq_export_md", type="tertiary",
+                           icon=":material/description:", on_click="ignore")
+        st.download_button("PDF (.pdf)", lambda: X.to_pdf(view), file_name=X.export_name(view, "pdf"),
+                           mime="application/pdf", key="tq_export_pdf", type="tertiary",
+                           icon=":material/picture_as_pdf:", on_click="ignore")
+
+
+def _verdict_row(status: Optional[str], numbered: list[tuple[int, dict]], number_of: dict,
+                 view: Optional[V.AnswerView] = None) -> None:
     """Under a plain answer: a small verdict tag and "Check sources" (opens the first source's highlighted page
     in the side panel; "Hide sources" closes it again)."""
     tone = V.status_tone(status)
@@ -1116,6 +1133,8 @@ def _verdict_row(status: Optional[str], numbered: list[tuple[int, dict]], number
                 st.button(f"Check sources · {len(numbered)}", key="tq_check_sources", type="tertiary",
                           icon=":material/chevron_right:", help="Open the page, with the sentence highlighted",
                           on_click=_select, args=(first["evidence_id"], first.get("page_num"), first["citation_id"]))
+        if view is not None:
+            _export_menu(view)
 
 
 def _panel_proof(view: V.AnswerView) -> None:
