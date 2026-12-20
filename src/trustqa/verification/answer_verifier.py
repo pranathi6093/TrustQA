@@ -338,6 +338,22 @@ class AnswerVerifier:
                                   score_method=self.scorer.method, thresholds=thresholds, nli=nli_info,
                                   timings_s=timings)
 
+    def _quote(self, c: ClaimRecord, ev: Optional[EvidenceRecord], outcomes) -> Optional[str]:
+        """The passage of ``ev`` the source viewer should show for claim ``c``: the sentence window with the
+        highest entailment when one entails the claim, else the window that shares the most words and numbers
+        with the claim."""
+        if ev is None:
+            return None
+        thr = self.vcfg.entailment_threshold
+        wins = [o for o in outcomes if o.job.strategy == "window" and o.job.evidence_ids == [ev.evidence_id]
+                and o.p(NLILabel.ENTAILMENT) >= thr]
+        if wins:
+            # the shortest window that entails: just the sentence(s) the answer comes from
+            return min(wins, key=lambda o: (len(o.job.premise), -o.p(NLILabel.ENTAILMENT))).job.premise
+        text = dehyphenate(ev.content.text_representation, c.text)
+        best = premise_windows(text, c.text, 1)
+        return best[0] if best else None
+
     @staticmethod
     def _number_contradiction(outcomes, eid: str, raw: str) -> Optional[float]:
         """Highest P(contradiction) among the non-truncated single/window premises of ``eid`` that contain the
@@ -529,15 +545,16 @@ class AnswerVerifier:
 
         decisions = {}
         for eid in c.cited_evidence_ids:
+            q = self._quote(c, by_id.get(eid), outcomes)
             if eid in supporting and semantic_status is ClaimStatus.SUPPORTED:
-                decisions[eid] = SupportDecision(True, supporting[eid])
+                decisions[eid] = SupportDecision(True, supporting[eid], q)
             elif eid in contradicting:
-                decisions[eid] = SupportDecision(False, f"contradicts the claim: {contradicting[eid]}")
+                decisions[eid] = SupportDecision(False, f"contradicts the claim: {contradicting[eid]}", q)
             elif eid in supporting:
-                decisions[eid] = SupportDecision(True, supporting[eid])
+                decisions[eid] = SupportDecision(True, supporting[eid], q)
             else:
                 decisions[eid] = SupportDecision(False, "does not support the claim (no entailment above the "
-                                                        "uncalibrated threshold and no numerical proof)")
+                                                        "uncalibrated threshold and no numerical proof)", q)
         cits, cit_warn = validator.validate(c, by_id, decisions, stale)
         cw += cit_warn
         checks = [ch for ch in num.checks if status is not ClaimStatus.SUPPORTED or ch.matches is not False]

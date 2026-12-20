@@ -29,6 +29,7 @@ from trustqa.ids import make_citation_id
 from trustqa.ingestion.warnings import make_warning
 from trustqa.io.jsonl import read_jsonl
 from trustqa.schemas.consistency import bbox_within_page
+from trustqa.textmatch import locate
 from trustqa.schemas.schema import (
     CitationRecord,
     CitationValidation,
@@ -107,9 +108,25 @@ class SupportDecision:
 
     supports: bool
     reason: str
+    quote: Optional[str] = None     # the passage of the evidence that supports (or best matches) the claim
 
 
 CITATION_TO_UNKNOWN_EVIDENCE = "CITATION_TO_UNKNOWN_EVIDENCE"
+
+
+def _focus(ev: EvidenceRecord, quote: Optional[str]):
+    """(quote as it appears in the evidence, provenance pieces that hold it). The citation then points at the page
+    and region of the supporting sentence, not at the first page of a chunk that spans two pages."""
+    if not quote:
+        return None, []
+    text = ev.content.text_representation
+    span = locate(text, quote)
+    if span is None:
+        return None, []
+    s, e = span
+    pieces = [p for p in ev.provenance
+              if p.char_start is not None and p.char_end is not None and p.char_start < e and s < p.char_end]
+    return text[s:e], pieces
 
 
 class CitationValidator:
@@ -137,7 +154,9 @@ class CitationValidator:
                 continue
             reasons: list[str] = []
             doc_id = ev.document.doc_id
-            page_num = ev.page_nums[0]
+            dec = support.get(eid)
+            quote, focus = _focus(ev, dec.quote if dec is not None else None)
+            page_num = focus[0].page_num if focus else ev.page_nums[0]
             info = self.pages(doc_id) if self.pages else None
             if self.known is not None:
                 doc_ok = doc_id in self.known
@@ -159,7 +178,6 @@ class CitationValidator:
             is_stale = eid in stale
             if is_stale:
                 reasons.append(f"evidence is stale: {stale[eid]}")
-            dec = support.get(eid)
             supports = dec.supports if dec is not None else None
             if supports is not True:
                 reasons.append(dec.reason if dec is not None else "support was not assessed")
@@ -168,7 +186,9 @@ class CitationValidator:
                                    page_matches_evidence=page_match, region_contains_evidence=region,
                                    supports_claim=supports, is_stale=is_stale, is_valid=valid,
                                    failure_reasons=[] if valid else reasons)
-            bbox = next((p.bbox for p in ev.provenance if p.page_num == page_num and p.bbox is not None), None)
+            bbox = next((p.bbox for p in (focus or ev.provenance) if p.page_num == page_num and p.bbox is not None),
+                        None)
             out.append(CitationRecord(citation_id=make_citation_id(claim.claim_id, i), claim_id=claim.claim_id,
-                                      evidence_id=eid, doc_id=doc_id, page_num=page_num, bbox=bbox, validation=v))
+                                      evidence_id=eid, doc_id=doc_id, page_num=page_num, bbox=bbox,
+                                      quoted_span=quote, validation=v))
         return out, warnings
