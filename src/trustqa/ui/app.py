@@ -32,6 +32,7 @@ ACTIVE = "tq_active_jobs"      # {job_id: kind} of queued/running jobs
 STATUS = "tq_job_status"       # {job_id: last JobStatus JSON}
 RESULTS = "tq_results"         # {kind: last finished JobStatus JSON}
 VIEWER = "tq_viewer"           # {"evidence_id", "page", "citation_id"}
+READER = "tq_reader"           # {"doc_id"}: a whole document open in the chat side panel
 FULL_RUN = "tq_full_run"
 HISTORY = "tq_history"         # finished question jobs of this session, oldest first
 QUESTIONS = "tq_questions"     # {job_id: question text} of submitted questions
@@ -63,6 +64,7 @@ def _init_state() -> None:
     st.session_state.setdefault(HISTORY, [])
     st.session_state.setdefault(STREAMED, set())
     st.session_state.setdefault(VIEWER, None)
+    st.session_state.setdefault(READER, None)
 
 
 def _new_chat() -> None:
@@ -101,8 +103,26 @@ def _track(job: dict) -> None:
     st.session_state[STATUS][job["job_id"]] = job
 
 
-def _select(evidence_id: str, page: Optional[int] = None, citation_id: Optional[str] = None) -> None:
-    st.session_state[VIEWER] = {"evidence_id": evidence_id, "page": page, "citation_id": citation_id}
+def _select(evidence_id: str, page: Optional[int] = None, citation_id: Optional[str] = None,
+            quote: Optional[str] = None) -> None:
+    st.session_state[VIEWER] = {"evidence_id": evidence_id, "page": page, "citation_id": citation_id,
+                                "quote": quote}
+    st.session_state[READER] = None
+
+
+def _open_doc(doc_id: str, page: int = 1) -> None:
+    """Open a whole document in the chat side panel (replaces any open source)."""
+    st.session_state[READER] = {"doc_id": doc_id}
+    st.session_state["tq_ask_reader_page"] = page
+    st.session_state[VIEWER] = None
+
+
+def _close_reader() -> None:
+    st.session_state[READER] = None
+
+
+def _turn_page(page_key: str, delta: int, total: int) -> None:
+    st.session_state[page_key] = min(max(1, int(st.session_state.get(page_key) or 1) + delta), total)
 
 
 def _close_viewer() -> None:
@@ -221,11 +241,14 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
                           disabled=hist[i].get("job_id") == current)
         ds = (docs or {}).get("documents") or []
         C.block(f'<div class="tq-side-label">Library · {len(ds)} document{"" if len(ds) == 1 else "s"}</div>'
-                + "".join(f'<div class="tq-side-doc" title="{escape(d["filename"])}">'
-                          f'<span class="tq-dot tq-{"ok" if d["index_state"] == "indexed" else "warn"}"></span>'
-                          f'<span>{escape(V.doc_title(d))}</span></div>' for d in ds)
                 + ('<div class="tq-muted tq-side-hint">No documents yet.</div>' if not ds else ""))
-        st.caption("Add or manage PDFs in the **Library** tab.")
+        for d in ds:
+            ready = d["index_state"] == "indexed"
+            st.button(V.doc_title(d), key=f"tq_sdoc_{d['doc_id']}", type="tertiary", width="stretch",
+                      icon=":material/description:" if ready else ":material/hourglass_top:",
+                      help=V.doc_summary(d).rstrip(".") + ". Click to read it." if ready else "Still being processed.",
+                      on_click=_open_doc, args=(d["doc_id"],))
+        st.caption("Click a paper to read it. Add or manage PDFs in the **Library** tab.")
         if "tq_health" not in st.session_state:
             _refresh_health(client)
         h = st.session_state["tq_health"]
@@ -345,6 +368,7 @@ def _documents_tab(client: TrustQAClient, docs: Optional[dict], docs_error: Opti
              "status": V.status_label(d["status"]), "index": d["index_state"],
              "warnings": d["document_warning_count"]} for d in ds]
     st.dataframe(rows, hide_index=True, key="tq_docs_table", column_config=DOCS_TABLE_CONFIG, width="stretch")
+    _library_reader(client, ds)
     with st.expander("Index and diagnostics", icon=":material/tune:"):
         c = st.columns(4)
         c[0].metric("Documents", len(ds))
@@ -362,6 +386,21 @@ def _documents_tab(client: TrustQAClient, docs: Optional[dict], docs_error: Opti
         doc_id = st.selectbox("Document", ids, format_func=lambda i: names[i], key="tq_doc_select")
         if doc_id:
             _document_detail(client, doc_id)
+
+
+def _reset_lib_page() -> None:
+    st.session_state["tq_lib_reader_page"] = 1
+
+
+def _library_reader(client: TrustQAClient, ds: list) -> None:
+    """Read any document in the library in full, with a one-line summary of what it covers."""
+    with st.expander("Read a paper", icon=":material/menu_book:", expanded=False):
+        ids = [d["doc_id"] for d in ds]
+        byid = {d["doc_id"]: d for d in ds}
+        doc_id = st.selectbox("Paper", ids, format_func=lambda i: V.doc_title(byid[i]), key="tq_lib_reader_doc",
+                              on_change=_reset_lib_page)
+        if doc_id in byid:
+            _reader(client, byid[doc_id], "lib")
 
 
 def _index_tools(client: TrustQAClient, docs: dict) -> None:
@@ -607,6 +646,20 @@ def _examples() -> None:
                                      args=(text,), width="stretch")
 
 
+def _papers(docs: Optional[dict]) -> None:
+    """The papers a visitor can ask about, each with a one-line summary; a click opens it to read."""
+    ds = [d for d in (docs or {}).get("documents") or [] if d.get("index_state") == "indexed"]
+    if not ds:
+        return
+    with st.container(key="tq_papers"):
+        C.block('<div class="tq-side-label tq-papers-label">Papers in the library · click one to read it</div>')
+        cols = st.columns(2)
+        for n, d in enumerate(ds):
+            cols[n % 2].button(f"**{V.doc_title(d)}**  \n{V.doc_summary(d)}", key=f"tq_paper_{d['doc_id']}",
+                               on_click=_open_doc, args=(d["doc_id"],), width="stretch",
+                               icon=":material/menu_book:")
+
+
 def _chat_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
     """Conversation (left) and source panel (right). The split is always rendered so opening or closing
     the panel never moves the conversation in the element tree."""
@@ -630,6 +683,7 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
         if not job and not active:
             _welcome()
             _examples()
+            _papers(docs)
             if (docs is not None and not st.session_state.get("tq_loading")
                     and not any(d["index_state"] == "indexed" for d in docs["documents"])):
                 st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
@@ -700,10 +754,17 @@ def _answer(view: V.AnswerView) -> None:
     with st.container(key="tq_answer_card"):
         C.block(f'<div class="tq-avatar tq-avatar-abs">{C.logo(22)}</div>')
         # the verdict comes first, so a partially supported answer is never read as fully supported
-        C.verdict_line(status, explanation[:1].upper() + explanation[1:])
         abstained = bool(fa.get("abstained"))
+        disagree = V.conflict_summary(view) if abstained else None
+        if disagree:
+            C.block(f'<div class="tq-verdict tq-warn">{C.status_chip(status, tone="warn", label="Sources disagree")}'
+                    '<span class="tq-verdict-text">TrustQA found more than one value for this.</span></div>')
+        else:
+            C.verdict_line(status, explanation[:1].upper() + explanation[1:])
         text = fa.get("answer_text") or ""
-        if abstained:
+        if disagree:
+            _disagreement(disagree)
+        elif abstained:
             # an abstained answer is never presented as an answer: the model's draft is shown only as unverified
             st.warning(V.abstention_message(fa.get("abstention_reason"), bool(claims)))
             if text and claims:
@@ -722,7 +783,7 @@ def _answer(view: V.AnswerView) -> None:
             for cit in view.claim_citations(c["claim_id"]):
                 numbered.append((len(numbered) + 1, cit))
         number_of = {cit["citation_id"]: n for n, cit in numbered}
-        if numbered:
+        if numbered and not disagree:
             C.block('<div class="tq-label">' + ("Pages the draft cited" if abstained else "Sources") + '</div>')
             with st.container(horizontal=True, gap="small", key="tq_sources"):
                 for n, cit in numbered:
@@ -740,9 +801,13 @@ def _answer(view: V.AnswerView) -> None:
                     == "SUPPORTED")
     with st.expander(f"How this answer was checked · {supported} of {len(claims)} claims supported",
                      icon=":material/fact_check:"):
+        if fa.get("abstention_reason"):
+            st.caption(f"Why TrustQA abstained (technical): {fa['abstention_reason']}")
+        if disagree and text:
+            st.caption(f"The model's unverified draft: {text}")
         st.markdown("**Claim-level verification**")
         if not claims:
-            st.info("The generator produced no claims.")
+            st.info("Nothing in the retrieved passages answers this question, so no claim was written.")
         for i, c in enumerate(claims):
             cid = c["claim_id"]
             sv = V.claim_status_view(view.claim_reports.get(cid), view.verifications.get(cid))
@@ -767,7 +832,8 @@ def _answer(view: V.AnswerView) -> None:
 
     if fa.get("conflicts"):
         with st.container(key="tq_ask_conflicts"):
-            _conflicts(view, "ask")
+            with st.expander("Technical details: conflicts between sources", icon=":material/compare_arrows:"):
+                _conflicts(view, "ask")
 
     warnings = fa.get("warnings") or []
     ocr_rows = V.ocr_quality_rows(list(view.evidence.values()))
@@ -805,10 +871,24 @@ def _short_label(view: V.AnswerView, evidence_id: str) -> str:
     return label[len(alias) + 3:] if alias and label.startswith(alias + " · ") else label
 
 
+def _disagreement(d: dict) -> None:
+    """Calm summary of conflicting values: one sentence, one amber note, each value once with a View button."""
+    C.block(f'<div class="tq-answer">{escape(d["sentence"])}</div>'
+            f'<div class="tq-note-amber">TrustQA shows {"both values" if len(d["rows"]) == 2 else "every value"} '
+            'instead of picking one. Open each page to see which one applies.</div>')
+    for i, r in enumerate(d["rows"]):
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key=f"tq_disagree_{i}"):
+            v = r["value"]
+            shown = (f'<span class="tq-conflict-value">{escape(v)}</span>' if len(v) <= 32
+                     else f'<span class="tq-conflict-text">“{escape(v if len(v) <= 140 else v[:138] + "…")}”</span>')
+            C.block(f'<div class="tq-conflict-row">{shown}<span class="tq-conflict-where">{escape(r["title"])}, '
+                    f'page {r["page"]}</span></div>')
+            st.button("View", key=f"tq_disagree_view_{i}", type="secondary", icon=":material/visibility:",
+                      on_click=_select, args=(r["evidence_id"], r["page"], None, r.get("quote")))
+
+
 def _conflicts(view: V.AnswerView, key: str) -> None:
-    if key == "ask":
-        C.block('<div class="tq-label">Sources disagree</div>')
-    else:
+    if key != "ask":
         st.markdown("#### Contradictions and conflicts")
     conflicts = view.fa.get("conflicts", [])
     if not conflicts:
@@ -821,7 +901,7 @@ def _conflicts(view: V.AnswerView, key: str) -> None:
             with st.expander(f"Sources of the resolved conflict about {cv['attribute']}"):
                 st.dataframe(rows, hide_index=True, key=f"tq_{key}_conflict_{cv['conflict_id']}")
         else:
-            st.error(f"Unresolved conflict about {cv['attribute']}: the sources disagree and no detectable "
+            st.warning(f"Unresolved conflict about {cv['attribute']}: the sources disagree and no detectable "
                      "difference (period, unit, definition, scope, population, version) explains it.")
             st.dataframe(rows, hide_index=True, key=f"tq_{key}_conflict_{cv['conflict_id']}")
         cols = st.columns(max(1, len(cv["sources"])))
@@ -842,11 +922,47 @@ def _split(key: str):
 
 def _source_panel(client: TrustQAClient, view: Optional[V.AnswerView], key: str,
                   docs: Optional[dict] = None) -> None:
+    reader = st.session_state.get(READER) if key == "ask" else None
+    doc = next((d for d in (docs or {}).get("documents") or [] if reader and d["doc_id"] == reader["doc_id"]), None)
+    if doc is not None:
+        _reader(client, doc, key, closable=True)
+        return
     sel = st.session_state.get(VIEWER)
     if view is None or not sel or sel["evidence_id"] not in view.evidence:
         C.block('<span class="tq-panel-closed"></span>')          # CSS: hide this column, full width
         return
     _viewer(client, view, key, docs)
+
+
+def _reader(client: TrustQAClient, doc: dict, key: str, closable: bool = False) -> None:
+    """A whole document, one page at a time: title, one-line summary, page N of total, prev/next."""
+    total = max(1, int(doc.get("page_count") or 1))
+    page_key = f"tq_{key}_reader_page"
+    if not isinstance(st.session_state.get(page_key), int) or not 1 <= st.session_state[page_key] <= total:
+        st.session_state[page_key] = 1
+    page = st.session_state[page_key]
+    with st.container(border=True, key=f"tq_source_reader_{key}"):
+        with st.container(horizontal=True, vertical_alignment="center", gap="small",
+                          key=f"tq_source_head_reader_{key}"):
+            C.block(f'<div class="tq-src-title">{escape(V.doc_title(doc))}</div>'
+                    f'<div class="tq-src-sub">Page {page} of {total} · {escape(doc["filename"])}</div>')
+            st.button("", key=f"tq_{key}_reader_prev", type="tertiary", icon=":material/chevron_left:",
+                      help="Previous page", disabled=page <= 1, on_click=_turn_page, args=(page_key, -1, total))
+            st.button("", key=f"tq_{key}_reader_next", type="tertiary", icon=":material/chevron_right:",
+                      help="Next page", disabled=page >= total, on_click=_turn_page, args=(page_key, 1, total))
+            if closable:
+                st.button("", key=f"tq_{key}_reader_close", type="tertiary", icon=":material/close:",
+                          help="Close the paper", on_click=_close_reader)
+        C.block(f'<div class="tq-reader-summary">{escape(V.doc_summary(doc))}</div>')
+        if total > 1:
+            st.selectbox("Go to page", list(range(1, total + 1)), key=page_key)
+        if doc.get("index_state") != "indexed":
+            st.caption("This document is still being processed, so questions can't use it yet.")
+        try:
+            st.image(client.page_image(doc["doc_id"], page), caption=f"{doc['filename']}, page {page}",
+                     width="stretch")
+        except APIError as e:
+            _err("Page image unavailable", e)
 
 
 def _step_page(page_key: str, pages: list, current: int, delta: int) -> None:
@@ -888,17 +1004,21 @@ def _viewer(client: TrustQAClient, view: V.AnswerView, key: str, docs: Optional[
                           on_click=_step_page, args=(page_key, t["pages"], current, 1))
             st.button("", key="tq_viewer_close" if key == "ask" else f"tq_viewer_close_{key}", type="tertiary",
                       icon=":material/close:", help="Close the source panel", on_click=_close_viewer)
-        _viewer_body(client, view, key, ev, t, cit)
+        _viewer_body(client, view, key, ev, t, cit, sel.get("quote"))
 
 
 def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str, ev: dict, t: dict,
-                 cit: Optional[dict]) -> None:
+                 cit: Optional[dict], value_quote: Optional[str] = None) -> None:
     if len(t["pages"]) > 1:
         page = st.selectbox("Page of this evidence", t["pages"], index=t["pages"].index(t["page"]),
                             key=f"tq_{key}_viewer_page")
         t = V.viewer_target(ev, page)
     quote = cit.get("quoted_span") if cit is not None and cit.get("page_num") == t["page"] else None
-    if quote:
+    if quote is None and cit is None and value_quote:
+        quote = value_quote
+        C.block(f'<div class="tq-label">Where this value is written</div><div class="tq-quote">{escape(quote)}</div>')
+        st.caption("Highlighted in yellow on the page; the outline is the whole retrieved passage.")
+    elif quote:
         ok = (cit.get("validation") or {}).get("supports_claim")
         C.block(f'<div class="tq-label">{"Supporting passage" if ok else "Closest passage to the claim"}</div>'
                 f'<div class="tq-quote">{escape(quote)}</div>')

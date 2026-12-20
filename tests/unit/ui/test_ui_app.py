@@ -9,7 +9,7 @@ import sys
 
 from streamlit.testing.v1 import AppTest
 
-from ui_builders import DETAIL, DOCUMENTS, HEALTH, SURVEY, MockAPI, _job, ask_result, mock_api_client
+from ui_builders import DETAIL, DOC_ID, DOCUMENTS, HEALTH, SURVEY, MockAPI, _job, ask_result, mock_api_client
 from trustqa.api.display import REGION_UNAVAILABLE, TRACE_NOTE
 from trustqa.api.models import AskResult, DocumentDetail, DocumentList, HealthResponse, JobStatus
 
@@ -73,7 +73,8 @@ def test_health_sidebar_and_document_manager():
     assert "Library" in text and "System status" in text and "Index and diagnostics" in text
     docs = _frames(at)[0]
     assert list(docs["file"]) == ["table_heavy.pdf"] and list(docs["index"]) == ["indexed"]
-    assert "table heavy" in side                                    # the sidebar library lists the document
+    sdoc = at.button(key=f"tq_sdoc_{DOC_ID}")                       # the sidebar library lists the document
+    assert sdoc.label == "table heavy"
     # extraction warnings and OCR-quality warnings of the selected document
     assert any("LOW_OCR_CONFIDENCE (page 1" in w.value for w in at.warning)
     pages = next(df for df in _frames(at) if "raw OCR score" in df.columns and "rotation" in df.columns)
@@ -113,7 +114,7 @@ def test_answer_status_claims_and_honest_scores():
     assert differ and "SUPPORTED" in differ[0] and "INSUFFICIENT_EVIDENCE" in differ[0] and "abstention" in differ[0]
     assert any("Quality action(s): score_reduction, qualification" in i.value for i in at.info)
     # conflict with both sources
-    assert any("Unresolved conflict" in e.value for e in at.error)
+    assert any("Unresolved conflict" in e.value for e in at.warning)
     conflict = next(df for df in _frames(at) if "value (verbatim)" in df.columns)
     assert len(conflict) == 2 and {"report_a.pdf", "press.pdf"} == set(conflict["document"])
     # OCR quality of the evidence: the low-OCR survey sentence
@@ -195,3 +196,17 @@ def test_ui_never_imports_model_code():
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
     assert out.returncode == 0, out.stderr
     assert out.stdout.strip() == "[]"
+
+
+def test_any_document_opens_in_full_from_the_sidebar_and_the_welcome_screen():
+    api = MockAPI()
+    at = _start(api)
+    assert at.button(key=f"tq_paper_{DOC_ID}")                      # welcome screen lists the papers
+    at.button(key=f"tq_sdoc_{DOC_ID}").click().run()
+    assert not at.exception, at.exception
+    text = _text(at)
+    assert "Page 1 of 1 · table_heavy.pdf" in text and "Your upload · 1 page" in text
+    assert any(r.url.path == f"/documents/{DOC_ID}/pages/1/image" for r in api.calls)
+    at.button(key="tq_ask_reader_close").click().run()
+    assert not [b for b in at.button if b.key == "tq_ask_reader_close"]
+    assert any(b.key == "tq_lib_reader_next" for b in at.button)     # the Library tab reads papers too

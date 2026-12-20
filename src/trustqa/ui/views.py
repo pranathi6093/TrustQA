@@ -11,6 +11,8 @@ Display honesty rules applied here:
 
 from __future__ import annotations
 
+import re
+
 import json
 from typing import Any, Optional
 
@@ -26,16 +28,86 @@ STATUS_TEXT = {
 
 
 def abstention_message(reason: Optional[str], has_claims: bool) -> str:
-    """Plain-language abstention notice. With claims, the model wrote a draft that the checks could not confirm;
-    without, the model itself found nothing in the documents."""
+    """Plain-language abstention notice (the technical reason is shown in the checking details, not here). With
+    claims, the model wrote a draft that the checks could not confirm; without, nothing in the documents answers."""
     if has_claims and "unresolved conflict" in (reason or ""):
-        head = ("The sources disagree on this, so TrustQA doesn't pick a side: see the conflicting values below. "
-                "The draft is unverified.")
-    elif has_claims:
-        head = "The documents don't confirm this answer, so TrustQA abstains. The draft below is unverified."
-    else:
-        head = "The documents don't contain an answer to this question, so TrustQA abstains."
-    return head + (f" Reason: {reason}" if reason else "")
+        return "Your documents give different answers to this, so TrustQA shows both instead of picking one."
+    if has_claims:
+        return ("Your documents don't confirm this answer, so TrustQA won't state it as fact. The draft below is "
+                "unverified.")
+    return "This isn't covered in your documents. TrustQA only answers from the PDFs in your library."
+
+
+def value_page(evidence: dict, value: Optional[str]) -> Optional[int]:
+    """The page of ``evidence`` where ``value`` is written (first page when it can't be placed)."""
+    from trustqa.textmatch import locate
+
+    prov = evidence.get("provenance") or []
+    text = (evidence.get("content") or {}).get("text_representation") or ""
+    if value:
+        i = text.find(value)
+        span = (i, i + len(value)) if i >= 0 else locate(text, value, min_chars=1)
+        if span:
+            for p in prov:
+                if p.get("char_start") is not None and p.get("char_end") is not None \
+                        and p["char_start"] <= span[0] < p["char_end"]:
+                    return p["page_num"]
+    return prov[0]["page_num"] if prov else None
+
+
+def value_sentence(evidence: dict, value: Optional[str]) -> Optional[str]:
+    """The sentence (or table row) of ``evidence`` that contains ``value``, to highlight on the page."""
+    text = (evidence.get("content") or {}).get("text_representation") or ""
+    if not value:
+        return None
+    i = text.find(value)
+    if i < 0:
+        return value if len(value) >= 12 else None
+    starts = [m.end() for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z(\[])|\n", text[:i])]
+    start = starts[-1] if starts else 0
+    m = re.search(r"(?<=[.!?])\s+(?=[A-Z(\[])|\n", text[i + len(value):])
+    end = i + len(value) + m.start() if m else len(text)
+    return text[start:end].strip() or None
+
+
+def conflict_summary(view: "AnswerView") -> Optional[dict]:
+    """One calm summary of the answer's UNRESOLVED conflicts: each distinct value once, with where it is written.
+    None when there is no unresolved conflict."""
+    rows: list[dict] = []
+    seen: set[tuple] = set()
+    for cf in view.fa.get("conflicts") or []:
+        if cf.get("is_resolved"):
+            continue
+        vals = cf.get("values") or []
+        for i, eid in enumerate(cf.get("evidence_ids") or []):
+            e = view.evidence.get(eid)
+            raw = vals[i] if i < len(vals) else None
+            value = (raw or "").replace(" [other source]", "").replace(" [contradicting]", "").strip()
+            if e is None or not value:
+                continue
+            page = value_page(e, value)
+            key = (value, e["document"]["doc_id"], page)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({"value": value, "title": doc_title(e["document"]), "filename": e["document"]["filename"],
+                         "page": page, "evidence_id": eid, "quote": value_sentence(e, value)})
+    if len({r["value"] for r in rows}) < 2:
+        return None
+    docs = {r["filename"] for r in rows}
+    one = len(docs) == 1
+    short = all(len(r["value"]) <= 32 for r in rows)
+    if short:                                # numbers or short phrases: name them in the sentence
+        where = ", ".join(f"{r['value']} (page {r['page']}" + ("" if one else f" of {r['title']}") + ")"
+                          for r in rows)
+        lead = f"{rows[0]['title']} reports different values: " if one else "Your documents report different values: "
+    else:                                    # whole sentences: point to where, the rows quote them
+        places = list(dict.fromkeys((r["title"], r["page"]) for r in rows))
+        names = [f"page {p}" if one else f"{t} (page {p})" for t, p in places]
+        where = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+        lead = (f"{rows[0]['title']} says different things about this on " if one
+                else "Your documents say different things about this: ")
+    return {"rows": rows, "sentence": lead + where + ".", "one_document": one}
 
 
 # Friendly labels shown NEXT TO the raw enum (the raw value always stays visible).
@@ -64,6 +136,28 @@ def status_label(status: Optional[str]) -> str:
 # Friendly titles for the hosted demo's papers (trustqa.cloud.DEMO_PAPERS); other files get a tidied name.
 KNOWN_TITLES = {"attention_2017.pdf": "Attention Is All You Need", "bert_2018.pdf": "BERT",
                 "gemma_2024.pdf": "Gemma", "llama2_2023.pdf": "Llama 2", "mistral_7b_2023.pdf": "Mistral 7B"}
+
+
+# One line on what each hosted demo paper covers, so visitors know what they can ask about.
+KNOWN_SUMMARIES = {
+    "attention_2017.pdf": "The Transformer (2017): self-attention instead of recurrence, encoder-decoder layout, "
+                          "WMT 2014 translation results.",
+    "bert_2018.pdf": "BERT (2018): bidirectional pre-training with masked language modelling and next sentence "
+                     "prediction; GLUE and SQuAD results.",
+    "gemma_2024.pdf": "Gemma (2024): Google DeepMind's open 2B and 7B models, their architecture, training data and "
+                      "benchmark results.",
+    "llama2_2023.pdf": "Llama 2 (2023): Meta's open 7B-70B models, pretraining on 2 trillion tokens, chat "
+                       "fine-tuning, RLHF and safety.",
+    "mistral_7b_2023.pdf": "Mistral 7B (2023): grouped-query and sliding window attention; compared with Llama 2 "
+                           "on reasoning, maths and code.",
+}
+
+
+def doc_summary(doc: dict) -> str:
+    name = doc.get("filename") or ""
+    pages = doc.get("page_count")
+    return KNOWN_SUMMARIES.get(name) or (f"Your upload · {pages} page{'s' if pages != 1 else ''}" if pages
+                                         else "Your upload")
 
 
 def doc_title(doc: dict) -> str:
