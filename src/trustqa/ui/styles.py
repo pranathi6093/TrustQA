@@ -502,6 +502,72 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [data-testid="stSidebar"] .st-key-tq_new_btn button { background: color-mix(in srgb, var(--tq-text) 4%, transparent) !important;
   border: 1px solid var(--tq-border) !important; }
 @media (max-width: 720px) { .tq-welcome-title { font-size: 1.9rem; } .st-key-tq_answer_card .tq-answer { font-size: 1.12rem; } }
+/* ---------- upload in the chat (2026-12-20) ---------- */
+/* the chat box: a pill with the paperclip on the left and a round send button on the right */
+[data-testid="stChatInput"] { border-radius: 26px !important; padding: 6px 6px 6px 6px !important; background: var(--tq-surface-1) !important;
+  border: 1px solid var(--tq-border-strong) !important; box-shadow: 0 24px 60px -24px rgba(0,0,0,.9) !important;
+  transition: border-color 160ms, box-shadow 160ms; }
+[data-testid="stChatInput"]:focus-within { border-color: color-mix(in srgb, var(--tq-accent) 55%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tq-accent) 10%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--tq-accent) 35%, transparent) !important; }
+[data-testid="stChatInput"] textarea { font-size: 1rem !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+[data-testid="stChatInputSubmitButton"] { width: 40px !important; height: 40px !important; min-width: 40px; border-radius: 999px !important; }
+[data-testid="stChatInputSubmitButton"]:disabled { background: color-mix(in srgb, var(--tq-text) 8%, transparent) !important; box-shadow: none !important; opacity: .7; }
+[data-testid="stChatInputSubmitButton"]:disabled svg { color: var(--tq-text-muted) !important; }
+[data-testid="stChatInputFileUploadButton"] { width: 40px !important; height: 40px !important; border-radius: 999px !important;
+  background: color-mix(in srgb, var(--tq-text) 5%, transparent) !important; color: var(--tq-text-muted) !important; }
+[data-testid="stChatInputFileUploadButton"] .stTooltipHoverTarget, [data-testid="stChatInputFileUploadButton"] button {
+  width: 40px !important; height: 40px !important; display: flex !important; align-items: center; justify-content: center;
+  padding: 0 !important; margin: 0 !important; border-radius: 999px !important; color: inherit !important; background: transparent !important; }
+[data-testid="stChatInputFileUploadButton"] button svg { display: none !important; }
+[data-testid="stChatInputFileUploadButton"] button::before { content: "attach_file"; font-family: "Material Symbols Rounded";
+  font-size: 21px; line-height: 1; transform: rotate(45deg); font-feature-settings: "liga"; -webkit-font-feature-settings: "liga"; }
+[data-testid="stChatInputFileUploadButton"]:hover { color: var(--tq-text) !important; background: color-mix(in srgb, var(--tq-text) 9%, transparent) !important; }
+[data-testid="stChatUploadedFiles"], [data-testid="stChatInput"] [data-testid*="UploadedFile"] { padding: 4px 4px 2px !important; }
+[data-testid="stChatInput"] [data-testid="stChatUploadedFile"] { border-radius: 14px !important; background: var(--tq-surface-2) !important;
+  border: 1px solid var(--tq-border-strong) !important; }
+[data-testid="stBottomBlockContainer"]::after { content: "Attach a PDF with the paperclip, or ask about the sample papers. Every answer is checked against the page.";
+  display: block; text-align: center; font-size: 0.72rem; color: var(--tq-text-muted); opacity: .75; margin-top: 8px; }
+/* "Upload your own PDF" card (same look as the example cards; a click opens the paperclip's file picker) */
+.tq-upload-card { display: flex; gap: 12px; align-items: flex-start; min-height: 4.6rem; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+  border: 1px dashed color-mix(in srgb, var(--tq-accent) 55%, transparent); background: color-mix(in srgb, var(--tq-accent) 6%, var(--tq-surface-1));
+  transition: border-color 160ms, transform 160ms, background-color 160ms; margin-bottom: 0.5rem; }
+.tq-upload-card:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--tq-accent) 10%, var(--tq-surface-1)); }
+.tq-upload-card .tq-ico { color: var(--tq-accent); font-size: 1.15rem; margin-top: 1px; }
+.tq-upload-card b { display: block; font-size: 0.875rem; font-weight: 600; color: var(--tq-text); }
+.tq-upload-card div span { font-size: 0.8125rem; color: var(--tq-text-muted); line-height: 1.45; }
+/* the visitor's turn: attached files above the question */
+.tq-qbubble-row { flex-direction: column; align-items: flex-end; gap: 8px; }
+.tq-fchip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 14px; background: var(--tq-surface-2); max-width: 80%; }
+.tq-fchip-ico { width: 34px; height: 34px; border-radius: 9px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--tq-accent), var(--tq-accent-2)); color: var(--tq-accent-text); font: 800 10px Inter, sans-serif; }
+.tq-fchip b { display: block; font-size: 0.8125rem; font-weight: 550; color: var(--tq-text); overflow-wrap: anywhere; }
+.tq-fchip small { display: block; font-size: 0.72rem; color: var(--tq-text-muted); }
+/* processing card */
+.tq-proc { flex: 1; border-radius: 16px; background: var(--tq-surface-1); border: 1px solid var(--tq-border); padding: 16px 18px; animation: tq-rise 260ms ease-out; }
+.tq-proc-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.95rem; color: var(--tq-text); }
+.tq-proc-bad .tq-proc-title .tq-ico { color: var(--tq-bad); }
+.tq-proc-bar { height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--tq-text) 7%, transparent); margin: 12px 0 12px; overflow: hidden; position: relative; }
+.tq-proc-bar b { position: absolute; top: 0; bottom: 0; width: 38%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--tq-accent), var(--tq-accent-2)); box-shadow: 0 0 12px color-mix(in srgb, var(--tq-accent) 60%, transparent);
+  animation: tq-indeterminate 1.4s ease-in-out infinite; }
+@keyframes tq-indeterminate { from { left: -38%; } to { left: 100%; } }
+.tq-proc .tq-think-row { padding: 3px 0; font-size: 0.875rem; }
+.tq-proc .tq-think-row.todo .tq-think-mark { color: var(--tq-text-muted); }
+.tq-proc-note { margin-top: 10px; font-size: 0.8rem; color: var(--tq-text-muted); line-height: 1.5; }
+.tq-proc-ok { padding: 14px 18px; }
+.tq-added { display: flex; align-items: center; gap: 7px; font-size: 0.8125rem; color: var(--tq-ok); margin: 0 0 10px; }
+.tq-proc-ok .tq-added { font-size: 0.92rem; margin: 0; }
+/* sidebar: your PDFs (delete via a small popover) and the "New" tag */
+[class*="st-key-tq_mine_"] { flex-wrap: nowrap !important; }
+[class*="st-key-tq_mine_"] > div:first-child { flex: 1 1 auto; min-width: 0; }
+[class*="st-key-tq_del_pop_"] button { min-height: 1.9rem !important; padding: 0 6px !important; border: none !important;
+  background: transparent !important; color: var(--tq-text-muted) !important; opacity: .55; }
+[class*="st-key-tq_del_pop_"] button:hover { opacity: 1; color: var(--tq-bad) !important; }
+[class*="st-key-tq_del_pop_"] button [data-testid="stIconMaterial"] { color: inherit !important; font-size: 1rem; }
+[class*="st-key-tq_del_pop_"] button svg[class*="Chevron"], [class*="st-key-tq_del_pop_"] button > div > div:last-child:empty { display: none; }
+[class*="st-key-tq_newdoc_"] button p::after { content: "New"; margin-left: 8px; font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+  color: var(--tq-accent-text); background: linear-gradient(135deg, var(--tq-accent), var(--tq-accent-2)); vertical-align: 1px; }
+[class*="st-key-tq_newdoc_"] [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
 
