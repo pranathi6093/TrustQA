@@ -617,16 +617,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .st-key-tq_check_sources button [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; font-size: 1rem; }
 .st-key-tq_check_sources button:hover p { text-decoration: underline; }
 .tq-think-note { margin: 6px 0 0 26px; font-size: 0.8rem; color: var(--tq-text-muted); }
-/* smooth transitions: no grey "stale" flash while the server redraws; the current screen fades out the moment a
-   question is sent (class set in the browser, see SCROLL_TOP_JS); new elements fade in as they arrive */
-[data-stale="true"] { opacity: 1 !important; transition: none !important; }
-.tq-welcome, .st-key-tq_examples, .st-key-tq_answer_card, .st-key-tq_proof, .tq-qbubble-row, .tq-nc {
-  transition: opacity 220ms ease, transform 220ms ease; }
-.tq-leaving .tq-welcome, .tq-leaving .st-key-tq_examples, .tq-leaving .st-key-tq_answer_card, .tq-leaving .st-key-tq_proof,
-.tq-leaving .tq-qbubble-row, .tq-leaving .tq-nc, .tq-leaving [class*="st-key-tq_split_"] [data-testid="stColumn"]:nth-child(2) {
-  opacity: 0 !important; transform: translateY(-6px); pointer-events: none; }
-@keyframes tq-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-[data-testid="stMainBlockContainer"] [data-testid="stElementContainer"]:has(.tq-think) { animation: tq-in 300ms ease-out both; }
+/* on send, the home screen is hidden at once (class set in the browser, see SCROLL_TOP_JS) */
+.tq-sent .tq-welcome, .tq-sent .st-key-tq_examples { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
 

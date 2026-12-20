@@ -803,24 +803,16 @@ SCROLL_TOP_JS = """<script>(function () {
     var input = document.querySelector('[data-testid="stChatInput"] input[type="file"]');
     if (input) input.click();
   }, true);
-  // Smooth hand-over from one screen to the next: the moment the visitor sends a question (Enter, the send
-  // button or an example card) the current screen fades out in the browser, without waiting for the server.
-  // The class comes off only once the old screen is really gone (every faded piece has left the page) or the
-  // new turn's steps are on screen, so an unrelated redraw (the header, the health chip) never brings the old
-  // screen back for a moment. A 2.5 s fallback makes sure nothing stays hidden.
-  var OLD = ".tq-welcome, .st-key-tq_examples, .tq-qbubble, .tq-answer, .tq-nc";
+  // On send (Enter, the send button or an example card) the home screen is hidden at once, in the browser, and
+  // stays hidden until the conversation is on screen, even if the server draws the home screen once more first.
   var leave = function () {
     var root = document.documentElement;
-    if (root.classList.contains("tq-leaving")) return;
-    var old = Array.prototype.slice.call(document.querySelectorAll(OLD));
-    var thinkBefore = document.querySelector(".tq-think");
-    root.classList.add("tq-leaving");
+    if (!document.querySelector(".tq-welcome") || root.classList.contains("tq-sent")) return;
+    root.classList.add("tq-sent");
     var t0 = Date.now();
     var iv = setInterval(function () {
-      var gone = old.every(function (n) { return !n.isConnected; });
-      var think = document.querySelector(".tq-think");
-      if (gone || (think && think !== thinkBefore) || Date.now() - t0 > 2500) {
-        root.classList.remove("tq-leaving"); clearInterval(iv);
+      if (document.querySelector(".tq-qbubble, .tq-think") || Date.now() - t0 > 8000) {
+        root.classList.remove("tq-sent"); clearInterval(iv);
       }
     }, 40);
   };
