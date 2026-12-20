@@ -86,12 +86,13 @@ def test_q31_verbatim_source_sentence_is_never_contradicted():
         assert v[c.claim_id].status is not ClaimStatus.CONTRADICTED, v[c.claim_id].decision_trace
         assert failed_checks(v[c.claim_id]) == []                        # never compared with '1.0' and failed
         assert not any(ch.claimed_value == 300000 and ch.computed_value == 1.0 for ch in v[c.claim_id].numerical_checks)
-    # '1.0' is still matched with its own sentence; '300,000' (left uninterpreted by the parser as
-    # locale-ambiguous) is not proven, so it is unbound (INSUFFICIENT_EVIDENCE for it), never a mismatch
+    # '1.0' is still matched with its own sentence; '300,000' is read in the text's English format and matched
+    # with "trained for 300,000 steps", never a mismatch
     for c in (c1, c2):
         trace = " ".join(v[c.claim_id].decision_trace)
         assert "'1.0': matched" in trace
-        assert "'300,000': unbound" in trace and "'300,000': mismatch" not in trace
+        assert "'300,000': mismatch" not in trace
+    assert "'300,000': matched" in " ".join(v[c1.claim_id].decision_trace)
 
 
 def test_q31_numbers_are_compared_with_the_same_quantity_only():
