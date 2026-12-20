@@ -27,6 +27,13 @@ def _start(api: MockAPI) -> AppTest:
     return at.run()
 
 
+def _advanced(at: AppTest) -> AppTest:
+    """Turn on the advanced Library and Evidence tabs (System status in the sidebar)."""
+    at.toggle(key="tq_show_explorer").set_value(True).run()
+    assert not at.exception, at.exception
+    return at
+
+
 def _text(at: AppTest) -> str:
     parts = []
     for kind in ("markdown", "caption", "info", "warning", "error", "success", "code", "metric", "title",
@@ -64,7 +71,7 @@ def test_mocked_api_fixtures_match_the_real_response_models():
 
 
 def test_health_sidebar_and_document_manager():
-    at = _start(MockAPI())
+    at = _advanced(_start(MockAPI()))
     assert not at.exception, at.exception
     side = "\n".join(str(m.value) for m in at.sidebar.markdown)
     assert "degraded" in side and "Index: current" in side and "nli: weights NOT cached" in side
@@ -83,7 +90,7 @@ def test_health_sidebar_and_document_manager():
 
 def test_multiple_pdf_upload_and_processing_status():
     api = MockAPI()
-    at = _start(api)
+    at = _advanced(_start(api))
     up = at.file_uploader(key="tq_uploader")
     assert up.accept_multiple_files and up.allowed_type == [".pdf"]
     up.set_value([("a.pdf", b"%PDF-1.7 a", "application/pdf"), ("b.pdf", b"%PDF-1.7 b", "application/pdf")])
@@ -213,6 +220,7 @@ def test_any_document_opens_in_full_from_the_sidebar():
     assert any(r.url.path == f"/documents/{DOC_ID}/pages/1/image" for r in api.calls)
     at.button(key="tq_ask_reader_close").click().run()
     assert not [b for b in at.button if b.key == "tq_ask_reader_close"]
+    _advanced(at)
     assert any(b.key == "tq_lib_reader_next" for b in at.button)     # the Library tab reads papers too
 
 
@@ -226,3 +234,47 @@ def test_not_covered_answer_hides_the_claim_counts():
     text = _text(at)
     assert "Not in your documents" in text and "couldn't find this in your documents" in text
     assert "Show the proof" not in text and "Claim-level verification" not in text and "0 of 0" not in text
+
+
+def test_a_pdf_attached_in_the_chat_is_processed_then_the_question_is_answered():
+    api = MockAPI()
+    at = _start(api)
+    assert "Evidence" not in [t.label for t in at.tabs] and "Library" not in [t.label for t in at.tabs]
+    # what the chat box's on_submit stores for a PDF + question (AppTest cannot attach files to st.chat_input)
+    at.session_state["tq_pending_files"] = {"files": [("a.pdf", b"%PDF-1.7 a")], "question": "What is in it?"}
+    at.run()
+    assert not at.exception, at.exception
+    assert len(api.requests("POST", "/documents/upload")) == 1 and len(api.requests("POST", "/documents/process")) == 1
+    assert "Reading your PDF" in _text(at) and "a.pdf" in _text(at)
+    at.run()                                                     # processing done -> the question is asked
+    assert len(api.requests("POST", "/ask_trustqa")) == 1
+    at.run()
+    at.run()
+    assert not at.exception, at.exception
+    text = _text(at)
+    assert "added a.pdf to your PDFs" in text and "Claim-level verification" in text
+
+
+def test_a_pdf_attached_without_a_question_is_just_added():
+    api = MockAPI()
+    at = _start(api)
+    at.session_state["tq_pending_files"] = {"files": [("a.pdf", b"%PDF-1.7 a")], "question": ""}
+    at.run()
+    at.run()
+    at.run()
+    assert not at.exception, at.exception
+    assert "Added a.pdf to your PDFs" in _text(at) and not api.requests("POST", "/ask_trustqa")
+
+
+def test_a_visitor_deletes_their_own_pdf_from_the_sidebar(monkeypatch):
+    import copy
+    import ui_builders
+
+    docs = copy.deepcopy(ui_builders.DOCUMENTS)
+    docs["documents"][0]["private"] = True
+    monkeypatch.setattr(ui_builders, "DOCUMENTS", docs)
+    api = MockAPI()
+    at = _start(api)
+    at.button(key=f"tq_del_{DOC_ID}").click().run()
+    assert not at.exception, at.exception
+    assert [r.url.path for r in api.requests("DELETE", "/documents/")] == [f"/documents/{DOC_ID}"]

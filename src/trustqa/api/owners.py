@@ -92,6 +92,22 @@ class OwnerStore:
         with self._lock:
             return sorted(d for d, owners in self._docs.items() if all(now - t > max_age_s for t in owners.values()))
 
+    def is_owner(self, doc_id: str, owner: Optional[str]) -> bool:
+        with self._lock:
+            return owner is not None and owner in self._docs.get(doc_id, {})
+
+    def release(self, doc_id: str, owner: str) -> bool:
+        """Remove ``owner``'s access to ``doc_id``. True when nobody else has it (the document can be removed)."""
+        with self._lock:
+            owners = self._docs.get(doc_id)
+            if not owners or owner not in owners:
+                return False
+            del owners[owner]
+            if owners:
+                self._save()
+                return False
+            return True
+
     def drop(self, doc_ids: Iterable[str]) -> None:
         with self._lock:
             for d in doc_ids:

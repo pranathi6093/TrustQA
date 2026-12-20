@@ -178,7 +178,7 @@ def _ink_box(png: bytes, red=True):
     img = Image.open(io.BytesIO(png)).convert("RGB")
     px = img.load()
     pts = [(x, y) for y in range(img.height) for x in range(img.width)
-           if (px[x, y][0] > 180 and px[x, y][1] < 80 and px[x, y][2] < 80)] if red else []
+           if (px[x, y][0] > 200 and 140 < px[x, y][1] < 210 and px[x, y][2] < 90)] if red else []   # amber outline
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return (min(xs), min(ys), max(xs), max(ys)) if pts else None, img.size
 
