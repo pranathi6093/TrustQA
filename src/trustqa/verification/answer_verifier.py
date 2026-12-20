@@ -123,9 +123,9 @@ def narrow_quote(window: str, claim: str) -> str:
 
 
 def _units(text: str) -> list[str]:
-    """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
+    """Sentences of a chunk; blank lines (headings, captions) and Markdown table rows always end a unit."""
     out: list[str] = []
-    for block in re.split(r"\n\s*\n", text or ""):
+    for block in re.split(r"\n\s*\n|\n(?=\|)", text or ""):          # table rows are units of their own
         block = " ".join(block.split())
         out += [block[s:e].strip() for s, e in (sentence_spans(block) or [(0, len(block))]) if block[s:e].strip()]
     return out
