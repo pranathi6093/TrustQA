@@ -93,8 +93,10 @@ class TrustQAClient:
         return self._json("GET", "/jobs")
 
     def page_image(self, doc_id: str, page_num: int, bboxes: Sequence[Sequence[float]] = (),
-                   dpi: Optional[int] = None) -> bytes:
+                   dpi: Optional[int] = None, quote: Optional[str] = None) -> bytes:
         params: list[tuple[str, str]] = [("bbox", ",".join(f"{v:.2f}" for v in b)) for b in bboxes]
         if dpi:
             params.append(("dpi", str(dpi)))
+        if quote:
+            params.append(("quote", quote[:2000]))
         return self._request("GET", f"/documents/{doc_id}/pages/{page_num}/image", params=params).content

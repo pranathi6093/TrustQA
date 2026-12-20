@@ -163,7 +163,7 @@ def main() -> int:
     print("documents:", docs)
     assert docs.get("roberta_2019.pdf") == "indexed", docs
 
-    failures = []
+    failures, viewer_fail = [], []
     for question, claims, expected in CASES:
         q = question.split(" (")[0] if question.endswith(")") else question
         llm.current = claims
@@ -196,6 +196,18 @@ def main() -> int:
                     print(f"     evidence {eid[-6:]}: ...{body[max(0, m.start() - 160):m.end() + 120]!r}")
         for cit in fa["citations"]:
             val = cit.get("validation") or {}
+            if val.get("supports_claim"):
+                # the source viewer must open on the supporting sentence's page and find it there
+                ev = evid[cit["evidence_id"]]
+                r = httpx.get(f"{base}/documents/{cit['doc_id']}/pages/{cit['page_num']}/image",
+                              params={"quote": cit.get("quoted_span") or ""},
+                              headers={"X-TrustQA-Owner": "ci-visitor"}, timeout=60)
+                lines = int(r.headers.get("X-TrustQA-quote-lines", "0"))
+                pages = sorted({p["page_num"] for p in ev["provenance"]})
+                print(f"     viewer: page {cit['page_num']} of {pages}, {lines} highlighted line(s) :: "
+                      f"{(cit.get('quoted_span') or '')[:150]!r}")
+                if lines == 0:
+                    viewer_fail.append(question)
             print(f"     cite {cit['evidence_id'][-6:]} valid={val.get('is_valid')} "
                   f"{(val.get('failure_reasons') or [''])[0][:120]}")
         statuses = [v["status"] for v in fa["verifications"]]
@@ -211,6 +223,8 @@ def main() -> int:
             failures.append(question)
     print("\nnli:", json.dumps(rep.get("nli"), default=str))
     print(f"\n{len(CASES) - len(failures)}/{len(CASES)} passed", failures)
+    print("supporting sentence not found on the cited page:", viewer_fail or "none")
+    failures += viewer_fail
     return 1 if failures and args.strict else 0
 
 

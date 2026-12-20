@@ -276,6 +276,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [class*="st-key-tq_cit_ok_"] [data-testid="stIconMaterial"] { color: var(--tq-ok); }
 [class*="st-key-tq_cit_bad_"] [data-testid="stIconMaterial"] { color: var(--tq-text-muted); }
 [class*="st-key-tq_cit_bad_"] button p { color: var(--tq-text-muted) !important; }
+.tq-quote { border-left: 3px solid #f5c400; background: rgba(245,196,0,0.08); padding: 8px 12px; border-radius: 6px;
+  font-size: 0.9rem; line-height: 1.5; color: var(--tq-text); margin: 2px 0 6px; }
 .st-key-tq_answer_card .tq-draft { color: var(--tq-text-muted); border-left: 2px dashed var(--tq-border);
   padding-left: 12px; font-size: 0.975rem; }
 .st-key-tq_split_ask [data-testid="stExpander"] details { border-radius: 12px !important; }

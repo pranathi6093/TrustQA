@@ -133,7 +133,10 @@ def test_citation_navigation_and_source_viewer_with_and_without_bbox():
     img_calls = api.requests("GET", f"/documents/")
     img = [r for r in img_calls if r.url.path.endswith("/image")][-1]
     assert img.url.params.get_list("bbox") == ["72.00,100.00,540.00,300.00"]    # the recorded box only
-    assert any("Highlighted: the region(s) recorded" in c.value for c in at.caption)
+    if img.url.params.get("quote"):                                                 # the supporting row/sentence
+        assert any("Highlighted in yellow" in c.value for c in at.caption)
+    else:
+        assert any("Highlighted: the region(s) recorded" in c.value for c in at.caption)
     assert at.image                                                                 # page image shown
     assert any("Citation validation" in m.value for m in at.markdown)
 
