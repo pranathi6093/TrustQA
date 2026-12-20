@@ -28,7 +28,7 @@ def _start(api: MockAPI) -> AppTest:
 
 
 def _advanced(at: AppTest) -> AppTest:
-    """Turn on the advanced Library and Evidence tabs (System status in the sidebar)."""
+    """Turn on the advanced Library and Evidence tabs (Settings in the sidebar)."""
     at.toggle(key="tq_show_explorer").set_value(True).run()
     assert not at.exception, at.exception
     return at
@@ -85,7 +85,7 @@ def test_health_sidebar_and_document_manager():
     assert "degraded" in side and "Index: current" in side and "nli: weights NOT cached" in side
     assert "RAM available: 3.1 GB (LLM needs 3.89 GB)" in side
     text = _text(at)
-    assert "Library" in text and "System status" in text and "Index and diagnostics" in text
+    assert "Library" in text and "Settings" in text and "Index and diagnostics" in text
     docs = _frames(at)[0]
     assert list(docs["file"]) == ["table_heavy.pdf"] and list(docs["index"]) == ["indexed"]
     sdoc = at.button(key=f"tq_sdoc_{DOC_ID}")                       # the sidebar library lists the document
@@ -176,7 +176,7 @@ def test_citation_navigation_and_source_viewer_with_and_without_bbox():
 def test_evidence_explorer_shows_evidence_nli_numbers_citations_and_trace():
     at = _ask(MockAPI())
     assert "Evidence" not in [t.label for t in at.tabs]                       # hidden from visitors by default
-    at.toggle(key="tq_show_explorer").set_value(True).run()                   # System status > show it
+    at.toggle(key="tq_show_explorer").set_value(True).run()                   # Settings > show it
     assert not at.exception, at.exception
     assert "Evidence" in [t.label for t in at.tabs]
     frames = _frames(at)
