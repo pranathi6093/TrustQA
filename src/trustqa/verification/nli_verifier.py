@@ -74,6 +74,7 @@ class HFNLIModel(_HFModel):
         super().__init__(*args, **kwargs)
         self._labels: Optional[dict[int, NLILabel]] = None
         self._max_len: Optional[int] = None
+        self.quantize: Optional[str] = None
 
     def _construct(self):
         from transformers import AutoModelForSequenceClassification
@@ -84,6 +85,8 @@ class HFNLIModel(_HFModel):
         if self.device == "cpu" and getattr(m, "dtype", None) is not None and str(m.dtype) != "torch.float32":
             m = m.float()      # some checkpoints are stored in float16, which is many times slower on a CPU
         m.to(self.device)
+        if self.quantize == "int8" and self.device == "cpu":
+            m = quantize_int8(m, self.model_id)
         return m
 
     @property
@@ -148,17 +151,40 @@ class HFNLIModel(_HFModel):
         return out
 
 
+def quantize_int8(m, model_id: str):
+    """Dynamic int8 quantization of the Linear layers (weights stored in 8 bits, activations stay float). Falls back
+    to the float model when this torch build has no quantization support."""
+    import torch
+
+    try:
+        q = torch.ao.quantization.quantize_dynamic(m, {torch.nn.Linear}, dtype=torch.qint8)
+    except Exception as e:  # noqa: BLE001 - a missing quantization engine must never break verification
+        log.warning("int8 quantization of %s unavailable (%s); using float32", model_id, e)
+        return m
+    log.info("quantized %s to int8 (Linear layers)", model_id)
+    return q
+
+
 _NLI: dict[tuple, HFNLIModel] = {}
 
 
 def get_nli_model(cfg: TrustQAConfig, pool: ModelPool = MODEL_POOL) -> HFNLIModel:
     spec = cfg.models.nli
     pool.capacity = cfg.limits.max_loaded_models
-    key = (spec.model_id, spec.revision, cfg.models.device, _cache_dir(cfg), spec.batch_size, cfg.models.allow_download)
+    key = (spec.model_id, spec.revision, cfg.models.device, _cache_dir(cfg), spec.batch_size, cfg.models.allow_download,
+           spec.quantize)
     if key not in _NLI:
         _NLI[key] = HFNLIModel(spec.model_id, spec.revision, resolve_device(cfg.models.device), _cache_dir(cfg),
                                cfg.models.allow_download, spec.batch_size, pool)
+        _NLI[key].quantize = spec.quantize
     return _NLI[key]
+
+
+def free_nli_models() -> None:
+    """Unload every resident NLI model (it reloads on the next use)."""
+    for m in _NLI.values():
+        if m._model is not None:
+            m.unload()
 
 
 # --------------------------------------------------------------------------- assessment
