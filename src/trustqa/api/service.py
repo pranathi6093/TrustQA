@@ -485,7 +485,7 @@ class TrustQAService:
 
     # ------------------------------------------------------------------ source viewer
     def render_page(self, doc_id: str, page_num: int, bboxes: list[tuple[float, float, float, float]],
-                    dpi: Optional[int] = None) -> tuple[bytes, dict]:
+                    dpi: Optional[int] = None, quote: Optional[str] = None) -> tuple[bytes, dict]:
         """PNG of the page AS DISPLAYED (rotation applied) with the given boxes drawn.
 
         Boxes are D-02 coordinates: PDF points, origin top-left of the displayed page. PyMuPDF renders
@@ -514,22 +514,30 @@ class TrustQAService:
                 if not (x0 <= x1 and y0 <= y1 and min(b) >= -1.0 and x1 <= w_pt + 1.0 and y1 <= h_pt + 1.0):
                     raise BadRequest(f"bbox {b} is not within page {page_num} ({w_pt:.1f} x {h_pt:.1f} pt)",
                                      details={"bbox": list(b), "page_size_pt": [w_pt, h_pt]})
+            lines = quote_line_boxes(page, quote) if quote else []
             zoom = dpi / 72.0
             pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False)
             rotation = int(page.rotation)
             ox, oy = float(rect.x0), float(rect.y0)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         sx, sy = pix.width / w_pt, pix.height / h_pt
-        if bboxes:
+        if bboxes or lines:
             overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
             draw = ImageDraw.Draw(overlay)
             for x0, y0, x1, y1 in bboxes:
                 box = [(x0 - ox) * sx, (y0 - oy) * sy, (x1 - ox) * sx, (y1 - oy) * sy]
-                draw.rectangle(box, fill=(255, 200, 0, 60), outline=(220, 30, 30, 255), width=max(2, int(zoom)))
+                if lines:      # the quoted sentence is the highlight; the evidence region is only outlined
+                    draw.rectangle(box, outline=(220, 30, 30, 140), width=max(1, int(zoom / 1.5)))
+                else:
+                    draw.rectangle(box, fill=(255, 200, 0, 60), outline=(220, 30, 30, 255),
+                                   width=max(2, int(zoom)))
+            for x0, y0, x1, y1 in lines:
+                draw.rectangle([(x0 - ox) * sx - 1, (y0 - oy) * sy - 1, (x1 - ox) * sx + 1, (y1 - oy) * sy + 1],
+                               fill=(255, 210, 0, 110))
             img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
         buf = io.BytesIO()
         img.save(buf, format="PNG")
-        meta = {"dpi": dpi, "pixels_per_point_x": round(sx, 6), "pixels_per_point_y": round(sy, 6),
+        meta = {"quote_lines": len(lines), "dpi": dpi, "pixels_per_point_x": round(sx, 6), "pixels_per_point_y": round(sy, 6),
                 "page_width_pt": w_pt, "page_height_pt": h_pt, "rotation": rotation, "boxes_drawn": len(bboxes),
                 "width_px": pix.width, "height_px": pix.height}
         return buf.getvalue(), meta
@@ -554,3 +562,26 @@ def _diagnostics(res) -> RetrievalDiagnostics:
         reranked=[StageHit(chunk_id=c, rank=i, score=float(s)) for i, (c, s) in enumerate(res.reranked, start=1)],
         warnings=list(res.warnings), timings_s={k: float(v) for k, v in res.timings_s.items()},
         models=dict(res.models))
+
+
+def quote_line_boxes(page, quote: str) -> list[tuple[float, float, float, float]]:
+    """Displayed-page boxes (one per text line) of the words that spell ``quote`` on a PyMuPDF page; empty when the
+    quote is not on the page. Matching ignores case, spacing, punctuation and line-break hyphens."""
+    from trustqa.ingestion.coordinates import unrotated_to_displayed
+    from trustqa.textmatch import locate, word_spans
+
+    words = page.get_text("words")          # x0, y0, x1, y1, text, block, line, word (unrotated)
+    if not words:
+        return []
+    text, spans = word_spans([w[4] for w in words])
+    hit = locate(text, quote)
+    if hit is None:
+        return []
+    s, e = hit
+    lines: dict[tuple[int, int], list[float]] = {}
+    for w, (ws, we) in zip(words, spans):
+        if ws < e and s < we:
+            x0, y0, x1, y1 = unrotated_to_displayed(tuple(w[:4]), page.rotation_matrix)
+            b = lines.setdefault((w[5], w[6]), [x0, y0, x1, y1])
+            b[0], b[1], b[2], b[3] = min(b[0], x0), min(b[1], y0), max(b[2], x1), max(b[3], y1)
+    return [tuple(b) for b in lines.values()]  # type: ignore[misc]

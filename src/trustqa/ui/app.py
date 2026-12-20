@@ -897,7 +897,13 @@ def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str, ev: dict, 
         page = st.selectbox("Page of this evidence", t["pages"], index=t["pages"].index(t["page"]),
                             key=f"tq_{key}_viewer_page")
         t = V.viewer_target(ev, page)
-    if t["region"] == "available":
+    quote = cit.get("quoted_span") if cit is not None and cit.get("page_num") == t["page"] else None
+    if quote:
+        ok = (cit.get("validation") or {}).get("supports_claim")
+        C.block(f'<div class="tq-label">{"Supporting passage" if ok else "Closest passage to the claim"}</div>'
+                f'<div class="tq-quote">{escape(quote)}</div>')
+        st.caption("Highlighted in yellow on the page; the outline is the whole retrieved passage.")
+    elif t["region"] == "available":
         st.caption("Highlighted: the region(s) recorded for this evidence at extraction (PDF points, top-left "
                    "origin, scaled to pixels).")
     elif t["region"] == "partial":
@@ -906,7 +912,7 @@ def _viewer_body(client: TrustQAClient, view: V.AnswerView, key: str, ev: dict, 
     else:
         st.warning(REGION_UNAVAILABLE)
     try:
-        png = client.page_image(t["doc_id"], t["page"], t["boxes"])
+        png = client.page_image(t["doc_id"], t["page"], t["boxes"], quote=quote)
         st.image(png, caption=f"{t['filename']}, page {t['page']}", width="stretch")
     except APIError as e:
         _err("Page image unavailable", e)
