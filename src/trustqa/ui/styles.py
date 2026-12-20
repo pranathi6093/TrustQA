@@ -136,6 +136,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [class*="st-key-tq_example_"] button:hover { border-color: var(--tq-accent) !important; color: var(--tq-text) !important; }
 [class*="st-key-tq_example_"] button p { font-size: 0.8125rem !important; text-align: left; }
 .tq-welcome-text { color: var(--tq-text-muted); font-size: 0.9375rem; max-width: 46rem; margin: 0 auto; }
+.tq-welcome-hint { color: var(--tq-text-muted); font-size: 0.875rem; margin: 10px auto 0; }
+.tq-welcome-hint b { color: var(--tq-text); font-weight: 600; }
 .st-key-tq_composer { position: relative; }
 .st-key-tq_composer [data-testid="stTextAreaRootElement"], .st-key-tq_composer textarea { border-radius: 16px !important; }
 .st-key-tq_composer [data-testid="stTextAreaRootElement"] { background: var(--tq-surface-2) !important;
@@ -298,6 +300,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 [data-testid="stChatInput"] textarea::placeholder { color: var(--tq-text-muted) !important; }
 [data-testid="stChatInputSubmitButton"] { background: var(--tq-accent) !important; border-radius: 999px !important; color: var(--tq-accent-text) !important; }
 .st-key-tq_ask_conflicts, .st-key-tq_answer_foot { margin-left: 46px; width: calc(100% - 46px) !important; }
+.st-key-tq_ask_conflicts [data-testid="stExpander"] { margin-left: 0 !important; width: 100% !important; }
 .st-key-tq_ask_conflicts [data-testid="stAlertContainer"] p { font-size: 0.875rem !important; }
 [class*="st-key-tq_example_"] button > div, [class*="st-key-tq_hist_"] button > div { width: 100%; justify-content: flex-start !important; }
 [class*="st-key-tq_example_"] button [data-testid="stMarkdownContainer"], [class*="st-key-tq_hist_"] button [data-testid="stMarkdownContainer"] { width: 100%; text-align: left !important; }

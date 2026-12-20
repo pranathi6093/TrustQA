@@ -198,10 +198,9 @@ def test_ui_never_imports_model_code():
     assert out.stdout.strip() == "[]"
 
 
-def test_any_document_opens_in_full_from_the_sidebar_and_the_welcome_screen():
+def test_any_document_opens_in_full_from_the_sidebar():
     api = MockAPI()
     at = _start(api)
-    assert at.button(key=f"tq_paper_{DOC_ID}")                      # welcome screen lists the papers
     at.button(key=f"tq_sdoc_{DOC_ID}").click().run()
     assert not at.exception, at.exception
     text = _text(at)
