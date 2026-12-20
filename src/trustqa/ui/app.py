@@ -14,6 +14,7 @@ source region is highlighted only from recorded bounding boxes.
 
 from __future__ import annotations
 
+import hashlib
 import time
 from datetime import datetime, timezone
 from html import escape
@@ -764,8 +765,11 @@ SCROLL_TOP_JS = """<script>(function () {
   // DOWN unless the Chat tab is following a new answer (the "thinking" steps or the typing answer are on
   // screen). The visitor's own scrolling is never affected, and a tab switch starts at the top. Installed
   // once per page.
-  if (window.__tqScrollGuard) return;
-  window.__tqScrollGuard = true;
+  var VER = "%s";                             // a new deploy's script takes over in a tab that is already open
+  if (window.__tqScrollGuard === VER) return;
+  window.__tqScrollGuard = VER;
+  document.documentElement.classList.remove("tq-sent", "tq-leaving");   // left over from older versions
+  var live = function () { return window.__tqScrollGuard === VER; };
   var native = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
   var box = function () { return document.querySelector('[data-testid="stAppScrollToBottomContainer"]'); };
   var chatConversation = function () {
@@ -775,12 +779,12 @@ SCROLL_TOP_JS = """<script>(function () {
   };
   var guard = function () {
     var b = box();
-    if (!b || b.__tqGuarded) return;
-    b.__tqGuarded = true;
+    if (!b || b.__tqGuarded === VER) return;
+    b.__tqGuarded = VER;
     Object.defineProperty(b, "scrollTop", {
       configurable: true,
       get: function () { return native.get.call(this); },
-      set: function (v) { if (v <= native.get.call(this) || chatConversation()) native.set.call(this, v); }
+      set: function (v) { if (v <= native.get.call(this) || chatConversation() || !live()) native.set.call(this, v); }
     });
     native.set.call(b, 0);
   };
@@ -789,6 +793,7 @@ SCROLL_TOP_JS = """<script>(function () {
     document.addEventListener(ev, function (e) { if (e.isTrusted) touched = true; }, { capture: true, passive: true });
   });
   var tick = function () {
+    if (!live()) return;
     guard();                                   // the box can be re-created on a full re-render
     var welcome = document.querySelector(".tq-welcome");
     if (!welcome) { touched = false; return; }
@@ -799,37 +804,9 @@ SCROLL_TOP_JS = """<script>(function () {
   setInterval(tick, 300);
   document.addEventListener("click", function (e) {        // "Upload your own PDF" card -> the paperclip
     var card = e.target.closest && e.target.closest(".tq-upload-card");
-    if (!card) return;
+    if (!card || !live()) return;
     var input = document.querySelector('[data-testid="stChatInput"] input[type="file"]');
     if (input) input.click();
-  }, true);
-  // On send (Enter, the send button or an example card) the home screen is hidden at once, in the browser, and
-  // stays hidden until the conversation is on screen, even if the server draws the home screen once more first.
-  var leave = function () {
-    var root = document.documentElement;
-    if (!document.querySelector(".tq-welcome") || root.classList.contains("tq-sent")) return;
-    root.classList.add("tq-sent");
-    var t0 = Date.now();
-    var iv = setInterval(function () {
-      if (document.querySelector(".tq-qbubble, .tq-think") || Date.now() - t0 > 8000) {
-        root.classList.remove("tq-sent"); clearInterval(iv);
-      }
-    }, 40);
-  };
-  var hasInput = function () {
-    var ci = document.querySelector('[data-testid="stChatInput"]');
-    if (!ci) return false;
-    var ta = ci.querySelector("textarea");
-    return !!((ta && ta.value.trim()) || ci.querySelector('[data-testid="stChatUploadedFile"], [data-testid*="UploadedFile"]'));
-  };
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.closest
-        && e.target.closest('[data-testid="stChatInput"]') && hasInput()) leave();
-  }, true);
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest) return;
-    var send = e.target.closest('[data-testid="stChatInputSubmitButton"]');
-    if ((send && !send.disabled && hasInput()) || e.target.closest('[class*="st-key-tq_example_"] button')) leave();
   }, true);
   document.addEventListener("click", function (e) {
     if (e.isTrusted && e.target.closest && e.target.closest('[data-testid="stTabs"] [role="tab"]')) {
@@ -837,6 +814,7 @@ SCROLL_TOP_JS = """<script>(function () {
     }
   }, { capture: true, passive: true });
 })();</script>"""
+SCROLL_TOP_JS = SCROLL_TOP_JS.replace('"%s"', '"' + hashlib.sha1(SCROLL_TOP_JS.encode()).hexdigest()[:10] + '"', 1)
 
 
 def _welcome() -> None:

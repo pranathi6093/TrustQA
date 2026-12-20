@@ -617,8 +617,6 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .st-key-tq_check_sources button [data-testid="stIconMaterial"] { color: var(--tq-accent) !important; font-size: 1rem; }
 .st-key-tq_check_sources button:hover p { text-decoration: underline; }
 .tq-think-note { margin: 6px 0 0 26px; font-size: 0.8rem; color: var(--tq-text-muted); }
-/* on send, the home screen is hidden at once (class set in the browser, see SCROLL_TOP_JS) */
-.tq-sent .tq-welcome, .tq-sent .st-key-tq_examples { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 """
 
