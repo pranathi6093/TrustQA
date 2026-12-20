@@ -113,6 +113,13 @@ VARIANTS: dict[str, Variant] = {v.name: v for v in [
             description="Known issue 30 / D-34: controlled comparison of quality-aware verification"),
     Variant("index_section_path", "Section path in the indexed text", "full", workspace="docling_section_path",
             description="D-25 deferred ablation"),
+    # the hosted demo (https://trust-q-a.streamlit.app): run with TRUSTQA_CONFIG=configs/cloud.yaml, which sets
+    # the same LLM, reranker and NLI models as the live app (.github/workflows/eval-live.yml)
+    Variant("live_demo", "Hosted demo profile (configs/cloud.yaml)", "full", workspace="pymupdf",
+            description="the complete pipeline exactly as deployed: PyMuPDF parsing and the cloud.yaml models"),
+    Variant("live_demo_no_verification", "Hosted demo profile without verification", "derived", base="live_demo",
+            derive="no_verification", llm_calls_per_question=0.0,
+            description="the hosted demo's generated answers and citations as is, before verification"),
 ]}
 
 
@@ -318,4 +325,6 @@ PROPOSED_SCHEDULE = [
     ("S7", "ablation 2 (PyMuPDF parsing) on all questions", ["parsing_basic"]),
     ("S8", "optional: full generation for ablations 3/4 and the D-25 extra if S4 shows retrieval differences",
      ["retrieval_dense", "retrieval_bm25", "retrieval_no_rerank", "index_section_path"]),
+    ("L1", "hosted demo profile on all questions (TRUSTQA_CONFIG=configs/cloud.yaml)",
+     ["live_demo", "live_demo_no_verification"]),
 ]
