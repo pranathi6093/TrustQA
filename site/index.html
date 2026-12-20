@@ -177,7 +177,18 @@ section{padding-top:150px}
 .tm .li{font:700 10px var(--sans);color:#8AB4FF;background:rgba(138,180,255,.12);border-radius:4px;padding:2px 4px}
 footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:40px 0 50px;color:var(--faint);font-size:13px;margin-top:70px;border-top:1px solid var(--line);flex-wrap:wrap}
 footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
-.demo{margin:56px auto 0}.demo video{display:block;width:100%;height:auto;border-radius:10px;background:var(--bg)}
+.dtabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.dtabs button{font:500 14px var(--body,inherit);color:var(--muted);background:rgba(255,255,255,.04);border:0;box-shadow:inset 0 0 0 1px var(--line2);padding:9px 16px 9px 9px;border-radius:999px;cursor:pointer;display:flex;gap:9px;align-items:center;transition:color .2s,background .2s,box-shadow .2s}
+.dtabs button b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.08);color:var(--text)}
+.dtabs button:hover{color:var(--text)}
+.dtabs button.on{color:var(--text);background:rgba(255,122,80,.1);box-shadow:inset 0 0 0 1px rgba(255,122,80,.45)}
+.dtabs button.on b{background:var(--grad);color:#170A04}
+.demo{margin:22px auto 0;position:relative}.demo .dprog{height:3px;background:rgba(255,255,255,.06);border-radius:3px;margin:8px 4px 2px;overflow:hidden}.demo .dprog i{display:block;height:100%;width:0;background:var(--grad)}
+.totop{position:fixed;right:24px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#170A04;background:var(--grad);box-shadow:0 12px 30px -8px rgba(255,122,80,.6),inset 0 0 0 1px rgba(255,255,255,.2);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s,filter .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.totop{right:16px;bottom:16px;width:42px;height:42px}}
+.demo video{display:block;width:100%;height:auto;border-radius:10px;background:var(--bg)}
 .demo-note{text-align:center;color:var(--faint);font-size:13px;margin-top:18px}
 @media (max-width:980px){
  .app{grid-template-columns:1fr;height:auto}.app .side,.app .panel{display:none}.app .mid{min-height:380px}
@@ -248,11 +259,17 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
  <div class="tested c">Tested on real research papers<div><span>Attention Is All You Need</span><span>BERT</span><span>Llama 2</span><span>Gemma</span><span>Mistral 7B</span></div></div>
 </header>
 
-<section class="c" id="demo"><div class="sh reveal"><span class="eyebrow">See it in action</span><h2>One minute in the real app.</h2><p>A cited answer with its source page, a question about a freshly uploaded PDF, and a refusal to guess.</p></div>
- <div class="frame demo reveal"><div class="bar"><i></i><i></i><i></i><span>trust-q-a.streamlit.app</span></div>
-  <video src="demo.mp4" poster="demo_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the TrustQA live app"></video>
+<section class="c" id="demo"><div class="sh reveal"><span class="eyebrow">See it in action</span><h2>Thirty seconds in the real app.</h2><p>Three short clips from the live demo. Pick one, or let them play in order.</p></div>
+ <div class="dtabs reveal" role="tablist" aria-label="Demo clips">
+  <button role="tab" class="on" aria-selected="true" data-clip="1"><b>1</b>Cited to the page</button>
+  <button role="tab" aria-selected="false" data-clip="2"><b>2</b>Your own PDF</button>
+  <button role="tab" aria-selected="false" data-clip="3"><b>3</b>Refuses to guess</button>
  </div>
- <p class="demo-note">Recorded on the free live demo. Waiting time is sped up 3×.</p>
+ <div class="frame demo reveal"><div class="bar"><i></i><i></i><i></i><span>trust-q-a.streamlit.app</span></div>
+  <video id="demovid" src="clip1.mp4" poster="clip1.jpg" autoplay muted playsinline preload="auto" aria-label="Screen recording of the TrustQA live app"></video>
+  <div class="dprog"><i id="dbar"></i></div>
+ </div>
+ <p class="demo-note">Recorded on the free live demo. Waiting for the model is cut short; real answers take 10 to 30 seconds.</p>
 </section>
 
 <section class="c" id="proof"><div class="sh reveal"><span class="eyebrow">The difference</span><h2>Same question. One of them makes it up.</h2><p>Plain chatbots fill gaps with confident guesses. TrustQA cites the page, or refuses.</p></div>
@@ -363,6 +380,17 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
   window.addEventListener('resize', frame);
   frame();
 })();
+</script>
+<button class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg><use href="#up"/></svg></button>
+<script>
+(()=>{const v=document.getElementById('demovid');if(!v)return;const tabs=[...document.querySelectorAll('.dtabs button')],bar=document.getElementById('dbar');let cur=1;
+const go=(n,play=true)=>{cur=n;tabs.forEach(t=>{const on=+t.dataset.clip===n;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});v.poster='clip'+n+'.jpg';v.src='clip'+n+'.mp4';if(play)v.play().catch(()=>{})};
+tabs.forEach(t=>t.addEventListener('click',()=>go(+t.dataset.clip)));
+v.addEventListener('ended',()=>go(cur%3+1));
+v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?100*v.currentTime/v.duration:0)+'%'});
+['clip2.mp4','clip3.mp4'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)});})();
+(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('show',scrollY>innerHeight*1.2);addEventListener('scroll',f,{passive:true});f();
+b.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname)})})();
 </script>
 </body>
 </html>
