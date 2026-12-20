@@ -76,6 +76,13 @@ CASES = [
      [("Full-time staff get 18 paid leave days per year.", r"18 paid leave", True)], "supported"),
     ("What time does the café open on Sundays? (wrong time)",
      [("The café opens at 9:00 AM on Sundays.", r"On Sundays we open", True)], "not_supported"),
+    # a 60-page report with one fact buried on p.37: scripts/fixtures/greenleaf_annual_report_2025.pdf
+    ("How many electric vans does Greenleaf operate?",
+     [("Greenleaf operates a fleet of 1,240 electric delivery vans across 18 cities.", r"1,240 electric", True)],
+     "supported"),
+    ("How many electric vans does Greenleaf operate? (wrong number)",
+     [("Greenleaf operates a fleet of 1,420 electric delivery vans across 18 cities.", r"1,240 electric", True)],
+     "not_supported"),
 ]
 
 
@@ -170,12 +177,15 @@ def main() -> int:
     assert pdf.startswith(b"%PDF"), "upload paper did not download"
     t = time.time()
     cafe = (ROOT / "scripts" / "fixtures" / "sunrise_cafe_handbook.pdf").read_bytes()
-    up = client.upload([("roberta_2019.pdf", pdf), ("sunrise_cafe_handbook.pdf", cafe)])
+    report = (ROOT / "scripts" / "fixtures" / "greenleaf_annual_report_2025.pdf").read_bytes()
+    up = client.upload([("roberta_2019.pdf", pdf), ("sunrise_cafe_handbook.pdf", cafe),
+                        ("greenleaf_annual_report_2025.pdf", report)])
     job = wait(client, client.process([a["upload_id"] for a in up["accepted"]], parser=cfg.ingestion.parser))
     print(f"upload processed: {job['state']} in {time.time() - t:.0f} s", job.get("error") or "")
     docs = {d["filename"]: d["index_state"] for d in client.documents()["documents"]}
     print("documents:", docs)
-    assert docs.get("roberta_2019.pdf") == "indexed" and docs.get("sunrise_cafe_handbook.pdf") == "indexed", docs
+    assert docs.get("roberta_2019.pdf") == "indexed" and docs.get("sunrise_cafe_handbook.pdf") == "indexed" \
+        and docs.get("greenleaf_annual_report_2025.pdf") == "indexed", docs
 
     failures, viewer_fail = [], []
     for question, claims, expected in CASES:

@@ -60,7 +60,9 @@ def test_extract_quantities_interprets_deterministically():
 
 def test_ocr_suspect_and_ambiguous_numbers_are_never_parsed():
     assert extract_quantities("Staff was 1O5.") == []
-    assert [q.raw for q in extract_quantities("about 1,234 units", locale=None)] == []
+    # locale-ambiguous "1,234" is read in the text's own number format (English unless the text shows otherwise)
+    assert [(q.raw, q.value) for q in extract_quantities("about 1,234 units", locale=None)] == [("1,234", 1234.0)]
+    assert [q.value for q in extract_quantities("3,5 Mio und 1,234 Stück", locale=None)] == [3.5, 1.234]
 
 
 def test_demo_table_operands_use_the_body_row_labels():
