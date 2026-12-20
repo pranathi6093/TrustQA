@@ -264,6 +264,15 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
         service.check_visible(doc_id, who(x_owner))
         return service.document_detail(doc_id)
 
+    @app.delete("/documents/{doc_id}", tags=["documents"], responses=ERRORS,
+                summary="Delete your own upload (api.private_uploads)",
+                description="Removes the visitor's private upload from their library. The PDF, its extraction outputs "
+                            "and its index entries are deleted once no other visitor has uploaded the same file. "
+                            "Public documents and other visitors' uploads are reported as not found.")
+    def delete_document(doc_id: Annotated[str, Path(pattern=DOC_ID_PATTERN)], x_owner: OwnerHeader = None) -> dict:
+        removed = service.delete_upload(doc_id, who(x_owner))
+        return {"doc_id": doc_id, "removed_from_disk": removed}
+
     @app.get("/documents/{doc_id}/pages/{page_num}/image", tags=["documents"], responses={
         **ERRORS, 200: {"content": {"image/png": {}}, "description": "PNG of the displayed page"}},
         response_class=Response, summary="Render a page (source viewer)",

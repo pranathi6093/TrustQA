@@ -360,7 +360,8 @@ class TrustQAService:
         update: dict = {"as_of": as_of, "busy": busy}
         if self.owners is not None:
             self.owners.touch(owner)
-            update["documents"] = [d for d in value.documents if self.owners.visible(d.doc_id, owner)]
+            update["documents"] = [d.model_copy(update={"private": self.owners.is_owner(d.doc_id, owner)})
+                                   for d in value.documents if self.owners.visible(d.doc_id, owner)]
         return value.model_copy(update=update)
 
     def check_visible(self, doc_id: str, owner: Optional[str]) -> None:
@@ -378,24 +379,43 @@ class TrustQAService:
         if not expired:
             return []
         with self.lock, self.write_lock:
-            try:
-                indexed = set(self.manager.load_current().docs)
-            except TrustQAError:
-                indexed = set()
-            in_index = [d for d in expired if d in indexed]
-            if in_index:
-                self.manager.delete_documents(in_index)
-            registry = self._pipeline.registry if self._pipeline is not None else self._registry()
-            if registry.uploads_dir is None:
-                registry.uploads_dir = Path(self.cfg.paths.uploads_dir)
-            for d in expired:
-                self._check_doc_id(d)
-                registry.remove(d)
-                shutil.rmtree(self.cfg.paths.extracted_dir / d, ignore_errors=True)
-            self.owners.drop(expired)
-            self._snapshots.clear()
+            self._remove_documents(expired)
         log.info("removed %d expired private upload(s)", len(expired))
         return expired
+
+    def delete_upload(self, doc_id: str, owner: Optional[str]) -> bool:
+        """A visitor deletes their own private upload. The document itself is removed once no other visitor has
+        uploaded the same file; anything else (a public document, someone else's upload) is reported as not
+        found. Returns True when the document was removed from disk and the index."""
+        self._check_doc_id(doc_id)
+        if self.owners is None or owner is None or not self.owners.is_owner(doc_id, owner):
+            raise NotFound(f"document {doc_id} not found", details={"doc_id": doc_id})
+        with self.lock, self.write_lock:
+            if not self.owners.release(doc_id, owner):
+                self._snapshots.clear()
+                return False
+            self._remove_documents([doc_id])
+        log.info("removed private upload %s at its owner's request", doc_id)
+        return True
+
+    def _remove_documents(self, doc_ids: list[str]) -> None:
+        """Index entries, registry record, extraction outputs and stored PDF (caller holds both locks)."""
+        try:
+            indexed = set(self.manager.load_current().docs)
+        except TrustQAError:
+            indexed = set()
+        in_index = [d for d in doc_ids if d in indexed]
+        if in_index:
+            self.manager.delete_documents(in_index)
+        registry = self._pipeline.registry if self._pipeline is not None else self._registry()
+        if registry.uploads_dir is None:
+            registry.uploads_dir = Path(self.cfg.paths.uploads_dir)
+        for d in doc_ids:
+            self._check_doc_id(d)
+            registry.remove(d)
+            shutil.rmtree(self.cfg.paths.extracted_dir / d, ignore_errors=True)
+        self.owners.drop(doc_ids)
+        self._snapshots.clear()
 
     def document_detail(self, doc_id: str) -> DocumentDetail:
         self._check_doc_id(doc_id)

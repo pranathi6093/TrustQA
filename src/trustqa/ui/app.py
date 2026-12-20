@@ -39,7 +39,11 @@ QUESTIONS = "tq_questions"     # {job_id: question text} of submitted questions
 PENDING = "tq_pending_question"  # a suggestion card's question, submitted on the next run
 STREAMED = "tq_streamed"       # answer ids already revealed with the typing effect
 LANDING_URL = "https://pranathi6093.github.io/TrustQA/"   # the "How it works" landing page (GitHub Pages, site/)
-EXPLORER = "tq_show_explorer"  # sidebar toggle: show the technical Evidence tab
+EXPLORER = "tq_show_explorer"  # System status toggle: show the technical Library and Evidence tabs
+CHAT_UPLOAD = "tq_chat_upload"  # the PDF(s) attached in the chat box: {"job_id", "files", "question", "state", ...}
+PENDING_FILES = "tq_pending_files"  # files attached in the chat box, uploaded at the top of the next run
+ATTACH = "tq_attach"           # {ask job_id: [file dicts]}: questions asked together with an attached PDF
+NEW_DOCS = "tq_new_docs"       # doc_ids added from the chat this session (marked "New" in the sidebar)
 JOB_LABEL = {"ingest": "Processing", "index": "Index refresh", "ask": "Question", "retrieve": "Retrieval"}
 # Pipeline stages the backend reports per job kind (api/jobs.py), in order, for the step indicator.
 JOB_STEPS = {"ingest": (("processing", "Processing"), ("indexing", "Indexing")),
@@ -67,16 +71,21 @@ def _init_state() -> None:
     st.session_state.setdefault(STREAMED, set())
     st.session_state.setdefault(VIEWER, None)
     st.session_state.setdefault(READER, None)
+    st.session_state.setdefault(ATTACH, {})
+    st.session_state.setdefault(NEW_DOCS, set())
+    st.session_state.setdefault(CHAT_UPLOAD, None)
 
 
 def _new_chat() -> None:
     st.session_state[RESULTS].pop("ask", None)
     st.session_state[VIEWER] = None
+    st.session_state[CHAT_UPLOAD] = None
 
 
 def _show_history(i: int) -> None:
     st.session_state[RESULTS]["ask"] = st.session_state[HISTORY][i]
     st.session_state[VIEWER] = None
+    st.session_state[CHAT_UPLOAD] = None
 
 
 def _ask_example(text: str) -> None:
@@ -89,23 +98,85 @@ def _question_of(job: dict) -> str:
     return st.session_state[QUESTIONS].get(job.get("job_id"), (job.get("params") or {}).get("question", ""))
 
 
-def _submit(client: TrustQAClient, question: str) -> None:
+def _submit(client: TrustQAClient, question: str, files: Optional[list] = None) -> Optional[dict]:
     try:
         job = client.ask(question)
     except APIError as e:
         _err("The question could not be submitted", e)
-        return
+        return None
     st.session_state[QUESTIONS][job["job_id"]] = question
+    if files:
+        st.session_state[ATTACH][job["job_id"]] = files
     _track(job)
     st.session_state[VIEWER] = None
     st.session_state[READER] = None      # the new question takes the page; the run goes on to show it at once
+    st.session_state[CHAT_UPLOAD] = None
+    return job
+
+
+def _send_files(client: TrustQAClient, pending: dict) -> None:
+    """PDFs attached in the chat box: upload, start processing, and show the progress in the conversation. The
+    question typed with them (if any) is asked automatically once they are searchable (see ``_poll``)."""
+    q = pending.get("question") or ""
+    st.session_state[RESULTS].pop("ask", None)
+    st.session_state[VIEWER] = None
+    st.session_state[READER] = None
+    cu = {"job_id": None, "files": [{"name": n, "pages": None, "size": len(b)} for n, b in pending["files"]],
+          "question": q, "state": "failed", "rejected": [], "error": None}
+    st.session_state[CHAT_UPLOAD] = cu
+    try:
+        up = client.upload(pending["files"])
+    except APIError as e:
+        cu["error"] = {"code": e.code, "message": e.message}
+        return
+    cu["rejected"] = up.get("rejected") or []
+    if not up["accepted"]:
+        return
+    cu["files"] = [{"name": a["filename"], "pages": a.get("page_count"), "size": a.get("size_bytes")}
+                   for a in up["accepted"]]
+    try:
+        job = client.process([a["upload_id"] for a in up["accepted"]])
+    except APIError as e:
+        cu["error"] = {"code": e.code, "message": e.message}
+        return
+    st.session_state["tq_processing_files"] = [a["filename"] for a in up["accepted"]]
+    cu.update(job_id=job["job_id"], state="running")
+    _track(job)
+
+
+def _chat_upload_done(client: TrustQAClient, job: dict) -> None:
+    """The chat's processing job finished: mark the new documents and ask the waiting question."""
+    cu = st.session_state.get(CHAT_UPLOAD)
+    if not cu or cu.get("job_id") != job.get("job_id"):
+        return
+    items = (job.get("result") or {}).get("items") or []
+    ok = [it for it in items if it.get("outcome") != "failed" and it.get("doc_id")]
+    st.session_state[NEW_DOCS].update(it["doc_id"] for it in ok)
+    for f in cu["files"]:
+        it = next((i for i in items if i.get("filename") == f["name"]), None)
+        if it and it.get("page_count"):
+            f["pages"] = it["page_count"]
+    cu["items"] = items
+    cu["error"] = job.get("error")
+    cu["state"] = "done" if ok and job.get("state") == "done" else "failed"
+    if cu["state"] == "done" and cu.get("question"):
+        _submit(client, cu["question"], cu["files"])
 
 
 def _queue_typed() -> None:
-    """``on_submit`` of the chat box: the question is sent at the top of the next run, before anything renders,
-    so the question bubble and the "thinking" steps appear immediately (no blank gap, no stale answer)."""
-    q = (st.session_state.get("tq_question") or "").strip()
-    if q:
+    """``on_submit`` of the chat box: the question (and any attached PDF) is sent at the top of the next run,
+    before anything renders, so the question bubble and the progress appear immediately (no blank gap, no stale
+    answer)."""
+    v = st.session_state.get("tq_question")
+    if v is None:
+        return
+    text = v if isinstance(v, str) else (getattr(v, "text", None) or (v.get("text") if hasattr(v, "get") else ""))
+    files = [] if isinstance(v, str) else list(getattr(v, "files", None) or (v.get("files") if hasattr(v, "get")
+                                                                            else None) or [])
+    q = (text or "").strip()
+    if files:
+        st.session_state[PENDING_FILES] = {"files": [(f.name, f.getvalue()) for f in files], "question": q}
+    elif q:
         st.session_state[PENDING] = q
 
 
@@ -174,6 +245,7 @@ def _poll(client: TrustQAClient) -> bool:
                 st.session_state[VIEWER] = None
                 st.session_state[HISTORY].append(job)
             if kind == "ingest":                      # clear the uploader and say what was added
+                _chat_upload_done(client, job)
                 items = (job.get("result") or {}).get("items") or []
                 st.session_state["tq_upload_done"] = {
                     "ok": [it["filename"] for it in items if it.get("outcome") != "failed"],
@@ -187,7 +259,8 @@ def _poll(client: TrustQAClient) -> bool:
 def _show_active_jobs() -> None:
     now = datetime.now(timezone.utc)
     for job_id, kind in st.session_state[ACTIVE].items():
-        if kind == "ask":                              # questions show their progress in the chat itself
+        cu = st.session_state.get(CHAT_UPLOAD) or {}
+        if kind == "ask" or job_id == cu.get("job_id"):   # questions and chat uploads show progress in the chat
             continue
         job = st.session_state[STATUS].get(job_id, {})
         label = JOB_LABEL.get(job.get("kind"), job.get("kind"))
@@ -258,15 +331,28 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
                           width="stretch", on_click=_show_history, args=(i,),
                           disabled=hist[i].get("job_id") == current)
         ds = (docs or {}).get("documents") or []
-        C.block(f'<div class="tq-side-label">Library · {len(ds)} document{"" if len(ds) == 1 else "s"}</div>'
-                + ('<div class="tq-muted tq-side-hint">No documents yet.</div>' if not ds else ""))
-        for d in ds:
-            ready = d["index_state"] == "indexed"
-            st.button(V.doc_title(d), key=f"tq_sdoc_{d['doc_id']}", type="tertiary", width="stretch",
-                      icon=":material/description:" if ready else ":material/hourglass_top:",
-                      help=V.doc_summary(d).rstrip(".") + ". Click to read it." if ready else "Still being processed.",
-                      on_click=_open_doc, args=(d["doc_id"],))
-        st.caption("Click a paper to read it. Add your own PDFs in the **Library** tab.")
+        mine = [d for d in ds if d.get("private") or d["filename"] not in V.KNOWN_TITLES]
+        samples = [d for d in ds if d not in mine]
+        C.block('<div class="tq-side-label">Your PDFs</div>'
+                + ('<div class="tq-muted tq-side-hint">PDFs you attach in the chat appear here. Only you can see '
+                   'them.</div>' if not mine else ""))
+        new = st.session_state[NEW_DOCS]
+        for d in mine:
+            with st.container(horizontal=True, gap=None, vertical_alignment="center", key=f"tq_mine_{d['doc_id']}"):
+                _side_doc(d, new=d["doc_id"] in new)
+                if d.get("private"):
+                    with st.popover("", icon=":material/delete:", help="Delete this PDF",
+                                    key=f"tq_del_pop_{d['doc_id']}"):
+                        st.markdown(f"Delete **{V.doc_title(d)}**? It is removed from your PDFs and can't be "
+                                    "searched any more.")
+                        st.button("Delete", key=f"tq_del_{d['doc_id']}", type="primary", icon=":material/delete:",
+                                  on_click=_delete_doc, args=(client, d["doc_id"]))
+        if samples:
+            C.block(f'<div class="tq-side-label">Sample papers · {len(samples)}</div>')
+            for d in samples:
+                _side_doc(d)
+        if st.session_state.get("tq_delete_note"):
+            st.caption(st.session_state.pop("tq_delete_note"))
         if "tq_health" not in st.session_state:
             _refresh_health(client)
         h = st.session_state["tq_health"]
@@ -282,7 +368,8 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
             if "error" not in h:
                 jobs = h.get("jobs", {})
                 st.caption(f"Jobs: {jobs.get('running', 0)} running, {jobs.get('queued', 0)} queued")
-            st.toggle("Show the Evidence tab (retrieval ranks, NLI scores, number checks)", key=EXPLORER)
+            st.toggle("Show the advanced tabs: Library (upload options, index diagnostics) and Evidence "
+                      "(retrieval ranks, NLI scores, number checks)", key=EXPLORER)
             st.markdown("**Technical details**")
             st.caption(f"API: {client.base_url}")
             if "error" not in h:
@@ -300,6 +387,27 @@ def _sidebar(client: TrustQAClient, docs: Optional[dict], about: Optional[str] =
                 f'{C.icon("auto_awesome")}How TrustQA works</a>')
         if about:
             C.block(f'<div class="tq-side-about">{about}</div>')
+
+
+def _side_doc(d: dict, new: bool = False) -> None:
+    ready = d["index_state"] == "indexed"
+    with st.container(key=f"tq_{'newdoc' if new else 'doc'}_{d['doc_id']}"):   # CSS adds a "New" tag
+        st.button(V.doc_title(d), key=f"tq_sdoc_{d['doc_id']}", type="tertiary",
+                  width="stretch", icon=":material/description:" if ready else ":material/hourglass_top:",
+                  help=V.doc_summary(d).rstrip(".") + ". Click to read it." if ready else "Still being processed.",
+                  on_click=_open_doc, args=(d["doc_id"],))
+
+
+def _delete_doc(client: TrustQAClient, doc_id: str) -> None:
+    """``on_click`` of a sidebar Delete button: remove one of the visitor's own uploads."""
+    try:
+        client.delete_document(doc_id)
+        st.session_state[NEW_DOCS].discard(doc_id)
+        if (st.session_state.get(READER) or {}).get("doc_id") == doc_id:
+            st.session_state[READER] = None
+        st.session_state["tq_delete_note"] = "Deleted."
+    except APIError as e:
+        st.session_state["tq_delete_note"] = f"Could not delete it: {e.message}"
 
 
 def _hosted_llm(detail: dict) -> bool:
@@ -617,7 +725,7 @@ FAILURE_HINT = {
 
 
 WELCOME_TITLE = ("Ask your PDFs.", "Trust the answer.")
-WELCOME = "Every sentence is checked against the page it came from, or TrustQA says it doesn't know."
+WELCOME = "Attach your own PDF with the paperclip, or ask about the five sample AI papers."
 TRUST_POINTS = ("Cited to the page", "Fact-checked claim by claim", "Never makes things up")
 EXAMPLES = ("How many identical layers make up the Transformer's encoder stack?",
             "What attention variants do Gemma 2B and Mistral 7B use instead of standard multi-head attention?",
@@ -642,8 +750,8 @@ SCROLL_TOP_JS = """<script>(function () {
   var box = function () { return document.querySelector('[data-testid="stAppScrollToBottomContainer"]'); };
   var chatConversation = function () {
     var tab = document.querySelector('[data-testid="stTabs"] [role="tab"][aria-selected="true"]');
-    return !document.querySelector(".tq-welcome") && !!tab && tab.innerText.trim() === "Chat"
-      && !!document.querySelector(".tq-think, .tq-caret");
+    return !document.querySelector(".tq-welcome") && (!tab || tab.innerText.trim() === "Chat")
+      && !!document.querySelector(".tq-think, .tq-caret, .tq-proc");
   };
   var guard = function () {
     var b = box();
@@ -669,6 +777,12 @@ SCROLL_TOP_JS = """<script>(function () {
   };
   tick();
   setInterval(tick, 300);
+  document.addEventListener("click", function (e) {        // "Upload your own PDF" card -> the paperclip
+    var card = e.target.closest && e.target.closest(".tq-upload-card");
+    if (!card) return;
+    var input = document.querySelector('[data-testid="stChatInput"] input[type="file"]');
+    if (input) input.click();
+  }, true);
   document.addEventListener("click", function (e) {
     if (e.isTrusted && e.target.closest && e.target.closest('[data-testid="stTabs"] [role="tab"]')) {
       var b = box(); if (b) native.set.call(b, 0);
@@ -687,9 +801,18 @@ def _welcome() -> None:
 def _examples() -> None:
     with st.container(key="tq_examples"):
         cols = st.columns(2)
+        # the first card opens the chat box's file picker (a click handler in SCROLL_TOP_JS, so the browser
+        # treats it as the visitor's own click)
+        cols[0].markdown(f'<div class="tq-block"><div class="tq-upload-card" role="button" tabindex="0">'
+                         f'{C.icon("upload_file")}<div><b>Upload your own PDF</b><span>Click here or the paperclip, then '
+                         'ask about it</span></div></div></div>', unsafe_allow_html=True)
+        pos = 0
         for n, (text, hint, ico) in enumerate(zip(EXAMPLES, EXAMPLE_HINTS, EXAMPLE_ICONS), 1):
-            cols[(n - 1) % 2].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
-                                     args=(text,), width="stretch", icon=ico)
+            if hint == "Sources that disagree":            # four cards: upload + three examples
+                continue
+            pos += 1
+            cols[pos % 2].button(f"**{hint}**  \n{text}", key=f"tq_example_{n}", on_click=_ask_example,
+                               args=(text,), width="stretch", icon=ico)
 
 
 def _chat_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
@@ -713,14 +836,17 @@ def _active_ask() -> Optional[str]:
 def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dict],
                   view: Optional[V.AnswerView]) -> None:
     active = _active_ask()
+    cu = st.session_state.get(CHAT_UPLOAD)
     with st.container():                     # always present: the conversation keeps its place in the tree
-        if not job and not active:
+        if not job and not active and not cu:
             _welcome()
             _examples()
             if (docs is not None and not st.session_state.get("tq_loading")
                     and not any(d["index_state"] == "indexed" for d in docs["documents"])):
-                st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
-                        "backend decides.")
+                st.info("No indexed documents yet: attach a PDF with the paperclip below first.")
+    if cu and not active:                        # a PDF attached in the chat box: progress, then the result
+        _upload_turn(cu)
+        return
     if job and not active:                       # a new question replaces the previous answer straight away
         if job["state"] == "failed":
             _user_bubble(_question_of(job))
@@ -734,12 +860,80 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
         _ask_progress(active)
 
 
-def _user_bubble(text: str) -> None:
-    C.block(f'<div class="tq-qbubble-row"><div class="tq-qbubble">{escape(text)}</div></div>')
+def _user_bubble(text: str, files: Optional[list] = None) -> None:
+    chips = "".join(_file_chip(f) for f in files or [])
+    C.block('<div class="tq-qbubble-row">' + chips
+            + (f'<div class="tq-qbubble">{escape(text)}</div>' if text else "") + "</div>")
+
+
+def _file_chip(f: dict, note: Optional[str] = None) -> str:
+    size = f.get("size")
+    bits = [f"{f['pages']} page{'' if f['pages'] == 1 else 's'}" if f.get("pages") else None,
+            (f"{size / 1048576:.1f} MB" if size >= 1048576 else f"{max(1, round(size / 1024))} KB") if size else None,
+            note]
+    return (f'<div class="tq-fchip"><span class="tq-fchip-ico">PDF</span><span><b>{escape(f["name"])}</b>'
+            f'<small>{escape(" · ".join(b for b in bits if b))}</small></span></div>')
+
+
+UPLOAD_STEPS = (("upload", "Uploaded"), ("processing", "Reading pages and tables"),
+                ("indexing", "Making it searchable"), ("answer", "Answering your question, checked claim by claim"))
+
+
+def _upload_turn(cu: dict) -> None:
+    """A PDF attached in the chat box: the visitor's turn (file + question), then live processing steps, then
+    either the automatic answer (a new ask job takes over) or a short "added" / "could not add" note."""
+    _user_bubble(cu.get("question") or "", cu["files"])
+    names = ", ".join(f["name"] for f in cu["files"]) or "your PDF"
+    if cu["state"] == "running":
+        job_id = cu["job_id"]
+
+        def render() -> None:
+            job = st.session_state[STATUS].get(job_id, {})
+            stage = job.get("stage")
+            steps = UPLOAD_STEPS if cu.get("question") else UPLOAD_STEPS[:3]
+            order = [n for n, _ in steps]
+            pos = order.index(stage) if stage in order else 1
+            rows = []
+            for i, (_, label) in enumerate(steps):
+                state = "done" if i < pos else ("current" if i == pos else "todo")
+                mark = (C.icon("check") if state == "done" else
+                        '<span class="tq-spin"></span>' if state == "current" else C.icon("radio_button_unchecked"))
+                if i == 0:
+                    label = f"Uploaded {names}"
+                rows.append(f'<div class="tq-think-row {state}"><span class="tq-think-mark">{mark}</span>'
+                            f'{escape(label)}</div>')
+            title = ("Waiting for the server (another upload is being read)" if job.get("state") == "queued"
+                     else "Making your PDF searchable" if stage == "indexing" else "Reading your PDF")
+            note = ("Your question will be answered as soon as the PDF is ready." if cu.get("question")
+                    else "You can ask about it as soon as it's ready.")
+            C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(16)}</div><div class="tq-proc">'
+                    f'<div class="tq-proc-title"><span class="tq-spin"></span>{escape(title)}</div>'
+                    f'<div class="tq-proc-bar"><b></b></div>{"".join(rows)}'
+                    f'<div class="tq-proc-note">{escape(note)} This usually takes under a minute.</div></div></div>')
+
+        st.fragment(run_every=st.session_state.get("tq_poll", 2.0))(render)()
+        return
+    if cu["state"] == "done":
+        pages = sum(int(f.get("pages") or 0) for f in cu["files"])
+        C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(16)}</div><div class="tq-proc tq-proc-ok">'
+                f'<div class="tq-added">{C.icon("check_circle")}Added {escape(names)} to your PDFs'
+                + (f" ({pages} page{'' if pages == 1 else 's'})" if pages else "") + '.</div><div class="tq-proc-note">Ask anything about it '
+                'in the box below. Only you can see your PDFs, and they are removed after a few hours without use.'
+                '</div></div></div>')
+        return
+    reasons = [r.get("message") for r in cu.get("rejected") or [] if r.get("message")]
+    reasons += [(it.get("error") or {}).get("message") for it in cu.get("items") or [] if it.get("outcome") == "failed"]
+    if cu.get("error") and cu["error"].get("message"):
+        reasons.append(cu["error"]["message"])
+    reason = next((r for r in reasons if r), "The file could not be read.")
+    C.block(f'<div class="tq-assistant"><div class="tq-avatar">{C.logo(16)}</div><div class="tq-proc tq-proc-bad">'
+            f'<div class="tq-proc-title">{C.icon("error")}Couldn\'t add {escape(names)}</div>'
+            f'<div class="tq-proc-note">{escape(reason)} Try another PDF, or check that the file opens in a PDF '
+            'viewer.</div></div></div>')
 
 
 def _ask_progress(job_id: str) -> None:
-    _user_bubble(st.session_state[QUESTIONS].get(job_id, ""))
+    _user_bubble(st.session_state[QUESTIONS].get(job_id, ""), st.session_state[ATTACH].get(job_id))
 
     def render() -> None:
         job = st.session_state[STATUS].get(job_id, {})
@@ -778,7 +972,8 @@ def _reveal(answer_id: str, html_text: str, words: list[str]) -> None:
 def _answer(view: V.AnswerView, docs: Optional[dict] = None) -> None:
     fa, rep = view.fa, view.report
     status = fa["overall_status"]
-    _user_bubble(fa["question"])
+    files = st.session_state[ATTACH].get((st.session_state[RESULTS].get("ask") or {}).get("job_id")) or []
+    _user_bubble(fa["question"], files)
     claims = view.claims()
     abstained = bool(fa.get("abstained"))
     disagree = V.conflict_summary(view) if abstained else None
@@ -796,6 +991,11 @@ def _answer(view: V.AnswerView, docs: Optional[dict] = None) -> None:
 
     with st.container(key="tq_answer_card"):
         C.block(f'<div class="tq-avatar tq-avatar-abs">{C.logo(16)}</div>')
+        if files:
+            pages = sum(int(f.get("pages") or 0) for f in files)
+            C.block(f'<div class="tq-added">{C.icon("check_circle")}Read '
+                    + (f"{pages} page{'' if pages == 1 else 's'} and added " if pages else "and added ")
+                    + f'{escape(", ".join(f["name"] for f in files))} to your PDFs</div>')
         # the verdict comes first, so a partially supported answer is never read as fully supported
         if disagree:
             C.verdict_pill(status, tone="warn", label="Sources disagree", meta="More than one value found")
@@ -1290,17 +1490,23 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     pending = st.session_state.pop(PENDING, None)
     if pending:                                  # before the jobs panel, so it starts polling this job now
         _submit(client, pending)
+    pending_files = st.session_state.pop(PENDING_FILES, None)
+    if pending_files:
+        _send_files(client, pending_files)
     _sidebar(client, docs, about)
     _jobs_panel(client)
-    tabs = st.tabs(["Chat", "Library"] + (["Evidence"] if st.session_state.get(EXPLORER) else []))
-    with tabs[0]:
-        _chat_tab(client, docs)
-    with tabs[1]:
-        _documents_tab(client, docs, docs_error)
-    if len(tabs) > 2:
-        with tabs[2]:
+    if st.session_state.get(EXPLORER):           # advanced: the technical Library and Evidence views
+        tab_chat, tab_docs, tab_explorer = st.tabs(["Chat", "Library", "Evidence"])
+        with tab_chat:
+            _chat_tab(client, docs)
+        with tab_docs:
+            _documents_tab(client, docs, docs_error)
+        with tab_explorer:
             _explorer_tab(client, docs)
-    st.chat_input("Ask anything about your documents…", key="tq_question", on_submit=_queue_typed)
+    else:
+        _chat_tab(client, docs)
+    st.chat_input("Ask anything, or attach a PDF…", key="tq_question", on_submit=_queue_typed,
+                  accept_file="multiple", file_type=["pdf"])
     st.session_state[FULL_RUN] = False
 
 

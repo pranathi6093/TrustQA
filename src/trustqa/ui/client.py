@@ -73,6 +73,9 @@ class TrustQAClient:
         parts = [("files", (name, data, "application/pdf")) for name, data in files]
         return self._json("POST", "/documents/upload", files=parts)
 
+    def delete_document(self, doc_id: str) -> dict:
+        return self._json("DELETE", f"/documents/{doc_id}")
+
     def process(self, upload_ids: Sequence[str], force: bool = False, parser: Optional[str] = None) -> dict:
         return self._json("POST", "/documents/process",
                           json={"upload_ids": list(upload_ids), "force": force, "parser": parser})
