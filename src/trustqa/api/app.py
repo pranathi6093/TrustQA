@@ -274,6 +274,8 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
                    page_num: Annotated[int, Path(ge=1)],
                    bbox: Annotated[list[str], Query(description="x0,y0,x1,y1 in PDF points (repeatable)")] = [],
                    dpi: Annotated[Optional[int], Query(ge=36, le=300)] = None,
+                   quote: Annotated[Optional[str], Query(max_length=2000, description="text to highlight on the "
+                                                         "page (the citation's quoted_span)")] = None,
                    x_owner: OwnerHeader = None) -> Response:
         service.check_visible(doc_id, who(x_owner))
         boxes = []
@@ -281,7 +283,7 @@ def create_app(service: Optional[TrustQAService] = None, *, config: Optional[Tru
             if not _BBOX.match(b):
                 raise HTTPException(status_code=422, detail={"code": "BAD_REQUEST", "message": f"bad bbox {b!r}"})
             boxes.append(tuple(float(x) for x in b.split(",")))
-        png, meta = service.render_page(doc_id, page_num, boxes, dpi)  # type: ignore[arg-type]
+        png, meta = service.render_page(doc_id, page_num, boxes, dpi, quote)  # type: ignore[arg-type]
         headers = {f"X-TrustQA-{k.replace('_', '-')}": str(v) for k, v in meta.items()}
         return Response(content=png, media_type="image/png", headers=headers)
 

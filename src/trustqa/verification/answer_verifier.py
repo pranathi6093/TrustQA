@@ -104,10 +104,28 @@ def dehyphenate(text: str, claim: str) -> str:
     return _HYPHEN.sub(join, text or "")
 
 
+def narrow_quote(window: str, claim: str) -> str:
+    """For display: the shortest run of consecutive sentences in ``window`` that holds every number of the claim
+    and at least 60% of the claim words the window holds (the window itself when no shorter run does). The NLI
+    decision is made on the whole window; this only keeps the highlight to the sentence the answer comes from."""
+    units = _units(window)
+    if len(units) <= 1:
+        return window
+    words, nums = content_words(claim), set(_NUM.findall(claim))
+    need_w = max(1, -(-3 * len(words & content_words(window)) // 5))      # 60% of the window's claim words
+    need_n = nums & set(_NUM.findall(window))
+    for size in range(1, len(units)):
+        cands = [" ".join(units[i:i + size]) for i in range(len(units) - size + 1)]
+        ok = [w for w in cands if need_n <= set(_NUM.findall(w)) and len(words & content_words(w)) >= need_w]
+        if ok:
+            return max(ok, key=lambda w: (len(words & content_words(w)), -len(w)))
+    return window
+
+
 def _units(text: str) -> list[str]:
-    """Sentences of a chunk; blank lines (headings, table rows, captions) always end a unit."""
+    """Sentences of a chunk; blank lines (headings, captions) and Markdown table rows always end a unit."""
     out: list[str] = []
-    for block in re.split(r"\n\s*\n", text or ""):
+    for block in re.split(r"\n\s*\n|\n(?=\|)", text or ""):          # table rows are units of their own
         block = " ".join(block.split())
         out += [block[s:e].strip() for s, e in (sentence_spans(block) or [(0, len(block))]) if block[s:e].strip()]
     return out
@@ -338,6 +356,23 @@ class AnswerVerifier:
                                   score_method=self.scorer.method, thresholds=thresholds, nli=nli_info,
                                   timings_s=timings)
 
+    def _quote(self, c: ClaimRecord, ev: Optional[EvidenceRecord], outcomes) -> Optional[str]:
+        """The passage of ``ev`` the source viewer should show for claim ``c``: the sentence window with the
+        highest entailment when one entails the claim, else the window that shares the most words and numbers
+        with the claim."""
+        if ev is None:
+            return None
+        thr = self.vcfg.entailment_threshold
+        wins = [o for o in outcomes if o.job.strategy == "window" and o.job.evidence_ids == [ev.evidence_id]
+                and o.p(NLILabel.ENTAILMENT) >= thr]
+        if wins:
+            # the shortest window that entails, narrowed to the sentence(s) the answer comes from
+            best = min(wins, key=lambda o: (len(o.job.premise), -o.p(NLILabel.ENTAILMENT))).job.premise
+            return narrow_quote(best, c.text)
+        text = dehyphenate(ev.content.text_representation, c.text)
+        best = premise_windows(text, c.text, 1)
+        return narrow_quote(best[0], c.text) if best else None
+
     @staticmethod
     def _number_contradiction(outcomes, eid: str, raw: str) -> Optional[float]:
         """Highest P(contradiction) among the non-truncated single/window premises of ``eid`` that contain the
@@ -529,15 +564,16 @@ class AnswerVerifier:
 
         decisions = {}
         for eid in c.cited_evidence_ids:
+            q = self._quote(c, by_id.get(eid), outcomes)
             if eid in supporting and semantic_status is ClaimStatus.SUPPORTED:
-                decisions[eid] = SupportDecision(True, supporting[eid])
+                decisions[eid] = SupportDecision(True, supporting[eid], q)
             elif eid in contradicting:
-                decisions[eid] = SupportDecision(False, f"contradicts the claim: {contradicting[eid]}")
+                decisions[eid] = SupportDecision(False, f"contradicts the claim: {contradicting[eid]}", q)
             elif eid in supporting:
-                decisions[eid] = SupportDecision(True, supporting[eid])
+                decisions[eid] = SupportDecision(True, supporting[eid], q)
             else:
                 decisions[eid] = SupportDecision(False, "does not support the claim (no entailment above the "
-                                                        "uncalibrated threshold and no numerical proof)")
+                                                        "uncalibrated threshold and no numerical proof)", q)
         cits, cit_warn = validator.validate(c, by_id, decisions, stale)
         cw += cit_warn
         checks = [ch for ch in num.checks if status is not ClaimStatus.SUPPORTED or ch.matches is not False]
