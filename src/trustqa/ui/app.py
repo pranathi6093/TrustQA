@@ -95,7 +95,16 @@ def _submit(client: TrustQAClient, question: str) -> None:
         return
     st.session_state[QUESTIONS][job["job_id"]] = question
     _track(job)
-    st.rerun()
+    st.session_state[VIEWER] = None
+    st.session_state[READER] = None      # the new question takes the page; the run goes on to show it at once
+
+
+def _queue_typed() -> None:
+    """``on_submit`` of the chat box: the question is sent at the top of the next run, before anything renders,
+    so the question bubble and the "thinking" steps appear immediately (no blank gap, no stale answer)."""
+    q = (st.session_state.get("tq_question") or "").strip()
+    if q:
+        st.session_state[PENDING] = q
 
 
 def _track(job: dict) -> None:
@@ -162,6 +171,13 @@ def _poll(client: TrustQAClient) -> bool:
             if kind == "ask":
                 st.session_state[VIEWER] = None
                 st.session_state[HISTORY].append(job)
+            if kind == "ingest":                      # clear the uploader and say what was added
+                items = (job.get("result") or {}).get("items") or []
+                st.session_state["tq_upload_done"] = {
+                    "ok": [it["filename"] for it in items if it.get("outcome") != "failed"],
+                    "failed": [it["filename"] for it in items if it.get("outcome") == "failed"]
+                    + ([] if job["state"] == "done" else st.session_state.get("tq_processing_files") or [])}
+                st.session_state["tq_upl_gen"] = st.session_state.get("tq_upl_gen", 0) + 1
             changed = True
     return changed
 
@@ -415,10 +431,38 @@ def _index_tools(client: TrustQAClient, docs: dict) -> None:
             _err("Index refresh failed", e)
 
 
+def _processing_files() -> Optional[list]:
+    """Names of the files an active processing job is working on (None when no processing job runs)."""
+    if not any(k == "ingest" for k in st.session_state[ACTIVE].values()):
+        return None
+    return st.session_state.get("tq_processing_files") or []
+
+
+def _upload_status() -> None:
+    """In the upload card: a live spinner while files process, then a plain "added to your library" note."""
+    names = _processing_files()
+    if names is not None:
+        what = ", ".join(names) if names else "your files"
+        C.block(f'<div class="tq-upload-status"><span class="tq-spin"></span><span>Processing {escape(what)}. '
+                'Reading pages and building the search index; this takes a few seconds per page.</span></div>')
+        return
+    done = st.session_state.get("tq_upload_done")
+    if done:
+        if done["ok"]:
+            st.success(f"{', '.join(done['ok'])} {'is' if len(done['ok']) == 1 else 'are'} processed and added to "
+                       "your library. Ask about it in the **Chat** tab.", icon=":material/check_circle:")
+        if done["failed"]:
+            st.error(f"Could not process {', '.join(done['failed'])}. See Last run below for the reason.")
+
+
 def _upload_card(client: TrustQAClient) -> None:
+    gen = st.session_state.get("tq_upl_gen", 0)
+    busy = _processing_files() is not None
     with st.container(border=True, key="tq_upload_card"):
-        files = st.file_uploader("Add PDFs", type=["pdf"], accept_multiple_files=True, key="tq_uploader",
+        files = st.file_uploader("Add PDFs", type=["pdf"], accept_multiple_files=True,
+                                 key="tq_uploader" if gen == 0 else f"tq_uploader_{gen}", disabled=busy,
                                  help="PDF files only. The server enforces the size limit and validates each file.")
+        _upload_status()
         if st.session_state.get("tq_upload_note"):
             st.caption(st.session_state["tq_upload_note"])
         with st.expander("Processing options"):
@@ -426,10 +470,12 @@ def _upload_card(client: TrustQAClient) -> None:
             force = c1.checkbox("Re-process documents that were already processed", key="tq_force")
             parser = c2.selectbox("Parser", ["configured default", "docling", "pymupdf"], key="tq_parser")
         if st.button("Upload and process" + (f" {len(files)} file{'s' if len(files) > 1 else ''}" if files else ""),
-                     key="tq_upload_btn", disabled=not files, type="primary", icon=":material/upload:"):
+                     key="tq_upload_btn", disabled=not files or busy, type="primary", icon=":material/upload:"):
             try:
                 up = client.upload([(f.name, f.getvalue()) for f in files])
                 st.session_state["tq_last_upload"] = up
+                st.session_state["tq_upload_done"] = None
+                st.session_state["tq_processing_files"] = [a["filename"] for a in up["accepted"]]
                 if up["accepted"]:
                     _track(client.process([a["upload_id"] for a in up["accepted"]], force,
                                           None if parser == "configured default" else parser))
@@ -579,17 +625,19 @@ ASK_STEPS = (("retrieval", "Searching your documents"), ("generation", "Drafting
 
 SCROLL_TOP_JS = """<script>(function () {
   // A root st.chat_input turns on Streamlit's "stick to bottom" scrolling for the whole page: the welcome
-  // screen opened scrolled past the header and tabs, and the Library tab jumped and fought the visitor's
-  // scrolling. Fighting it with timers is racy, so the page's scroll box simply refuses programmatic scrolls
-  // DOWN unless a conversation is on screen in the Chat tab (where following a new answer is wanted). The
-  // visitor's own scrolling is never affected, and a tab switch starts at the top. Installed once per page.
+  // screen opened scrolled past the header and tabs, the Library tab jumped, and opening a source dragged the
+  // page down. Fighting it with timers is racy, so the page's scroll box simply refuses programmatic scrolls
+  // DOWN unless the Chat tab is following a new answer (the "thinking" steps or the typing answer are on
+  // screen). The visitor's own scrolling is never affected, and a tab switch starts at the top. Installed
+  // once per page.
   if (window.__tqScrollGuard) return;
   window.__tqScrollGuard = true;
   var native = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
   var box = function () { return document.querySelector('[data-testid="stAppScrollToBottomContainer"]'); };
   var chatConversation = function () {
     var tab = document.querySelector('[data-testid="stTabs"] [role="tab"][aria-selected="true"]');
-    return !document.querySelector(".tq-welcome") && !!tab && tab.innerText.trim() === "Chat";
+    return !document.querySelector(".tq-welcome") && !!tab && tab.innerText.trim() === "Chat"
+      && !!document.querySelector(".tq-think, .tq-caret");
   };
   var guard = function () {
     var b = box();
@@ -624,8 +672,6 @@ SCROLL_TOP_JS = """<script>(function () {
 
 
 def _welcome() -> None:
-    with st.container(key="tq_scroll_top"):
-        st.html(SCROLL_TOP_JS, unsafe_allow_javascript=True)
     C.block(f'<div class="tq-welcome">{C.logo(48)}<div class="tq-welcome-title">What would you like to know?</div>'
             f'<div class="tq-welcome-text">{escape(WELCOME)}</div>'
             '<div class="tq-welcome-hint">Try an example below, or upload your own PDF in the <b>Library</b> tab.'
@@ -645,6 +691,8 @@ def _chat_tab(client: TrustQAClient, docs: Optional[dict] = None) -> None:
     the panel never moves the conversation in the element tree."""
     job = st.session_state[RESULTS].get("ask")
     view = V.AnswerView(job["result"]) if job and job["state"] == "done" else None
+    with st.container(key="tq_scroll_top"):    # the page's scroll guard (installed once, every run is a no-op)
+        st.html(SCROLL_TOP_JS, unsafe_allow_javascript=True)
     left, right = _split("ask")
     with left:
         _conversation(client, docs, job, view)
@@ -667,7 +715,7 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
                     and not any(d["index_state"] == "indexed" for d in docs["documents"])):
                 st.info("No indexed documents yet: add PDFs in the Library tab first. You can still ask; the "
                         "backend decides.")
-    if job:
+    if job and not active:                       # a new question replaces the previous answer straight away
         if job["state"] == "failed":
             _user_bubble(_question_of(job))
             e = job.get("error") or {}
@@ -675,8 +723,6 @@ def _conversation(client: TrustQAClient, docs: Optional[dict], job: Optional[dic
             st.info(FAILURE_HINT.get(e.get("code"), "Check the backend (sidebar, System status) and ask again."))
         else:
             with st.container(key="tq_answer"):
-                if active:
-                    C.block('<span class="tq-dim"></span>')     # CSS dims the previous answer while a new one runs
                 _answer(view)
     if active:
         _ask_progress(active)
@@ -1194,11 +1240,11 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
     st.session_state["tq_upload_note"] = upload_note
     st.session_state["tq_loading"] = bool(notice()) if notice is not None else False
     docs, docs_error = _fetch_docs(client)
+    pending = st.session_state.pop(PENDING, None)
+    if pending:                                  # before the jobs panel, so it starts polling this job now
+        _submit(client, pending)
     _sidebar(client, docs, about)
     _jobs_panel(client)
-    pending = st.session_state.pop(PENDING, None)
-    if pending:
-        _submit(client, pending)
     tab_chat, tab_docs, tab_explorer = st.tabs(["Chat", "Library", "Evidence"])
     with tab_chat:
         _chat_tab(client, docs)
@@ -1206,9 +1252,7 @@ def main(client: Optional[TrustQAClient] = None, notice: Optional[Callable[[], N
         _documents_tab(client, docs, docs_error)
     with tab_explorer:
         _explorer_tab(client, docs)
-    question = st.chat_input("Ask anything about your documents…", key="tq_question")
-    if question and question.strip():
-        _submit(client, question.strip())
+    st.chat_input("Ask anything about your documents…", key="tq_question", on_submit=_queue_typed)
     st.session_state[FULL_RUN] = False
 
 

@@ -63,6 +63,19 @@ CASES = [
        r"NSP loss was hypothesized", False)], "supported"),
     ("How large is the CC-News dataset? (wrong number)",
      [("The CC-News dataset contains 120GB of data after filtering.", r"76\s?GB", True)], "not_supported"),
+    # a small everyday document (times of day, prices, accents): scripts/fixtures/sunrise_cafe_handbook.pdf
+    ("What time does the café open on Sundays?",
+     [("The café opens at 8:00 AM on Sundays.", r"On Sundays we open", True)], "supported"),
+    ("What time does the café close on weekdays?",
+     [("All branches close at 10:00 PM, Monday to Saturday.", r"close at 10:00 PM", True)], "supported"),
+    ("When are the pastries baked?",
+     [("All pastries are baked fresh every morning before 6:30 AM.", r"6:30 AM", True)], "supported"),
+    ("How much is the Masala Cold Coffee?",
+     [("The Masala Cold Coffee is priced at Rs 180.", r"Rs 180", True)], "supported"),
+    ("How many paid leave days do full-time staff get?",
+     [("Full-time staff get 18 paid leave days per year.", r"18 paid leave", True)], "supported"),
+    ("What time does the café open on Sundays? (wrong time)",
+     [("The café opens at 9:00 AM on Sundays.", r"On Sundays we open", True)], "not_supported"),
 ]
 
 
@@ -156,12 +169,13 @@ def main() -> int:
                     headers={"User-Agent": "TrustQA-CI/1.0"}).content
     assert pdf.startswith(b"%PDF"), "upload paper did not download"
     t = time.time()
-    up = client.upload([("roberta_2019.pdf", pdf)])
+    cafe = (ROOT / "scripts" / "fixtures" / "sunrise_cafe_handbook.pdf").read_bytes()
+    up = client.upload([("roberta_2019.pdf", pdf), ("sunrise_cafe_handbook.pdf", cafe)])
     job = wait(client, client.process([a["upload_id"] for a in up["accepted"]], parser=cfg.ingestion.parser))
     print(f"upload processed: {job['state']} in {time.time() - t:.0f} s", job.get("error") or "")
     docs = {d["filename"]: d["index_state"] for d in client.documents()["documents"]}
     print("documents:", docs)
-    assert docs.get("roberta_2019.pdf") == "indexed", docs
+    assert docs.get("roberta_2019.pdf") == "indexed" and docs.get("sunrise_cafe_handbook.pdf") == "indexed", docs
 
     failures, viewer_fail = [], []
     for question, claims, expected in CASES:
