@@ -177,6 +177,8 @@ section{padding-top:150px}
 .tm .li{font:700 10px var(--sans);color:#8AB4FF;background:rgba(138,180,255,.12);border-radius:4px;padding:2px 4px}
 footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:40px 0 50px;color:var(--faint);font-size:13px;margin-top:70px;border-top:1px solid var(--line);flex-wrap:wrap}
 footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
+.demo{margin:56px auto 0}.demo video{display:block;width:100%;height:auto;border-radius:10px;background:var(--bg)}
+.demo-note{text-align:center;color:var(--faint);font-size:13px;margin-top:18px}
 @media (max-width:980px){
  .app{grid-template-columns:1fr;height:auto}.app .side,.app .panel{display:none}.app .mid{min-height:380px}
  nav .links{display:none}
@@ -188,7 +190,7 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
  .st .viz{grid-area:v;justify-self:start!important}
  .barchart{grid-template-columns:1fr 50px}.barchart .t{grid-column:1/-1;order:3}
 }
-@media (max-width:560px){.st .txt,.st .viz{min-width:0}.txt h3{font-size:23px}.rk .bar{width:44px}.viz{padding:14px}.nums{grid-template-columns:1fr}nav .r .ghost{display:none}}
+@media (max-width:560px){.demo .bar span{padding:4px 14px;white-space:nowrap;transform:none}.st .txt,.st .viz{min-width:0}.txt h3{font-size:23px}.rk .bar{width:44px}.viz{padding:14px}.nums{grid-template-columns:1fr}nav .r .ghost{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.reveal,.txt,.viz{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -208,7 +210,7 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
 
 <nav id="nav"><div class="c">
  <a class="brand" href="#top"><svg class="logo"><use href="#logo"/></svg>TrustQA</a>
- <div class="links"><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#numbers">Numbers</a><a href="#trick">Try to trick it</a><a href="#team">Team</a></div>
+ <div class="links"><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#numbers">Numbers</a><a href="#trick">Try to trick it</a><a href="#team">Team</a></div>
  <div class="r"><a class="btn ghost sm" href="https://github.com/pranathi6093/TrustQA"><svg class="i"><use href="#gh"/></svg>GitHub</a>
  <a class="btn primary sm" href="https://trust-q-a.streamlit.app">Try it live<svg class="i"><use href="#arrow"/></svg></a></div>
 </div></nav>
@@ -245,6 +247,13 @@ footer .fl{display:flex;gap:24px}footer a:hover{color:var(--text)}
  </div>
  <div class="tested c">Tested on real research papers<div><span>Attention Is All You Need</span><span>BERT</span><span>Llama 2</span><span>Gemma</span><span>Mistral 7B</span></div></div>
 </header>
+
+<section class="c" id="demo"><div class="sh reveal"><span class="eyebrow">See it in action</span><h2>One minute in the real app.</h2><p>A cited answer with its source page, a question about a freshly uploaded PDF, and a refusal to guess.</p></div>
+ <div class="frame demo reveal"><div class="bar"><i></i><i></i><i></i><span>trust-q-a.streamlit.app</span></div>
+  <video src="demo.mp4" poster="demo_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording of the TrustQA live app"></video>
+ </div>
+ <p class="demo-note">Recorded on the free live demo. Waiting time is sped up 3×.</p>
+</section>
 
 <section class="c" id="proof"><div class="sh reveal"><span class="eyebrow">The difference</span><h2>Same question. One of them makes it up.</h2><p>Plain chatbots fill gaps with confident guesses. TrustQA cites the page, or refuses.</p></div>
  <div class="cmp">
