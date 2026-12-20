@@ -309,16 +309,36 @@ def clock_times(text: str) -> list[Quantity]:
     return out
 
 
+def _text_locale(text: str) -> str:
+    """'de' when the text's unambiguous numbers use a decimal comma or dot thousands ("3,5", "1.234,5"), else
+    'en'."""
+    votes = {"en": 0, "de": 0}
+    for m in _DIGITS.finditer(text):
+        p = parse_number(m.group(0), None)
+        if p.kind == "number" and p.locale_used in votes and re.search(r"[.,]", m.group(0)):
+            votes[p.locale_used] += 1
+    return "de" if votes["de"] > votes["en"] else "en"
+
+
 def extract_quantities(text: str, locale: Optional[str] = "en") -> list[Quantity]:
     """Quantities in running text, in order; years without units are periods and are skipped."""
     out: list[Quantity] = clock_times(text)
     taken: list[tuple[int, int]] = [(q.start, q.end) for q in out]
+    guess = None
     for m in _DIGITS.finditer(text):
         if any(s <= m.start() < e for s, e in taken):
             continue                                   # part of a time of day
         raw = m.group(0)
         p = parse_number(raw, locale)
         notes: list[str] = []
+        if p.kind == "ambiguous" and locale is None:
+            # "1,240" / "9,500": thousands in English, a decimal in German. Read it the way the text's other,
+            # unambiguous numbers are written; English (the answer language) when nothing tells.
+            guess = guess or _text_locale(text)
+            if p.candidates.get(guess) is not None:
+                p = parse_number(raw, guess)
+                notes.append(f"'{raw}' read as {p.value:g} ({'thousands separator' if guess == 'en' else 'decimal comma'}"
+                             f", the text's number format)")
         if p.kind != "number" or p.value is None:
             continue
         value = float(p.value)
