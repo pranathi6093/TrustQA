@@ -77,7 +77,8 @@ flowchart LR
    abstains.
 5. **Interface.** A FastAPI backend runs the pipeline as background jobs; a Streamlit UI shows the answer, a
    per-claim verification breakdown, and a source viewer that renders the cited page with the evidence region
-   highlighted. An Evidence Explorer exposes every retrieval stage, NLI score and decision trace.
+   highlighted. An Evidence Explorer exposes every retrieval stage, NLI score and decision trace. Any answer
+   can be exported with its cited pages and quotes as Markdown or PDF.
 
 ## Results
 
