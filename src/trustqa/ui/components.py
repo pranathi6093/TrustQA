@@ -87,7 +87,7 @@ def health_reasons(h: dict) -> list[str]:
 
 def health_chip(h: Optional[dict]) -> str:
     """Header chip from the already fetched /health result (HTML string; no API call). Hovering it explains
-    the state; System status in the sidebar has the full breakdown."""
+    the state; Settings in the sidebar has the full breakdown."""
     if not h:
         return ""
     if "error" in h:
@@ -102,7 +102,7 @@ def health_chip(h: Optional[dict]) -> str:
                 + status_chip("warming", tone="neutral", label="Warming up") + "</span>")
     reasons = [] if ok else health_reasons(h)
     tip = ("Everything is ready." if ok else " ".join(reasons) or "Some components are not ready yet.")
-    tip += " Details: System status in the sidebar."
+    tip += " Details: Settings in the sidebar."
     return (f'<span class="tq-tip" data-tip="{escape(tip)}">'
             + status_chip("ok" if ok else "degraded", tone="ok" if ok else "warn",
                           label="System healthy" if ok else "Needs attention") + "</span>")
