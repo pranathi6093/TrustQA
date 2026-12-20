@@ -120,6 +120,32 @@ verification, the API and the UI. The [Tests workflow](.github/workflows/ci.yml)
 and push to `main`; tests that need large model downloads or a running Ollama server are marked and run on the full
 local stack instead. Run them with `pip install -e .[dev] && pytest -m "not requires_models and not requires_ollama"`.
 
+## Plain AI vs TrustQA
+
+We asked the **same AI model** (`gpt-oss-120b`, the one the live demo uses) all 50 evaluation questions
+twice: once as an ordinary chatbot with no papers, and once through TrustQA. Every answer was checked by hand.
+
+| Out of 50 questions | Plain chatbot | TrustQA |
+| --- | --- | --- |
+| Correct answers | 22 | 20 |
+| Correctly declined, corrected a false premise, or flagged a conflict | 2 | **9** |
+| Declined although the papers have the answer | 0 | 16 |
+| **Wrong answers** | **26 (52%)** | **5 (10%)** |
+| Answers with a page citation | none | every answer |
+
+The plain chatbot gets about as many answers right, but it **never says "I don't know"**: half its answers are
+wrong, stated just as confidently as the right ones, and there is no way to tell which is which.
+
+| Question | Plain chatbot | TrustQA |
+| --- | --- | --- |
+| How many NVIDIA GPUs were used to train Gemma? *(trick: Gemma was trained on TPUs)* | "Gemma was trained on a cluster of **256 NVIDIA GPUs**." ❌ | Declines: the papers don't say. ✅ |
+| What MMLU score does BERT-Large achieve? *(not in the papers)* | "BERT-Large scores around **68%** on MMLU." ❌ | Declines: the papers don't say. ✅ |
+| What were the total carbon emissions of pretraining the Llama 2 family? | "roughly **0.25 metric tonnes** of CO₂ equivalent" ❌ | "**539 tCO2eq**", cited to Llama 2 paper p. 7 ✅ |
+| How many tokens were the Gemma 2B and 7B models trained on? | "about **1.4 trillion** tokens … for both" ❌ | "**3T** tokens (2B) and **6T** tokens (7B)", cited to Gemma p. 3 ✅ |
+| What BLEU score does Transformer (big) achieve on WMT 2014 English-to-French? *(the paper says both 41.0 and 41.8)* | "about **41.8**" (one value, no warning) ❌ | Flags that the paper gives two different scores ✅ |
+
+Every question with both answers is in [docs/plain_vs_trustqa.md](docs/plain_vs_trustqa.md).
+
 ## Results
 
 Measured on **the live demo's own setup** (`configs/cloud.yaml`: PyMuPDF parsing, MiniLM reranker,
